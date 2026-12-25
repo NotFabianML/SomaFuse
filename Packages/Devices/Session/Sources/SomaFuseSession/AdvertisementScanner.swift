@@ -1,5 +1,10 @@
+public enum ScanEvent: Sendable {
+    case advertisement([UInt8])
+    case stopped(SessionFailure)
+}
+
 public enum ScanStart: Sendable {
-    case scanning(AsyncStream<[UInt8]>)
+    case scanning(AsyncStream<ScanEvent>)
     case permissionDenied
     case bluetoothOff
     case unsupported

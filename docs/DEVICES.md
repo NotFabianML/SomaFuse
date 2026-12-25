@@ -57,7 +57,8 @@ Collect locally with consent. Compare the displayed unit and mass, wait for a se
 - A repeated frame with the same weight and unit changes nothing. A later frame with impedance attaches to the same candidate. A different weight replaces the candidate.
 - The candidate is final on the first load-removed frame after a stabilized one, or 3 s after the candidate last changed (settle window). A weight-only candidate is valid. Impedance arriving after the window is lost.
 - If the timeout expires first, an existing candidate is returned. Without one the result is `timedOut`. The caller chooses the timeout.
-- `scanner.stop()` runs on every exit path, and the scanner never stores peripheral identifiers.
+- `scanner.stop()` runs once on every exit path, and the scanner never stores peripheral identifiers. Starting the scan is cancellable and bound by the same timeout, so Bluetooth stuck in unknown or resetting ends as `cancelled` or `timedOut`.
+- The scanner stream carries `ScanEvent`: advertisements, or a final `stopped` reason. Bluetooth turned off, resetting or unauthorized mid-scan returns `bluetoothOff` or `permissionDenied` at once, or the existing candidate. A settle timer from an older candidate cannot end the window for a newer weight.
 - The scan needs no background mode. The app declares `NSBluetoothAlwaysUsageDescription` in English and Spanish. Today runs the session for 60 s while the weigh-in sheet is open and cancels it on dismissal. The app saves a candidate only after the user confirms "This reading is mine". It uses the phone time and time zone, not the device clock.
 - The 3 s window and the frame order are assumptions until T005 confirms them on the device.
 
