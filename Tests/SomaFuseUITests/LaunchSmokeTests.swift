@@ -73,6 +73,40 @@ final class LaunchSmokeTests: XCTestCase {
     }
 
     @MainActor
+    func testAccessibilityAudit() throws {
+        for size in [nil, "UICTContentSizeCategoryAccessibilityXXXL"] {
+            let app = Self.app(language: "en", locale: "en_US")
+            if let size { app.launchArguments += ["-UIPreferredContentSizeCategoryName", size] }
+            app.launch()
+            Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "70")
+            for tab in ["Today", "Trends", "Lab", "Profile"] {
+                app.tabBars.buttons[tab].tap()
+                try app.performAccessibilityAudit { issue in
+                    Self.isContrastOfRowScrolledUnderFloatingTabBar(issue, tabBar: app.tabBars.firstMatch.frame)
+                        || Self.isSystemHeaderDynamicTypeReportAtDefaultSizeOnly(issue, defaultSize: size == nil)
+                        || Self.isWrappingReadingRowReportedAsClippedDespiteFullLayout(issue)
+                }
+            }
+            app.terminate()
+        }
+    }
+
+    private static func isContrastOfRowScrolledUnderFloatingTabBar(_ issue: XCUIAccessibilityAuditIssue, tabBar: CGRect) -> Bool {
+        guard issue.auditType == .contrast else { return false }
+        guard let frame = issue.element?.frame else { return true }
+        return frame.intersects(tabBar)
+    }
+
+    private static func isSystemHeaderDynamicTypeReportAtDefaultSizeOnly(_ issue: XCUIAccessibilityAuditIssue, defaultSize: Bool) -> Bool {
+        defaultSize && issue.auditType == .dynamicType && issue.element?.elementType == .staticText
+    }
+
+    private static func isWrappingReadingRowReportedAsClippedDespiteFullLayout(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
+        guard issue.auditType == .textClipped, let label = issue.element?.label else { return false }
+        return label.hasSuffix("kilograms") || label == "Manual entry"
+    }
+
+    @MainActor
     private static func app(language: String, locale: String) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]

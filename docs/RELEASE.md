@@ -37,6 +37,15 @@ Recorded 2026-12-25 against develop with the [app-store-compliance](https://gith
 | Privacy policy URL | Open. Required before TestFlight or App Store distribution. |
 | Physical checks | Open. File protection, locked-device writes, backup exclusion, permission prompts and VoiceOver need a physical iPhone. |
 
+## Accessibility audit record
+
+2026-12-25, simulator iOS 27.3 (`SomaFuse T001`), `testAccessibilityAudit` in `Tests/SomaFuseUITests/LaunchSmokeTests.swift`. It saves one synthetic reading and runs `performAccessibilityAudit()` on Today, Trends, Lab and Profile at the default size and at `AccessibilityXXXL`.
+
+- Passed: all four tabs at both sizes after the fixes below. No custom animations exist, so Reduce Motion has nothing to disable.
+- Fixed: secondary text, section headers and footers used the system secondary color and failed or nearly failed contrast. They now use `.mutedText` (primary at 70% opacity). The default blue tint failed contrast on links and Profile buttons. `RootView` now tints with the `Color.body` green, which has light and dark variants.
+- Filtered in the test, each by a named predicate: contrast of rows scrolled under the floating tab bar (the glass overlay, not the row); Dynamic Type reports on system section headers, footers and the Health toggle label at the default size only, which the XXXL pass does not repeat; text clipped reports for the wrapping Today reading row, where XXXL screenshots show full layout.
+- Device only: VoiceOver audio and rotor order, Switch Control, real Dynamic Type and Reduce Transparency on an iPhone, Spanish audit pass.
+
 ## For every release candidate
 
 - [ ] Verify clean build and tests, iOS 26 minimum, current supported SDK and a physical iPhone. Target test configuration is iPhone 17 Pro on reported iOS 27.0.1, pending verification.

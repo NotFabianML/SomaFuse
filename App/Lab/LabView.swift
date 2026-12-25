@@ -9,21 +9,21 @@ struct LabView: View {
                 Section {
                     Text("Each estimate uses your latest reading and shows its model, version, inputs and sources. Estimates are not diagnoses, and no model is ranked as more accurate.")
                         .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.mutedText)
                 }
                 ForEach(model.lab) { entry in
                     Section {
                         LabEntryView(entry: entry)
                     } header: {
-                        Text(entry.metric.label)
+                        Text(entry.metric.label).foregroundStyle(.mutedText)
                     }
                 }
                 Section {
                     ForEach(CatalogRow.rows()) { CatalogRowView(row: $0) }
                 } header: {
-                    Text("Scale outputs")
+                    Text("Scale outputs").foregroundStyle(.mutedText)
                 } footer: {
-                    Text("The 13 outputs the scale vendor advertises and what SomaFuse can show for each.")
+                    Text("The 13 outputs the scale vendor advertises and what SomaFuse can show for each.").foregroundStyle(.mutedText)
                 }
             }
             .navigationTitle("Lab")
@@ -39,13 +39,13 @@ private struct CatalogRowView: View {
             Text(row.id.label).font(.headline)
             switch row.status {
             case .measured:
-                Text("Measured by the scale").foregroundStyle(.secondary)
+                Text("Measured by the scale").foregroundStyle(.mutedText)
             case .estimated(let model):
                 Text(verbatim: "\(model.identifier.rawValue) · \(model.version.rawValue)")
                     .font(.callout.monospaced())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.mutedText)
             case .unavailable(let reasons):
-                ForEach(reasons, id: \.self) { Text($0.explanation).font(.callout).foregroundStyle(.secondary) }
+                ForEach(reasons, id: \.self) { Text($0.explanation).font(.callout).foregroundStyle(.mutedText) }
             }
         }
         .accessibilityElement(children: .combine)
@@ -62,17 +62,17 @@ private struct LabEntryView: View {
                     Text(result, format: .number.precision(.fractionLength(1)))
                         .font(.title.weight(.semibold))
                         .monospacedDigit()
-                    Text(verbatim: "kg/m²").foregroundStyle(.secondary)
+                    Text(verbatim: "kg/m²").foregroundStyle(.mutedText)
                 }
             } else {
                 Text("Unavailable").font(.headline)
             }
             Text(verbatim: "\(entry.model.identifier.rawValue) · \(entry.model.version.rawValue)")
                 .font(.caption.monospaced())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.mutedText)
             Text(entry.isVerified ? "Verified formula" : "Unverified research model")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.mutedText)
         }
         .accessibilityElement(children: .combine)
         ForEach(entry.restrictions, id: \.self) { restriction in

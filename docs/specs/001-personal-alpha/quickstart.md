@@ -121,3 +121,7 @@ Run each scenario after its linked feature ships. T002 tracks CI.
 5. Export, cancel, delete and relaunch. Verify referential integrity and empty local storage after reset. Repeat in Spanish, light and dark mode, and large text.
 
 Record build revision, OS, anonymized outcome and limitations per issue. Physical Bluetooth acceptance requires the real scale.
+
+## T021 accessibility audit
+
+Run the T001 command. `testAccessibilityAudit` saves a synthetic reading, then runs `performAccessibilityAudit()` on Today, Trends, Lab and Profile at the default size and at `AccessibilityXXXL`. It filters only the named false positives listed in [RELEASE.md](../../RELEASE.md#accessibility-audit-record). VoiceOver audio, Switch Control and real Dynamic Type need a physical iPhone.

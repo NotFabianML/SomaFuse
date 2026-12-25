@@ -63,6 +63,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
   - Storage export, cleanup and Profile UI implemented: field preview and sharing warning, swipe or context-menu deletion, full local reset with Apple Health note. Reset UI test passes on the iOS 27.3 simulator.
 - [ ] T021 [US5] Audit accessibility, privacy and release readiness in `docs/RELEASE.md` [#21](https://github.com/NotFabianML/SomaFuse/issues/21). Requires [#2](https://github.com/NotFabianML/SomaFuse/issues/2), [#14](https://github.com/NotFabianML/SomaFuse/issues/14), [#17](https://github.com/NotFabianML/SomaFuse/issues/17), [#18](https://github.com/NotFabianML/SomaFuse/issues/18), [#19](https://github.com/NotFabianML/SomaFuse/issues/19), [#20](https://github.com/NotFabianML/SomaFuse/issues/20). Run bilingual UI tests and Instruments on device. Verify all privacy and license disclosures, permission strings, measured-only writes, backup exclusions and review notes. Report unresolved gates.
   - Software compliance baseline recorded in [RELEASE.md](../../RELEASE.md#compliance-baseline): privacy manifest reason, export compliance key and open distribution items. Device audit remains.
+  - Simulator accessibility audit recorded in [RELEASE.md](../../RELEASE.md#accessibility-audit-record). VoiceOver audio, Switch Control and real Dynamic Type remain device checks.
 
 ## V2
 
