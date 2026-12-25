@@ -3,13 +3,20 @@ import SomaFuseXiaomi
 
 public struct MeasurementSession: Sendable {
     public static let defaultSettleWindow: Duration = .seconds(3)
+    public static let defaultImpedanceWindow: Duration = .seconds(30)
 
     private let scanner: any AdvertisementScanner
     private let settleWindow: Duration
+    private let impedanceWindow: Duration
 
-    public init(scanner: any AdvertisementScanner, settleWindow: Duration = MeasurementSession.defaultSettleWindow) {
+    public init(
+        scanner: any AdvertisementScanner,
+        settleWindow: Duration = MeasurementSession.defaultSettleWindow,
+        impedanceWindow: Duration = MeasurementSession.defaultImpedanceWindow
+    ) {
         self.scanner = scanner
         self.settleWindow = settleWindow
+        self.impedanceWindow = impedanceWindow
     }
 
     public func run(timeout: Duration) async -> SessionOutcome {
@@ -58,6 +65,7 @@ public struct MeasurementSession: Sendable {
 
         return await withTaskCancellationHandler {
             var candidate: Candidate?
+            var isWaitingForImpedance = false
             var generation = 0
             for await event in events {
                 switch event {
@@ -74,13 +82,18 @@ public struct MeasurementSession: Sendable {
                         return .candidate(held)
                     }
                     let merged = Candidate.merging(candidate, frame)
-                    guard merged != candidate else { continue }
+                    let candidateChanged = merged != candidate
+                    let startsImpedanceWait = frame.isImpedancePending && merged.impedanceOhms == nil
+                        && (candidateChanged || !isWaitingForImpedance)
+                    guard candidateChanged || startsImpedanceWait else { continue }
                     candidate = merged
+                    isWaitingForImpedance = startsImpedanceWait
+                    let window = isWaitingForImpedance ? impedanceWindow : settleWindow
                     generation += 1
                     let current = generation
                     settle?.cancel()
                     settle = Task {
-                        try? await Task.sleep(for: settleWindow)
+                        try? await Task.sleep(for: window)
                         if !Task.isCancelled { sink.yield(.settled(current)) }
                     }
                 }

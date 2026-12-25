@@ -57,7 +57,7 @@ cd Packages/Devices/Session
 xcodebuild build -scheme SomaFuseSession -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
 ```
 
-A fake scanner with synthetic frames covers permission denial, Bluetooth off, timeout, cancellation, repeat frames, late impedance and weight only. The `xcodebuild` run compiles the CoreBluetooth scanner. Session cancellation and Bluetooth state changes are hardened. The real radio, permission prompt and scale are not covered and wait for #5.
+A fake scanner with synthetic frames covers permission denial, Bluetooth off, timeout, cancellation, repeat frames, late impedance and weight only. It also covers a final impedance frame after the normal settle window and weight-only fallback when the impedance window or overall timeout expires. The `xcodebuild` run compiles the CoreBluetooth scanner. Session cancellation and Bluetooth state changes are hardened. The real radio, permission prompt and scale are not covered by these tests.
 
 ## T004 local storage
 
