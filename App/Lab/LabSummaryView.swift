@@ -36,7 +36,15 @@ struct LabSummaryView: View {
 
     private func scaleCard(weight: Measurement<UnitMass>) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("From your scale").font(.headline)
+            Text(summary.weightIsMeasured ? "From your scale" : "Latest reading").font(.headline)
+            if !summary.weightIsMeasured {
+                HStack(spacing: 4) {
+                    Image(systemName: "hand.point.up")
+                    Text("Manual reading")
+                }
+                .font(.callout)
+                .foregroundStyle(.mutedText)
+            }
             HStack(alignment: .firstTextBaseline) {
                 Text("Weight").foregroundStyle(.mutedText)
                 Spacer()
@@ -58,7 +66,7 @@ struct LabSummaryView: View {
             }
             Text(summary.impedanceOhms == nil
                  ? "Weigh barefoot on the scale to measure it."
-                 : "Electrical resistance measured through your feet; used for the estimates above.")
+                 : "Impedance measured through your feet; used for the estimates above.")
                 .font(.callout)
                 .foregroundStyle(.mutedText)
         }

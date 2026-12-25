@@ -118,6 +118,7 @@ struct LabSummary {
     let cards: [SummaryCard]
     let unavailable: [UnavailableRow]
     let weight: Measurement<UnitMass>?
+    let weightIsMeasured: Bool
     let impedanceOhms: Double?
 
     init(entries: [LabEntry]) {
@@ -136,7 +137,9 @@ struct LabSummary {
         }
         self.cards = cards
         unavailable = reasons.keys.sorted().map { UnavailableRow(reason: $0, kinds: reasons[$0] ?? []) }
-        weight = entries.compactMap(\.weight).first
+        let weighed = entries.first { $0.weight != nil }
+        weight = weighed?.weight
+        weightIsMeasured = weighed?.weightIsMeasured ?? false
         impedanceOhms = entries.compactMap(\.impedanceOhms).first
     }
 }

@@ -112,7 +112,8 @@ public struct EquationRegistry: Sendable {
                 evidence: .unverified,
                 calculation: .wu2015FatFreeMass,
                 requirement: wuRequirement,
-                population: "Healthy Asian adults and adolescents, n = 554, age 16-75 y, BMI 15.8-43.1 kg/m2. Foot-to-foot 50 kHz impedance against DXA. SEE 3.17 kg, r2 0.92. Uses height in cm, weight in kg, age in years, sex and impedance in ohm. Research use only.",
+                population: "Healthy Asian adults and adolescents, n = 554, age 16-75 y, BMI 15.8-43.1 kg/m2. Foot-to-foot 50 kHz impedance against DXA. Uses height in cm, weight in kg, age in years, sex and impedance in ohm. Research use only.",
+                publishedError: "SEE 3.17 kg, r2 0.92",
                 citations: [wu]
             ),
             EquationEntry(
@@ -163,6 +164,7 @@ public struct EquationRegistry: Sendable {
                 calculation: .janssen2000SkeletalMuscle,
                 requirement: wuRequirement,
                 population: "Adults 18-86 y, whole-body (hand-to-foot) resistance against MRI, while this scale measures foot-to-foot. Skeletal muscle mass, not a vendor muscle value. Research use only.",
+                publishedError: "SEE 2.7 kg (9%), r2 0.86",
                 citations: [janssen],
                 assumptions: [
                     "impedance magnitude used as resistance",
