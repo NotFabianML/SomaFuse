@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ since previous reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ desde la lectura anterior"
+          }
+        }
+      }
+    },
     "7-day average" : {
       "localizations" : {
         "es" : {
@@ -691,6 +701,16 @@
         }
       }
     },
+    "No change since previous reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin cambios desde la lectura anterior"
+          }
+        }
+      }
+    },
     "No compatible published equation for this scale." : {
       "localizations" : {
         "es" : {
@@ -767,6 +787,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aún no está validado para usarse en SomaFuse."
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceptar"
           }
         }
       }
@@ -1001,6 +1031,16 @@
         }
       }
     },
+    "The reading could not be deleted. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo eliminar la lectura. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
     "The reading could not be saved. Try again." : {
       "localizations" : {
         "es" : {
@@ -1171,12 +1211,12 @@
         }
       }
     },
-    "Weight only. The scale sent no impedance." : {
+    "Weight only. No body-composition data came with this reading." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo peso. La báscula no envió impedancia."
+            "value" : "Solo peso. Esta lectura no incluyó datos de composición corporal."
           }
         }
       }

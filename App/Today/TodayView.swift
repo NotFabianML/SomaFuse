@@ -4,6 +4,9 @@ struct TodayView: View {
     let model: AppModel
     @State private var sheet: Sheet?
     @State private var pendingDeletion: Reading?
+    @State private var deletionFailed = false
+
+    private static let historyLimit = 14
 
     private enum Sheet: String, Identifiable {
         case manualReading
@@ -19,9 +22,7 @@ struct TodayView: View {
                 .navigationTitle("Today")
                 .toolbar {
                     if model.state == .ready {
-                        ToolbarItemGroup(placement: .primaryAction) {
-                            Button("Weigh with scale", systemImage: "scalemass") { sheet = .scale }
-                                .accessibilityIdentifier("weigh-scale")
+                        ToolbarItem(placement: .primaryAction) {
                             Button("Add a manual reading", systemImage: "plus") { sheet = .manualReading }
                         }
                     }
@@ -91,7 +92,7 @@ struct TodayView: View {
             List {
                 if let latest = model.readings.first {
                     Section {
-                        ReadingRow(reading: latest, isProminent: true)
+                        ReadingRow(reading: latest, previous: model.readings.dropFirst().first, isProminent: true)
                             .deletable { pendingDeletion = latest }
                     } header: {
                         Text("Latest").foregroundStyle(.mutedText)
@@ -99,8 +100,8 @@ struct TodayView: View {
                 }
                 if model.readings.count > 1 {
                     Section {
-                        ForEach(model.readings.dropFirst()) { reading in
-                            ReadingRow(reading: reading, isProminent: false)
+                        ForEach(model.readings.dropFirst().prefix(Self.historyLimit)) { reading in
+                            ReadingRow(reading: reading, previous: nil, isProminent: false)
                                 .deletable { pendingDeletion = reading }
                         }
                     } header: {
@@ -109,13 +110,30 @@ struct TodayView: View {
                 }
                 Section {} footer: { DisclaimerText() }
             }
+            .safeAreaInset(edge: .bottom) {
+                Button { sheet = .scale } label: {
+                    Text("Weigh with scale").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .padding(.horizontal)
+                .padding(.bottom, 8)
+                .accessibilityIdentifier("weigh-scale")
+            }
+            .alert("The reading could not be deleted. Try again.", isPresented: $deletionFailed) {
+                Button("OK", role: .cancel) {}
+            }
             .confirmationDialog(
                 "Delete this reading?",
                 isPresented: Binding(get: { pendingDeletion != nil }, set: { if !$0 { pendingDeletion = nil } }),
                 titleVisibility: .visible,
                 presenting: pendingDeletion
             ) { reading in
-                Button("Delete", role: .destructive) { Task { try? await model.delete(reading) } }
+                Button("Delete", role: .destructive) {
+                    Task {
+                        do { try await model.delete(reading) } catch is CancellationError {} catch { deletionFailed = true }
+                    }
+                }
             } message: { _ in
                 Text("It is removed from this iPhone. Copies in Apple Health or exported files are not affected.")
             }
@@ -132,8 +150,33 @@ private extension View {
 
 private struct ReadingRow: View {
     let reading: Reading
+    let previous: Reading?
     let isProminent: Bool
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var change: Double? {
+        previous.map { reading.weight.value - $0.weight.converted(to: reading.weight.unit).value }
+    }
+
+    private func signed(_ width: Measurement<UnitMass>.FormatStyle.UnitWidth, _ value: Double) -> String {
+        Measurement(value: value, unit: reading.weight.unit)
+            .formatted(.measurement(width: width, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...2)).sign(strategy: .always())))
+    }
+
+    @ViewBuilder
+    private func changeLabel(_ change: Double) -> some View {
+        let rounded = (change * 100).rounded() / 100
+        if rounded == 0 {
+            Label("No change since previous reading", systemImage: "equal")
+        } else {
+            Label {
+                Text("\(signed(.abbreviated, rounded)) since previous reading")
+            } icon: {
+                Image(systemName: rounded > 0 ? "arrow.up.right" : "arrow.down.right")
+            }
+            .accessibilityLabel(Text("\(signed(.wide, rounded)) since previous reading"))
+        }
+    }
 
     private var detailLayout: AnyLayout {
         dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout())
@@ -145,6 +188,11 @@ private struct ReadingRow: View {
                 .font(isProminent ? .largeTitle.weight(.semibold) : .title3)
                 .monospacedDigit()
                 .accessibilityLabel(Text(reading.weight, format: .reading(.wide)))
+            if isProminent, let change {
+                changeLabel(change)
+                    .font(.subheadline)
+                    .accessibilityIdentifier("reading-change")
+            }
             detailLayout {
                 Label { Text(reading.origin.label) } icon: { Image(systemName: reading.origin.systemImage) }
                 Spacer(minLength: 0)

@@ -20,6 +20,8 @@ struct ManualWeightEntryView: View {
                     TextField("Weight", text: $text)
                         .keyboardType(.decimalPad)
                         .focused($weightFocused)
+                        .submitLabel(.done)
+                        .onSubmit { Task { await submit() } }
                         .accessibilityIdentifier("manual-weight-field")
                         .disabled(isSaving)
                         .onChange(of: text) { message = nil }
@@ -34,8 +36,7 @@ struct ManualWeightEntryView: View {
                     .disabled(isSaving)
                 } footer: {
                     if let message {
-                        Text(message)
-                            .foregroundStyle(.red)
+                        ErrorLabel(message: message)
                             .accessibilityIdentifier("manual-weight-error")
                     }
                 }
@@ -43,22 +44,6 @@ struct ManualWeightEntryView: View {
                 Section {
                     Toggle("This reading is mine", isOn: $confirmed)
                         .disabled(isSaving)
-                }
-
-                Section {
-                    Button {
-                        Task { await submit() }
-                    } label: {
-                        if isSaving {
-                            ProgressView()
-                                .frame(maxWidth: .infinity)
-                        } else {
-                            Text("Save reading")
-                                .frame(maxWidth: .infinity)
-                        }
-                    }
-                    .disabled(!confirmed || isSaving)
-                    .accessibilityIdentifier("manual-weight-save")
                 }
             }
             .navigationTitle("Manual reading")
@@ -68,10 +53,24 @@ struct ManualWeightEntryView: View {
                     Button("Cancel", action: cancel)
                         .disabled(isSaving)
                 }
+                ToolbarItem(placement: .confirmationAction) {
+                    if isSaving {
+                        ProgressView()
+                    } else {
+                        Button("Save reading") { Task { await submit() } }
+                            .disabled(!canSave)
+                            .accessibilityIdentifier("manual-weight-save")
+                    }
+                }
             }
             .interactiveDismissDisabled(isSaving)
             .onAppear { weightFocused = true }
         }
+    }
+
+    private var canSave: Bool {
+        guard confirmed, case .success = DecimalInput.positiveValue(from: text, locale: locale) else { return false }
+        return true
     }
 
     private func submit() async {
