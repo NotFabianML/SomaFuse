@@ -1,4 +1,5 @@
 import Foundation
+import SomaFuseCore
 import SomaFuseTrends
 import Testing
 
@@ -25,4 +26,63 @@ private func point(_ dayOffset: Double, _ kilograms: Double) -> TrendPoint {
     let summary = RollingMean.sevenDay.summarize([point(0, 70), point(3, 70), point(6, 73), point(9, 76)])
     #expect(summary.count == 2)
     #expect(summary.last?.kilograms == 73)
+}
+
+private func weight(_ dayOffset: Double, _ value: Double, _ unit: MeasurementUnit) throws -> Observation {
+    try Observation(
+        id: UUID(),
+        sessionID: UUID(),
+        metric: .weight,
+        origin: .measured,
+        input: .scalar(Scalar(value)),
+        inputUnit: unit,
+        source: Source(
+            provider: Identifier("synthetic"),
+            key: Identifier("scale-1"),
+            acquiredAt: start.addingTimeInterval(dayOffset * day),
+            sampleID: nil
+        )
+    )
+}
+
+private func trendPoint(_ observation: Observation) throws -> TrendPoint {
+    guard case .scalar(let scalar) = observation.value else { throw CoreError.missingInputs }
+    return TrendPoint(date: observation.source.acquiredAt, kilograms: scalar.value)
+}
+
+@Test func unitSwitchInsideWindowAveragesExactKilograms() throws {
+    let readings = try [
+        weight(0, 70, .kilogram),
+        weight(1, 154.32358, .pound),
+        weight(2, 140, .jin)
+    ]
+    let summary = RollingMean.sevenDay.summarize(try readings.map(trendPoint))
+    let expectedPound = 154.32358 * 0.45359237
+    #expect(summary.count == 1)
+    #expect(summary[0].sampleCount == 3)
+    #expect(abs(summary[0].kilograms - (70 + expectedPound + 70) / 3) < 1e-12)
+}
+
+@Test func unitSwitchKeepsRawInputAndExactFactors() throws {
+    let pound = try weight(0, 200, .pound)
+    let jin = try weight(0, 130, .jin)
+    #expect(pound.input == .scalar(try Scalar(200)))
+    #expect(pound.inputUnit == .pound)
+    #expect(pound.value == .scalar(try Scalar(200 * 0.45359237)))
+    #expect(jin.input == .scalar(try Scalar(130)))
+    #expect(jin.inputUnit == .jin)
+    #expect(jin.value == .scalar(try Scalar(65)))
+}
+
+@Test func windowWithMissingDayUsesCalendarTimeNotSampleCount() throws {
+    let readings = try [
+        weight(0, 70, .kilogram),
+        weight(1, 70, .kilogram),
+        weight(3, 140, .jin),
+        weight(7, 76, .kilogram)
+    ]
+    let summary = RollingMean.sevenDay.summarize(try readings.map(trendPoint))
+    #expect(summary.map(\.sampleCount) == [3, 3])
+    #expect(summary.map(\.kilograms) == [70, 72])
+    #expect(summary.map(\.date) == [start.addingTimeInterval(3 * day), start.addingTimeInterval(7 * day)])
 }

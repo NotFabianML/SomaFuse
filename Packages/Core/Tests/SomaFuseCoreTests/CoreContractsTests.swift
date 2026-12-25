@@ -116,6 +116,12 @@ private func profile() throws -> Profile {
                 outcome: .available(Quantity(value: Scalar(1), unit: .kilogram))
             )
         }
+        #expect(throws: CoreError.incompatibleUnit(metric: .fatFreeMass, unit: .pound)) {
+            try Estimate(
+                sessionID: sessionID, model: model, metric: .fatFreeMass, inputs: inputs,
+                outcome: .available(Quantity(value: Scalar(70), unit: .pound))
+            )
+        }
         #expect(throws: CoreError.missingReason) { try UnavailableReason(restrictions: [], qualityFlags: []) }
         #expect(throws: CoreError.missingInputs) {
             try EstimateInputs(snapshot: InputSnapshot(profile: try profile(), observations: [], capabilities: nil))

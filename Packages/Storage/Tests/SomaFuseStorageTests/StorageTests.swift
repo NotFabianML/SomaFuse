@@ -585,18 +585,44 @@ private func seededStore(_ directory: URL, provider: String = "synthetic") async
         let text = try String(contentsOf: file, encoding: .utf8)
         let lines = text.components(separatedBy: "\r\n")
 
-        #expect(lines[0] == "session_id,captured_at,metric,value,unit,origin,source,model_version,unavailable_reason")
+        #expect(lines[0] == "session_id,captured_at,metric,value,value_lower,value_upper,unit,origin,source,model_version,unavailable_reason")
         #expect(text.hasSuffix("\r\n"))
         #expect(text.contains("2023-11-14T17:13:20-05:00"))
         #expect(text.contains(",weight,68.2"))
         #expect(text.contains("\"'=SUM(1,2)\"\"x\"\"\""))
-        #expect(text.contains(",reactance,-3.25,ohm,"))
-        #expect(lines.contains { $0.contains(",phaseAngle,,degree,measured,") && $0.hasSuffix(",,notMeasured") })
+        #expect(text.contains(",reactance,-3.25,,,ohm,"))
+        #expect(lines.contains { $0.contains(",phaseAngle,,,,degree,measured,") && $0.hasSuffix(",,notMeasured") })
         #expect(lines.contains { $0.contains(",bodyMassIndex,68.3,") && $0.contains("synthetic-bmi@1") })
         #expect(!text.contains("scale-1"))
         #expect(PortableExport.protectedFromFormula("\tx") == "'\tx")
         #expect(PortableExport.protectedFromFormula("@a") == "'@a")
         #expect(PortableExport.quoted("a\nb") == "\"a\nb\"")
+    }
+
+    @Test func csvKeepsIntervalBoundsInNumericColumns() async throws {
+        let directory = tempDirectory()
+        defer { cleanup(directory) }
+        let store = try await HealthStore.open(directory: directory)
+        let band = try observation(1, session: 1, metric: .resistance, value: .interval(Interval(lower: Scalar(-480.5), upper: Scalar(490))), unit: .ohm)
+        _ = try await store.saveConfirmed(session(1), observations: [band])
+
+        let file = try await store.export(.csv, selection: ExportSelection())
+        let text = try String(contentsOf: file, encoding: .utf8)
+
+        #expect(text.contains(",resistance,,-480.5,490.0,ohm,"))
+        #expect(text.contains(",interval\r\n"))
+    }
+
+    @Test func exportWrittenAfterEraseLeavesNoFiles() async throws {
+        let directory = tempDirectory()
+        defer { cleanup(directory) }
+        let (store, _) = try await seededStore(directory)
+
+        try await store.eraseAll()
+
+        #expect(throws: StorageError.exportFailed) { _ = try store.writeExport(Data([1]), fileExtension: "csv") }
+        #expect(!FileManager.default.fileExists(atPath: directory.appendingPathComponent("Exports").path))
+        #expect(exportFiles(directory).isEmpty)
     }
 
     @Test func cancelledExportLeavesNoPartialFile() async throws {

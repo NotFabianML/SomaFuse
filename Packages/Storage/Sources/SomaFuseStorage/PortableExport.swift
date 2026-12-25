@@ -76,7 +76,7 @@ public struct PortableDocument: Hashable, Sendable, Codable {
 }
 
 enum PortableExport {
-    static let csvHeader = "session_id,captured_at,metric,value,unit,origin,source,model_version,unavailable_reason"
+    static let csvHeader = "session_id,captured_at,metric,value,value_lower,value_upper,unit,origin,source,model_version,unavailable_reason"
     private static let formulaTriggers = Set("=+-@\t\r".unicodeScalars)
 
     static func document(sessions: [StoredSession], profiles: [Profile], selection: ExportSelection) throws -> PortableDocument {
@@ -102,9 +102,9 @@ enum PortableExport {
             let sessionID = stored.session.id.uuidString
             let capturedAt = timestamp(stored.session.time)
             for observation in stored.observations {
-                let (value, reason) = valueAndReason(observation.value)
+                let (value, lower, upper, reason) = valueColumns(observation.value)
                 lines.append(row([
-                    sessionID, capturedAt, observation.metric.rawValue, value, observation.unit.rawValue,
+                    sessionID, capturedAt, observation.metric.rawValue, value, lower, upper, observation.unit.rawValue,
                     origin(observation.origin), observation.source.provider.rawValue, "", reason
                 ]))
             }
@@ -112,7 +112,7 @@ enum PortableExport {
             for estimate in stored.estimates {
                 let (value, unit, reason) = outcomeColumns(estimate)
                 lines.append(row([
-                    sessionID, capturedAt, estimate.metric.rawValue, value, unit,
+                    sessionID, capturedAt, estimate.metric.rawValue, value, "", "", unit,
                     "estimated", "", "\(estimate.model.identifier.rawValue)@\(estimate.model.version.rawValue)", reason
                 ]))
             }
@@ -122,7 +122,7 @@ enum PortableExport {
 
     private static func row(_ columns: [String]) -> String {
         let protected = columns.enumerated().map { index, text in
-            index == 3 ? quoted(text) : quoted(protectedFromFormula(text))
+            (3...5).contains(index) ? quoted(text) : quoted(protectedFromFormula(text))
         }
         return protected.joined(separator: ",")
     }
@@ -156,11 +156,11 @@ enum PortableExport {
         }
     }
 
-    private static func valueAndReason(_ value: ObservationValue) -> (String, String) {
+    private static func valueColumns(_ value: ObservationValue) -> (String, String, String, String) {
         switch value {
-        case .scalar(let scalar): (String(scalar.value), "")
-        case .interval: ("", "interval")
-        case .missing(let reason): ("", reason.rawValue)
+        case .scalar(let scalar): (String(scalar.value), "", "", "")
+        case .interval(let interval): ("", String(interval.lower.value), String(interval.upper.value), "interval")
+        case .missing(let reason): ("", "", "", reason.rawValue)
         }
     }
 

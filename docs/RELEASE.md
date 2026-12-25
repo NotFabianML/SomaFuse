@@ -37,6 +37,8 @@ Recorded 2026-12-25 against develop with the [app-store-compliance](https://gith
 | Privacy policy URL | Open. Required before TestFlight or App Store distribution. |
 | Physical checks | Open. File protection, locked-device writes, backup exclusion, permission prompts and VoiceOver need a physical iPhone. |
 
+Full item-by-item review with evidence and open gaps: [COMPLIANCE.md](COMPLIANCE.md).
+
 ## Accessibility audit record
 
 2026-12-25, simulator iOS 27.3 (`SomaFuse T001`), `testAccessibilityAudit` in `Tests/SomaFuseUITests/LaunchSmokeTests.swift`. It saves one synthetic reading and runs `performAccessibilityAudit()` on Today, Trends, Lab and Profile at the default size and at `AccessibilityXXXL`.

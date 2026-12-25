@@ -119,7 +119,12 @@ public struct Estimate: Hashable, Sendable, Codable {
         inputs: EstimateInputs,
         outcome: EstimateOutcome
     ) throws {
-        if case .available(let quantity) = outcome { try metric.accepts(quantity.unit) }
+        if case .available(let quantity) = outcome {
+            try metric.accepts(quantity.unit)
+            guard quantity.unit == metric.canonicalUnit else {
+                throw CoreError.incompatibleUnit(metric: metric, unit: quantity.unit)
+            }
+        }
         self.sessionID = sessionID
         self.model = model
         self.metric = metric

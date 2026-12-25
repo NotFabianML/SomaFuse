@@ -92,7 +92,7 @@ Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` and `testSpanish
 
 ## T020 exports
 
-Storage half only; the Profile UI is pending. With the full Xcode environment, run `swift test` in `Packages/Storage`. The `PortableExportTests` suite uses synthetic data and covers JSON v1 round trip with referential integrity and a rejected unknown schema version, the exact CSV v1 header, ISO 8601 timestamps with the capture offset, decimal points, blank unavailable values, RFC 4180 quoting and formula protection, removal of the partial file on cancellation, `purgeTemporaryExports()` and removal of the export directory by `eraseAll()`. Exports go to `Exports/` inside the protected, backup-excluded store directory. Share-sheet handoff, warnings and field preview need the Profile UI and a physical device and are not covered.
+Storage half only; the Profile UI is pending. With the full Xcode environment, run `swift test` in `Packages/Storage`. The `PortableExportTests` suite uses synthetic data and covers JSON v1 round trip with referential integrity and a rejected unknown schema version, the exact CSV v1 header, interval bounds in `value_lower` and `value_upper`, no export file written after `eraseAll()`, ISO 8601 timestamps with the capture offset, decimal points, blank unavailable values, RFC 4180 quoting and formula protection, removal of the partial file on cancellation, `purgeTemporaryExports()` and removal of the export directory by `eraseAll()`. Exports go to `Exports/` inside the protected, backup-excluded store directory. Share-sheet handoff, warnings and field preview need the Profile UI and a physical device and are not covered.
 
 ## T020 profile controls
 
@@ -108,7 +108,7 @@ Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` checks that Lab 
 
 ## T015 trends
 
-Run `swift test` in `Packages/Science` for the rolling mean (sparse history, trailing window, missing days). Both UI flows also open Trends and expect the chart.
+Run `swift test` in `Packages/Science` for the rolling mean (sparse history, trailing window, missing days, kg/lb/jin unit switches). Both UI flows also open Trends and expect the chart.
 
 ## Feature acceptance scenarios
 

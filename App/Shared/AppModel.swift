@@ -58,6 +58,7 @@ final class AppModel {
 
     func delete(_ reading: Reading) async throws {
         let store = try openStore()
+        try? await health.queue.sessionDeleted(reading.id)
         _ = try await store.deleteSession(id: reading.id)
         try await refresh(from: store)
     }
@@ -74,6 +75,12 @@ final class AppModel {
         let store = try openStore()
         do {
             try await store.eraseAll()
+        } catch {
+            await reopen()
+            throw error
+        }
+        do {
+            try await health.reset()
         } catch {
             await reopen()
             throw error

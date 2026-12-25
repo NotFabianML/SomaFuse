@@ -17,8 +17,6 @@ final class HealthConnection {
         case notAuthorized
     }
 
-    static let flagLimit = 60
-
     private(set) var status: Status
     private(set) var exportProblem: ExportProblem?
     private(set) var workoutFlags: Set<UUID> = []
@@ -77,17 +75,26 @@ final class HealthConnection {
         }
     }
 
+    func reset() async throws {
+        defaults.removeObject(forKey: Key.connected)
+        defaults.removeObject(forKey: Key.export)
+        status = .notConnected
+        exportEnabled = false
+        exportProblem = nil
+        workoutFlags = []
+        try await queue.clear()
+    }
+
     func refreshFlags(for readings: [(id: UUID, capturedAt: Date)]) async {
         guard isConnected else {
             workoutFlags = []
             return
         }
-        var flagged: Set<UUID> = []
-        for reading in readings.prefix(Self.flagLimit) {
-            let query = HealthContextQuery(weighIn: reading.capturedAt, deviceTimeZone: .current)
-            if await reader.context(for: query).lastWorkoutEnd != nil { flagged.insert(reading.id) }
-            if Task.isCancelled { return }
-        }
+        let flagged = await reader.workoutFlags(
+            weighIns: readings.map { (id: $0.id, at: $0.capturedAt) },
+            deviceTimeZone: .current
+        )
+        if Task.isCancelled { return }
         workoutFlags = flagged
     }
 }

@@ -97,11 +97,7 @@ public enum HealthContextBuilder {
         for sample in samples + delta.added { byID[sample.id] = sample }
         for id in delta.deleted { byID[id] = nil }
 
-        let usable = byID.values.filter { sample in
-            sample.end >= sample.start
-                && !query.excludedSources.contains(sample.sourceBundleIdentifier)
-                && (query.allowedSources?.contains(sample.sourceBundleIdentifier) ?? true)
-        }
+        let usable = byID.values.filter { isUsable($0, query: query) }
 
         let earliestWorkout = query.weighIn.addingTimeInterval(-query.workoutWindow)
         let lastWorkoutEnd = usable
@@ -110,6 +106,45 @@ public enum HealthContextBuilder {
             .max()
 
         return HealthContext(lastWorkoutEnd: lastWorkoutEnd, sleep: sleep(in: usable, query: query))
+    }
+
+    public static func workoutFlags(
+        weighIns: [(id: UUID, at: Date)],
+        workouts: [HealthSample],
+        deviceTimeZone: TimeZone,
+        workoutWindow: TimeInterval = 24 * 3600,
+        allowedSources: Set<String>? = nil,
+        excludedSources: Set<String> = []
+    ) -> Set<UUID> {
+        let filter = HealthContextQuery(
+            weighIn: .distantPast,
+            deviceTimeZone: deviceTimeZone,
+            workoutWindow: workoutWindow,
+            allowedSources: allowedSources,
+            excludedSources: excludedSources
+        )
+        let ends = workouts
+            .filter { $0.kind == .workout && isUsable($0, query: filter) }
+            .map(\.end)
+            .sorted()
+        var flagged: Set<UUID> = []
+        for weighIn in weighIns {
+            let earliest = weighIn.at.addingTimeInterval(-workoutWindow)
+            var low = 0
+            var high = ends.count
+            while low < high {
+                let mid = (low + high) / 2
+                if ends[mid] < earliest { low = mid + 1 } else { high = mid }
+            }
+            if low < ends.count, ends[low] <= weighIn.at { flagged.insert(weighIn.id) }
+        }
+        return flagged
+    }
+
+    private static func isUsable(_ sample: HealthSample, query: HealthContextQuery) -> Bool {
+        sample.end >= sample.start
+            && !query.excludedSources.contains(sample.sourceBundleIdentifier)
+            && (query.allowedSources?.contains(sample.sourceBundleIdentifier) ?? true)
     }
 
     private static func sleep(in samples: [HealthSample], query: HealthContextQuery) -> SleepContext {

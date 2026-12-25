@@ -32,9 +32,15 @@ Inspect [MyOhm's Swift implementation](https://github.com/santifs/myohm/blob/3b6
 
 The local `Packages/Science` Registry (T010) holds one verified entry, BMI v1. Kyle, Matias, Moissl and Chamney are registered as unverified with the citations above, so they always return `unsupportedModel` plus any topology, frequency or measurement restriction. Their entries record necessary signals only (Kyle: hand-to-foot path, 50 kHz, resistance and reactance; Moissl and Chamney: hand-to-foot path, more than one frequency, resistance and reactance). Meeting them does not enable a model. Impedance magnitude never satisfies resistance or reactance. Models from MyOhm or any unregistered identifier are refused with `unsupportedModel`. The unverified entries use fat-free mass as a reserved target for T011 and produce no output. No equation code is reproduced.
 
+Conflicting weights (BMI v1) are detected on canonical kilograms with an absolute tolerance of 1e-6 kg (`EquationRegistry.weightConflictToleranceKilograms`). Rationale: the same weight entered in pounds and as its kilogram conversion differs by about 1e-14 kg of floating-point error, while the smallest real scale resolution is about 0.01 kg, so 1e-6 kg is far above rounding noise and far below any real reading difference. Exact Double equality is not used. `Estimate` accepts an available outcome only in the canonical unit of its metric (kilogram, ohm, degree, percent or kg/m²), so a non-canonical quantity such as 70 lb can never be read later as kilograms. A verified entry whose signal requirements are met but whose calculation is `notImplemented` returns `unsupportedModel`.
+
 ### Output catalog (T011)
 
 `OutputCatalog.v1` (`Packages/Science/Registry/Sources/OutputCatalog.swift`, version `1`) records the status of all 13 advertised outputs: weight is `measured`, BMI is `estimated` by the verified BMI v1 model, and every other output is `unavailable` with typed `CatalogReason` values. Muscle mass keeps its own `muscleMass` metric and is never linked to `fatFreeMass`. Body age, ideal weight, body type and health score are vendor comparisons only (`notACompositionMeasure`). No new equation is added; compatible composition equations wait for #9.
+
+### Trend units (T015)
+
+`rolling-mean-7d` v1 (`Packages/Science/Trends`) averages kilograms only. Every reading enters it as the canonical kilogram value of a Core `Observation`, which converts from the recorded unit with exact factors: 1 lb = 0.45359237 kg (international avoirdupois pound, 1959 definition) and 1 jin = 0.5 kg (market jin). The raw input and its unit stay on the observation and are never rewritten. A unit switch inside a window therefore changes no result beyond floating-point rounding. Display converts the mean to the latest reading's unit afterwards. The window is trailing calendar time (`date > t - 7 days` and `date <= t`), not a sample count. Missing days are never filled, and a point needs at least 3 readings in its window. Output semantics are unchanged, so the model stays at v1. Model-break markers wait for persisted estimates.
 
 ### Spectroscopy harness (T018)
 
