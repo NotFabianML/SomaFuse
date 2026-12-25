@@ -34,6 +34,10 @@ let package = Package(
             path: "Spectra/Tests"
         ),
         .target(name: "SomaFuseTrends", path: "Trends/Sources"),
-        .testTarget(name: "SomaFuseTrendsTests", dependencies: ["SomaFuseTrends"], path: "Trends/Tests")
+        .testTarget(
+            name: "SomaFuseTrendsTests",
+            dependencies: ["SomaFuseTrends", .product(name: "SomaFuseCore", package: "SomaFuseCore")],
+            path: "Trends/Tests"
+        )
     ]
 )
