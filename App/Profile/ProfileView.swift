@@ -126,6 +126,7 @@ struct ProfileView: View {
     }
 
     private func erase() async {
+        eraseFailed = false
         do {
             try await model.eraseAll()
             eraseFailed = false

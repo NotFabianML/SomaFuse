@@ -79,10 +79,13 @@ final class AppModel {
     }
 
     func eraseAll() async throws {
-        let store = try openStore()
         try await health.eraseExportQueue()
         do {
-            try await store.eraseAll()
+            if let store {
+                try await store.eraseAll()
+            } else if FileManager.default.fileExists(atPath: directory.path) {
+                try FileManager.default.removeItem(at: directory)
+            }
         } catch {
             await reopen()
             throw error

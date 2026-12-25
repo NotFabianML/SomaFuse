@@ -114,6 +114,7 @@ struct HeightEntryView: View {
             return
         }
         isSaving = true
+        message = nil
         defer { isSaving = false }
         do {
             try await save(centimeters)

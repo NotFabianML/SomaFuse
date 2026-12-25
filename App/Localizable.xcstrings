@@ -111,6 +111,16 @@
         }
       }
     },
+    "All readings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas las lecturas"
+          }
+        }
+      }
+    },
     "Anyone with this file can read your readings. SomaFuse cannot protect or delete copies you share." : {
       "localizations" : {
         "es" : {

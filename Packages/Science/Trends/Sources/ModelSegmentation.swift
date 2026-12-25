@@ -4,9 +4,9 @@ public struct ModelEstimate: Hashable, Sendable {
     public let date: Date
     public let value: Double
     public let modelIdentifier: String
-    public let modelVersion: Int
+    public let modelVersion: String
 
-    public init(date: Date, value: Double, modelIdentifier: String, modelVersion: Int) {
+    public init(date: Date, value: Double, modelIdentifier: String, modelVersion: String) {
         self.date = date
         self.value = value
         self.modelIdentifier = modelIdentifier
@@ -16,7 +16,7 @@ public struct ModelEstimate: Hashable, Sendable {
 
 public struct EstimateSegment: Hashable, Sendable {
     public let modelIdentifier: String
-    public let modelVersion: Int
+    public let modelVersion: String
     public let estimates: [ModelEstimate]
 
     public var start: Date { estimates[0].date }
@@ -24,7 +24,7 @@ public struct EstimateSegment: Hashable, Sendable {
 
 public struct TrendSegment: Hashable, Sendable {
     public let modelIdentifier: String
-    public let modelVersion: Int
+    public let modelVersion: String
     public let start: Date
     public let windows: [WindowSummary]
 }

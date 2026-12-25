@@ -37,6 +37,13 @@ final class LaunchSmokeTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["earlier-result"].firstMatch.label.contains("22.9"), "Earlier BMI not kept")
 
         app.tabBars.buttons["Profile"].tap()
+        app.buttons["Export JSON"].tap()
+        XCTAssertTrue(app.buttons["export-create"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Share export"].exists, "Export created before the user asked")
+        app.buttons["export-create"].tap()
+        XCTAssertTrue(app.buttons["Share export"].waitForExistence(timeout: 5))
+        app.buttons["Done"].tap()
+
         app.buttons["erase-all"].tap()
         app.buttons["Erase"].firstMatch.tap()
         app.tabBars.buttons["Today"].tap()

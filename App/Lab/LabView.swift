@@ -8,9 +8,10 @@ struct LabView: View {
         NavigationStack {
             StoreStateView(state: model.state) {
                 List {
+                    let heightPromptID = model.lab.first { $0.restrictions.contains(where: \.needsHeight) }?.id
                     ForEach(model.lab) { entry in
                         Section {
-                            LabEntryView(entry: entry) { editingHeight = true }
+                            LabEntryView(entry: entry, offersHeight: entry.id == heightPromptID) { editingHeight = true }
                         } header: {
                             Text(verbatim: entry.model.identifier.rawValue).foregroundStyle(.mutedText)
                         }
@@ -66,6 +67,7 @@ private struct CatalogRowView: View {
 
 private struct LabEntryView: View {
     let entry: LabEntry
+    let offersHeight: Bool
     let addHeight: () -> Void
     @Environment(\.displayUnit) private var displayUnit
 
@@ -99,10 +101,10 @@ private struct LabEntryView: View {
         ForEach(entry.restrictions, id: \.self) { restriction in
             Label { Text(restriction.explanation) } icon: { Image(systemName: "info.circle") }
                 .font(.callout)
-            if restriction.needsHeight {
-                Button("Add height", action: addHeight)
-                    .accessibilityIdentifier("lab-add-height")
-            }
+        }
+        if offersHeight {
+            Button("Add height", action: addHeight)
+                .accessibilityIdentifier("lab-add-height")
         }
         if let weight = entry.weight {
             LabeledContent("Weight input") {
