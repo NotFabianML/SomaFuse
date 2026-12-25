@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "A vendor comparison, not a body composition measure." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es una comparación del fabricante, no una medida de composición corporal."
+          }
+        }
+      }
+    },
     "Add a manual reading" : {
       "localizations" : {
         "es" : {
@@ -51,12 +61,62 @@
         }
       }
     },
+    "Basal metabolism" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metabolismo basal"
+          }
+        }
+      }
+    },
+    "Body age" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edad corporal"
+          }
+        }
+      }
+    },
     "Body fat" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grasa corporal"
+          }
+        }
+      }
+    },
+    "Body type" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo de cuerpo"
+          }
+        }
+      }
+    },
+    "Body water" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agua corporal"
+          }
+        }
+      }
+    },
+    "Bone mass" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa ósea"
           }
         }
       }
@@ -221,6 +281,16 @@
         }
       }
     },
+    "Health score" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntuación de salud"
+          }
+        }
+      }
+    },
     "Height" : {
       "localizations" : {
         "es" : {
@@ -277,6 +347,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Historial no disponible"
+          }
+        }
+      }
+    },
+    "Ideal weight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso ideal"
           }
         }
       }
@@ -391,6 +471,16 @@
         }
       }
     },
+    "Measured by the scale" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medido por la báscula"
+          }
+        }
+      }
+    },
     "Muscle mass" : {
       "localizations" : {
         "es" : {
@@ -431,6 +521,36 @@
         }
       }
     },
+    "Needs independent validation first." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primero requiere validación independiente."
+          }
+        }
+      }
+    },
+    "Needs resistance and reactance, which this scale does not report." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere resistencia y reactancia, que esta báscula no informa."
+          }
+        }
+      }
+    },
+    "No compatible published equation for this scale." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay una ecuación publicada compatible con esta báscula."
+          }
+        }
+      }
+    },
     "No measurements yet" : {
       "localizations" : {
         "es" : {
@@ -461,6 +581,16 @@
         }
       }
     },
+    "Only the vendor's own definition is available." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo está disponible la definición del fabricante."
+          }
+        }
+      }
+    },
     "Optional. Used only for BMI. Leave empty to remove it." : {
       "localizations" : {
         "es" : {
@@ -487,6 +617,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perfil"
+          }
+        }
+      }
+    },
+    "Protein" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proteína"
           }
         }
       }
@@ -561,12 +701,32 @@
         }
       }
     },
+    "Scale outputs" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos de la báscula"
+          }
+        }
+      }
+    },
     "Share export" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compartir exportación"
+          }
+        }
+      }
+    },
+    "The 13 outputs the scale vendor advertises and what SomaFuse can show for each." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los 13 datos que anuncia el fabricante de la báscula y lo que SomaFuse puede mostrar de cada uno."
           }
         }
       }
@@ -667,6 +827,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fórmula verificada"
+          }
+        }
+      }
+    },
+    "Visceral fat" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grasa visceral"
           }
         }
       }
