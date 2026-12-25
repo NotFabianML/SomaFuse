@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "description": "Synthetic derived composition parity. Wu fat mass is in kg. Fat and Watson body water are percentages of weight. Watson counts 1 L as 1 kg.",
+  "cases": [
+    {"id": "male-30", "weight_kg": 70, "height_cm": 175, "age_years": 30, "sex": "M", "impedance_ohm": 500, "expected_fat_mass_kg": 14.4875, "expected_fat_percent": 20.69642857142857, "fat_unavailable_reason": null, "expected_water_percent": 59.88742857142857},
+    {"id": "female-30", "weight_kg": 70, "height_cm": 175, "age_years": 30, "sex": "F", "impedance_ohm": 500, "expected_fat_mass_kg": 22.6125, "expected_fat_percent": 32.30357142857142, "fat_unavailable_reason": null, "expected_water_percent": 48.38928571428572},
+    {"id": "wu-ffm-exceeds-weight", "weight_kg": 41, "height_cm": 160, "age_years": 30, "sex": "F", "impedance_ohm": 200, "expected_fat_mass_kg": null, "expected_fat_percent": null, "fat_unavailable_reason": "estimate-below-zero", "expected_water_percent": 61.26243902439025},
+    {"id": "missing-impedance", "weight_kg": 70, "height_cm": 175, "age_years": 30, "sex": "F", "impedance_ohm": null, "expected_fat_mass_kg": null, "expected_fat_percent": null, "fat_unavailable_reason": "missing_input", "expected_water_percent": 48.38928571428572}
+  ]
+}
