@@ -88,4 +88,25 @@ private func query(
         let fallback = HealthContextBuilder.build(samples: [untagged], query: query(weighIn: evening, zone: device))
         #expect(fallback.sleep == .unavailable(.noData))
     }
+
+    @Test func batchedFlagsIncludeWorkoutEndingAtWindowEdge() {
+        let edge = HealthContextBuilder.workoutFlags(
+            weighIns: [(id: id(1), at: weighIn), (id: id(2), at: weighIn)],
+            workouts: [workout(10, "2024-01-09T07:00:00Z", "2024-01-09T08:00:00Z")],
+            deviceTimeZone: utc
+        )
+        #expect(edge == [id(1), id(2)])
+    }
+
+    @Test func batchedFlagsIgnoreWorkoutAfterWeighInAndBeyondWindow() {
+        let outside = HealthContextBuilder.workoutFlags(
+            weighIns: [(id: id(1), at: weighIn)],
+            workouts: [
+                workout(11, "2024-01-09T06:00:00Z", "2024-01-09T07:59:59Z"),
+                workout(12, "2024-01-10T08:30:00Z", "2024-01-10T09:00:00Z")
+            ],
+            deviceTimeZone: utc
+        )
+        #expect(outside.isEmpty)
+    }
 }

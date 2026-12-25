@@ -64,6 +64,37 @@ public struct HealthKitContextReader: Sendable {
         }
     }
 
+    public func workoutFlags(
+        weighIns: [(id: UUID, at: Date)],
+        deviceTimeZone: TimeZone,
+        workoutWindow: TimeInterval = 24 * 3600,
+        allowedSources: Set<String>? = nil,
+        excludedSources: Set<String> = []
+    ) async -> Set<UUID> {
+        guard let earliest = weighIns.map(\.at).min(), let latest = weighIns.map(\.at).max() else { return [] }
+        guard HKHealthStore.isHealthDataAvailable(), let types = readTypes else { return [] }
+        let store = HKHealthStore()
+        guard let status = try? await store.statusForAuthorizationRequest(toShare: [], read: types),
+              status == .unnecessary
+        else { return [] }
+        let range = HKQuery.predicateForSamples(
+            withStart: earliest.addingTimeInterval(-workoutWindow),
+            end: latest,
+            options: []
+        )
+        guard let fetched = try? await fetch(type: HKObjectType.workoutType(), predicate: range, store: store) else {
+            return []
+        }
+        return HealthContextBuilder.workoutFlags(
+            weighIns: weighIns,
+            workouts: fetched.map { map($0, kind: .workout) },
+            deviceTimeZone: deviceTimeZone,
+            workoutWindow: workoutWindow,
+            allowedSources: allowedSources,
+            excludedSources: excludedSources.union(Bundle.main.bundleIdentifier.map { [$0] } ?? [])
+        )
+    }
+
     private func fetch(type: HKSampleType, predicate: NSPredicate, store: HKHealthStore) async throws -> [HKSample] {
         try await withCheckedThrowingContinuation { continuation in
             let anchored = HKAnchoredObjectQuery(type: type, predicate: predicate, anchor: nil, limit: HKObjectQueryNoLimit) {
