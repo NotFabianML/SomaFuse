@@ -731,12 +731,12 @@
         }
       }
     },
-    "Electrical resistance measured through your feet; used for the estimates above." : {
+    "Impedance measured through your feet; used for the estimates above." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resistencia eléctrica medida a través de tus pies; se usa para las estimaciones de arriba."
+            "value" : "Impedancia medida a través de tus pies; se usa para las estimaciones de arriba."
           }
         }
       }
@@ -1197,6 +1197,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Más reciente"
+          }
+        }
+      }
+    },
+    "Latest reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última lectura"
           }
         }
       }
@@ -1885,6 +1895,16 @@
         }
       }
     },
+    "Studied in" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estudiada en"
+          }
+        }
+      }
+    },
     "Summary" : {
       "localizations" : {
         "es" : {
@@ -2051,6 +2071,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Variación diaria típica"
+          }
+        }
+      }
+    },
+    "Typical error" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error típico"
           }
         }
       }

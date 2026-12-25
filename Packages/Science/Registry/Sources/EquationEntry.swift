@@ -93,6 +93,7 @@ public struct EquationEntry: Hashable, Sendable {
     public let calculation: Calculation
     public let requirement: SignalRequirement
     public let population: String
+    public let publishedError: String?
     public let citations: [Citation]
     public let source: ModelIdentity?
     public let assumptions: [String]
@@ -107,6 +108,7 @@ public struct EquationEntry: Hashable, Sendable {
         calculation: Calculation,
         requirement: SignalRequirement,
         population: String,
+        publishedError: String? = nil,
         citations: [Citation],
         source: ModelIdentity? = nil,
         assumptions: [String] = []
@@ -117,6 +119,7 @@ public struct EquationEntry: Hashable, Sendable {
         self.calculation = calculation
         self.requirement = requirement
         self.population = population
+        self.publishedError = publishedError
         self.citations = citations
         self.source = source
         self.assumptions = assumptions

@@ -16,6 +16,9 @@ struct LabEntry: Identifiable, Hashable {
     let impedanceOhms: Double?
     let inputs: [EquationInput]
     let formula: String
+    let population: String
+    let publishedError: String?
+    let weightIsMeasured: Bool
     let assumptions: [String]
     let qualityFlags: Set<Identifier>
     let citations: [Citation]
@@ -83,6 +86,9 @@ struct LabEntry: Identifiable, Hashable {
         }
         inputs = entry.inputs
         formula = entry.formula
+        population = entry.population
+        publishedError = entry.publishedError
+        weightIsMeasured = readings.weightIsMeasured
         assumptions = evaluation.assumptions
         weight = inputs.contains(.weight) ? readings.weight : nil
         let height = inputs.contains(.height) ? readings.heightCentimeters : nil
@@ -98,6 +104,7 @@ struct LabEntry: Identifiable, Hashable {
 
     private struct Readings {
         let weight: Measurement<UnitMass>?
+        let weightIsMeasured: Bool
         let heightCentimeters: Double?
         let ageYears: Int?
         let sex: BiologicalSex?
@@ -105,6 +112,7 @@ struct LabEntry: Identifiable, Hashable {
 
         init(observations: [Observation], profile: Profile?) {
             let weightReading = observations.first { $0.metric == .weight }
+            weightIsMeasured = weightReading?.origin == .measured
             if let weightReading, case .scalar(let raw) = weightReading.input, let unit = weightReading.inputUnit.mass {
                 weight = Measurement(value: raw.value, unit: unit)
             } else {

@@ -151,6 +151,10 @@ struct LabEntryView: View {
         if !entry.formula.isEmpty {
             LabeledContent("Equation") { Text(verbatim: entry.formula).font(.callout.monospaced()) }
         }
+        LabeledContent("Studied in") { Text(verbatim: entry.population) }
+        if let error = entry.publishedError {
+            LabeledContent("Typical error") { Text(verbatim: error) }
+        }
         ForEach(entry.assumptions, id: \.self) { assumption in
             LabeledContent("Assumption") { Text(LocalizedStringKey(assumption)) }
         }
