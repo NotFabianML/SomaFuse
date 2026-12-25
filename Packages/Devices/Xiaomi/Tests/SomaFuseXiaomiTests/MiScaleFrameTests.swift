@@ -20,6 +20,19 @@ struct MiScaleFrameTests {
     }
 
     @Test
+    func decodesObservedWeighIn() throws {
+        for (fixture, isImpedancePending) in Fixtures.observedWeighIn {
+            let frame = try MiScaleFrame.decode(fixture.bytes).get()
+            #expect(frame.weight == fixture.weight, "\(fixture.name)")
+            #expect(frame.unit == fixture.unit, "\(fixture.name)")
+            #expect(frame.isStabilized == fixture.isStabilized, "\(fixture.name)")
+            #expect(frame.isImpedancePending == isImpedancePending, "\(fixture.name)")
+            #expect(frame.impedanceOhms == fixture.impedanceOhms, "\(fixture.name)")
+            #expect(frame.isLoadRemoved == fixture.isLoadRemoved, "\(fixture.name)")
+        }
+    }
+
+    @Test
     func trustedClockCarriesTimestamp() throws {
         let frame = try MiScaleFrame.decode(Fixtures.stableKg.bytes).get()
         let expected = DateComponents(year: 2026, month: 1, day: 2, hour: 8, minute: 0, second: 0)
