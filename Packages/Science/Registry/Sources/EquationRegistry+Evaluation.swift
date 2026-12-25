@@ -125,7 +125,7 @@ extension EquationRegistry {
             }
             if !hasScalar { restrictions.insert(.missingMeasurement) }
         }
-        if lineage.contains(where: { $0.metric == .impedanceMagnitude }), !requirement.components.isEmpty,
+        if lineage.contains(where: { $0.metric == .impedanceMagnitude }), !requirement.components.isEmpty, !requirement.components.contains(.magnitude),
            !(lineage.contains { $0.metric == .resistance } && lineage.contains { $0.metric == .reactance }) {
             flags.insert(.magnitudeOnly)
         }

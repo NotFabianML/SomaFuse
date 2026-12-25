@@ -39,9 +39,13 @@ struct ScaleWeighInView: View {
     private var content: some View {
         switch phase {
         case .scanning:
-            ProgressView("Step on the scale")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .accessibilityIdentifier("scale-progress")
+            VStack(spacing: 24) {
+                ProgressView("Step on the scale")
+                    .accessibilityIdentifier("scale-progress")
+                Button("Enter weight manually", action: enterManually)
+                    .accessibilityIdentifier("scale-manual")
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .reviewing(let measurement):
             List {
                 Section {
@@ -53,7 +57,7 @@ struct ScaleWeighInView: View {
                             .accessibilityIdentifier("scale-value")
                     }
                     if measurement.impedanceOhms == nil {
-                        Text("Weight only. The scale sent no impedance.")
+                        Text("Weight only. No body-composition data came with this reading.")
                     } else {
                         Text("Weight and impedance received.")
                     }
@@ -79,15 +83,14 @@ struct ScaleWeighInView: View {
                         .accessibilityIdentifier("scale-discard")
                 } footer: {
                     if saveFailed {
-                        Text("The reading could not be saved. Try again.")
-                            .foregroundStyle(.red)
+                        ErrorLabel(message: "The reading could not be saved. Try again.")
                     }
                 }
             }
         case .failed(let failure, let message):
             List {
                 Section {
-                    Text(message)
+                    ErrorLabel(message: message)
                         .accessibilityIdentifier("scale-failure")
                 }
                 Section {

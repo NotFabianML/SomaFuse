@@ -23,14 +23,6 @@ private struct BodyMassIndexFixture: Decodable {
     let cases: [BodyMassIndexCase]
 }
 
-private let fixtureURL = URL(fileURLWithPath: #filePath)
-    .deletingLastPathComponent()
-    .deletingLastPathComponent()
-    .deletingLastPathComponent()
-    .deletingLastPathComponent()
-    .deletingLastPathComponent()
-    .appendingPathComponent("Research/validation/fixtures/bmi_cases.json")
-
 private let sessionID = UUID(uuidString: "00000000-0000-0000-0000-0000000000C3")!
 private let instant = Date(timeIntervalSince1970: 1_700_000_000)
 
@@ -42,7 +34,7 @@ private let expectedRestrictions: [String: Set<Restriction>] = [
 
 @Suite struct BodyMassIndexFixtureParityTests {
     @Test func swiftMatchesSharedPythonFixture() throws {
-        let fixture = try JSONDecoder().decode(BodyMassIndexFixture.self, from: Data(contentsOf: fixtureURL))
+        let fixture = try JSONDecoder().decode(BodyMassIndexFixture.self, from: sharedFixtureData("bmi_cases.json"))
         #expect(!fixture.cases.isEmpty)
         for fixtureCase in fixture.cases {
             let observations = try fixtureCase.weightKg.map { weight in
