@@ -12,15 +12,17 @@ protocol FileSecurity: Sendable {
     func verify(_ url: URL) throws
 }
 
-struct SystemFileSecurity: FileSecurity {
+public struct SystemFileSecurity: FileSecurity {
+    public init() {}
+
     #if os(iOS) && !targetEnvironment(simulator)
     static let protectionClass = FileProtectionType.completeUnlessOpen
-    var enforcement: FileProtectionEnforcement { .enforced }
+    public var enforcement: FileProtectionEnforcement { .enforced }
     #else
-    var enforcement: FileProtectionEnforcement { .unavailableOnPlatform }
+    public var enforcement: FileProtectionEnforcement { .unavailableOnPlatform }
     #endif
 
-    func prepareDirectory(_ url: URL) throws {
+    public func prepareDirectory(_ url: URL) throws {
         do {
             try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         } catch {
@@ -34,7 +36,7 @@ struct SystemFileSecurity: FileSecurity {
         try verify(url)
     }
 
-    func secure(_ url: URL) throws {
+    public func secure(_ url: URL) throws {
         var target = url
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
@@ -52,7 +54,7 @@ struct SystemFileSecurity: FileSecurity {
         #endif
     }
 
-    func verify(_ url: URL) throws {
+    public func verify(_ url: URL) throws {
         let fresh = URL(fileURLWithPath: url.path)
         let excluded = try? fresh.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup
         guard excluded == true else { throw StorageError.backupExclusionFailed }
