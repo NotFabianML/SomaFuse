@@ -16,7 +16,7 @@ public actor HealthKitWeightWriter: WeightWriter {
         self.store = store
     }
 
-    public func save(_ write: WeightWrite) async throws {
+    public func save(_ write: WeightWrite) async throws -> UUID {
         try await authorizeIfNeeded()
         let quantity = HKQuantity(unit: .gramUnit(with: .kilo), doubleValue: write.kilograms)
         let sample = HKQuantitySample(
@@ -30,6 +30,7 @@ public actor HealthKitWeightWriter: WeightWriter {
             ]
         )
         try await store.save(sample)
+        return sample.uuid
     }
 
     public func delete(syncIdentifier: String) async throws {
@@ -45,6 +46,16 @@ public actor HealthKitWeightWriter: WeightWriter {
         let samples = try await descriptor.result(for: store)
         guard !samples.isEmpty else { return }
         try await store.delete(samples)
+    }
+
+    public func delete(sampleIDs: [UUID]) async throws {
+        guard !sampleIDs.isEmpty else { return }
+        guard HKHealthStore.isHealthDataAvailable() else { throw HealthKitWeightWriterError.unavailable }
+        let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            HKQuery.predicateForObjects(with: Set(sampleIDs)),
+            HKQuery.predicateForObjects(from: HKSource.default())
+        ])
+        try await store.deleteObjects(of: bodyMass, predicate: predicate)
     }
 
     public func requestAuthorization() async throws {

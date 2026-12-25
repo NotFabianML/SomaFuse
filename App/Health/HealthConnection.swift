@@ -40,7 +40,7 @@ final class HealthConnection {
         self.defaults = defaults
         status = defaults.bool(forKey: Key.connected) ? .connected : .notConnected
         exportEnabled = defaults.bool(forKey: Key.export)
-        queue = WeightExportQueue(writer: writer)
+        queue = WeightExportQueue(writer: writer, persistence: WeightExportFileStore.standard)
     }
 
     var isConnected: Bool { status == .connected }
