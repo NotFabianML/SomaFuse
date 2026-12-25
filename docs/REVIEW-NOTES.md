@@ -5,7 +5,8 @@ Draft for the owner. Not submitted. It describes the current `develop` build. Re
 ## Owner decisions
 
 - [ ] **Contact email.** Fill `<contact email>` in [PRIVACY-POLICY.md](PRIVACY-POLICY.md) and in the review contact fields.
-- [ ] **Support URL.** None exists yet. App Store Connect needs one.
+- [ ] **Support URL.** Add it in App Store Connect.
+- [ ] **Scale demo video.** Provide a video using synthetic data if App Review requests one.
 - [ ] **Privacy policy URL.** Host [PRIVACY-POLICY.md](PRIVACY-POLICY.md) and set the effective date. The app has no policy link yet.
 - [ ] **Licence fit.** `LICENSE.md` is PolyForm Noncommercial 1.0.0. Decide whether App Store distribution fits it. Take legal advice. See [LICENSE-REVIEW.md](LICENSE-REVIEW.md).
 - [ ] **Bundle identifier and paid team.** The default bundle ID is a placeholder. Distribution needs a paid Apple Developer Program team.
@@ -13,23 +14,18 @@ Draft for the owner. Not submitted. It describes the current `develop` build. Re
 
 ## Notes for Review (paste-ready draft)
 
-SomaFuse records body weight from a Bluetooth smart scale. It shows the readings over time. All data stays on the iPhone. The app has no accounts, no network access, no analytics and no ads.
+SomaFuse has no account, network access or tracking.
 
-SomaFuse is not a medical device. It does not diagnose, treat or screen for any condition. The Lab tab shows estimates from published formulas. It labels each estimate with its model, version, inputs and evidence status. It states that estimates are not diagnoses. It refuses models that are not validated.
-
-You do not need the scale to review the app. See the path below.
+- **Today** shows weight and BMI. Add a manual reading or tap Weigh with scale. The Mi Body Composition Scale 2 sends readings through Bluetooth advertisements. No pairing is needed.
+- **Trends** shows weight over time and a 7-day average. Workout flags appear only after Apple Health is connected and workout data is available.
+- **Lab** shows verified BMI and research estimates based on published equations. Lab labels each estimate “Unverified research estimate” and shows its citation. The estimates cover fat-free mass, fat mass, fat percentage, body water, skeletal muscle, resting energy and BMI 22 reference weight. These estimates are not diagnoses.
+- **Profile** lets you set units and optionally enter height, birth date and sex. Connect Apple Health here to allow workout and sleep reads. A separate opt-in lets SomaFuse write confirmed scale weights to Apple Health. Profile also offers JSON and CSV export and an option to erase all local data.
 
 ### Reviewer path without the scale
 
-1. Open the app. Today opens first. No permission prompt appears at launch.
-2. Tap Add a manual reading. Enter a weight, for example 70, and save. The reading appears in Today.
-3. Add two more readings on later saves. The history list fills.
-4. Open Trends. Dots show your saved readings. A dashed line shows the 7-day average once three readings exist.
-5. Open Lab. It lists estimates and the scale outputs the vendor advertises. Each row shows its status, for example "Not validated for use in SomaFuse yet." The disclaimer is at the top.
-6. Open Profile. Add an optional height.
-7. In Your data, tap Export JSON or Export CSV. Read the included fields and the warning. Tap Create export, then Share export. Nothing is sent until you choose a destination.
-8. In Profile, tap Erase all local data and confirm. The readings and the profile are removed.
-9. To delete one reading, swipe it in Today or long-press it, then confirm.
+1. Open Today and tap “Add a manual reading.” Save a sample weight.
+2. Open Profile and enter a sample height, birth date and sex.
+3. Open Lab to see BMI. Impedance-based estimates explain that they need a scale reading.
 
 ### Bluetooth
 
@@ -43,7 +39,7 @@ You do not need the scale to review the app. See the path below.
 
 - Apple Health is optional. The app works fully without it.
 - No Health prompt appears until you tap Connect Apple Health in Profile.
-- Read access is limited to workouts and sleep. SomaFuse uses it only to flag readings that follow a workout. It keeps no copy.
+- Read access is limited to workouts and sleep. Trends uses workout data to flag readings taken after a workout.
 - Write access is limited to body weight. The toggle Save scale weights to Apple Health is off by default. Only scale readings the user confirmed are saved. Manual readings are never saved.
 - The app does not use Health data for advertising. It does not share it. It does not store it in iCloud.
 - If you deny access, the app shows a plain message and keeps working.
@@ -52,7 +48,7 @@ You do not need the scale to review the app. See the path below.
 
 | Guideline | How the app meets it |
 |---|---|
-| 1.4.1 Physical harm, medical apps | The app makes no diagnosis, treatment or screening claim. Lab says "Estimates are not diagnoses, and no model is ranked as more accurate." Vendor-only values say "A vendor comparison, not a body composition measure." Each estimate shows model, version, inputs and evidence status. Unvalidated models show "Not validated for use in SomaFuse yet." and are not computed. |
+| 1.4.1 Physical harm, medical apps | SomaFuse makes no diagnosis, treatment or screening claim. Lab shows citations and labels each research estimate “Unverified research estimate.” |
 | 5.1.3 Health and health research | Health data is not used for advertising or data mining. It is not shared with third parties. It is not stored in iCloud. Manual or estimated data is not written to Apple Health. Only confirmed scale weights are written, and only after opt-in. |
 
 Evidence for the formulas is listed in `docs/RESEARCH.md` and in the in-app registry. Supply it if Review asks.
