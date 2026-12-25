@@ -90,9 +90,14 @@ private func magnitude() throws -> Observation {
         #expect(OutputCatalog.v1.status(for: .muscleMass, registry: EquationRegistry.v1) == .unavailable([.vendorDefinitionOnly, .noCompatibleEquation, .requiresIndependentValidation]))
     }
 
-    @Test func unknownFrequencyIsRefusedWithFrequencyReason() throws {
+    @Test func verifiedEntryWithUnknownFrequencyIsRefused() throws {
+        let wu = try #require(EquationRegistry.v1.entry(for: EquationRegistry.wu))
+        let verified = EquationEntry(
+            model: wu.model, metric: wu.metric, evidence: .verified, calculation: wu.calculation,
+            requirement: wu.requirement, population: wu.population, citations: wu.citations
+        )
         let snapshot = try InputSnapshot(profile: nil, observations: [magnitude()], capabilities: descriptor(hertz: nil))
-        let evaluation = try EquationRegistry.v1.evaluate(EquationRegistry.wu, sessionID: sessionID, snapshot: snapshot)
+        let evaluation = try EquationRegistry.v1.evaluateComposition(verified, sessionID: sessionID, snapshot: snapshot)
         let refusal = try #require(reason(evaluation.outcome))
         #expect(refusal.restrictions.contains(.incompatibleFrequency))
         #expect(refusal.qualityFlags.map(\.rawValue) == ["frequencies-unknown"])

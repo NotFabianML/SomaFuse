@@ -82,7 +82,9 @@ extension EquationRegistry {
             citations: entry.citations,
             outcome: outcome,
             estimate: try estimate(entry, sessionID: sessionID, snapshot: snapshot, lineage: lineage, outcome: outcome),
-            bodyMassIndexInputs: nil
+            bodyMassIndexInputs: nil,
+            qualityFlags: try Set(flags.map(Self.flag)),
+            assumptions: assumptions(for: entry, flags: flags)
         )
     }
 

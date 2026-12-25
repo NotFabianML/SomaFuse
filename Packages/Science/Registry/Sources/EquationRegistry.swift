@@ -266,7 +266,9 @@ extension EquationRegistry {
             citations: entry.citations,
             outcome: .unavailable(reason),
             estimate: estimate(entry, sessionID: sessionID, snapshot: snapshot, lineage: lineage, outcome: .unavailable(reason)),
-            bodyMassIndexInputs: nil
+            bodyMassIndexInputs: nil,
+            qualityFlags: reason.qualityFlags,
+            assumptions: assumptions(for: entry, flags: flags)
         )
     }
 
