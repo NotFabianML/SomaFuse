@@ -1898,6 +1898,286 @@
           }
         }
       }
+    },
+    "%@ L of water" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ L de agua"
+          }
+        }
+      }
+    },
+    "Add a reading on Today" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade una lectura en Hoy"
+          }
+        }
+      }
+    },
+    "Add your birth date and sex in Profile" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tu fecha de nacimiento y sexo en Perfil"
+          }
+        }
+      }
+    },
+    "Add your birth date in Profile" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tu fecha de nacimiento en Perfil"
+          }
+        }
+      }
+    },
+    "Add your height in Profile" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega tu estatura en Perfil"
+          }
+        }
+      }
+    },
+    "Add your sex in Profile" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tu sexo en Perfil"
+          }
+        }
+      }
+    },
+    "Another equation: %@ kg" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otra ecuación: %@ kg"
+          }
+        }
+      }
+    },
+    "Calories your body uses in a day at rest." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calorías que usa tu cuerpo en un día en reposo."
+          }
+        }
+      }
+    },
+    "Electrical resistance measured through your feet; used for the estimates above." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resistencia eléctrica medida a través de tus pies; se usa para las estimaciones de arriba."
+          }
+        }
+      }
+    },
+    "Estimate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación"
+          }
+        }
+      }
+    },
+    "Estimates come from published equations not validated for this scale. They may differ from other apps." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las estimaciones provienen de ecuaciones publicadas no validadas para esta báscula. Pueden diferir de otras apps."
+          }
+        }
+      }
+    },
+    "Everything in your body that is not fat." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo lo de tu cuerpo que no es grasa."
+          }
+        }
+      }
+    },
+    "From your scale" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De tu báscula"
+          }
+        }
+      }
+    },
+    "Lab view" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vista de Lab"
+          }
+        }
+      }
+    },
+    "Needs a scale with more electrodes" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere una báscula con más electrodos"
+          }
+        }
+      }
+    },
+    "Not available for your readings yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no disponible con tus lecturas"
+          }
+        }
+      }
+    },
+    "Not available yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no disponible"
+          }
+        }
+      }
+    },
+    "Share of your weight that is fat." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parte de tu peso que es grasa."
+          }
+        }
+      }
+    },
+    "Share of your weight that is water." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parte de tu peso que es agua."
+          }
+        }
+      }
+    },
+    "Summary" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumen"
+          }
+        }
+      }
+    },
+    "Technical" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Técnico"
+          }
+        }
+      }
+    },
+    "The weight of the fat in your body." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El peso de la grasa de tu cuerpo."
+          }
+        }
+      }
+    },
+    "The weight of the muscles you move." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El peso de los músculos que mueves."
+          }
+        }
+      }
+    },
+    "The weight that gives a BMI of 22 at your height. It is not a target." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El peso que da un IMC de 22 con tu estatura. No es una meta."
+          }
+        }
+      }
+    },
+    "Verified" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificado"
+          }
+        }
+      }
+    },
+    "Weigh barefoot on the scale" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pésate descalzo en la báscula"
+          }
+        }
+      }
+    },
+    "Weigh barefoot on the scale to measure it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pésate descalzo en la báscula para medirla."
+          }
+        }
+      }
+    },
+    "Your weight relative to your height." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu peso en relación con tu estatura."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
