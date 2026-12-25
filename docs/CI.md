@@ -7,6 +7,7 @@ Workflow: [`.github/workflows/ios.yml`](../.github/workflows/ios.yml). Tracks [#
 - Required check name: **`iOS CI`** (job name `ios`). Already configured on `develop` to require this check.
 - Runs on pull requests targeting `develop` and on manual dispatch. Pushes to `develop` no longer rerun the suite, because every squash merge already passed it on its pull request and duplicate runs queued behind open pull requests. Fork pull requests run with a read-only token and no secrets.
 - A pull request that only changes `docs/`, `Research/`, top-level Markdown or agent tooling skips the build and tests but still reports `iOS CI`.
+- Repository admins may merge a pull request without waiting for hosted CI (ruleset bypass for pull requests only) when it is documentation-only, or when the exact head passed every package test and the UI flows locally on a simulator. Comment the evidence on the pull request before merging. Workflow changes still wait for hosted CI.
 - SwiftPM checkouts and package builds are cached by manifest and lockfile hash. The simulator boots while package tests run. Indexing is disabled for the app build.
 - Runner label: `xcode-27`. Job timeout: 25 minutes.
 - Toolchain: Xcode 27.2 (build 27B52) at `/Applications/Xcode_27.2.app`, iOS 27.2 simulator runtime, device `iPhone 18 Pro`. The job records `xcodebuild -version` and available runtimes in its log.
