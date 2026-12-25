@@ -107,6 +107,7 @@ struct TodayView: View {
                         Text("History").foregroundStyle(.mutedText)
                     }
                 }
+                Section {} footer: { DisclaimerText() }
             }
             .confirmationDialog(
                 "Delete this reading?",

@@ -7,9 +7,8 @@ struct LabView: View {
         NavigationStack {
             List {
                 Section {
-                    Text("Each estimate uses your latest reading and shows its model, version, inputs and sources. Estimates are not diagnoses, and no model is ranked as more accurate.")
+                    DisclaimerText(text: "Each estimate uses your latest reading and shows its model, version, inputs and sources. Estimates are not diagnoses, and no model is ranked as more accurate.")
                         .font(.callout)
-                        .foregroundStyle(.mutedText)
                 }
                 ForEach(model.lab) { entry in
                     Section {

@@ -13,7 +13,7 @@ struct ExportView: View {
     private var fields: [String] {
         switch format {
         case .json: ["schemaVersion", "sessions", "observations"]
-        case .csv: ["session_id", "captured_at", "metric", "value", "unit", "origin", "source", "model_version", "unavailable_reason"]
+        case .csv: ["session_id", "captured_at", "metric", "value", "value_lower", "value_upper", "unit", "origin", "source", "model_version", "unavailable_reason"]
         }
     }
 
