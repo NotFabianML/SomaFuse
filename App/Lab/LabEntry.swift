@@ -28,7 +28,7 @@ struct LabEntry: Identifiable, Hashable {
         profiles: [ProfileRevisionID: Profile] = [:],
         registry: EquationRegistry = .v1
     ) -> [LabEntry] {
-        let snapshot = InputSnapshot(profile: profile, observations: latest?.observations ?? [], capabilities: nil)
+        let snapshot = InputSnapshot(profile: profile, observations: latest?.observations ?? [])
         let sessionID = latest?.session.id ?? UUID()
         return registry.entries.compactMap { entry in
             guard let evaluation = try? registry.evaluate(entry.model, sessionID: sessionID, snapshot: snapshot) else { return nil }

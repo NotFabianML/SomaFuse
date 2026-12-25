@@ -2,7 +2,6 @@ import Foundation
 import SomaFuseCore
 import SomaFuseScience
 import SomaFuseStorage
-import SomaFuseXiaomi
 
 extension HealthStore {
     func saveManual(_ entry: ManualWeightEntry, at instant: Date, in timeZone: TimeZone) async throws {
@@ -34,7 +33,7 @@ extension HealthStore {
 
     private func recordLatestEstimates(registry: EquationRegistry = .v1) async throws {
         guard let latest = try await recentSessions(limit: 1).first else { return }
-        let snapshot = InputSnapshot(profile: try await activeProfile(), observations: latest.observations, capabilities: latest.observations.scaleCapabilities)
+        let snapshot = InputSnapshot(profile: try await activeProfile(), observations: latest.observations)
         let available = registry.entries.compactMap { entry -> Estimate? in
             guard let estimate = try? registry.evaluate(entry.model, sessionID: latest.session.id, snapshot: snapshot).estimate,
                   case .available = estimate.outcome
@@ -43,11 +42,5 @@ extension HealthStore {
         }
         guard !available.isEmpty else { return }
         try await append(estimates: available)
-    }
-}
-
-private extension [Observation] {
-    var scaleCapabilities: CapabilityDescriptor? {
-        contains { $0.source.provider.rawValue == MiScaleCapabilities.provider } ? MiScaleCapabilities.descriptor : nil
     }
 }
