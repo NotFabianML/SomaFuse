@@ -241,6 +241,16 @@
         }
       }
     },
+    "Earlier result" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultado anterior"
+          }
+        }
+      }
+    },
     "Enter a valid number." : {
       "localizations" : {
         "es" : {

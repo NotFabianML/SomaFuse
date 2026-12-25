@@ -93,6 +93,6 @@ final class AppModel {
         let profile = try await store.activeProfile()
         readings = sessions.compactMap(Reading.init)
         heightCentimeters = profile?.inputs.heightCentimeters
-        lab = LabEntry.entries(latest: sessions.first, profile: profile)
+        lab = LabEntry.entries(latest: sessions.first, profile: profile, profiles: try await store.profiles(usedBy: sessions.first))
     }
 }

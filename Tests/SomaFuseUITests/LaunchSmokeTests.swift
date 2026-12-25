@@ -24,6 +24,18 @@ final class LaunchSmokeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["22.9"].waitForExistence(timeout: 5))
 
         app.tabBars.buttons["Profile"].tap()
+        app.buttons["edit-height"].tap()
+        XCTAssertTrue(height.waitForExistence(timeout: 5))
+        height.tap()
+        height.press(forDuration: 1.2)
+        if app.menuItems["Select All"].waitForExistence(timeout: 2) { app.menuItems["Select All"].tap() }
+        height.typeText(XCUIKeyboardKey.delete.rawValue + "180")
+        app.buttons["height-save"].tap()
+        app.tabBars.buttons["Lab"].tap()
+        XCTAssertTrue(app.staticTexts["21.6"].waitForExistence(timeout: 5), "New BMI missing after height edit")
+        XCTAssertTrue(app.descendants(matching: .any)["earlier-result"].firstMatch.label.contains("22.9"), "Earlier BMI not kept")
+
+        app.tabBars.buttons["Profile"].tap()
         app.buttons["erase-all"].tap()
         app.buttons["Erase"].firstMatch.tap()
         app.tabBars.buttons["Today"].tap()
