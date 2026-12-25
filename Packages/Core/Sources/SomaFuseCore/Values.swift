@@ -6,6 +6,7 @@ public enum CoreError: Error, Hashable, Sendable {
     case unorderedInterval
     case incompatibleUnit(metric: Metric, unit: MeasurementUnit)
     case nonPositiveHeight
+    case invalidBirthDate
     case invalidUtcOffset
     case missingInputs
     case missingReason

@@ -113,7 +113,7 @@ private struct MarkerFailingSecurity: FileSecurity {
         defer { cleanup(directory) }
         let store = try await HealthStore.open(directory: directory)
         let applied = try await store.read { try String.fetchAll($0, sql: "SELECT identifier FROM grdb_migrations ORDER BY identifier") }
-        #expect(applied == ["v1-local-history"])
+        #expect(applied == ["v1-local-history", "v2-profile-birth-date-sex"])
         let enforced = try await store.read { try Int.fetchOne($0, sql: "PRAGMA foreign_keys") }
         #expect(enforced == 1)
         let secureDelete = try await store.read { try Int.fetchOne($0, sql: "PRAGMA secure_delete") }
@@ -147,14 +147,14 @@ private struct MarkerFailingSecurity: FileSecurity {
         _ = try await first.saveConfirmed(session(1), observations: [observation(1, session: 1)])
         try first.close()
 
-        let addition = Migration(id: "v2-test-addition") { db in
+        let addition = Migration(id: "v3-test-addition") { db in
             try db.execute(sql: "CREATE TABLE test_addition (id INTEGER PRIMARY KEY) STRICT")
         }
         let second = try await HealthStore.open(directory: directory, security: SystemFileSecurity(), migrations: Schema.migrations + [addition])
         let stored = try await second.session(id: id(1))
         #expect(stored?.observations.count == 1)
         let applied = try await second.read { try String.fetchAll($0, sql: "SELECT identifier FROM grdb_migrations ORDER BY identifier") }
-        #expect(applied == ["v1-local-history", "v2-test-addition"])
+        #expect(applied == ["v1-local-history", "v2-profile-birth-date-sex", "v3-test-addition"])
         try second.close()
     }
 
@@ -465,7 +465,7 @@ private struct MarkerFailingSecurity: FileSecurity {
         let again = try await HealthStore.open(directory: directory)
         let applied = try await again.read { try String.fetchAll($0, sql: "SELECT identifier FROM grdb_migrations ORDER BY identifier") }
         let tables = try await again.read { try String.fetchAll($0, sql: "SELECT name FROM sqlite_master WHERE name = 'late_addition'") }
-        #expect(applied == ["v1-local-history"])
+        #expect(applied == ["v1-local-history", "v2-profile-birth-date-sex"])
         #expect(tables.isEmpty)
         #expect(try await again.session(id: id(1)) != nil)
         try again.close()
@@ -574,6 +574,24 @@ private func seededStore(_ directory: URL, provider: String = "synthetic") async
         #expect(throws: StorageError.missingReference) {
             _ = try PortableDocument(sessions: [], observations: stored.observations, profileRevisions: [], estimates: [])
         }
+    }
+
+    @Test func profileBirthDateAndSexPersistEncodeAsIsoDateAndErase() async throws {
+        let directory = tempDirectory()
+        defer { cleanup(directory) }
+        let store = try await HealthStore.open(directory: directory)
+        let birth = Date(timeIntervalSince1970: 631_152_000)
+        let inputs = try ProfileInputs(heightCentimeters: 170, birthDate: birth, sex: .male, now: instant)
+        let profile = Profile(revision: ProfileRevisionID(id(95)), createdAt: instant, inputs: inputs)
+        try await store.saveProfile(profile)
+        #expect(try await store.activeProfile() == profile)
+
+        let text = String(decoding: try JSONEncoder().encode(profile), as: UTF8.self)
+        #expect(text.contains(#""birthDate":"1990-01-01""#) && text.contains(#""sex":"male""#))
+
+        try await store.deleteProfile()
+        #expect(try await store.activeProfile() == nil)
+        #expect(try await count(store, "profile_revision") == 0)
     }
 
     @Test func csvV1HeaderTimestampsQuotingFormulaProtectionAndBlanks() async throws {

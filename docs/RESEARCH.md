@@ -92,6 +92,27 @@ Under [VALIDATION.md](VALIDATION.md):
 
 Enabling impedance-based candidates in the app requires T005 confirmation of frequency and magnitude, T009 mapping of the Zepp metrics, passing fixtures and recorded evidence. Until then every composition output except BMI stays unavailable with reasons.
 
+## Zepp metric mapping (T009)
+
+### Zepp Life metrics observed (Mi Body Composition Scale 2, 2026-12-25)
+
+Values were viewed locally and are not recorded. This table lists metric definitions, units and status only.
+
+| Zepp metric | Unit | What it represents | SomaFuse status | Reason or source |
+| --- | --- | --- | --- | --- |
+| Weight | kg | Body mass measured by the scale. | Shown. | Measured by the scale; no equation. |
+| BMI | kg/m² | Weight divided by height squared. | Verified; shown in Lab. | BMI v1 model; height from profile. |
+| Body fat | % | Fat share of body weight, derived from fat-free mass. | Planned, unverified. | Fat-free mass via [Wu et al. 2015](https://doi.org/10.1186/s12937-015-0041-0). Needs age and sex. |
+| Muscle | kg | Zepp's value appears to be lean or fat-free mass minus bone, not skeletal muscle. | Planned as Janssen 2000 skeletal muscle mass, unverified. A different quantity, expected to read about half of Zepp's value. Never present them as the same. | [Janssen et al. 2000](https://doi.org/10.1152/jappl.2000.89.2.465) estimates skeletal muscle. Zepp's definition is not published. |
+| Water | % | Total body water as a share of body weight. | Planned, unverified. | [Watson et al. 1980](https://doi.org/10.1093/ajcn/33.1.27) total body water expressed as % of weight. |
+| Protein | % | Protein share of body mass. | Not supported. | No published equation for this device. |
+| Basal metabolism | kcal | Resting energy expenditure. | Planned, unverified. | Mifflin–St Jeor 1990 resting energy equation. |
+| Visceral fat | level | Visceral fat index. | Not supported. | Proprietary index; no published equation. |
+| Bone mass | kg | Mineral mass of bone. | Not supported. | No published equation for foot-to-foot single-frequency BIA. |
+| Body age | years | Age-equivalent comparison. | Not supported. | Proprietary. |
+| Ideal weight | kg | Reference weight. | Planned as a reference weight at BMI 22 (Lemmens 2005), shown as a population convention, not a target. | Lemmens 2005 BMI 22 convention. |
+| Body score and body type | score and category | Composite of body metrics. | Not supported. | Proprietary composite. |
+
 ## Fusion
 
 Start with context flags and matched comparisons. Keep the scale baseline visible. Use the [validation protocol](VALIDATION.md) to evaluate calibration and any deterministic context rule. No learning algorithms. A closer match to Zepp establishes agreement only.
