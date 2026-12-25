@@ -7,14 +7,14 @@ extension HealthStore {
     func saveManual(_ entry: ManualWeightEntry, at instant: Date, in timeZone: TimeZone) async throws {
         let reading = try entry.confirmedReading(at: instant, in: timeZone)
         _ = try await saveConfirmed(reading.session, observations: [reading.observation])
-        try await recordLatestEstimates()
+        try? await recordLatestEstimates()
     }
 
-    func saveScale(_ measurement: ScaleMeasurement, at instant: Date, in timeZone: TimeZone, export: HealthConnection) async throws {
-        let reading = try measurement.confirmedReading(at: instant, in: timeZone)
+    func saveScale(_ measurement: ScaleMeasurement, export: HealthConnection) async throws {
+        let reading = try measurement.confirmedReading()
         _ = try await saveConfirmed(reading.session, observations: reading.observations)
         await export.exportConfirmed(session: reading.session, observations: reading.observations)
-        try await recordLatestEstimates()
+        try? await recordLatestEstimates()
     }
 
     func saveHeight(_ centimeters: Double?, at instant: Date) async throws {

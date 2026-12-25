@@ -7,6 +7,10 @@ struct ScaleMeasurement: Hashable, Sendable {
     let value: Double
     let unit: MeasurementUnit
     let impedanceOhms: Double?
+    let arrivedAt: Date
+    let timeZone: TimeZone
+    private let sessionID: UUID
+    private let observationIDs: [UUID]
 
     var weight: Measurement<UnitMass>? {
         unit.mass.map { Measurement(value: value, unit: $0) }
@@ -16,10 +20,14 @@ struct ScaleMeasurement: Hashable, Sendable {
         value = candidate.weight
         unit = candidate.unit
         impedanceOhms = candidate.impedanceOhms
+        arrivedAt = .now
+        timeZone = .current
+        sessionID = UUID()
+        observationIDs = [UUID(), UUID()]
     }
 
-    func confirmedReading(at instant: Date, in timeZone: TimeZone) throws -> (session: Session, observations: [Observation]) {
-        let sessionID = UUID()
+    func confirmedReading() throws -> (session: Session, observations: [Observation]) {
+        let instant = arrivedAt
         let time = try CaptureTime(instant: instant, utcOffsetSeconds: timeZone.secondsFromGMT(for: instant))
         let source = Source(
             provider: try Identifier("xiaomi"),
@@ -27,8 +35,10 @@ struct ScaleMeasurement: Hashable, Sendable {
             acquiredAt: instant,
             sampleID: nil
         )
+        var ids = observationIDs.makeIterator()
         let observations = try MiScaleFrame.observations(
-            weight: value, unit: unit, impedanceOhms: impedanceOhms, sessionID: sessionID, source: source)
+            weight: value, unit: unit, impedanceOhms: impedanceOhms, sessionID: sessionID, source: source,
+            makeID: { ids.next() ?? UUID() })
         return (Session(id: sessionID, time: time, state: .confirmed), observations)
     }
 }
