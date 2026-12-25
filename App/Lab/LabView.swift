@@ -67,6 +67,7 @@ private struct CatalogRowView: View {
 private struct LabEntryView: View {
     let entry: LabEntry
     let addHeight: () -> Void
+    @Environment(\.displayUnit) private var displayUnit
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -105,12 +106,12 @@ private struct LabEntryView: View {
         }
         if let weight = entry.weight {
             LabeledContent("Weight input") {
-                Text(weight, format: .reading(.abbreviated))
+                Text(weight.displayed(in: displayUnit), format: .reading(.abbreviated))
             }
         }
         if let height = entry.heightCentimeters {
             LabeledContent("Height input") {
-                Text(Measurement(value: height, unit: UnitLength.centimeters), format: .measurement(width: .abbreviated, usage: .asProvided))
+                HeightText(centimeters: height)
             }
         }
         ForEach(entry.earlier, id: \.self) { result in
@@ -120,7 +121,7 @@ private struct LabEntryView: View {
             } label: {
                 Text("Earlier result")
                 if let height = result.heightCentimeters {
-                    Text(Measurement(value: height, unit: UnitLength.centimeters), format: .measurement(width: .abbreviated, usage: .asProvided))
+                    HeightText(centimeters: height)
                 }
             }
             .accessibilityElement(children: .combine)

@@ -3,6 +3,7 @@ import SwiftUI
 
 struct ProfileView: View {
     let model: AppModel
+    @AppStorage(DisplayUnit.storageKey) private var displayUnit = DisplayUnit.localeDefault
     @State private var editingHeight = false
     @State private var exportRequest: ExportRequest?
     @State private var confirmingErase = false
@@ -19,6 +20,12 @@ struct ProfileView: View {
                         LabeledContent("Height") { heightText }
                     }
                     .accessibilityIdentifier("edit-height")
+                    Picker("Units", selection: $displayUnit) {
+                        ForEach(DisplayUnit.allCases) { unit in
+                            Text(unit.label).tag(unit)
+                        }
+                    }
+                    .accessibilityIdentifier("units-picker")
                 } header: {
                     Text("Profile").foregroundStyle(.mutedText)
                 }
@@ -109,9 +116,13 @@ struct ProfileView: View {
         }
     }
 
-    private var heightText: Text {
-        guard let centimeters = model.heightCentimeters else { return Text("Not set") }
-        return Text(Measurement(value: centimeters, unit: UnitLength.centimeters), format: .measurement(width: .abbreviated, usage: .asProvided))
+    @ViewBuilder
+    private var heightText: some View {
+        if let centimeters = model.heightCentimeters {
+            HeightText(centimeters: centimeters)
+        } else {
+            Text("Not set")
+        }
     }
 
     private func erase() async {

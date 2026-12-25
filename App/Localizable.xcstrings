@@ -461,6 +461,16 @@
         }
       }
     },
+    "Feet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pies"
+          }
+        }
+      }
+    },
     "For personal wellness only. Readings and estimates are not diagnoses." : {
       "localizations" : {
         "es" : {
@@ -571,6 +581,16 @@
         }
       }
     },
+    "Inches" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulgadas"
+          }
+        }
+      }
+    },
     "Included fields" : {
       "localizations" : {
         "es" : {
@@ -591,12 +611,32 @@
         }
       }
     },
+    "Jin" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jin"
+          }
+        }
+      }
+    },
     "JSON export" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exportación JSON"
+          }
+        }
+      }
+    },
+    "Kilograms" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilogramos"
           }
         }
       }
@@ -881,6 +921,16 @@
         }
       }
     },
+    "Pounds" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libras"
+          }
+        }
+      }
+    },
     "Profile" : {
       "localizations" : {
         "es" : {
@@ -997,6 +1047,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datos de la báscula"
+          }
+        }
+      }
+    },
+    "See all in Trends" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver todo en Tendencias"
           }
         }
       }
@@ -1167,6 +1227,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unidad"
+          }
+        }
+      }
+    },
+    "Units" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidades"
           }
         }
       }

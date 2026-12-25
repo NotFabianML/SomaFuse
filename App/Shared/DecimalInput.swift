@@ -8,12 +8,16 @@ enum DecimalInputError: Error, Hashable {
 
 enum DecimalInput {
     static func positiveValue(from text: String, locale: Locale) -> Result<Double, DecimalInputError> {
+        nonNegativeValue(from: text, locale: locale).flatMap { $0 > 0 ? .success($0) : .failure(.notPositive) }
+    }
+
+    static func nonNegativeValue(from text: String, locale: Locale) -> Result<Double, DecimalInputError> {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return .failure(.empty) }
         guard isPlainDecimal(trimmed, separator: locale.decimalSeparator ?? ".") else { return .failure(.invalid) }
         let strategy = FloatingPointFormatStyle<Double>(locale: locale).parseStrategy
         guard let value = try? strategy.parse(trimmed), value.isFinite else { return .failure(.invalid) }
-        guard value > 0 else { return .failure(.notPositive) }
+        guard value >= 0 else { return .failure(.notPositive) }
         return .success(value)
     }
 

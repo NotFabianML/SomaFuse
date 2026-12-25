@@ -7,11 +7,16 @@ struct ManualWeightEntryView: View {
 
     @Environment(\.locale) private var locale
     @State private var text = ""
-    @State private var unit = MeasurementUnit.kilogram
+    @Environment(\.displayUnit) private var displayUnit
+    @State private var chosenUnit: MeasurementUnit?
     @State private var message: LocalizedStringResource?
     @State private var confirmed = false
     @State private var isSaving = false
     @FocusState private var weightFocused: Bool
+
+    private var unit: Binding<MeasurementUnit> {
+        Binding(get: { chosenUnit ?? displayUnit.measurementUnit }, set: { chosenUnit = $0 })
+    }
 
     var body: some View {
         NavigationStack {
@@ -25,7 +30,7 @@ struct ManualWeightEntryView: View {
                         .accessibilityIdentifier("manual-weight-field")
                         .disabled(isSaving)
                         .onChange(of: text) { message = nil }
-                    Picker("Unit", selection: $unit) {
+                    Picker("Unit", selection: unit) {
                         ForEach(MeasurementUnit.manualWeightUnits, id: \.self) { unit in
                             Text(verbatim: unit.mass?.name(.short, locale: locale) ?? unit.rawValue)
                                 .accessibilityLabel(unit.mass?.name(.long, locale: locale) ?? unit.rawValue)
@@ -83,7 +88,7 @@ struct ManualWeightEntryView: View {
             message = nil
             defer { isSaving = false }
             do {
-                try await save(ManualWeightEntry(value: value, unit: unit))
+                try await save(ManualWeightEntry(value: value, unit: unit.wrappedValue))
             } catch is CancellationError {
             } catch {
                 message = "The reading could not be saved. Try again."
