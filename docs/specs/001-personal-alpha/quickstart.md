@@ -16,6 +16,17 @@ Set `SIMULATOR_UDID` to an available identifier from the first command. The smok
 
 Set `DEVELOPER_DIR` to the full Xcode directory, then run `swift test` in `Packages/Science`. The synthetic Swift Testing suite covers BMI units and provenance, missing profile or height, conflicting samples, topology, frequency, magnitude versus resistance and reactance, and refused models.
 
+## T004 local storage
+
+The tests use synthetic data in temporary directories. Use the same full Xcode environment as T001.
+
+```sh
+cd Packages/Storage
+swift test
+```
+
+They cover migration, rollback after a failed migration or an injected protection failure inside a migration, failed transactions, relaunch, backup exclusion on the directory, database and sidecars, deletion with sidecars and `secure_delete`. Rerun on a simulator with `xcodebuild test -scheme SomaFuseStorage -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO`. On the Simulator and macOS, file protection is reported as `unavailableOnPlatform`. Physical file-protection enforcement, locked-device behavior and real backup exclusion need a physical iPhone and are not covered.
+
 ## Feature acceptance scenarios
 
 Run each scenario after its linked feature ships. T002 tracks CI.
