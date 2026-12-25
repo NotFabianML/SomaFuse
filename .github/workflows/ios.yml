@@ -45,7 +45,7 @@ jobs:
 
       - name: Resolve simulator
         run: |
-          udid=$(xcrun simctl list devices available -j | jq -er --arg name "$SIMULATOR_NAME" --arg runtime "com.apple.CoreSimulator.SimRuntime.iOS-27-2" '.devices[$runtime][] | select(.name == $name and .isAvailable == true) | .udid' | first)
+          udid=$(xcrun simctl list devices available -j | jq -er --arg name "$SIMULATOR_NAME" --arg runtime "com.apple.CoreSimulator.SimRuntime.iOS-27-2" 'first(.devices[$runtime][]? | select(.name == $name and .isAvailable == true) | .udid)')
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
           echo "Using $SIMULATOR_NAME ($SIMULATOR_RUNTIME) $udid"
 
