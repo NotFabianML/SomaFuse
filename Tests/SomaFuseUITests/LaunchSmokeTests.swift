@@ -166,6 +166,9 @@ final class LaunchSmokeTests: XCTestCase {
         for range in ["1M", "3M", "1Y", "All"] {
             XCTAssertTrue(picker.buttons[range].exists, "Missing range \(range)")
         }
+        picker.buttons["3M"].tap()
+        let summary = app.descendants(matching: .any)["trend-summary"]
+        XCTAssertTrue(summary.label.contains("in the last 3 months"), "Summary missing change text: \(summary.label)")
         for range in ["1M", "All"] {
             picker.buttons[range].tap()
             XCTAssertTrue(chart.waitForExistence(timeout: 5), "Chart missing for \(range)")
