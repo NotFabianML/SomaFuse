@@ -421,6 +421,16 @@
         }
       }
     },
+    "For personal wellness only. Readings and estimates are not diagnoses." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo para bienestar personal. Las lecturas y estimaciones no son diagnósticos."
+          }
+        }
+      }
+    },
     "Health score" : {
       "localizations" : {
         "es" : {
