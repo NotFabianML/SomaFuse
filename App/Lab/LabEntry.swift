@@ -223,7 +223,7 @@ enum LabGroup: CaseIterable {
 }
 
 extension LabEntry {
-    private func hasFlag(_ name: String) -> Bool {
+    func hasFlag(_ name: String) -> Bool {
         qualityFlags.contains { $0.rawValue == name }
     }
 
