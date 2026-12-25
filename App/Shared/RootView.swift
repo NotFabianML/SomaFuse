@@ -18,5 +18,6 @@ struct RootView: View {
                 ProfileView(model: model)
             }
         }
+        .tint(Color.body)
     }
 }

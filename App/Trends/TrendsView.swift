@@ -42,7 +42,7 @@ struct TrendsView: View {
                                 .frame(minHeight: 240)
                                 .accessibilityIdentifier("weight-chart")
                         } footer: {
-                            Text("Dots are your saved readings. The dashed line is the average of the last 7 days when at least 3 readings exist. Days without readings are left empty.")
+                            Text("Dots are your saved readings. The dashed line is the average of the last 7 days when at least 3 readings exist. Days without readings are left empty.").foregroundStyle(.mutedText)
                         }
                         if !flaggedReadings.isEmpty {
                             Section {
@@ -50,9 +50,9 @@ struct TrendsView: View {
                                     WorkoutFlagRow(reading: reading)
                                 }
                             } header: {
-                                Text("Readings after a workout")
+                                Text("Readings after a workout").foregroundStyle(.mutedText)
                             } footer: {
-                                Text("These readings were taken within 24 hours after a workout in Apple Health. Their values are unchanged.")
+                                Text("These readings were taken within 24 hours after a workout in Apple Health. Their values are unchanged.").foregroundStyle(.mutedText)
                             }
                         }
                     }
@@ -86,7 +86,7 @@ private struct WorkoutFlagRow: View {
             Text(reading.weight, format: .reading(.abbreviated)).monospacedDigit()
             Label("Workout earlier", systemImage: "figure.run")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.mutedText)
                 .padding(.leading, 8)
         }
         .accessibilityElement(children: .combine)
@@ -120,7 +120,7 @@ private struct WeightChart: View {
             }
             ForEach(rolling, id: \.self) { point in
                 LineMark(x: .value("Date", point.date), y: .value("7-day average", value(point.kilograms)))
-                    .foregroundStyle(Color.secondary)
+                    .foregroundStyle(Color.primary.opacity(0.7))
                     .lineStyle(StrokeStyle(lineWidth: 2, dash: [5, 4]))
                     .accessibilityLabel(Text("7-day average"))
                     .accessibilityValue(spoken(point.kilograms))

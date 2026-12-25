@@ -20,7 +20,7 @@ struct HeightEntryView: View {
                                 .keyboardType(.decimalPad)
                                 .multilineTextAlignment(.trailing)
                                 .accessibilityIdentifier("height-field")
-                            Text("cm").foregroundStyle(.secondary)
+                            Text("cm").foregroundStyle(.mutedText)
                         }
                     }
                     .disabled(isSaving)

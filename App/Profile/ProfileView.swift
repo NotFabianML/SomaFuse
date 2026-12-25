@@ -11,20 +11,22 @@ struct ProfileView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Profile") {
+                Section {
                     Button { editingHeight = true } label: {
                         LabeledContent("Height") { heightText }
                     }
                     .accessibilityIdentifier("edit-height")
+                } header: {
+                    Text("Profile").foregroundStyle(.mutedText)
                 }
                 healthSection
                 Section {
                     Button("Export JSON", systemImage: "curlybraces") { exportRequest = ExportRequest(format: .json) }
                     Button("Export CSV", systemImage: "tablecells") { exportRequest = ExportRequest(format: .csv) }
                 } header: {
-                    Text("Your data")
+                    Text("Your data").foregroundStyle(.mutedText)
                 } footer: {
-                    Text("Exports are created on this iPhone and shared only where you choose.")
+                    Text("Exports are created on this iPhone and shared only where you choose.").foregroundStyle(.mutedText)
                 }
                 Section {
                     Button("Erase all local data", systemImage: "trash", role: .destructive) { confirmingErase = true }
@@ -33,7 +35,7 @@ struct ProfileView: View {
                     if eraseFailed {
                         Text("Local data could not be erased. Try again.").foregroundStyle(.red)
                     } else {
-                        Text("Removes readings, profile and pending exports from this iPhone. Records in Apple Health and files you shared stay where they are.")
+                        Text("Removes readings, profile and pending exports from this iPhone. Records in Apple Health and files you shared stay where they are.").foregroundStyle(.mutedText)
                     }
                 }
             }
@@ -68,7 +70,7 @@ struct ProfileView: View {
                 .accessibilityIdentifier("health-connect")
             Text(healthStatus)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.mutedText)
                 .accessibilityIdentifier("health-status")
             Toggle(
                 "Save scale weights to Apple Health",
@@ -79,9 +81,9 @@ struct ProfileView: View {
                 Text(exportProblemText(problem)).font(.footnote).foregroundStyle(.red)
             }
         } header: {
-            Text("Apple Health")
+            Text("Apple Health").foregroundStyle(.mutedText)
         } footer: {
-            Text("Optional. SomaFuse reads workouts and sleep only to show context, and saves only scale weights you confirm, never manual readings. Change access in the Health app.")
+            Text("Optional. SomaFuse reads workouts and sleep only to show context, and saves only scale weights you confirm, never manual readings. Change access in the Health app.").foregroundStyle(.mutedText)
         }
     }
 

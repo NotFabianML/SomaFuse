@@ -90,17 +90,21 @@ struct TodayView: View {
         case .ready:
             List {
                 if let latest = model.readings.first {
-                    Section("Latest") {
+                    Section {
                         ReadingRow(reading: latest, isProminent: true)
                             .deletable { pendingDeletion = latest }
+                    } header: {
+                        Text("Latest").foregroundStyle(.mutedText)
                     }
                 }
                 if model.readings.count > 1 {
-                    Section("History") {
+                    Section {
                         ForEach(model.readings.dropFirst()) { reading in
                             ReadingRow(reading: reading, isProminent: false)
                                 .deletable { pendingDeletion = reading }
                         }
+                    } header: {
+                        Text("History").foregroundStyle(.mutedText)
                     }
                 }
             }
@@ -146,7 +150,7 @@ private struct ReadingRow: View {
                 Text(reading.capturedAt, format: .dateTime.day().month().year().hour().minute())
             }
             .font(.footnote)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.mutedText)
         }
         .padding(.vertical, isProminent ? 8 : 2)
         .accessibilityElement(children: .combine)

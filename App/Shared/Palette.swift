@@ -8,3 +8,7 @@ extension Color {
             : UIColor(red: 0x20 / 255, green: 0x6D / 255, blue: 0x54 / 255, alpha: 1)
     })
 }
+
+extension ShapeStyle where Self == Color {
+    static var mutedText: Color { Color.primary.opacity(0.7) }
+}
