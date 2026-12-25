@@ -27,7 +27,7 @@ struct HeightEntryView: View {
                     .onChange(of: text) { message = nil }
                 } footer: {
                     if let message {
-                        Text(message).foregroundStyle(.red)
+                        ErrorLabel(message: message)
                     } else {
                         Text("Optional. Used only for BMI. Leave empty to remove it.")
                     }

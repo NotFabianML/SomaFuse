@@ -7,7 +7,6 @@ struct ExportView: View {
     let done: () -> Void
 
     @State private var file: URL?
-    @State private var isExporting = false
     @State private var failed = false
 
     private var fields: [String] {
@@ -20,22 +19,25 @@ struct ExportView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Included fields") {
-                    ForEach(fields, id: \.self) { Text(verbatim: $0).font(.body.monospaced()) }
-                }
                 Section {
                     Label("Anyone with this file can read your readings. SomaFuse cannot protect or delete copies you share.", systemImage: "exclamationmark.shield")
                 }
                 Section {
+                    DisclosureGroup("Included fields") {
+                        ForEach(fields, id: \.self) { Text(verbatim: $0).font(.body.monospaced()) }
+                    }
+                }
+                Section {
                     if let file {
                         ShareLink(item: file) { Label("Share export", systemImage: "square.and.arrow.up") }
-                    } else {
+                    } else if failed {
                         Button("Create export") { Task { await create() } }
-                            .disabled(isExporting)
+                    } else {
+                        ProgressView("Creating export")
                     }
                 } footer: {
                     if failed {
-                        Text("The export could not be created. Try again.").foregroundStyle(.red)
+                        ErrorLabel(message: "The export could not be created. Try again.")
                     }
                 }
             }
@@ -44,16 +46,15 @@ struct ExportView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done", action: done) }
             }
+            .task { await create() }
             .onDisappear { model.discardExports() }
         }
     }
 
     private func create() async {
-        isExporting = true
-        defer { isExporting = false }
+        failed = false
         do {
             file = try await model.export(format)
-            failed = false
         } catch {
             failed = true
         }
