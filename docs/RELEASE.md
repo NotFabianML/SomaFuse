@@ -58,9 +58,21 @@ Full item-by-item review with evidence and open gaps: [COMPLIANCE.md](COMPLIANCE
 - CPU: low. Startup work is `AppModel.load`, `HealthStore.open` and `secureFiles`, about 2% of samples. Nothing hot.
 - Leaks: not measured. The Leaks template failed twice with `Timeline modification failed -- dylibs overlap`. Retry from the Xcode GUI or on a newer iOS point release.
 
+### Device check 2026-12-25
+
+iPhone 17 Pro on iOS 27.0.1.
+
+- The app icon and dark variant passed.
+- Profile birth date and sex persisted.
+- A barefoot weigh-in saved weight and impedance. T008 is closed.
+- Trends showed readings without prompts. Chart scrubbing worked.
+- Lab showed “Needs a different measurement frequency” before #109. Unverified impedance estimates can now proceed with a recorded 50 kHz assumption.
+- Health export wrote nothing before #108. Recheck pending.
+- The owner deferred VoiceOver, large text and Spanish device checks.
+
 ## For every release candidate
 
-- [ ] Verify clean build and tests, iOS 26 minimum, current supported SDK and a physical iPhone. Target test configuration is iPhone 17 Pro on reported iOS 27.0.1, pending verification.
+- [ ] Verify clean build and tests, iOS 26 minimum, current supported SDK and a physical iPhone. Target test configuration is iPhone 17 Pro on iOS 27.0.1.
 - [ ] Test English and Spanish permission prompts, VoiceOver, large text, reduced transparency, offline launch, Bluetooth interruption and denied Health access.
 - [ ] Audit dependencies, data flows, backup exclusions, permission purposes, privacy manifests, required reason APIs, export and deletion behavior. Review notices and signing.
 - [ ] Recheck [Apple guidelines](https://developer.apple.com/app-store/review/guidelines/) including 1.4, 5.1 and 5.1.3. Supply evidence for accuracy claims. Review human research restrictions before involving participants.

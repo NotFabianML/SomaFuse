@@ -35,13 +35,13 @@ cd Packages/Devices/WeightExport
 xcodebuild build -scheme SomaFuseWeightExport -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
 ```
 
-The persisted queue, pending Health deletes and erase serialization are covered by synthetic tests. On-device authorization, writes and deletes remain unverified until gate #1.
+The persisted queue, pending Health deletes and erase serialization are covered by synthetic tests. On 2026-12-25, Health export wrote nothing before #108. Recheck writes after #108. Authorization and deletes still need verification.
 
 ## T011 output catalog
 
 The same `swift test` run in `Packages/Science` covers `OutputCatalog.v1`: 13 unique outputs, reasons for every unavailable output, muscle mass never linked to fat-free mass, BMI estimated and weight measured. Composition estimates appear in Lab as unverified research estimates (#103); none is verified.
 
-Manual check (physical scale, not yet run): set birth date and sex in Profile, weigh barefoot on the scale, and confirm Lab shows the unverified estimates with citations.
+On 2026-12-25, Profile birth date and sex persisted. Lab showed “Needs a different measurement frequency” before #109. With #109, unverified impedance estimates can proceed with a recorded 50 kHz assumption.
 
 ## T006 Xiaomi decoding
 
@@ -92,7 +92,7 @@ Set `DEVELOPER_DIR` to the full Xcode directory, then run `swift test --package-
 
 Manual check: on Today, tap the bottom Weigh with scale action and confirm it opens the scale flow. Tap the toolbar plus, enter a weight, tap Save, and confirm the change since the previous reading appears.
 
-Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` and `testSpanishReadingIsSavedOnceAndSurvivesRelaunch` enter a synthetic weight, confirms ownership, saves, relaunches and checks one reading with value, unit and source. `testEnglishReadingLabHeightAndResetFlow` also taps `weigh-scale` first. The simulator has no usable Bluetooth, so it expects the `scale-failure` message and checks that `scale-manual` opens manual entry. The scale confirmation step needs the real scale and stays a device check. Debug builds read `SOMAFUSE_STORE_NAME` so each UI test uses its own empty store. Release builds always use the default store.
+Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` and `testSpanishReadingIsSavedOnceAndSurvivesRelaunch` enter a synthetic weight, confirms ownership, saves, relaunches and checks one reading with value, unit and source. `testEnglishReadingLabHeightAndResetFlow` also taps `weigh-scale` first. The simulator has no usable Bluetooth, so it expects the `scale-failure` message and checks that `scale-manual` opens manual entry. On 2026-12-25, a barefoot scale weigh-in saved weight and impedance. T008 is closed. Debug builds read `SOMAFUSE_STORE_NAME` so each UI test uses its own empty store. Release builds always use the default store.
 
 ## T020 exports
 
@@ -116,6 +116,8 @@ Workout flags use one batched Health query and are not run against real samples.
 
 Manual check: in Trends, switch between 1M, 3M, 1Y and All and confirm the points change. Drag across the chart and confirm the value and date update.
 
+On 2026-12-25, Trends showed readings without prompts and chart scrubbing worked.
+
 ## Feature acceptance scenarios
 
 Run each scenario after its linked feature ships. T002 tracks CI.
@@ -129,5 +131,7 @@ Run each scenario after its linked feature ships. T002 tracks CI.
 Record build revision, OS, anonymized outcome and limitations per issue. Physical Bluetooth acceptance requires the real scale.
 
 ## T021 accessibility audit
+
+On 2026-12-25, the app icon and dark variant passed on iPhone 17 Pro (iOS 27.0.1), the device used for the checks above. The owner deferred VoiceOver, large text and Spanish device checks.
 
 Run the T001 command. `testAccessibilityAudit` saves a synthetic reading, then runs `performAccessibilityAudit()` on Today, Trends, Lab and Profile at the default size and at `AccessibilityXXXL`. It filters only the named false positives listed in [RELEASE.md](../../RELEASE.md#accessibility-audit-record). VoiceOver audio, Switch Control and real Dynamic Type need a physical iPhone.
