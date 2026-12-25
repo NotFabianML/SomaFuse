@@ -12,6 +12,7 @@ from validation.watson import watson_total_body_water
 from validation.janssen import janssen_skeletal_muscle
 from validation.matias import matias_fat_free_mass
 from validation.metrics import paired_metrics, repeatability
+from validation.trends import summarize
 from validation.wu import wu_fat_free_mass
 from validation.pairing import REFERENCE_OUTSIDE_WINDOW, load_fixture
 from validation.report import INCONCLUSIVE_INSUFFICIENT_REFERENCE, build_report, evaluate_partition
@@ -210,6 +211,27 @@ class DerivedCompositionParityTests(unittest.TestCase):
                 water_percent, reason = watson_body_water_percentage(*inputs)
                 self.assertIsNone(reason)
                 self.assertAlmostEqual(water_percent, case["expected_water_percent"], delta=1e-9)
+
+
+class TrendsParityTests(unittest.TestCase):
+    def test_reference_matches_shared_fixture(self):
+        fixture = json.loads((FIXTURES / "trends_cases.json").read_text(encoding="utf-8"))
+        self.assertTrue(fixture["synthetic"])
+        for case in fixture["cases"]:
+            for days, expected in case["windows"].items():
+                with self.subTest(case=case["id"], days=days):
+                    actual = summarize(case["samples"], int(days))
+                    self.assertEqual(len(actual), len(expected))
+                    for segment, reference in zip(actual, expected):
+                        self.assertEqual(segment["startDay"], reference["startDay"])
+                        self.assertEqual(segment["modelVersion"], reference["modelVersion"])
+                        self.assertEqual(segment["modelIdentifier"], reference["modelIdentifier"])
+                        self.assertEqual(len(segment["points"]), len(reference["points"]))
+                        for point, target in zip(segment["points"], reference["points"]):
+                            self.assertEqual(point["day"], target["day"])
+                            self.assertEqual(point["sampleCount"], target["sampleCount"])
+                            for key in ("mean", "standardError"):
+                                self.assertAlmostEqual(point[key], target[key], delta=1e-9)
 
 
 if __name__ == "__main__":
