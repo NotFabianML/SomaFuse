@@ -98,20 +98,13 @@ public enum MeasurementUnit: String, Hashable, Sendable, Codable {
         }
     }
 
-    public var canonical: MeasurementUnit {
-        switch dimension {
-        case .mass: .kilogram
-        case .resistance: .ohm
-        case .angle: .degree
-        case .ratio: .percent
-        case .bodyMassIndex: .kilogramPerSquareMeter
-        }
-    }
+    public static let kilogramsPerPound = 0.45359237
+    public static let kilogramsPerJin = 0.5
 
     var factorToCanonical: Double {
         switch self {
-        case .pound: 0.45359237
-        case .jin: 0.5
+        case .pound: Self.kilogramsPerPound
+        case .jin: Self.kilogramsPerJin
         default: 1
         }
     }

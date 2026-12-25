@@ -30,7 +30,7 @@ struct ScaleMeasurement: Hashable, Sendable {
         let instant = arrivedAt
         let time = try CaptureTime(instant: instant, utcOffsetSeconds: timeZone.secondsFromGMT(for: instant))
         let source = Source(
-            provider: try Identifier("xiaomi"),
+            provider: try Identifier(MiScaleCapabilities.provider),
             key: try Identifier("mi-body-composition-scale-2"),
             acquiredAt: instant,
             sampleID: nil

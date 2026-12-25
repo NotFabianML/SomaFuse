@@ -8,7 +8,7 @@ extension MeasurementUnit {
         switch self {
         case .kilogram: .kilograms
         case .pound: .pounds
-        case .jin: UnitMass(symbol: "jin", converter: UnitConverterLinear(coefficient: 0.5))
+        case .jin: UnitMass(symbol: "jin", converter: UnitConverterLinear(coefficient: MeasurementUnit.kilogramsPerJin))
         default: nil
         }
     }
@@ -24,8 +24,9 @@ extension UnitMass {
 }
 
 extension FormatStyle where Self == Measurement<UnitMass>.FormatStyle {
-    static func reading(_ width: Measurement<UnitMass>.FormatStyle.UnitWidth) -> Self {
-        .measurement(width: width, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...2)))
+    static func reading(_ width: Measurement<UnitMass>.FormatStyle.UnitWidth, signed: Bool = false) -> Self {
+        let number = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(0...2))
+        return .measurement(width: width, usage: .asProvided, numberFormatStyle: signed ? number.sign(strategy: .always()) : number)
     }
 }
 

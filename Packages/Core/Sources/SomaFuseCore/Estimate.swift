@@ -95,22 +95,12 @@ public enum EstimateOutcome: Hashable, Sendable, Codable {
     case unavailable(UnavailableReason)
 }
 
-public struct CalculationIdentity: Hashable, Sendable {
-    public let sessionID: UUID
-    public let model: ModelIdentity
-    public let inputs: EstimateInputs
-}
-
 public struct Estimate: Hashable, Sendable, Codable {
     public let sessionID: UUID
     public let model: ModelIdentity
     public let metric: Metric
     public let inputs: EstimateInputs
     public let outcome: EstimateOutcome
-
-    public var identity: CalculationIdentity {
-        CalculationIdentity(sessionID: sessionID, model: model, inputs: inputs)
-    }
 
     public init(
         sessionID: UUID,

@@ -33,7 +33,7 @@ extension HealthStore {
 
     private func recordLatestEstimates(registry: EquationRegistry = .v1) async throws {
         guard let latest = try await recentSessions(limit: 1).first else { return }
-        let snapshot = InputSnapshot(profile: try await activeProfile(), observations: latest.observations, capabilities: nil)
+        let snapshot = InputSnapshot(profile: try await activeProfile(), observations: latest.observations)
         let available = registry.entries.compactMap { entry -> Estimate? in
             guard let estimate = try? registry.evaluate(entry.model, sessionID: latest.session.id, snapshot: snapshot).estimate,
                   case .available = estimate.outcome

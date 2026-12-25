@@ -252,12 +252,6 @@ extension HealthStore {
         return try writeExport(data, fileExtension: format.fileExtension)
     }
 
-    #if os(iOS) && !targetEnvironment(simulator)
-    private static let exportWriteOptions: Data.WritingOptions = [.atomic, .completeFileProtectionUnlessOpen]
-    #else
-    private static let exportWriteOptions: Data.WritingOptions = [.atomic]
-    #endif
-
     func writeExport(_ data: Data, fileExtension: String) throws -> URL {
         try erased.withLock { isErased in
             guard !isErased else { throw StorageError.exportFailed }
@@ -269,9 +263,7 @@ extension HealthStore {
         try security.prepareDirectory(exportDirectory)
         let file = exportDirectory.appendingPathComponent("somafuse-export-\(UUID().uuidString).\(fileExtension)")
         do {
-            try data.write(to: file, options: Self.exportWriteOptions)
-            try security.secure(file)
-            try security.verify(file)
+            try SystemFileSecurity().writeProtected(data, to: file, using: security)
             try Task.checkCancellation()
             return file
         } catch {
