@@ -40,6 +40,16 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-pa
 
 Synthetic frames only. Real device frames are not covered and wait for #5.
 
+## T007 foreground measurement session
+
+```sh
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path Packages/Devices/Session
+cd Packages/Devices/Session
+xcodebuild build -scheme SomaFuseSession -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+```
+
+A fake scanner with synthetic frames covers permission denial, Bluetooth off, timeout, cancellation, repeat frames, late impedance and weight only. The `xcodebuild` run compiles the CoreBluetooth scanner. The real radio, permission prompt and scale are not covered and wait for #5.
+
 ## T004 local storage
 
 The tests use synthetic data in temporary directories. Use the same full Xcode environment as T001.
