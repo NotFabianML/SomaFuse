@@ -1256,12 +1256,12 @@
         }
       }
     },
-    "Step on the scale" : {
+    "Step onto the scale barefoot and stay there until it finishes." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Súbete a la báscula"
+            "value" : "Súbete a la báscula sin calzado y quédate ahí hasta que termine la medición."
           }
         }
       }

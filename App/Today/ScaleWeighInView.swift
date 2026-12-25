@@ -41,7 +41,7 @@ struct ScaleWeighInView: View {
         switch phase {
         case .scanning:
             VStack(spacing: 24) {
-                ProgressView("Step on the scale")
+                ProgressView("Step onto the scale barefoot and stay there until it finishes.")
                     .accessibilityIdentifier("scale-progress")
                 Button("Enter weight manually", action: enterManually)
                     .accessibilityIdentifier("scale-manual")
