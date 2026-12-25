@@ -5,6 +5,8 @@ from pathlib import Path
 from validation.bmi import body_mass_index
 from validation.deidentify import deidentify
 from validation.holdout import temporal_split
+from validation.watson import watson_total_body_water
+from validation.janssen import janssen_skeletal_muscle
 from validation.metrics import paired_metrics, repeatability
 from validation.wu import wu_fat_free_mass
 from validation.pairing import REFERENCE_OUTSIDE_WINDOW, load_fixture
@@ -105,6 +107,36 @@ class DeidentifyTests(unittest.TestCase):
         for report in (before, after):
             del report["fixture"]
         self.assertEqual(before, after)
+
+
+class WatsonTotalBodyWaterParityTests(unittest.TestCase):
+    def test_reference_matches_shared_fixture_and_refuses_outside_population(self):
+        with open(FIXTURES / "watson_cases.json", encoding="utf-8") as handle:
+            cases = json.load(handle)["cases"]
+        for case in cases:
+            computed, reason = watson_total_body_water(
+                case["weight_kg"], case["height_cm"], case["age_years"], case["sex"]
+            )
+            self.assertEqual(reason, case["unavailable_reason"], case["id"])
+            if case["expected_kg"] is None:
+                self.assertIsNone(computed, case["id"])
+            else:
+                self.assertLess(abs(computed - case["expected_kg"]), 1e-9, case["id"])
+
+
+class JanssenSkeletalMuscleParityTests(unittest.TestCase):
+    def test_reference_matches_shared_fixture_and_refuses_outside_population(self):
+        with open(FIXTURES / "janssen_cases.json", encoding="utf-8") as handle:
+            cases = json.load(handle)["cases"]
+        for case in cases:
+            computed, reason = janssen_skeletal_muscle(
+                case["height_cm"], case["age_years"], case["sex"], case["resistance_ohm"]
+            )
+            self.assertEqual(reason, case["unavailable_reason"], case["id"])
+            if case["expected_kg"] is None:
+                self.assertIsNone(computed, case["id"])
+            else:
+                self.assertLess(abs(computed - case["expected_kg"]), 1e-9, case["id"])
 
 
 if __name__ == "__main__":
