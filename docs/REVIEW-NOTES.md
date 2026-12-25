@@ -22,7 +22,7 @@ You do not need the scale to review the app. See the path below.
 ### Reviewer path without the scale
 
 1. Open the app. Today opens first. No permission prompt appears at launch.
-2. Tap Enter weight manually. Enter a weight, for example 70, and save. The reading appears in Today.
+2. Tap Add a manual reading. Enter a weight, for example 70, and save. The reading appears in Today.
 3. Add two more readings on later saves. The history list fills.
 4. Open Trends. Dots show your saved readings. A dashed line shows the 7-day average once three readings exist.
 5. Open Lab. It lists estimates and the scale outputs the vendor advertises. Each row shows its status, for example "Not validated for use in SomaFuse yet." The disclaimer is at the top.
