@@ -10,6 +10,7 @@ actor FakeWriter: WeightWriter {
     var deleteFailures = 0
     var existing: [String: UUID] = [:]
     var lookupFails = false
+    private var afterSave: (@Sendable () async throws -> Void)?
 
     func failDeletes(_ count: Int) { deleteFailures = count }
     func setExisting(_ identifier: String, _ id: UUID) { existing[identifier] = id }
@@ -23,12 +24,19 @@ actor FakeWriter: WeightWriter {
 
     func failNext(_ count: Int) { failuresRemaining = count }
 
+    func afterNextSave(_ action: @escaping @Sendable () async throws -> Void) {
+        afterSave = action
+    }
+
     func save(_ write: WeightWrite) async throws -> UUID {
         if failuresRemaining > 0 {
             failuresRemaining -= 1
             throw CoreError.missingInputs
         }
         saved.append(write.syncIdentifier)
+        let action = afterSave
+        afterSave = nil
+        try await action?()
         return UUID()
     }
 
@@ -293,6 +301,39 @@ private func fixture(
         _ = await queue.submit(setting: .on, session: session, observations: observations)
         await queue.retryPending(setting: .off)
         #expect(await writer.saved.isEmpty)
+    }
+
+    @Test func retryRechecksConsentBetweenWrites() async throws {
+        let writer = FakeWriter()
+        let queue = WeightExportQueue(writer: writer)
+        await writer.failNext(2)
+        for _ in 0..<2 {
+            let (session, observations) = try fixture()
+            #expect(await queue.submit(setting: .on, session: session, observations: observations) == .pending)
+        }
+
+        await queue.retryPending(setting: .on) { await writer.saved.isEmpty }
+
+        #expect(await writer.saved.count == 1)
+        #expect(await queue.pendingIdentifiers.count == 1)
+    }
+
+    @Test func saveFinishingAfterClearCannotRestorePendingDeletes() async throws {
+        let (session, observations) = try fixture()
+        let persistence = MemoryPersistence()
+        let writer = FakeWriter()
+        let queue = WeightExportQueue(writer: writer, persistence: persistence)
+        await writer.failDeletes(1)
+        await writer.afterNextSave { try await queue.clear() }
+
+        _ = await queue.submit(setting: .on, session: session, observations: observations)
+
+        #expect(await writer.saved.count == 1)
+        #expect(persistence.isEmpty)
+        let relaunched = WeightExportQueue(writer: writer, persistence: persistence)
+        #expect(await relaunched.pendingIdentifiers.isEmpty)
+        #expect(await relaunched.completedIdentifiers.isEmpty)
+        #expect(await relaunched.pendingDeleteIdentifiers.isEmpty)
     }
 
     @Test func clearFailureKeepsState() async throws {
