@@ -121,7 +121,7 @@ final class LaunchSmokeTests: XCTestCase {
         XCTAssertTrue(latest.waitForExistence(timeout: 5), "No saved reading")
         XCTAssertTrue(latest.label.contains("70 kilograms"), "Missing scale value: \(latest.label)")
 
-        app.tabBars.buttons["Lab"].tap()
+        Self.openLab(app, mode: "Technical")
         let wu = Self.labEntry(app, "lab-entry-wu-2015-ffm")
         XCTAssertTrue(wu.waitForExistence(timeout: 5))
         XCTAssertFalse(wu.label.contains("Unavailable"), "Fat-free mass unavailable: \(wu.label)")
