@@ -33,6 +33,7 @@ final class AppModel {
             try? store.purgeTemporaryExports()
             try await refresh(from: store)
             state = .ready
+            await health.resumeExport()
         } catch {
             state = .unavailable
         }
@@ -58,9 +59,14 @@ final class AppModel {
 
     func delete(_ reading: Reading) async throws {
         let store = try openStore()
-        try? await health.queue.sessionDeleted(reading.id)
         _ = try await store.deleteSession(id: reading.id)
+        await health.queue.sessionDeleted(reading.id)
         try await refresh(from: store)
+    }
+
+    func resumeHealth() async {
+        guard state == .ready else { return }
+        await health.resumeExport()
     }
 
     func export(_ format: ExportFormat) async throws -> URL {
@@ -73,18 +79,14 @@ final class AppModel {
 
     func eraseAll() async throws {
         let store = try openStore()
+        try await health.eraseExportQueue()
         do {
             try await store.eraseAll()
         } catch {
             await reopen()
             throw error
         }
-        do {
-            try await health.reset()
-        } catch {
-            await reopen()
-            throw error
-        }
+        health.reset()
         await reopen()
     }
 

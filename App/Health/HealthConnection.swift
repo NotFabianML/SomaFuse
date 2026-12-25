@@ -1,4 +1,5 @@
 import Foundation
+import HealthKit
 import Observation
 import SomaFuseHealthContext
 import SomaFuseWeightExport
@@ -28,6 +29,8 @@ final class HealthConnection {
     let queue: WeightExportQueue
     private let reader = HealthKitContextReader()
     private let defaults: UserDefaults
+    private var exportGeneration = 0
+    private var flagsGeneration = 0
 
     private enum Key {
         static let connected = "healthContextRequested"
@@ -56,6 +59,8 @@ final class HealthConnection {
     }
 
     func setExport(_ enabled: Bool) async {
+        exportGeneration += 1
+        let generation = exportGeneration
         guard enabled else {
             exportEnabled = false
             exportProblem = nil
@@ -63,29 +68,55 @@ final class HealthConnection {
         }
         do {
             try await writer.requestAuthorization()
+            guard generation == exportGeneration else { return }
             exportEnabled = true
             exportProblem = nil
-            await queue.retryPending()
+            await queue.retryPending(setting: .on)
         } catch HealthKitWeightWriterError.unavailable {
+            guard generation == exportGeneration else { return }
             exportEnabled = false
             exportProblem = .unavailable
         } catch {
+            guard generation == exportGeneration else { return }
             exportEnabled = false
             exportProblem = .notAuthorized
         }
     }
 
-    func reset() async throws {
+    func resumeExport() async {
+        let generation = exportGeneration
+        if exportEnabled {
+            if !HKHealthStore.isHealthDataAvailable() {
+                exportEnabled = false
+                exportProblem = .unavailable
+            } else if !(await writer.isSharingAuthorized) {
+                exportEnabled = false
+                exportProblem = .notAuthorized
+            }
+        }
+        guard generation == exportGeneration else { return }
+        await queue.retryPending(setting: exportEnabled ? .on : .off)
+    }
+
+    func eraseExportQueue() async throws {
+        exportGeneration += 1
+        try await queue.clear()
+    }
+
+    func reset() {
+        exportGeneration += 1
+        flagsGeneration += 1
         defaults.removeObject(forKey: Key.connected)
         defaults.removeObject(forKey: Key.export)
         status = .notConnected
         exportEnabled = false
         exportProblem = nil
         workoutFlags = []
-        try await queue.clear()
     }
 
     func refreshFlags(for readings: [(id: UUID, capturedAt: Date)]) async {
+        flagsGeneration += 1
+        let generation = flagsGeneration
         guard isConnected else {
             workoutFlags = []
             return
@@ -94,7 +125,7 @@ final class HealthConnection {
             weighIns: readings.map { (id: $0.id, at: $0.capturedAt) },
             deviceTimeZone: .current
         )
-        if Task.isCancelled { return }
+        if Task.isCancelled || generation != flagsGeneration || !isConnected { return }
         workoutFlags = flagged
     }
 }
