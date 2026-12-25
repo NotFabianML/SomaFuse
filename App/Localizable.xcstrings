@@ -1,12 +1,52 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ in the last 3 months" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ en los últimos 3 meses"
+          }
+        }
+      }
+    },
+    "%@ in the last month" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ en el último mes"
+          }
+        }
+      }
+    },
+    "%@ in the last year" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ en el último año"
+          }
+        }
+      }
+    },
     "%@ since previous reading" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ desde la lectura anterior"
+          }
+        }
+      }
+    },
+    "%@ since your first reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ desde tu primera lectura"
           }
         }
       }
@@ -27,6 +67,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld años"
+          }
+        }
+      }
+    },
+    "%lld-day average" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promedio de %lld días"
           }
         }
       }
@@ -97,6 +147,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es una comparación del fabricante, no una medida de composición corporal."
+          }
+        }
+      }
+    },
+    "A vertical line marks where the formula was updated." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una línea vertical marca cuándo se actualizó la fórmula."
           }
         }
       }
@@ -201,6 +261,16 @@
         }
       }
     },
+    "After a workout" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Después de un entrenamiento"
+          }
+        }
+      }
+    },
     "Age input" : {
       "localizations" : {
         "es" : {
@@ -291,12 +361,12 @@
         }
       }
     },
-    "Average" : {
+    "Average in this range: %@" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Promedio"
+            "value" : "Promedio en este periodo: %@"
           }
         }
       }
@@ -367,6 +437,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "IMC"
+          }
+        }
+      }
+    },
+    "BMI over time" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IMC a lo largo del tiempo"
           }
         }
       }
@@ -561,12 +641,12 @@
         }
       }
     },
-    "Each model version is drawn as its own line. A vertical line marks where the model changed." : {
+    "Each reading" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada versión del modelo se dibuja como su propia línea. Una línea vertical marca dónde cambió el modelo."
+            "value" : "Cada lectura"
           }
         }
       }
@@ -751,6 +831,26 @@
         }
       }
     },
+    "Formula updated" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fórmula actualizada"
+          }
+        }
+      }
+    },
+    "Frequency assumed to be 50 kHz from community firmware analysis; not confirmed for this scale." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frecuencia asumida de 50 kHz según análisis comunitario del firmware; no confirmada para esta báscula."
+          }
+        }
+      }
+    },
     "Health score" : {
       "localizations" : {
         "es" : {
@@ -847,16 +947,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impedancia usada"
-          }
-        }
-      }
-    },
-    "Frequency assumed to be 50 kHz from community firmware analysis; not confirmed for this scale." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frecuencia asumida de 50 kHz según análisis comunitario del firmware; no confirmada para esta báscula."
           }
         }
       }
@@ -1350,16 +1440,6 @@
         }
       }
     },
-    "Reading" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lectura"
-          }
-        }
-      }
-    },
     "Readings after a workout" : {
       "localizations" : {
         "es" : {
@@ -1556,6 +1636,16 @@
         }
       }
     },
+    "Show details" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar detalles"
+          }
+        }
+      }
+    },
     "Skeletal muscle" : {
       "localizations" : {
         "es" : {
@@ -1586,22 +1676,22 @@
         }
       }
     },
-    "SomaFuse could not save your last weight to Apple Health. It will try again the next time you open the app." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SomaFuse no pudo guardar tu último peso en Salud de Apple. Lo intentará de nuevo la próxima vez que abras la app."
-          }
-        }
-      }
-    },
     "SomaFuse could not get permission to save to Apple Health. Nothing was saved. You can change it in the Health app." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "SomaFuse no obtuvo permiso para guardar en Salud de Apple. No se guardó nada. Puedes cambiarlo en la app Salud."
+          }
+        }
+      }
+    },
+    "SomaFuse could not save your last weight to Apple Health. It will try again the next time you open the app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SomaFuse no pudo guardar tu último peso en Salud de Apple. Lo intentará de nuevo la próxima vez que abras la app."
           }
         }
       }
@@ -1616,32 +1706,12 @@
         }
       }
     },
-    "Standard error band" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Banda de error estándar"
-          }
-        }
-      }
-    },
     "Step onto the scale barefoot and stay there until it finishes." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Súbete a la báscula sin calzado y quédate ahí hasta que termine la medición."
-          }
-        }
-      }
-    },
-    "The dashed line is the average of the last %lld days, shown from 3 readings. The shaded band is one standard error." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La línea discontinua es el promedio de los últimos %lld días, visible desde 3 lecturas. La banda sombreada es un error estándar."
           }
         }
       }
@@ -1752,6 +1822,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tendencias"
+          }
+        }
+      }
+    },
+    "Typical day-to-day variation" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Variación diaria típica"
           }
         }
       }
@@ -1899,22 +1979,22 @@
         }
       }
     },
-    "Workout earlier" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entrenamiento previo"
-          }
-        }
-      }
-    },
     "Your data" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tus datos"
+          }
+        }
+      }
+    },
+    "Your weight goes up and down daily; the average line shows the real trend." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu peso sube y baja a diario; la línea del promedio muestra la tendencia real."
           }
         }
       }
