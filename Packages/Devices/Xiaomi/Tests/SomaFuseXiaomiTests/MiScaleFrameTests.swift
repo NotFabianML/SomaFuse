@@ -37,6 +37,13 @@ struct MiScaleFrameTests {
     }
 
     @Test
+    func pendingImpedanceHasNoReading() throws {
+        let frame = try MiScaleFrame.decode(Hex.bytes("02 24 EA 07 01 02 08 00 00 FE FF D4 30")).get()
+        #expect(frame.isImpedancePending)
+        #expect(frame.impedanceOhms == nil)
+    }
+
+    @Test
     func lateImpedanceKeepsWeightAndAddsImpedance() throws {
         let early = try MiScaleFrame.decode(Hex.bytes(Fixtures.lateWeightOnly)).get()
         let late = try MiScaleFrame.decode(Hex.bytes(Fixtures.lateWithImpedance)).get()

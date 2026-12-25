@@ -31,6 +31,10 @@ final class FakeScanner: AdvertisementScanner {
     func start() async -> ScanStart { result.withLock { $0 } }
     func stop() { stops.withLock { $0 += 1 }; sink?.finish() }
 
+    func send(_ frame: String) {
+        sink?.yield(.advertisement(Self.bytes(frame)))
+    }
+
     static func bytes(_ hex: String) -> [UInt8] { hex.split(separator: " ").map { UInt8($0, radix: 16)! } }
 }
 
@@ -71,6 +75,9 @@ enum Frames {
     static let weightOnly = "00 20 EA 07 01 02 08 00 00 00 00 D4 30"
     static let withImpedance = "00 22 EA 07 01 02 08 00 00 E0 01 D4 30"
     static let removed = "00 A2 EA 07 01 02 08 00 00 E0 01 D4 30"
+    static let stableKg = "02 24 EA 07 01 02 08 00 00 00 00 D4 30"
+    static let impedancePending = "02 24 EA 07 01 02 08 00 00 FE FF D4 30"
+    static let impedanceFinal = "02 A6 EA 07 01 02 08 00 00 F4 01 D4 30"
     static let garbage = "00 22 EA"
 }
 
@@ -134,6 +141,35 @@ struct MeasurementSessionTests {
         let scanner = FakeScanner(frames: [Frames.weightOnly, Frames.withImpedance])
         let outcome = await session(scanner).run(timeout: .seconds(5))
         #expect(outcome == .candidate(try! candidate(impedance: 480)))
+        #expect(scanner.stopCount == 1)
+    }
+
+    @Test
+    func pendingImpedanceWaitsForFinalFrame() async {
+        let scanner = FakeScanner(frames: [Frames.impedanceFinal, Frames.stableKg, Frames.impedancePending])
+        let measurement = MeasurementSession(
+            scanner: scanner, settleWindow: .milliseconds(30), impedanceWindow: .milliseconds(500))
+        let finalFrame = Task {
+            try await Task.sleep(for: .milliseconds(100))
+            scanner.send(Frames.impedanceFinal)
+        }
+        defer { finalFrame.cancel() }
+
+        let outcome = await measurement.run(timeout: .seconds(2))
+        #expect(outcome == .candidate(try! candidate(impedance: 500)))
+        #expect(scanner.stopCount == 1)
+    }
+
+    @Test(arguments: [Duration.milliseconds(100), .seconds(2)])
+    func pendingImpedanceReturnsWeightOnlyWhenTimeRunsOut(timeout: Duration) async {
+        let scanner = FakeScanner(frames: [Frames.stableKg, Frames.impedancePending])
+        let measurement = MeasurementSession(
+            scanner: scanner, settleWindow: .milliseconds(30), impedanceWindow: .milliseconds(200))
+        let clock = ContinuousClock()
+        let start = clock.now
+        let outcome = await measurement.run(timeout: timeout)
+        #expect(start.duration(to: clock.now) >= min(timeout, .milliseconds(200)))
+        #expect(outcome == .candidate(try! candidate(impedance: nil)))
         #expect(scanner.stopCount == 1)
     }
 

@@ -20,6 +20,7 @@ public struct MiScaleFrame: Hashable, Sendable {
     public let unit: MeasurementUnit
     public let isStabilized: Bool
     public let isLoadRemoved: Bool
+    public let isImpedancePending: Bool
     public let impedanceOhms: Double?
     public let deviceClock: DeviceClock
 
@@ -45,6 +46,7 @@ public struct MiScaleFrame: Hashable, Sendable {
             unit: unit,
             isStabilized: flags & 0x20 != 0,
             isLoadRemoved: flags & 0x80 != 0,
+            isImpedancePending: rawImpedance == 0xFFFE && flags & 0x02 == 0,
             impedanceOhms: impedance,
             deviceClock: clock(bytes, flaggedInvalid: flags & 0x40 != 0)
         ))

@@ -49,6 +49,13 @@ T005 must confirm on the real device:
 
 Collect locally with consent. Compare the displayed unit and mass, wait for a settled reading, test weight-only and interrupted sessions, confirm ownership and record only redacted conclusions. No background guarantee.
 
+### Observed on a physical scale (2026-12-25)
+
+- Byte 0 was `0x02` for kg. In byte 1, `0x20` marks stable weight.
+- The impedance word is `0xFFFE` while the scale measures impedance.
+- The final frame has byte 1 set to `0xA6`. It carries impedance about 15–20 s after the weight settles and also marks the load as removed.
+- The scale rebroadcasts the previous result at scan start.
+
 ## Frame capture (Debug only)
 
 Launch the Debug build on the phone and start a scale weigh-in:
@@ -65,12 +72,11 @@ Captured frames contain body weight. Keep them local and never commit them. Deri
 
 - Only stabilized frames count. Undecodable frames are skipped. Load-removed frames before a stabilized frame are ignored.
 - A repeated frame with the same weight and unit changes nothing. A later frame with impedance attaches to the same candidate. A different weight replaces the candidate.
-- The candidate is final on the first load-removed frame after a stabilized one, or 3 s after the candidate last changed (settle window). A weight-only candidate is valid. Impedance arriving after the window is lost.
+- The candidate is final on the first load-removed frame after a stabilized one, or 3 s after the candidate last changed. A stable, load-present frame that signals pending impedance starts a 30 s window for a weight-only candidate. Repeated pending frames for the same candidate do not extend that window. A candidate can finish with weight only.
 - If the timeout expires first, an existing candidate is returned. Without one the result is `timedOut`. The caller chooses the timeout.
 - `scanner.stop()` runs once on every exit path, and the scanner never stores peripheral identifiers. Starting the scan is cancellable and bound by the same timeout, so Bluetooth stuck in unknown or resetting ends as `cancelled` or `timedOut`.
 - The scanner stream carries `ScanEvent`: advertisements, or a final `stopped` reason. Bluetooth turned off, resetting or unauthorized mid-scan returns `bluetoothOff` or `permissionDenied` at once, or the existing candidate. A settle timer from an older candidate cannot end the window for a newer weight.
 - The scan needs no background mode. The app declares `NSBluetoothAlwaysUsageDescription` in English and Spanish. Today runs the session for 60 s while the weigh-in sheet is open and cancels it on dismissal. The app saves a candidate only after the user confirms "This reading is mine". It uses the phone time and time zone, not the device clock.
-- The 3 s window and the frame order are assumptions until T005 confirms them on the device.
 
 ## Apple Watch through iPhone
 
