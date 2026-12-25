@@ -47,6 +47,10 @@ public actor HealthKitWeightWriter: WeightWriter {
         try await store.delete(samples)
     }
 
+    public func requestAuthorization() async throws {
+        try await authorizeIfNeeded()
+    }
+
     private func authorizeIfNeeded() async throws {
         guard HKHealthStore.isHealthDataAvailable() else { throw HealthKitWeightWriterError.unavailable }
         guard !authorized else { return }

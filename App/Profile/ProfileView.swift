@@ -17,6 +17,7 @@ struct ProfileView: View {
                     }
                     .accessibilityIdentifier("edit-height")
                 }
+                healthSection
                 Section {
                     Button("Export JSON", systemImage: "curlybraces") { exportRequest = ExportRequest(format: .json) }
                     Button("Export CSV", systemImage: "tablecells") { exportRequest = ExportRequest(format: .csv) }
@@ -56,6 +57,47 @@ struct ProfileView: View {
             } message: {
                 Text("This cannot be undone.")
             }
+        }
+    }
+
+    private var health: HealthConnection { model.health }
+
+    private var healthSection: some View {
+        Section {
+            Button("Connect Apple Health", systemImage: "heart.text.square") { Task { await health.connect() } }
+                .accessibilityIdentifier("health-connect")
+            Text(healthStatus)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("health-status")
+            Toggle(
+                "Save scale weights to Apple Health",
+                isOn: Binding(get: { health.exportEnabled }, set: { enabled in Task { await health.setExport(enabled) } })
+            )
+            .accessibilityIdentifier("health-export")
+            if let problem = health.exportProblem {
+                Text(exportProblemText(problem)).font(.footnote).foregroundStyle(.red)
+            }
+        } header: {
+            Text("Apple Health")
+        } footer: {
+            Text("Optional. SomaFuse reads workouts and sleep only to show context, and saves only scale weights you confirm, never manual readings. Change access in the Health app.")
+        }
+    }
+
+    private var healthStatus: LocalizedStringResource {
+        switch health.status {
+        case .notConnected: "Not connected. SomaFuse works fully without Apple Health."
+        case .connected: "Access requested. Workouts you allow appear as flags on Trends."
+        case .unavailable: "Apple Health is not available on this device."
+        case .notAuthorized: "Apple Health access was not granted. You can change it in the Health app."
+        }
+    }
+
+    private func exportProblemText(_ problem: HealthConnection.ExportProblem) -> LocalizedStringResource {
+        switch problem {
+        case .unavailable: "Apple Health is not available on this device."
+        case .notAuthorized: "SomaFuse could not get permission to save to Apple Health. Nothing was saved. You can change it in the Health app."
         }
     }
 

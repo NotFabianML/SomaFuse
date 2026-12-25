@@ -1,7 +1,10 @@
 PRODUCT_BUNDLE_IDENTIFIER = org.example.SomaFuse
 CODE_SIGN_STYLE = Automatic
+CODE_SIGN_ENTITLEMENTS = App/SomaFuse.entitlements
 CURRENT_PROJECT_VERSION = 1
 INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO
+INFOPLIST_KEY_NSHealthShareUsageDescription = SomaFuse reads workouts and sleep you choose so it can show context next to your readings.
+INFOPLIST_KEY_NSHealthUpdateUsageDescription = SomaFuse saves scale weights you confirm, only if you turn this on.
 INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = SomaFuse listens to your scale only while you weigh in. It never connects to other devices.
 INFOPLIST_KEY_UILaunchScreen_Generation = YES
 MARKETING_VERSION = 0.1.0
