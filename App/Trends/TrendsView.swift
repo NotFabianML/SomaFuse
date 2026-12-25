@@ -249,6 +249,11 @@ private struct WeightChart: View {
     let flagged: Set<UUID>
     @State private var selectedDate: Date?
 
+    private var dayStride: Int {
+        let days = domain.upperBound.timeIntervalSince(domain.lowerBound) / 86_400
+        return max(1, Int((days / 3).rounded(.up)))
+    }
+
     private var selected: TrendPoint? {
         guard let selectedDate else { return nil }
         return points.min { abs($0.date.timeIntervalSince(selectedDate)) < abs($1.date.timeIntervalSince(selectedDate)) }
@@ -317,7 +322,7 @@ private struct WeightChart: View {
         .chartXSelection(value: $selectedDate)
         .chartXScale(domain: domain)
         .chartXAxis {
-            AxisMarks(values: .automatic(desiredCount: 3)) { _ in
+            AxisMarks(values: .stride(by: .day, count: dayStride)) { _ in
                 AxisGridLine()
                 AxisValueLabel(format: .dateTime.month(.abbreviated).day())
             }
