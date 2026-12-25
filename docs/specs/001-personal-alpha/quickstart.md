@@ -77,7 +77,7 @@ In `Research/validation`, run `python3 -m validation deidentify fixtures/paired_
 
 ## T012 Lab
 
-Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` checks that Lab asks for height, adds 175 cm and expects BMI 22.9.
+Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` checks that Lab asks for height, adds 175 cm and expects BMI 22.9, then changes height to 180 cm and expects BMI 21.6 with 22.9 kept as an earlier result.
 
 ## T015 trends
 

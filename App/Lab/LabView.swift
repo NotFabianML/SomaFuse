@@ -89,6 +89,19 @@ private struct LabEntryView: View {
                 Text(Measurement(value: height, unit: UnitLength.centimeters), format: .measurement(width: .abbreviated, usage: .asProvided))
             }
         }
+        ForEach(entry.earlier, id: \.self) { result in
+            LabeledContent {
+                Text(result.value, format: .number.precision(.fractionLength(1)))
+                    .monospacedDigit()
+            } label: {
+                Text("Earlier result")
+                if let height = result.heightCentimeters {
+                    Text(Measurement(value: height, unit: UnitLength.centimeters), format: .measurement(width: .abbreviated, usage: .asProvided))
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("earlier-result")
+        }
         ForEach(entry.citations, id: \.url) { citation in
             Link(destination: citation.url) {
                 Label { Text(verbatim: citation.title) } icon: { Image(systemName: "book") }

@@ -12,19 +12,40 @@ struct LabEntry: Identifiable, Hashable {
     let weight: Measurement<UnitMass>?
     let heightCentimeters: Double?
     let citations: [Citation]
+    let earlier: [EarlierResult]
 
     var id: ModelIdentity { model }
 
-    static func entries(latest: StoredSession?, profile: Profile?, registry: EquationRegistry = .v1) -> [LabEntry] {
+    struct EarlierResult: Hashable {
+        let value: Double
+        let heightCentimeters: Double?
+        let profileSavedAt: Date?
+    }
+
+    static func entries(
+        latest: StoredSession?,
+        profile: Profile?,
+        profiles: [ProfileRevisionID: Profile] = [:],
+        registry: EquationRegistry = .v1
+    ) -> [LabEntry] {
         let snapshot = InputSnapshot(profile: profile, observations: latest?.observations ?? [], capabilities: nil)
         let sessionID = latest?.session.id ?? UUID()
         return registry.entries.compactMap { entry in
             guard let evaluation = try? registry.evaluate(entry.model, sessionID: sessionID, snapshot: snapshot) else { return nil }
-            return LabEntry(entry: entry, evaluation: evaluation)
+            let earlier = (latest?.estimates ?? []).compactMap { estimate -> EarlierResult? in
+                guard estimate.model == entry.model,
+                      estimate.inputs.profileRevision != profile?.revision,
+                      case .available(let quantity) = estimate.outcome
+                else { return nil }
+                let used = estimate.inputs.profileRevision.flatMap { profiles[$0] }
+                return EarlierResult(value: quantity.value.value, heightCentimeters: used?.inputs.heightCentimeters, profileSavedAt: used?.createdAt)
+            }
+            return LabEntry(entry: entry, evaluation: evaluation, earlier: earlier.sorted { ($0.profileSavedAt ?? .distantPast) > ($1.profileSavedAt ?? .distantPast) })
         }
     }
 
-    private init(entry: EquationEntry, evaluation: EquationEvaluation) {
+    private init(entry: EquationEntry, evaluation: EquationEvaluation, earlier: [EarlierResult]) {
+        self.earlier = earlier
         model = entry.model
         metric = entry.metric
         isVerified = entry.evidence == .verified
