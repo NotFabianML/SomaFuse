@@ -39,6 +39,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
 - [ ] T014 [US3] Offer measured weight writes to HealthKit in `Packages/Devices/WeightExport` [#14](https://github.com/NotFabianML/SomaFuse/issues/14). Requires [#13](https://github.com/NotFabianML/SomaFuse/issues/13). Default off. Verify opt-in, retries, deletion semantics and prevention of self-import. Reject manual, estimated or unconfirmed results.
   - Export policy, queue and writer implemented; on-device writes and app opt-in UI wait for #1
 - [ ] T015 [US3] Build accessible trends and measurement context in `App/Trends` [#15](https://github.com/NotFabianML/SomaFuse/issues/15). Requires [#12](https://github.com/NotFabianML/SomaFuse/issues/12), [#13](https://github.com/NotFabianML/SomaFuse/issues/13). Test sparse history, missing days, unit switches and model breaks. Render raw points and labeled rolling summary. Flag recent workouts without modifying readings.
+  - Trends v0: raw readings and a labeled 7-day rolling mean (`rolling-mean-7d` v1, at least 3 readings, no gap filling) in the latest reading's unit, with chart mark accessibility in English and Spanish. Workout flags wait for Health wiring ([#13](https://github.com/NotFabianML/SomaFuse/issues/13)); model-break markers wait for persisted estimates.
 
 ## US4
 

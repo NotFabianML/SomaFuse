@@ -47,6 +47,9 @@ final class LaunchSmokeTests: XCTestCase {
             XCTAssertTrue(latest.label.contains(entry.source), "Missing source in \(entry.language): \(latest.label)")
             XCTAssertFalse(app.descendants(matching: .any)["history-reading"].exists, "Reading saved more than once in \(entry.language)")
 
+            app.tabBars.buttons.element(boundBy: 1).tap()
+            XCTAssertTrue(app.descendants(matching: .any)["weight-chart"].waitForExistence(timeout: 5), "Missing trend chart in \(entry.language)")
+
             app.terminate()
         }
     }

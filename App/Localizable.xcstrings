@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "7-day average" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promedio de 7 días"
+          }
+        }
+      }
+    },
     "A vendor comparison, not a body composition measure." : {
       "localizations" : {
         "es" : {
@@ -27,6 +37,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agregar estatura (opcional)"
+          }
+        }
+      }
+    },
+    "Add readings to see them over time." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega lecturas para verlas a lo largo del tiempo."
           }
         }
       }
@@ -151,6 +171,16 @@
         }
       }
     },
+    "Date" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fecha"
+          }
+        }
+      }
+    },
     "Delete" : {
       "localizations" : {
         "es" : {
@@ -177,6 +207,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        }
+      }
+    },
+    "Dots are your saved readings. The dashed line is the average of the last 7 days when at least 3 readings exist. Days without readings are left empty." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los puntos son tus lecturas guardadas. La línea discontinua es el promedio de los últimos 7 días cuando hay al menos 3 lecturas. Los días sin lecturas quedan vacíos."
           }
         }
       }
@@ -561,6 +601,16 @@
         }
       }
     },
+    "No trend yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay tendencia"
+          }
+        }
+      }
+    },
     "Not set" : {
       "localizations" : {
         "es" : {
@@ -787,6 +837,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hoy"
+          }
+        }
+      }
+    },
+    "Trends" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tendencias"
           }
         }
       }

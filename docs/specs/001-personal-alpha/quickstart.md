@@ -75,6 +75,10 @@ In `Research/validation`, run `python3 -m validation deidentify fixtures/paired_
 
 Run the T001 command. `testLabShowsBodyMassIndexWithInputsAfterHeightIsAdded` saves a synthetic weight, checks that Lab asks for height, adds 175 cm and expects BMI 22.9.
 
+## T015 trends
+
+Run `swift test` in `Packages/Science` for the rolling mean (sparse history, trailing window, missing days). The T008 UI test also opens Trends and expects the chart.
+
 ## Feature acceptance scenarios
 
 Run each scenario after its linked feature ships. T002 tracks CI.
