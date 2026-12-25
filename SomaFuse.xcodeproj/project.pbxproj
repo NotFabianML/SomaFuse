@@ -10,6 +10,7 @@
 			developmentRegion = en;
 			knownRegions = (en, es, Base);
 			mainGroup = A00000000000000000000002;
+			packageReferences = (A00000000000000000000020, A00000000000000000000021);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A00000000000000000000003;
 			projectDirPath = "";
@@ -72,11 +73,12 @@
 		A00000000000000000000009 = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A00000000000000000000012;
-			buildPhases = (A0000000000000000000000B, A0000000000000000000000C);
+			buildPhases = (A0000000000000000000000B, A00000000000000000000024, A0000000000000000000000C);
 			buildRules = ();
 			dependencies = ();
 			fileSystemSynchronizedGroups = (A00000000000000000000004);
 			name = SomaFuse;
+			packageProductDependencies = (A00000000000000000000022, A00000000000000000000023);
 			productName = SomaFuse;
 			productReference = A00000000000000000000006;
 			productType = "com.apple.product-type.application";
@@ -145,6 +147,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A00000000000000000000010;
 			buildSettings = {
+				ONLY_ACTIVE_ARCH = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -191,6 +194,38 @@
 			lastKnownFileType = text.xcconfig;
 			path = Config/UITests.xcconfig;
 			sourceTree = "<group>";
+		};
+		A00000000000000000000020 = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Core;
+		};
+		A00000000000000000000021 = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Storage;
+		};
+		A00000000000000000000022 = {
+			isa = XCSwiftPackageProductDependency;
+			package = A00000000000000000000020;
+			productName = SomaFuseCore;
+		};
+		A00000000000000000000023 = {
+			isa = XCSwiftPackageProductDependency;
+			package = A00000000000000000000021;
+			productName = SomaFuseStorage;
+		};
+		A00000000000000000000024 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (A00000000000000000000025, A00000000000000000000026);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000025 = {
+			isa = PBXBuildFile;
+			productRef = A00000000000000000000022;
+		};
+		A00000000000000000000026 = {
+			isa = PBXBuildFile;
+			productRef = A00000000000000000000023;
 		};
 	};
 	rootObject = A00000000000000000000001;

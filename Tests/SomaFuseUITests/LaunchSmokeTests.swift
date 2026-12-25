@@ -1,20 +1,61 @@
 import XCTest
 
 final class LaunchSmokeTests: XCTestCase {
+    private static let locales = [
+        (language: "en", locale: "en_US", title: "Today", empty: "No measurements yet"),
+        (language: "es", locale: "es_CR", title: "Hoy", empty: "Aún no hay mediciones"),
+    ]
+
     @MainActor
     func testLaunchesToLocalizedEmptyTodayScreen() {
-        let app = XCUIApplication()
-        for (language, locale, title, emptyMessage) in [
-            ("en", "en_US", "Today", "No measurements yet"),
-            ("es", "es_CR", "Hoy", "Aún no hay mediciones"),
-        ] {
-            app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+        for locale in Self.locales {
+            let app = Self.app(language: locale.language, locale: locale.locale, store: UUID().uuidString)
             app.launch()
 
-            XCTAssertTrue(app.navigationBars[title].exists, "Missing Today title in \(language)")
-            XCTAssertTrue(app.staticTexts[emptyMessage].exists, "Missing empty state in \(language)")
+            XCTAssertTrue(app.navigationBars[locale.title].waitForExistence(timeout: 5), "Missing Today title in \(locale.language)")
+            XCTAssertTrue(app.staticTexts[locale.empty].waitForExistence(timeout: 5), "Missing empty state in \(locale.language)")
 
             app.terminate()
         }
+    }
+
+    @MainActor
+    func testManualReadingIsSavedOnceAndSurvivesRelaunch() {
+        let cases = [
+            (language: "en", locale: "en_US", add: "Add a manual reading", owner: "This reading is mine", typed: "72.5", spoken: "72.5 kilograms", source: "Manual entry"),
+            (language: "es", locale: "es_CR", add: "Agregar lectura manual", owner: "Esta lectura es mía", typed: "72,5", spoken: "72,5 kilogramos", source: "Entrada manual"),
+        ]
+        for entry in cases {
+            let app = Self.app(language: entry.language, locale: entry.locale, store: UUID().uuidString)
+            app.launch()
+
+            app.buttons[entry.add].firstMatch.tap()
+            let field = app.textFields["manual-weight-field"]
+            XCTAssertTrue(field.waitForExistence(timeout: 5))
+            field.typeText(entry.typed)
+            app.switches[entry.owner].switches.firstMatch.tap()
+            app.buttons["manual-weight-save"].tap()
+
+            let latest = app.descendants(matching: .any)["latest-reading"]
+            XCTAssertTrue(latest.waitForExistence(timeout: 5), "No saved reading in \(entry.language)")
+
+            app.terminate()
+            app.launch()
+
+            XCTAssertTrue(latest.waitForExistence(timeout: 5), "Reading lost after relaunch in \(entry.language)")
+            XCTAssertTrue(latest.label.contains(entry.spoken), "Missing value and unit in \(entry.language): \(latest.label)")
+            XCTAssertTrue(latest.label.contains(entry.source), "Missing source in \(entry.language): \(latest.label)")
+            XCTAssertFalse(app.descendants(matching: .any)["history-reading"].exists, "Reading saved more than once in \(entry.language)")
+
+            app.terminate()
+        }
+    }
+
+    @MainActor
+    private static func app(language: String, locale: String, store: String) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+        app.launchEnvironment["SOMAFUSE_STORE_NAME"] = "UITest-\(store)"
+        return app
     }
 }

@@ -2,16 +2,12 @@ import SwiftUI
 
 @main
 struct SomaFuseApp: App {
+    @State private var model = TodayModel(directory: StoreLocation.directory)
+
     var body: some Scene {
         WindowGroup {
-            NavigationStack {
-                ScrollView {
-                    ContentUnavailableView("No measurements yet", systemImage: "scalemass")
-                        .frame(maxWidth: .infinity)
-                }
-                .defaultScrollAnchor(.center, for: .alignment)
-                .navigationTitle("Today")
-            }
+            TodayView(model: model)
+                .task { await model.load() }
         }
     }
 }
