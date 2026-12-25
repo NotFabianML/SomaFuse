@@ -155,6 +155,7 @@ struct ProfileView: View {
     private func exportProblemText(_ problem: HealthConnection.ExportProblem) -> LocalizedStringResource {
         switch problem {
         case .unavailable: "Apple Health is not available on this device."
+        case .writeFailed: "SomaFuse could not save your last weight to Apple Health. It will try again the next time you open the app."
         case .notAuthorized: "SomaFuse could not get permission to save to Apple Health. Nothing was saved. You can change it in the Health app."
         }
     }
