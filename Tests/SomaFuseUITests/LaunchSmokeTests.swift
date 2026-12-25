@@ -52,6 +52,31 @@ final class LaunchSmokeTests: XCTestCase {
     }
 
     @MainActor
+    func testEraseAllLeavesNoReadingsAfterRelaunch() {
+        let app = Self.app(language: "en", locale: "en_US", store: UUID().uuidString)
+        app.launch()
+        app.buttons["Add a manual reading"].firstMatch.tap()
+        let field = app.textFields["manual-weight-field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText("70")
+        app.switches["This reading is mine"].switches.firstMatch.tap()
+        app.buttons["manual-weight-save"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["latest-reading"].waitForExistence(timeout: 5))
+
+        app.tabBars.buttons["Profile"].tap()
+        app.buttons["erase-all"].tap()
+        app.buttons["Erase"].firstMatch.tap()
+        app.tabBars.buttons["Today"].tap()
+        XCTAssertTrue(app.staticTexts["No measurements yet"].waitForExistence(timeout: 5))
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.staticTexts["No measurements yet"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.descendants(matching: .any)["latest-reading"].exists)
+        app.terminate()
+    }
+
+    @MainActor
     private static func app(language: String, locale: String, store: String) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]

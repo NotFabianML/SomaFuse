@@ -2,11 +2,11 @@ import SwiftUI
 
 @main
 struct SomaFuseApp: App {
-    @State private var model = TodayModel(directory: StoreLocation.directory)
+    @State private var model = AppModel(directory: StoreLocation.directory)
 
     var body: some Scene {
         WindowGroup {
-            TodayView(model: model)
+            RootView(model: model)
                 .task { await model.load() }
         }
     }

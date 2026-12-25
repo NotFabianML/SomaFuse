@@ -43,6 +43,10 @@ Run the T001 command. `testManualReadingIsSavedOnceAndSurvivesRelaunch` enters a
 
 Storage half only; the Profile UI is pending. With the full Xcode environment, run `swift test` in `Packages/Storage`. The `PortableExportTests` suite uses synthetic data and covers JSON v1 round trip with referential integrity and a rejected unknown schema version, the exact CSV v1 header, ISO 8601 timestamps with the capture offset, decimal points, blank unavailable values, RFC 4180 quoting and formula protection, removal of the partial file on cancellation, `purgeTemporaryExports()` and removal of the export directory by `eraseAll()`. Exports go to `Exports/` inside the protected, backup-excluded store directory. Share-sheet handoff, warnings and field preview need the Profile UI and a physical device and are not covered.
 
+## T020 profile controls
+
+Run the T001 command. `testEraseAllLeavesNoReadingsAfterRelaunch` saves a synthetic reading, erases local data from Profile and relaunches to an empty Today screen. Exports are purged when the export sheet closes and on next launch.
+
 ## Feature acceptance scenarios
 
 Run each scenario after its linked feature ships. T002 tracks CI.
