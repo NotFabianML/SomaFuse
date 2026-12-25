@@ -73,6 +73,19 @@ struct MiScaleObservationTests {
         #expect(impedance.input == .missing(.notReported))
     }
 
+    @Test
+    func candidateValuesMatchFrameObservations() throws {
+        let frame = try MiScaleFrame.decode(Fixtures.stablePound.bytes).get()
+        var counter = 0
+        let makeID = { counter += 1; return UUID(uuidString: "00000000-0000-0000-0000-00000000000\(counter)")! }
+        let fromFrame = try frame.observations(sessionID: session, source: source, makeID: makeID)
+        counter = 0
+        let fromValues = try MiScaleFrame.observations(
+            weight: frame.weight, unit: frame.unit, impedanceOhms: frame.impedanceOhms,
+            sessionID: session, source: source, makeID: makeID)
+        #expect(fromFrame == fromValues)
+    }
+
     @Test(arguments: [Fixtures.settling, Fixtures.removed])
     func unsettledFramesYieldNothing(_ fixture: Fixture) throws {
         #expect(try observations(fixture).isEmpty)

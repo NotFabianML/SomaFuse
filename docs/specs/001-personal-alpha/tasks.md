@@ -24,6 +24,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
   - Session logic, CoreBluetooth scanner and fake-scanner tests implemented; device run waits for [#5](https://github.com/NotFabianML/SomaFuse/issues/5).
 - [ ] T008 [US1] Deliver bilingual onboarding and first saved reading in `App/Today` [#8](https://github.com/NotFabianML/SomaFuse/issues/8). Requires [#4](https://github.com/NotFabianML/SomaFuse/issues/4), [#7](https://github.com/NotFabianML/SomaFuse/issues/7). Create EN and ES strings, one optional profile and a manual fallback. Confirm ownership on shared scales. Save once, reopen offline and show source and units.
   - Manual path shipped: empty-state onboarding, optional height profile, confirmed manual weight saved once to `HealthStore`, reopened offline with source and units. UI test passes in English and Spanish on the iOS 27.3 simulator. Scale capture and shared-scale ownership wait for [T007](https://github.com/NotFabianML/SomaFuse/issues/7).
+  - Scale path wired with ownership confirmation; simulator shows the unsupported fallback; device run waits for [#5](https://github.com/NotFabianML/SomaFuse/issues/5).
 
 ## US2
 

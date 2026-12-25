@@ -7,6 +7,7 @@ final class LaunchSmokeTests: XCTestCase {
         app.launch()
         Self.expectEmptyToday(app, title: "Today", empty: "No measurements yet")
 
+        Self.expectScaleFallback(app)
         Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "70")
         Self.relaunchAndExpectReading(app, spoken: "70 kilograms", source: "Manual entry")
         Self.expectTrendChart(app)
@@ -71,6 +72,15 @@ final class LaunchSmokeTests: XCTestCase {
     private static func expectEmptyToday(_ app: XCUIApplication, title: String, empty: String) {
         XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 5), "Missing \(title) title")
         XCTAssertTrue(app.staticTexts[empty].waitForExistence(timeout: 5), "Missing empty state")
+    }
+
+    @MainActor
+    private static func expectScaleFallback(_ app: XCUIApplication) {
+        app.buttons["weigh-scale"].firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["scale-failure"].waitForExistence(timeout: 10), "Missing scale failure")
+        app.buttons["scale-manual"].tap()
+        XCTAssertTrue(app.textFields["manual-weight-field"].waitForExistence(timeout: 5), "Manual path unavailable after scale failure")
+        app.buttons["Cancel"].tap()
     }
 
     @MainActor

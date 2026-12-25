@@ -58,7 +58,7 @@ Collect locally with consent. Compare the displayed unit and mass, wait for a se
 - The candidate is final on the first load-removed frame after a stabilized one, or 3 s after the candidate last changed (settle window). A weight-only candidate is valid. Impedance arriving after the window is lost.
 - If the timeout expires first, an existing candidate is returned. Without one the result is `timedOut`. The caller chooses the timeout.
 - `scanner.stop()` runs on every exit path, and the scanner never stores peripheral identifiers.
-- The scan needs no background mode. The app target must add `NSBluetoothAlwaysUsageDescription` in English and Spanish when it wires the session. That is not done yet. Saving happens in the app after user confirmation.
+- The scan needs no background mode. The app declares `NSBluetoothAlwaysUsageDescription` in English and Spanish. Today runs the session for 60 s while the weigh-in sheet is open and cancels it on dismissal. The app saves a candidate only after the user confirms "This reading is mine". It uses the phone time and time zone, not the device clock.
 - The 3 s window and the frame order are assumptions until T005 confirms them on the device.
 
 ## Apple Watch through iPhone

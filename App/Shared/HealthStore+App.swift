@@ -10,6 +10,12 @@ extension HealthStore {
         try await recordLatestEstimates()
     }
 
+    func saveScale(_ measurement: ScaleMeasurement, at instant: Date, in timeZone: TimeZone) async throws {
+        let reading = try measurement.confirmedReading(at: instant, in: timeZone)
+        _ = try await saveConfirmed(reading.session, observations: reading.observations)
+        try await recordLatestEstimates()
+    }
+
     func saveHeight(_ centimeters: Double?, at instant: Date) async throws {
         let inputs = try ProfileInputs(heightCentimeters: centimeters)
         try await saveProfile(Profile(revision: ProfileRevisionID(), createdAt: instant, inputs: inputs))

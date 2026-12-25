@@ -1,0 +1,22 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSBluetoothAlwaysUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SomaFuse listens to your scale only while you weigh in. It never connects to other devices."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SomaFuse escucha tu báscula solo mientras te pesas. Nunca se conecta a otros dispositivos."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -43,6 +43,12 @@ final class AppModel {
         try await refresh(from: store)
     }
 
+    func save(_ measurement: ScaleMeasurement) async throws {
+        let store = try openStore()
+        try await store.saveScale(measurement, at: .now, in: .current)
+        try await refresh(from: store)
+    }
+
     func saveHeight(_ centimeters: Double?) async throws {
         let store = try openStore()
         try await store.saveHeight(centimeters, at: .now)
