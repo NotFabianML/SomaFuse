@@ -2,7 +2,7 @@
 
 ## Personal iPhone build
 
-1. Add your Apple Account in Xcode settings, connect and trust an unlocked iPhone, and enable Developer Mode. Identify your Personal Team in Xcode.
+1. Add your Apple Account in Xcode settings, connect and trust an unlocked iPhone, and enable Developer Mode. If you need the team ID, select your Personal Team under Signing & Capabilities in a scratch Xcode project and read `DEVELOPMENT_TEAM` from that project's `xcodebuild -showBuildSettings` output. [Xcode build settings](https://developer.apple.com/documentation/xcode/build-settings-reference#Development-Team)
 2. Create the ignored file `Config/Signing.local.xcconfig` with your own values. The shared app target uses automatic signing and reads this file for Debug and Release.
 
    ```xcconfig
