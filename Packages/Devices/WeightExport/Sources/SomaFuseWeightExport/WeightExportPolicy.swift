@@ -17,8 +17,9 @@ public enum WeightExportRejection: Error, Hashable, Sendable {
     case interval
 }
 
-public struct WeightWrite: Hashable, Sendable {
+public struct WeightWrite: Hashable, Sendable, Codable {
     public let sessionID: UUID
+    public let observationID: UUID
     public let kilograms: Double
     public let capturedAt: Date
     public let syncIdentifier: String
@@ -55,6 +56,7 @@ public enum WeightExportPolicy {
             return .success(
                 WeightWrite(
                     sessionID: session.id,
+                    observationID: observation.id,
                     kilograms: scalar.value,
                     capturedAt: session.time.instant,
                     syncIdentifier: "\(WeightExportMetadata.syncIdentifierPrefix)\(session.id.uuidString).\(observation.id.uuidString)",
