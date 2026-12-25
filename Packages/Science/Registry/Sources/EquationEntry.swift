@@ -18,6 +18,7 @@ public enum EvidenceStatus: String, Hashable, Sendable {
 
 public enum Calculation: String, Hashable, Sendable {
     case bodyMassIndex
+    case wu2015FatFreeMass
     case notImplemented
 }
 
