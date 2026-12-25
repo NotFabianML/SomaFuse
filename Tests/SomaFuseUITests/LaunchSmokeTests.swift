@@ -101,6 +101,39 @@ final class LaunchSmokeTests: XCTestCase {
     }
 
     @MainActor
+    func testTrendsShowsRangeAverageAndWorksWithoutHealth() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launch()
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "72.5")
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "73.0")
+
+        app.tabBars.buttons["Trends"].tap()
+        let chart = app.descendants(matching: .any)["weight-chart"]
+        XCTAssertTrue(chart.waitForExistence(timeout: 5), "Missing trend chart")
+        let picker = app.segmentedControls["range-picker"]
+        XCTAssertTrue(picker.exists, "Missing range picker")
+        for range in ["1M", "3M", "1Y", "All"] {
+            XCTAssertTrue(picker.buttons[range].exists, "Missing range \(range)")
+        }
+        for range in ["1M", "All"] {
+            picker.buttons[range].tap()
+            XCTAssertTrue(chart.waitForExistence(timeout: 5), "Chart missing for \(range)")
+            let summary = chart.descendants(matching: .any).matching(NSPredicate(format: "value CONTAINS %@", "72.5 to 73, 2 values")).firstMatch
+            XCTAssertTrue(summary.waitForExistence(timeout: 5), "Both readings missing for \(range)")
+        }
+
+        XCTAssertEqual(app.alerts.count, 0, "Trends must not prompt for Health")
+        XCTAssertFalse(app.staticTexts["Readings after a workout"].exists, "Workout context shown without Health")
+        XCTAssertFalse(app.descendants(matching: .any)["workout-flag"].exists)
+
+        app.tabBars.buttons["Today"].tap()
+        app.buttons["see-all-trends"].tap()
+        XCTAssertTrue(app.tabBars.buttons["Trends"].isSelected, "Trends tab not selected")
+        XCTAssertTrue(chart.waitForExistence(timeout: 5))
+        app.terminate()
+    }
+
+    @MainActor
     func testAccessibilityAudit() throws {
         for size in [nil, "UICTContentSizeCategoryAccessibilityXXXL"] {
             let app = Self.app(language: "en", locale: "en_US")
