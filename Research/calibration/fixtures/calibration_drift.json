@@ -1,0 +1,487 @@
+{
+  "synthetic": true,
+  "name": "calibration_drift",
+  "description": "Synthetic data only. Not from any person or device. Device bias shifts from +0.4 to +1.2 kg in the holdout.",
+  "sessions": [
+    {
+      "id": "c00",
+      "timestamp": "2026-01-01T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.3,
+      "reference": 70.0,
+      "reference_timestamp": "2026-01-01T07:01:00Z"
+    },
+    {
+      "id": "c01",
+      "timestamp": "2026-01-02T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.47,
+      "reference": 70.02,
+      "reference_timestamp": "2026-01-02T07:01:00Z"
+    },
+    {
+      "id": "c02",
+      "timestamp": "2026-01-03T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.44,
+      "reference": 70.04,
+      "reference_timestamp": "2026-01-03T07:01:00Z"
+    },
+    {
+      "id": "c03",
+      "timestamp": "2026-01-04T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.56,
+      "reference": 70.06,
+      "reference_timestamp": "2026-01-04T07:01:00Z"
+    },
+    {
+      "id": "c04",
+      "timestamp": "2026-01-05T07:00:00Z",
+      "condition": "evening",
+      "device": 70.43,
+      "reference": 70.08,
+      "reference_timestamp": "2026-01-05T07:01:00Z"
+    },
+    {
+      "id": "c05",
+      "timestamp": "2026-01-06T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.4,
+      "reference": 70.1,
+      "reference_timestamp": "2026-01-06T07:01:00Z"
+    },
+    {
+      "id": "c06",
+      "timestamp": "2026-01-07T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.57,
+      "reference": 70.12,
+      "reference_timestamp": "2026-01-07T07:01:00Z"
+    },
+    {
+      "id": "c07",
+      "timestamp": "2026-01-08T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.4,
+      "reference": 70.0,
+      "reference_timestamp": "2026-01-08T07:01:00Z"
+    },
+    {
+      "id": "c08",
+      "timestamp": "2026-01-09T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.52,
+      "reference": 70.02,
+      "reference_timestamp": "2026-01-09T07:01:00Z"
+    },
+    {
+      "id": "c09",
+      "timestamp": "2026-01-10T07:00:00Z",
+      "condition": "evening",
+      "device": 70.39,
+      "reference": 70.04,
+      "reference_timestamp": "2026-01-10T07:01:00Z"
+    },
+    {
+      "id": "c10",
+      "timestamp": "2026-01-11T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.36,
+      "reference": 70.06,
+      "reference_timestamp": "2026-01-11T07:01:00Z"
+    },
+    {
+      "id": "c11",
+      "timestamp": "2026-01-12T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.53,
+      "reference": 70.08,
+      "reference_timestamp": "2026-01-12T07:01:00Z"
+    },
+    {
+      "id": "c12",
+      "timestamp": "2026-01-13T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.5,
+      "reference": 70.1,
+      "reference_timestamp": "2026-01-13T07:01:00Z"
+    },
+    {
+      "id": "c13",
+      "timestamp": "2026-01-14T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.62,
+      "reference": 70.12,
+      "reference_timestamp": "2026-01-14T07:01:00Z"
+    },
+    {
+      "id": "c14",
+      "timestamp": "2026-01-15T07:00:00Z",
+      "condition": "evening",
+      "device": 70.35,
+      "reference": 70.0,
+      "reference_timestamp": "2026-01-15T07:01:00Z"
+    },
+    {
+      "id": "c15",
+      "timestamp": "2026-01-16T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.32,
+      "reference": 70.02,
+      "reference_timestamp": "2026-01-16T07:01:00Z"
+    },
+    {
+      "id": "c16",
+      "timestamp": "2026-01-17T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.49,
+      "reference": 70.04,
+      "reference_timestamp": "2026-01-17T07:01:00Z"
+    },
+    {
+      "id": "c17",
+      "timestamp": "2026-01-18T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.46,
+      "reference": 70.06,
+      "reference_timestamp": "2026-01-18T07:01:00Z"
+    },
+    {
+      "id": "c18",
+      "timestamp": "2026-01-19T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.58,
+      "reference": 70.08,
+      "reference_timestamp": "2026-01-19T07:01:00Z"
+    },
+    {
+      "id": "c19",
+      "timestamp": "2026-01-20T07:00:00Z",
+      "condition": "evening",
+      "device": 70.45,
+      "reference": 70.1,
+      "reference_timestamp": "2026-01-20T07:01:00Z"
+    },
+    {
+      "id": "c20",
+      "timestamp": "2026-01-21T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.42,
+      "reference": 70.12,
+      "reference_timestamp": "2026-01-21T07:01:00Z"
+    },
+    {
+      "id": "c21",
+      "timestamp": "2026-01-22T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.45,
+      "reference": 70.0,
+      "reference_timestamp": "2026-01-22T07:01:00Z"
+    },
+    {
+      "id": "c22",
+      "timestamp": "2026-01-23T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.42,
+      "reference": 70.02,
+      "reference_timestamp": "2026-01-23T07:01:00Z"
+    },
+    {
+      "id": "c23",
+      "timestamp": "2026-01-24T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.54,
+      "reference": 70.04,
+      "reference_timestamp": "2026-01-24T07:01:00Z"
+    },
+    {
+      "id": "c24",
+      "timestamp": "2026-01-25T07:00:00Z",
+      "condition": "evening",
+      "device": 70.41,
+      "reference": 70.06,
+      "reference_timestamp": "2026-01-25T07:01:00Z"
+    },
+    {
+      "id": "c25",
+      "timestamp": "2026-01-26T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.38,
+      "reference": 70.08,
+      "reference_timestamp": "2026-01-26T07:01:00Z"
+    },
+    {
+      "id": "c26",
+      "timestamp": "2026-01-27T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.55,
+      "reference": 70.1,
+      "reference_timestamp": "2026-01-27T07:01:00Z"
+    },
+    {
+      "id": "c27",
+      "timestamp": "2026-01-28T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.52,
+      "reference": 70.12,
+      "reference_timestamp": "2026-01-28T07:01:00Z"
+    },
+    {
+      "id": "c28",
+      "timestamp": "2026-01-29T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.5,
+      "reference": 70.0,
+      "reference_timestamp": "2026-01-29T07:01:00Z"
+    },
+    {
+      "id": "c29",
+      "timestamp": "2026-01-30T07:00:00Z",
+      "condition": "evening",
+      "device": 70.37,
+      "reference": 70.02,
+      "reference_timestamp": "2026-01-30T07:01:00Z"
+    },
+    {
+      "id": "c30",
+      "timestamp": "2026-01-31T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.34,
+      "reference": 70.04,
+      "reference_timestamp": "2026-01-31T07:01:00Z"
+    },
+    {
+      "id": "c31",
+      "timestamp": "2026-02-01T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.51,
+      "reference": 70.06,
+      "reference_timestamp": "2026-02-01T07:01:00Z"
+    },
+    {
+      "id": "c32",
+      "timestamp": "2026-02-02T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.48,
+      "reference": 70.08,
+      "reference_timestamp": "2026-02-02T07:01:00Z"
+    },
+    {
+      "id": "c33",
+      "timestamp": "2026-02-03T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.6,
+      "reference": 70.1,
+      "reference_timestamp": "2026-02-03T07:01:00Z"
+    },
+    {
+      "id": "c34",
+      "timestamp": "2026-02-04T07:00:00Z",
+      "condition": "evening",
+      "device": 70.47,
+      "reference": 70.12,
+      "reference_timestamp": "2026-02-04T07:01:00Z"
+    },
+    {
+      "id": "c35",
+      "timestamp": "2026-02-05T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.3,
+      "reference": 70.0,
+      "reference_timestamp": "2026-02-05T07:01:00Z"
+    },
+    {
+      "id": "c36",
+      "timestamp": "2026-02-06T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.47,
+      "reference": 70.02,
+      "reference_timestamp": "2026-02-06T07:01:00Z"
+    },
+    {
+      "id": "c37",
+      "timestamp": "2026-02-07T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.44,
+      "reference": 70.04,
+      "reference_timestamp": "2026-02-07T07:01:00Z"
+    },
+    {
+      "id": "c38",
+      "timestamp": "2026-02-08T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.56,
+      "reference": 70.06,
+      "reference_timestamp": "2026-02-08T07:01:00Z"
+    },
+    {
+      "id": "c39",
+      "timestamp": "2026-02-09T07:00:00Z",
+      "condition": "evening",
+      "device": 70.43,
+      "reference": 70.08,
+      "reference_timestamp": "2026-02-09T07:01:00Z"
+    },
+    {
+      "id": "c40",
+      "timestamp": "2026-02-10T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.4,
+      "reference": 70.1,
+      "reference_timestamp": "2026-02-10T07:01:00Z"
+    },
+    {
+      "id": "c41",
+      "timestamp": "2026-02-11T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 70.57,
+      "reference": 70.12,
+      "reference_timestamp": "2026-02-11T07:01:00Z"
+    },
+    {
+      "id": "c42",
+      "timestamp": "2026-02-12T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 71.2,
+      "reference": 70.0,
+      "reference_timestamp": "2026-02-12T07:01:00Z"
+    },
+    {
+      "id": "c43",
+      "timestamp": "2026-02-13T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 71.32,
+      "reference": 70.02,
+      "reference_timestamp": "2026-02-13T07:01:00Z"
+    },
+    {
+      "id": "c44",
+      "timestamp": "2026-02-14T07:00:00Z",
+      "condition": "evening",
+      "device": 71.19,
+      "reference": 70.04,
+      "reference_timestamp": "2026-02-14T07:01:00Z"
+    },
+    {
+      "id": "c45",
+      "timestamp": "2026-02-15T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 71.16,
+      "reference": 70.06,
+      "reference_timestamp": "2026-02-15T07:01:00Z"
+    },
+    {
+      "id": "c46",
+      "timestamp": "2026-02-16T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 71.33,
+      "reference": 70.08,
+      "reference_timestamp": "2026-02-16T07:01:00Z"
+    },
+    {
+      "id": "c47",
+      "timestamp": "2026-02-17T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 71.3,
+      "reference": 70.1,
+      "reference_timestamp": "2026-02-17T07:01:00Z"
+    },
+    {
+      "id": "c48",
+      "timestamp": "2026-02-18T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 71.42,
+      "reference": 70.12,
+      "reference_timestamp": "2026-02-18T07:01:00Z"
+    },
+    {
+      "id": "c49",
+      "timestamp": "2026-02-19T07:00:00Z",
+      "condition": "evening",
+      "device": 71.15,
+      "reference": 70.0,
+      "reference_timestamp": "2026-02-19T07:01:00Z"
+    },
+    {
+      "id": "c50",
+      "timestamp": "2026-02-20T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 71.12,
+      "reference": 70.02,
+      "reference_timestamp": "2026-02-20T07:01:00Z"
+    },
+    {
+      "id": "c51",
+      "timestamp": "2026-02-21T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 71.29,
+      "reference": 70.04,
+      "reference_timestamp": "2026-02-21T07:01:00Z"
+    },
+    {
+      "id": "c52",
+      "timestamp": "2026-02-22T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 71.26,
+      "reference": 70.06,
+      "reference_timestamp": "2026-02-22T07:01:00Z"
+    },
+    {
+      "id": "c53",
+      "timestamp": "2026-02-23T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 71.38,
+      "reference": 70.08,
+      "reference_timestamp": "2026-02-23T07:01:00Z"
+    },
+    {
+      "id": "c54",
+      "timestamp": "2026-02-24T07:00:00Z",
+      "condition": "evening",
+      "device": 71.25,
+      "reference": 70.1,
+      "reference_timestamp": "2026-02-24T07:01:00Z"
+    },
+    {
+      "id": "c55",
+      "timestamp": "2026-02-25T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 71.22,
+      "reference": 70.12,
+      "reference_timestamp": "2026-02-25T07:01:00Z"
+    },
+    {
+      "id": "c56",
+      "timestamp": "2026-02-26T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 71.25,
+      "reference": 70.0,
+      "reference_timestamp": "2026-02-26T07:01:00Z"
+    },
+    {
+      "id": "c57",
+      "timestamp": "2026-02-27T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 71.22,
+      "reference": 70.02,
+      "reference_timestamp": "2026-02-27T07:01:00Z"
+    },
+    {
+      "id": "c58",
+      "timestamp": "2026-02-28T07:00:00Z",
+      "condition": "morning-fasted",
+      "device": 71.34,
+      "reference": 70.04,
+      "reference_timestamp": "2026-02-28T07:01:00Z"
+    },
+    {
+      "id": "c59",
+      "timestamp": "2026-03-01T07:00:00Z",
+      "condition": "evening",
+      "device": 71.21,
+      "reference": 70.06,
+      "reference_timestamp": "2026-03-01T07:01:00Z"
+    }
+  ]
+}
