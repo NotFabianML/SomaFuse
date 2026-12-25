@@ -4,6 +4,7 @@ from pathlib import Path
 
 from validation.bmi import body_mass_index
 from validation.deidentify import deidentify
+from validation.derived_composition import watson_body_water_percentage, wu_fat_outputs
 from validation.holdout import temporal_split
 from validation.mifflin import mifflin_st_jeor_resting_energy
 from validation.bmi_reference_weight import bmi_reference_weight
@@ -185,6 +186,30 @@ class MatiasFatFreeMassParityTests(unittest.TestCase):
                 self.assertIsNone(computed, case["id"])
             else:
                 self.assertLess(abs(computed - case["expected_kg"]), 1e-9, case["id"])
+
+
+class DerivedCompositionParityTests(unittest.TestCase):
+    def test_reference_matches_shared_fixture(self):
+        with open(FIXTURES / "derived_composition_cases.json", encoding="utf-8") as handle:
+            cases = json.load(handle)["cases"]
+        self.assertTrue(cases)
+        for case in cases:
+            with self.subTest(case=case["id"]):
+                inputs = (case["weight_kg"], case["height_cm"], case["age_years"], case["sex"])
+                fat_mass, fat_percent, reason = wu_fat_outputs(*inputs, case["impedance_ohm"])
+                self.assertEqual(reason, case["fat_unavailable_reason"])
+                for actual, key in (
+                    (fat_mass, "expected_fat_mass_kg"),
+                    (fat_percent, "expected_fat_percent"),
+                ):
+                    expected = case[key]
+                    if expected is None:
+                        self.assertIsNone(actual, key)
+                    else:
+                        self.assertAlmostEqual(actual, expected, delta=1e-9, msg=key)
+                water_percent, reason = watson_body_water_percentage(*inputs)
+                self.assertIsNone(reason)
+                self.assertAlmostEqual(water_percent, case["expected_water_percent"], delta=1e-9)
 
 
 if __name__ == "__main__":

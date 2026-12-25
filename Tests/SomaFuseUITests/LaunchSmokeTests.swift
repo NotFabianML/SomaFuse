@@ -3,9 +3,21 @@ import XCTest
 final class LaunchSmokeTests: XCTestCase {
     @MainActor
     private static func labEntry(_ app: XCUIApplication, _ identifier: String) -> XCUIElement {
-        let entry = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
-        for _ in 0..<8 where !entry.exists { app.swipeUp() }
-        return entry
+        scrollTo(app, app.descendants(matching: .any).matching(identifier: identifier).firstMatch)
+    }
+
+    @MainActor
+    private static func scrollTo(_ app: XCUIApplication, _ element: XCUIElement) -> XCUIElement {
+        for _ in 0..<8 where !element.exists { app.swipeUp() }
+        return element
+    }
+
+    @MainActor
+    private static func openLab(_ app: XCUIApplication, mode: String, tab: String = "Lab") {
+        app.tabBars.buttons[tab].tap()
+        let picker = app.segmentedControls["lab-mode"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 5), "Lab mode picker missing")
+        picker.buttons[mode].tap()
     }
 
     @MainActor
@@ -19,7 +31,7 @@ final class LaunchSmokeTests: XCTestCase {
         Self.relaunchAndExpectReading(app, spoken: "70 kilograms", source: "Manual entry")
         Self.expectTrendChart(app)
 
-        app.tabBars.buttons["Lab"].tap()
+        Self.openLab(app, mode: "Technical")
         XCTAssertTrue(app.staticTexts["Add your height in Profile."].waitForExistence(timeout: 5))
         app.tabBars.buttons["Profile"].tap()
         app.buttons["edit-height"].tap()
@@ -28,8 +40,9 @@ final class LaunchSmokeTests: XCTestCase {
         height.tap()
         height.typeText("175")
         app.buttons["height-save"].tap()
-        app.tabBars.buttons["Lab"].tap()
-        XCTAssertTrue(app.staticTexts["22.9"].waitForExistence(timeout: 5))
+        Self.openLab(app, mode: "Summary")
+        let bmiCard = app.descendants(matching: .any)["summary-card-bmi"]
+        XCTAssertTrue(bmiCard.waitForExistence(timeout: 5) && bmiCard.label.contains("22.9"), "BMI card value missing")
 
         app.tabBars.buttons["Profile"].tap()
         app.buttons["edit-height"].tap()
@@ -39,7 +52,7 @@ final class LaunchSmokeTests: XCTestCase {
         if app.menuItems["Select All"].waitForExistence(timeout: 2) { app.menuItems["Select All"].tap() }
         height.typeText(XCUIKeyboardKey.delete.rawValue + "180")
         app.buttons["height-save"].tap()
-        app.tabBars.buttons["Lab"].tap()
+        Self.openLab(app, mode: "Technical")
         XCTAssertTrue(app.staticTexts["21.6"].waitForExistence(timeout: 5), "New BMI missing after height edit")
         app.buttons["History"].firstMatch.tap()
         let rows = app.descendants(matching: .any).matching(identifier: "history-row")
@@ -55,9 +68,9 @@ final class LaunchSmokeTests: XCTestCase {
         app.buttons["Female"].tap()
         XCTAssertTrue(app.buttons["sex-picker"].label.contains("Female"), "Sex not shown")
 
-        app.tabBars.buttons["Lab"].tap()
+        Self.openLab(app, mode: "Technical")
         XCTAssertTrue(Self.labEntry(app, "lab-entry-wu-2015-ffm").label.contains("Unverified research estimate"), "Unverified label missing")
-        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Needs a scale reading with impedance")).firstMatch.waitForExistence(timeout: 3), "Fat-free mass impedance need missing")
+        XCTAssertTrue(Self.scrollTo(app, app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Needs a scale reading with impedance")).firstMatch).waitForExistence(timeout: 3), "Fat-free mass impedance need missing")
         for model in ["watson-1980-tbw", "mifflin-st-jeor-1990", "bmi-22-reference-weight"] {
             XCTAssertFalse(Self.labEntry(app, "lab-entry-\(model)").label.contains("Unavailable"), "\(model) not shown")
         }
@@ -133,7 +146,7 @@ final class LaunchSmokeTests: XCTestCase {
         app.buttons["Femenino"].tap()
         XCTAssertTrue(app.buttons["sex-picker"].label.contains("Femenino"), "Sex not shown")
 
-        app.tabBars.buttons["Laboratorio"].tap()
+        Self.openLab(app, mode: "Técnico", tab: "Laboratorio")
         XCTAssertTrue(Self.labEntry(app, "lab-entry-wu-2015-ffm").label.contains("Estimación de investigación sin verificar"), "Unverified label missing")
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Necesita una lectura de la báscula con impedancia")).firstMatch.waitForExistence(timeout: 3), "Fat-free mass impedance need missing")
         app.terminate()

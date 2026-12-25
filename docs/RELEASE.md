@@ -33,10 +33,10 @@ Recorded 2026-12-25 against develop with the [app-store-compliance](https://gith
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO`. The app uses only system file protection. |
 | Permission strings | `NSBluetoothAlwaysUsageDescription` is set in `Config/App.xcconfig` and localized in `App/InfoPlist.xcstrings` (English and Spanish). The prompt is untested on a device. `NSHealthShareUsageDescription` and `NSHealthUpdateUsageDescription` are set the same way (English and Spanish); the Health read sheet shows the share string on the Simulator, and the write sheet and Spanish prompts are untested on a device. |
 | HealthKit entitlement | `App/SomaFuse.entitlements` sets only `com.apple.developer.healthkit`, referenced by `CODE_SIGN_ENTITLEMENTS` in `Config/App.xcconfig`. No background delivery and no clinical record access. Simulator builds use ad-hoc signing; the CI form `CODE_SIGNING_ALLOWED=NO` ignores it. A Personal Team device build must include the HealthKit capability; verify at [#1](https://github.com/NotFabianML/SomaFuse/issues/1). |
-| Data minimization | Weight-only use works without a profile. Height is optional. Exports go through the share sheet after a field preview and warning. |
+| Data minimization | Weight-only use works without a profile. Height, birth date and sex are optional. JSON v1 can include profile fields. CSV v1 omits birth date and sex. Exports go through the share sheet after a field preview and warning. |
 | Backup and deletion | Health storage and exports are excluded from backup. Per-reading deletion and full reset exist. No accounts, so account deletion is not applicable. |
-| Health claims (1.4.1, 5.1.3) | Lab labels estimates as not diagnoses, shows evidence status and refuses unverified models. HealthKit data is never used for advertising. |
-| Privacy policy URL | Open. Required before TestFlight or App Store distribution. |
+| Health claims (1.4.1, 5.1.3) | Lab labels composition outputs “Unverified research estimate,” cites published equations and says estimates are not diagnoses. These outputs stay out of Today and Apple Health. Apple Health export defaults off and writes only confirmed scale weights after opt-in. HealthKit data is never used for advertising. |
+| Privacy policy URL | Open. Publish and link the policy in the app and App Store Connect before external TestFlight review or App Store submission. The paid distribution team is also open. |
 | Physical checks | Open. File protection, locked-device writes, backup exclusion, permission prompts and VoiceOver need a physical iPhone. |
 
 Full item-by-item review with evidence and open gaps: [COMPLIANCE.md](COMPLIANCE.md).
@@ -58,9 +58,21 @@ Full item-by-item review with evidence and open gaps: [COMPLIANCE.md](COMPLIANCE
 - CPU: low. Startup work is `AppModel.load`, `HealthStore.open` and `secureFiles`, about 2% of samples. Nothing hot.
 - Leaks: not measured. The Leaks template failed twice with `Timeline modification failed -- dylibs overlap`. Retry from the Xcode GUI or on a newer iOS point release.
 
+### Device check 2026-12-25
+
+iPhone 17 Pro on iOS 27.0.1.
+
+- The app icon and dark variant passed.
+- Profile birth date and sex persisted.
+- A barefoot weigh-in saved weight and impedance. T008 is closed.
+- Trends showed readings without prompts. Chart scrubbing worked.
+- Lab showed “Needs a different measurement frequency” before #109. Unverified impedance estimates can now proceed with a recorded 50 kHz assumption.
+- Health export wrote nothing before #108. Recheck pending.
+- The owner deferred VoiceOver, large text and Spanish device checks.
+
 ## For every release candidate
 
-- [ ] Verify clean build and tests, iOS 26 minimum, current supported SDK and a physical iPhone. Target test configuration is iPhone 17 Pro on reported iOS 27.0.1, pending verification.
+- [ ] Verify clean build and tests, iOS 26 minimum, current supported SDK and a physical iPhone. Target test configuration is iPhone 17 Pro on iOS 27.0.1.
 - [ ] Test English and Spanish permission prompts, VoiceOver, large text, reduced transparency, offline launch, Bluetooth interruption and denied Health access.
 - [ ] Audit dependencies, data flows, backup exclusions, permission purposes, privacy manifests, required reason APIs, export and deletion behavior. Review notices and signing.
 - [ ] Recheck [Apple guidelines](https://developer.apple.com/app-store/review/guidelines/) including 1.4, 5.1 and 5.1.3. Supply evidence for accuracy claims. Review human research restrictions before involving participants.

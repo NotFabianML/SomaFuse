@@ -1,36 +1,31 @@
 import SomaFuseCore
 import SwiftUI
 
+enum LabMode: String, CaseIterable {
+    case summary
+    case technical
+}
+
 struct LabView: View {
     let model: AppModel
     @State private var editingHeight = false
+    @AppStorage("labMode") private var mode = LabMode.summary
 
     var body: some View {
         NavigationStack {
             StoreStateView(state: model.state) {
-                List {
-                    let heightPromptID = model.lab.first { $0.restrictions.contains(where: \.needsHeight) }?.id
-                    ForEach(LabGroup.allCases, id: \.self) { group in
-                        let entries = model.lab.filter { group.contains($0.metric) }
-                        Section {
-                            ForEach(entries) { entry in
-                                LabEntryView(entry: entry, offersHeight: entry.id == heightPromptID) { editingHeight = true }
-                            }
-                        } header: {
-                            Text(group.title).foregroundStyle(.mutedText)
-                        }
+                VStack(spacing: 0) {
+                    Picker("Lab view", selection: $mode) {
+                        Text("Summary").tag(LabMode.summary)
+                        Text("Technical").tag(LabMode.technical)
                     }
-                    Section {
-                        ForEach(CatalogRow.rows()) { CatalogRowView(row: $0) }
-                    } header: {
-                        Text("Scale outputs").foregroundStyle(.mutedText)
-                    } footer: {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("The outputs the scale vendor advertises and what SomaFuse can show for each.")
-                            Text("Unverified values come from published equations that are not validated for this foot-to-foot scale. They may differ from other apps.")
-                            DisclaimerText(text: "Each estimate uses your latest reading and shows its model, version, inputs and sources. Estimates are not diagnoses, and no model is ranked as more accurate.")
-                        }
-                        .foregroundStyle(.mutedText)
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("lab-mode")
+                    .padding([.horizontal, .top])
+                    if mode == .summary {
+                        LabSummaryView(summary: LabSummary(entries: model.lab))
+                    } else {
+                        technicalList
                     }
                 }
             }
@@ -46,6 +41,34 @@ struct LabView: View {
                 )
             }
         }
+    }
+
+    private var technicalList: some View {
+            List {
+                let heightPromptID = model.lab.first { $0.restrictions.contains(where: \.needsHeight) }?.id
+                ForEach(LabGroup.allCases, id: \.self) { group in
+                    let entries = model.lab.filter { group.contains($0.metric) }
+                    Section {
+                        ForEach(entries) { entry in
+                            LabEntryView(entry: entry, offersHeight: entry.id == heightPromptID) { editingHeight = true }
+                        }
+                    } header: {
+                        Text(group.title).foregroundStyle(.mutedText)
+                    }
+                }
+                Section {
+                    ForEach(CatalogRow.rows()) { CatalogRowView(row: $0) }
+                } header: {
+                    Text("Scale outputs").foregroundStyle(.mutedText)
+                } footer: {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("The outputs the scale vendor advertises and what SomaFuse can show for each.")
+                        Text("Unverified values come from published equations that are not validated for this foot-to-foot scale. They may differ from other apps.")
+                        DisclaimerText(text: "Each estimate uses your latest reading and shows its model, version, inputs and sources. Estimates are not diagnoses, and no model is ranked as more accurate.")
+                    }
+                    .foregroundStyle(.mutedText)
+                }
+            }
     }
 }
 
@@ -70,7 +93,7 @@ private struct CatalogRowView: View {
     }
 }
 
-private struct LabEntryView: View {
+struct LabEntryView: View {
     let entry: LabEntry
     let offersHeight: Bool
     let addHeight: () -> Void
