@@ -1,0 +1,76 @@
+import json
+import unittest
+from pathlib import Path
+
+from validation.bmi import body_mass_index
+from validation.holdout import temporal_split
+from validation.metrics import paired_metrics, repeatability
+from validation.pairing import REFERENCE_OUTSIDE_WINDOW, load_fixture
+from validation.report import INCONCLUSIVE_INSUFFICIENT_REFERENCE, build_report, evaluate_partition
+
+FIXTURES = Path(__file__).resolve().parent.parent / "fixtures"
+
+
+def session(timestamp, device, reference=None, reference_timestamp=None, condition="a"):
+    entry = {"timestamp": timestamp, "device": device, "condition": condition}
+    if reference is not None:
+        entry["reference"] = reference
+        entry["reference_timestamp"] = reference_timestamp or timestamp
+    return entry
+
+
+class MetricsTests(unittest.TestCase):
+    def test_hand_checked_pairs_and_repeatability(self):
+        result = paired_metrics([10.0, 12.0, 14.0, 12.0], [9.0, 12.0, 15.0, 10.0])
+        self.assertEqual(result["n"], 4)
+        self.assertAlmostEqual(result["bias"], 0.5)
+        self.assertAlmostEqual(result["mae"], 1.0)
+        self.assertAlmostEqual(result["bias_ci95"][0], -1.5540, places=3)
+        self.assertAlmostEqual(result["bias_ci95"][1], 2.5540, places=3)
+        repeated = repeatability({"a": [10.0, 12.0], "b": [5.0]})
+        self.assertAlmostEqual(repeated["conditions"]["a"]["sd"], 1.4142135623730951)
+        self.assertAlmostEqual(repeated["conditions"]["a"]["cv"], 1.4142135623730951 / 11.0)
+        self.assertEqual(repeated["conditions"]["b"]["status"], "insufficient_readings")
+
+
+class HoldoutTests(unittest.TestCase):
+    def test_split_is_temporal_without_shuffling(self):
+        shuffled = [session(f"2026-01-0{day}T07:00:00Z", 1.0) for day in (5, 1, 4, 2, 3)]
+        development, holdout = temporal_split(shuffled, 0.6)
+        self.assertEqual([s["timestamp"][8:10] for s in development], ["01", "02", "03"])
+        self.assertEqual([s["timestamp"][8:10] for s in holdout], ["04", "05"])
+
+    def test_insufficient_reference_is_inconclusive_without_metrics(self):
+        fixture = load_fixture(FIXTURES / "sparse_reference.json")
+        holdout = build_report(fixture)["holdout"]
+        self.assertEqual(holdout["status"], INCONCLUSIVE_INSUFFICIENT_REFERENCE)
+        self.assertNotIn("paired", holdout)
+        self.assertEqual(holdout["coverage"]["excluded_by_reason"], {"missing_reference": 8})
+
+
+class PairingTests(unittest.TestCase):
+    def test_reference_outside_window_is_excluded_with_reason(self):
+        sessions = [
+            session("2026-01-01T07:00:00Z", 70.0, 70.0, "2026-01-01T07:01:00Z"),
+            session("2026-01-02T07:00:00Z", 70.0, 70.0, "2026-01-02T08:00:00Z"),
+        ]
+        eligible, coverage = evaluate_partition(sessions, 300)
+        self.assertEqual(len(eligible), 1)
+        self.assertEqual(coverage["excluded_by_reason"], {REFERENCE_OUTSIDE_WINDOW: 1})
+
+
+class BodyMassIndexParityTests(unittest.TestCase):
+    def test_reference_matches_shared_fixture(self):
+        with open(FIXTURES / "bmi_cases.json", encoding="utf-8") as handle:
+            cases = json.load(handle)["cases"]
+        for case in cases:
+            computed = body_mass_index(case["weight_kg"], case["height_cm"])
+            if case["expected_bmi"] is None:
+                self.assertIsNone(computed, case["id"])
+                self.assertIsNotNone(case["unavailable_reason"], case["id"])
+            else:
+                self.assertAlmostEqual(computed, case["expected_bmi"], delta=1e-9, msg=case["id"])
+
+
+if __name__ == "__main__":
+    unittest.main()

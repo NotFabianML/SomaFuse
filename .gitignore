@@ -5,3 +5,5 @@
 xcuserdata/
 *.mobileprovision
 *.provisionprofile
+.venv/
+__pycache__/

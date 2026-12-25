@@ -19,3 +19,17 @@ Predefine a simple, non-ML baseline using scale readings alone and a fixed conte
 Use repeated measurements under stable conditions to assess repeatability. Repeatability alone does not establish accuracy. Assess weight accuracy only against an appropriate independently calibrated reference, documenting its uncertainty and measurement timing. Without a valid reference for magnitude, report signal stability only. Follow manufacturer setup and calibration instructions. Never silently alter device calibration or apply an unvalidated correction to user-facing readings.
 
 Keep study outputs separate from health advice. Review anomalous readings, device compatibility, and privacy handling before expanding the study. Publish limitations and do not promote context rules into production without a separate review.
+
+## Harness (T016)
+
+`Research/validation` is an offline, stdlib-only Python harness over synthetic fixtures. See its README for run steps.
+
+- Repeatability: sample standard deviation and coefficient of variation of device readings per condition, plus pooled within-condition SD. Conditions with fewer than 2 readings are reported as insufficient. Repeatability is not accuracy.
+- Paired bias: mean of device minus reference, with a 95% interval from the Student t distribution (df 1 to 30 tabulated; the df 30 value, 2.042, is used above that, which is slightly conservative).
+- MAE: mean absolute paired difference.
+- Coverage: eligible pairs over total sessions, with excluded counts by reason: `missing_device`, `missing_reference`, `reference_outside_window`.
+- Pairing window: a reference more than 300 seconds from the device timestamp is ambiguous and excluded.
+- Temporal holdout: sessions sorted by time, earliest 70% for development, remaining 30% holdout, no shuffling. Development metrics are exploratory. Conclusions use holdout only.
+- Insufficient reference: fewer than 10 eligible holdout pairs yields `inconclusive: insufficient reference` and no paired metrics.
+- Swift parity: `fixtures/bmi_cases.json` is evaluated by Python and by Swift BMI v1 (tolerance 1e-9, unavailable cases must match).
+- Limits: synthetic data only, one participant per fixture, no multiplicity or covariate adjustment, no ML. Thresholds are placeholders to be reviewed before any real data use.
