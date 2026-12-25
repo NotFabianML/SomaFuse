@@ -59,6 +59,24 @@ enum Fixtures {
         yearZero, month13, clockFlag, removed, settling
     ]
 
+    static let observedWeighIn: [(fixture: Fixture, isImpedancePending: Bool)] = [
+        (Fixture(
+            name: "observed unstable", hex: "02 04 EA 07 01 01 08 00 00 00 00 B0 36",
+            weight: 70, unit: .kilogram, isStabilized: false, isLoadRemoved: false, impedanceOhms: nil, clockIsTrusted: true), false),
+        (Fixture(
+            name: "observed stable without impedance", hex: "02 24 EA 07 01 01 08 00 03 00 00 B0 36",
+            weight: 70, unit: .kilogram, isStabilized: true, isLoadRemoved: false, impedanceOhms: nil, clockIsTrusted: true), false),
+        (Fixture(
+            name: "observed impedance pending", hex: "02 24 EA 07 01 01 08 00 04 FE FF B0 36",
+            weight: 70, unit: .kilogram, isStabilized: true, isLoadRemoved: false, impedanceOhms: nil, clockIsTrusted: true), true),
+        (Fixture(
+            name: "observed final with impedance", hex: "02 A6 EA 07 01 01 08 00 20 F4 01 B0 36",
+            weight: 70, unit: .kilogram, isStabilized: true, isLoadRemoved: true, impedanceOhms: 500, clockIsTrusted: true), false),
+        (Fixture(
+            name: "observed rebroadcast of previous final", hex: "02 A6 EA 07 01 01 07 00 20 F4 01 B0 36",
+            weight: 70, unit: .kilogram, isStabilized: true, isLoadRemoved: true, impedanceOhms: 500, clockIsTrusted: true), false)
+    ]
+
     static let rejected: [(name: String, hex: String, error: MiScaleFrameError)] = [
         ("empty", "", .truncated(count: 0)),
         ("truncated by one byte", "00 22 EA 07 01 02 08 00 00 E0 01 D4", .truncated(count: 12)),
