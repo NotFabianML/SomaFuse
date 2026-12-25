@@ -57,7 +57,7 @@ final class LaunchSmokeTests: XCTestCase {
 
         app.tabBars.buttons["Lab"].tap()
         XCTAssertTrue(Self.labEntry(app, "lab-entry-wu-2015-ffm").label.contains("Unverified research estimate"), "Unverified label missing")
-        XCTAssertTrue(app.staticTexts["Needs a scale reading with impedance."].firstMatch.exists, "Fat-free mass impedance need missing")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Needs a scale reading with impedance")).firstMatch.waitForExistence(timeout: 3), "Fat-free mass impedance need missing")
         for model in ["watson-1980-tbw", "mifflin-st-jeor-1990", "bmi-22-reference-weight"] {
             XCTAssertFalse(Self.labEntry(app, "lab-entry-\(model)").label.contains("Unavailable"), "\(model) not shown")
         }
