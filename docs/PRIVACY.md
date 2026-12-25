@@ -13,3 +13,41 @@ This describes intended behavior. Verify the shipped implementation before publi
 - Storage status (T020): `HealthStore.export` writes JSON v1 or CSV v1 into a protected, backup-excluded `Exports` directory, removes the partial file on cancellation or error, and `purgeTemporaryExports()` plus `eraseAll()` remove leftovers; the preview, warning and share UI are not yet built.
 - Show a field preview and warning before CSV or JSON export. Clean up temporary files on completion, cancellation and next launch. No automatic uploads, advertising, telemetry or research enrollment.
 - [Apple review rule 5.1.3(ii)](https://developer.apple.com/app-store/review/guidelines/#health-and-health-research) excludes app storage of personal health information in iCloud. Any future iCloud feature must allowlist non-health preferences only, for example appearance. Keep permission and consent state local.
+
+## V2 assessment: iCloud for non-health preferences (T023)
+
+Status: assessment only. No iCloud entitlement, capability or code exists. Recommendation: **defer until a paid Apple Developer Program team exists** and #21 closes.
+
+### Constraint
+
+[Apple review rule 5.1.3(ii)](https://developer.apple.com/app-store/review/guidelines/#health-and-health-research) bars storing personal health information in iCloud. Any sync must carry only a fixed allowlist. Health data, derived values and metadata stay local.
+
+### Proposed allowlist
+
+| Key | Type | Why it is allowed |
+|---|---|---|
+| Appearance | Enum: system, light, dark | Display choice only. Carries no measurement. |
+| Display unit | Enum: kg, lb | A display choice. A unit alone holds no value, date or profile field. |
+
+Language is not on the list. The system already syncs locale per device.
+
+Unit preference is not health data. It becomes sensitive only if stored with a value, date or profile. The rule is therefore: store the enum alone, never beside a measurement.
+
+### Excluded
+
+- All health data: weights, heights, estimates, Trends output and Lab results.
+- Derived metadata: model versions, evidence status, session IDs, sync identifiers and export history.
+- Consent and permission state: HealthKit authorization, research participation, export opt-in and Bluetooth state. These stay local.
+- Profile fields of any kind.
+
+### Paid-team needs
+
+Key-value sync uses [NSUbiquitousKeyValueStore](https://developer.apple.com/documentation/foundation/nsubiquitouskeyvaluestore), which needs the iCloud entitlement. Personal Team builds cannot enable iCloud. Verify this against the current [capability list](https://developer.apple.com/help/account/reference/supported-capabilities-ios/) before any spec. Paid membership is needed for distribution anyway; see [RELEASE.md](RELEASE.md#compliance-baseline).
+
+### Test plan
+
+- **Allowlist enforcement:** writing any key outside the allowlist fails. Unknown keys are ignored on read.
+- **No health keys written:** after all preferences are set with synthetic health data present, the remote store holds only allowlisted keys and no measurement values.
+- **Sign-out behaviour:** with iCloud signed out, the app keeps local values, shows no error, and writes nothing remote. On sign-in again, only allowlisted values merge. Health data never restores from iCloud.
+- **Conflicts:** when remote and local values differ, the rule is last write wins for the two enums. Test both directions.
+- **Denial and unavailable store:** the app works fully offline with the store unavailable. No launch path depends on iCloud.
