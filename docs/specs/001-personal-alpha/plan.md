@@ -27,4 +27,4 @@ Swift 6, SwiftUI and Swift Charts on iOS 26+, local SQLite via GRDB, Swift Testi
 
 [Research decisions](research.md) · [Data model](data-model.md) · [Interfaces](contracts/interfaces.md) · [Validation scenarios](quickstart.md)
 
-Planning review covers FR01–05 and SC01–04. Technical gates remain open until verified on hardware. No runtime checks have been executed.
+Planning review covers FR01–05 and SC01–04. The bootstrap is available through the [local build](quickstart.md#t001-local-build). Track runtime evidence and remaining device gates in [issue #1](https://github.com/NotFabianML/SomaFuse/issues/1).

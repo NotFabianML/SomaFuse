@@ -1,6 +1,6 @@
 # SomaFuse
 
-A personal iPhone app for tracking body measurements and examining how estimates are made. **Planning stage.** There is no installable build yet.
+A personal iPhone app for tracking body measurements and examining how estimates are made. The [development build](docs/specs/001-personal-alpha/quickstart.md) opens a bilingual Today screen. Measurement capture is planned.
 
 The first release targets iOS 26+, English and Spanish, one local profile, a Xiaomi Mi Body Composition Scale 2 and optional Apple Watch Series 10 context through HealthKit. No account or network connection is required for the planned scale workflow.
 
@@ -13,7 +13,7 @@ Start with [the roadmap](docs/ROADMAP.md), [implementation plan](docs/specs/001-
 
 ## En español
 
-SomaFuse permitirá guardar mediciones en el iPhone, consultar tendencias y revisar las fórmulas que generan cada estimación. El acceso a Salud será opcional. Aún no hay una versión instalable. El proyecto es de uso no comercial y no ofrece diagnósticos.
+La versión de desarrollo abre la pantalla Hoy en español e inglés. SomaFuse permitirá guardar mediciones en el iPhone, consultar tendencias y revisar las fórmulas que generan cada estimación. El acceso a Salud será opcional. El proyecto es de uso no comercial y no ofrece diagnósticos.
 
 ## Scope
 
