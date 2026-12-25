@@ -5,6 +5,8 @@ from pathlib import Path
 from validation.bmi import body_mass_index
 from validation.deidentify import deidentify
 from validation.holdout import temporal_split
+from validation.mifflin import mifflin_st_jeor_resting_energy
+from validation.bmi_reference_weight import bmi_reference_weight
 from validation.watson import watson_total_body_water
 from validation.janssen import janssen_skeletal_muscle
 from validation.metrics import paired_metrics, repeatability
@@ -131,6 +133,36 @@ class JanssenSkeletalMuscleParityTests(unittest.TestCase):
         for case in cases:
             computed, reason = janssen_skeletal_muscle(
                 case["height_cm"], case["age_years"], case["sex"], case["resistance_ohm"]
+            )
+            self.assertEqual(reason, case["unavailable_reason"], case["id"])
+            if case["expected_kg"] is None:
+                self.assertIsNone(computed, case["id"])
+            else:
+                self.assertLess(abs(computed - case["expected_kg"]), 1e-9, case["id"])
+
+
+class MifflinStJeorRestingEnergyParityTests(unittest.TestCase):
+    def test_reference_matches_shared_fixture(self):
+        with open(FIXTURES / "mifflin_cases.json", encoding="utf-8") as handle:
+            cases = json.load(handle)["cases"]
+        for case in cases:
+            computed, reason = mifflin_st_jeor_resting_energy(
+                case["weight_kg"], case["height_cm"], case["age_years"], case["sex"]
+            )
+            self.assertEqual(reason, case["unavailable_reason"], case["id"])
+            if case["expected_kcal_per_day"] is None:
+                self.assertIsNone(computed, case["id"])
+            else:
+                self.assertLess(abs(computed - case["expected_kcal_per_day"]), 1e-9, case["id"])
+
+
+class BMIReferenceWeightParityTests(unittest.TestCase):
+    def test_reference_matches_shared_fixture(self):
+        with open(FIXTURES / "bmi_reference_weight_cases.json", encoding="utf-8") as handle:
+            cases = json.load(handle)["cases"]
+        for case in cases:
+            computed, reason = bmi_reference_weight(
+                case["height_cm"]
             )
             self.assertEqual(reason, case["unavailable_reason"], case["id"])
             if case["expected_kg"] is None:
