@@ -50,13 +50,21 @@ Full item-by-item review with evidence and open gaps: [COMPLIANCE.md](COMPLIANCE
 - Filtered in the test, each by a named predicate: contrast of rows scrolled under the floating tab bar (the glass overlay, not the row); Dynamic Type reports on system section headers, footers and the Health toggle label at the default size only, which the XXXL pass does not repeat; text clipped reports for the wrapping Today reading row, where XXXL screenshots show full layout.
 - Device only: VoiceOver audio and rotor order, Switch Control, real Dynamic Type and Reduce Transparency on an iPhone, Spanish audit pass.
 
+## Device profiling record
+
+2026-12-25, Xcode 27.3, iPhone 17 Pro on iOS 27.0.1, Debug build. The recording is described here; it is not kept in the repository.
+
+- Launch: about 110–133 ms from the first process activity to the end of the initial frame (App Launch and Time Profiler templates). Re-measure on a Release build.
+- CPU: low. Startup work is `AppModel.load`, `HealthStore.open` and `secureFiles`, about 2% of samples. Nothing hot.
+- Leaks: not measured. The Leaks template failed twice with `Timeline modification failed -- dylibs overlap`. Retry from the Xcode GUI or on a newer iOS point release.
+
 ## For every release candidate
 
 - [ ] Verify clean build and tests, iOS 26 minimum, current supported SDK and a physical iPhone. Target test configuration is iPhone 17 Pro on reported iOS 27.0.1, pending verification.
 - [ ] Test English and Spanish permission prompts, VoiceOver, large text, reduced transparency, offline launch, Bluetooth interruption and denied Health access.
 - [ ] Audit dependencies, data flows, backup exclusions, permission purposes, privacy manifests, required reason APIs, export and deletion behavior. Review notices and signing.
 - [ ] Recheck [Apple guidelines](https://developer.apple.com/app-store/review/guidelines/) including 1.4, 5.1 and 5.1.3. Supply evidence for accuracy claims. Review human research restrictions before involving participants.
-- [ ] Consider [mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance) as an optional audit skill. Review code and hooks before use. Compare findings against current Apple requirements.
+- [x] Consider [mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance) as an optional audit skill (baseline recorded above and in COMPLIANCE.md). Review code and hooks before use. Compare findings against current Apple requirements.
 - [ ] Before distribution, verify program membership, license compatibility, support and privacy URLs, App Privacy answers, screenshots with synthetic data, hardware review instructions and demo access. Resolve or document each finding. No approval guarantee.
 
 [Apple account guide](https://developer.apple.com/help/account/basics/about-your-developer-account/) · [Provisioning capabilities](https://developer.apple.com/help/account/reference/supported-capabilities-ios/) · [HealthKit setup](https://developer.apple.com/documentation/Xcode/configuring-healthkit-access)
