@@ -49,6 +49,18 @@ T005 must confirm on the real device:
 
 Collect locally with consent. Compare the displayed unit and mass, wait for a settled reading, test weight-only and interrupted sessions, confirm ownership and record only redacted conclusions. No background guarantee.
 
+## Foreground session (T007)
+
+`Packages/Devices/Session` runs one foreground scan for service data 0x181B through `CoreBluetoothScanner`, behind the `AdvertisementScanner` protocol. `MeasurementSession.run(timeout:)` returns one `Candidate` (weight, unit, optional impedance, device clock) or a failure: `permissionDenied`, `bluetoothOff`, `unsupported`, `timedOut`, `cancelled`.
+
+- Only stabilized frames count. Undecodable frames are skipped. Load-removed frames before a stabilized frame are ignored.
+- A repeated frame with the same weight and unit changes nothing. A later frame with impedance attaches to the same candidate. A different weight replaces the candidate.
+- The candidate is final on the first load-removed frame after a stabilized one, or 3 s after the candidate last changed (settle window). A weight-only candidate is valid. Impedance arriving after the window is lost.
+- If the timeout expires first, an existing candidate is returned. Without one the result is `timedOut`. The caller chooses the timeout.
+- `scanner.stop()` runs on every exit path, and the scanner never stores peripheral identifiers.
+- The scan needs no background mode. The app target must add `NSBluetoothAlwaysUsageDescription` in English and Spanish when it wires the session. That is not done yet. Saving happens in the app after user confirmation.
+- The 3 s window and the frame order are assumptions until T005 confirms them on the device.
+
 ## Apple Watch through iPhone
 
 Use HealthKit queries for chosen workouts, steps, resting heart rate, HRV SDNN and sleep intervals. Preserve source and timestamps, distinguish overnight intervals from calendar days and avoid double-counting overlaps. Never convert missing readings to zero. Handle revocation and no samples identically in UI. The watch supplies context. It cannot supply missing scale phase information.

@@ -1,0 +1,115 @@
+import Synchronization
+import Testing
+import SomaFuseCore
+import SomaFuseXiaomi
+@testable import SomaFuseSession
+
+final class FakeScanner: AdvertisementScanner {
+    private let result: Mutex<ScanStart>
+    private let stops = Mutex(0)
+    private let sink: AsyncStream<[UInt8]>.Continuation?
+
+    var stopCount: Int { stops.withLock { $0 } }
+
+    init(_ failure: ScanStart) {
+        result = Mutex(failure)
+        sink = nil
+    }
+
+    init(frames: [String], keepOpen: Bool = true) {
+        let (stream, sink) = AsyncStream<[UInt8]>.makeStream()
+        frames.forEach { sink.yield(Self.bytes($0)) }
+        if !keepOpen { sink.finish() }
+        result = Mutex(.scanning(stream))
+        self.sink = sink
+    }
+
+    func start() async -> ScanStart { result.withLock { $0 } }
+    func stop() { stops.withLock { $0 += 1 }; sink?.finish() }
+
+    static func bytes(_ hex: String) -> [UInt8] { hex.split(separator: " ").map { UInt8($0, radix: 16)! } }
+}
+
+enum Frames {
+    static let settling = "00 00 EA 07 01 02 08 00 00 00 00 C8 30"
+    static let weightOnly = "00 20 EA 07 01 02 08 00 00 00 00 D4 30"
+    static let withImpedance = "00 22 EA 07 01 02 08 00 00 E0 01 D4 30"
+    static let removed = "00 A2 EA 07 01 02 08 00 00 E0 01 D4 30"
+    static let garbage = "00 22 EA"
+}
+
+struct MeasurementSessionTests {
+    private func session(_ scanner: FakeScanner) -> MeasurementSession {
+        MeasurementSession(scanner: scanner, settleWindow: .milliseconds(30))
+    }
+
+    @Test(arguments: [
+        (ScanStart.permissionDenied, SessionFailure.permissionDenied),
+        (ScanStart.bluetoothOff, SessionFailure.bluetoothOff),
+        (ScanStart.unsupported, SessionFailure.unsupported)
+    ])
+    func radioFailureStopsScanner(start: ScanStart, expected: SessionFailure) async {
+        let scanner = FakeScanner(start)
+        #expect(await session(scanner).run(timeout: .seconds(5)) == .failed(expected))
+        #expect(scanner.stopCount == 1)
+    }
+
+    @Test
+    func timesOutWithoutStableFrame() async {
+        let scanner = FakeScanner(frames: [Frames.settling, Frames.garbage])
+        #expect(await session(scanner).run(timeout: .milliseconds(80)) == .failed(.timedOut))
+        #expect(scanner.stopCount == 1)
+    }
+
+    @Test
+    func cancellationStopsScanner() async {
+        let scanner = FakeScanner(frames: [Frames.settling])
+        let task = Task { await session(scanner).run(timeout: .seconds(30)) }
+        try? await Task.sleep(for: .milliseconds(50))
+        task.cancel()
+        #expect(await task.value == .failed(.cancelled))
+        #expect(scanner.stopCount == 1)
+    }
+
+    @Test
+    func repeatFramesAndLateImpedanceMergeIntoOneCandidate() async throws {
+        let scanner = FakeScanner(frames: [
+            Frames.settling, Frames.weightOnly, Frames.garbage, Frames.weightOnly,
+            Frames.withImpedance, Frames.withImpedance, Frames.removed
+        ])
+        let outcome = await session(scanner).run(timeout: .seconds(5))
+        guard case .candidate(let candidate) = outcome else { Issue.record("no candidate: \(outcome)"); return }
+        #expect(candidate.weight == 62.5)
+        #expect(candidate.unit == .kilogram)
+        #expect(candidate.impedanceOhms == 480)
+        #expect(scanner.stopCount == 1)
+    }
+
+    @Test
+    func weightOnlyCandidateFinishesAfterSettleWindow() async {
+        let scanner = FakeScanner(frames: [Frames.weightOnly, Frames.weightOnly])
+        let outcome = await session(scanner).run(timeout: .seconds(5))
+        #expect(outcome == .candidate(try! candidate(impedance: nil)))
+        #expect(scanner.stopCount == 1)
+    }
+
+    @Test
+    func lateImpedanceInsideSettleWindowIsAttached() async {
+        let scanner = FakeScanner(frames: [Frames.weightOnly, Frames.withImpedance])
+        let outcome = await session(scanner).run(timeout: .seconds(5))
+        #expect(outcome == .candidate(try! candidate(impedance: 480)))
+        #expect(scanner.stopCount == 1)
+    }
+
+    @Test
+    func removedFrameBeforeStableFrameIsIgnored() async {
+        let scanner = FakeScanner(frames: [Frames.removed])
+        #expect(await session(scanner).run(timeout: .milliseconds(80)) == .failed(.timedOut))
+        #expect(scanner.stopCount == 1)
+    }
+
+    private func candidate(impedance: Double?) throws -> Candidate {
+        let frame = try MiScaleFrame.decode(FakeScanner.bytes(Frames.weightOnly)).get()
+        return Candidate(weight: 62.5, unit: .kilogram, impedanceOhms: impedance, deviceClock: frame.deviceClock)
+    }
+}
