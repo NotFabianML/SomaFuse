@@ -3,8 +3,7 @@ name: iOS CI
 on:
   pull_request:
     branches: [develop]
-  push:
-    branches: [develop]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -32,6 +31,18 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
+
+      - name: Detect code changes
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "CODE_CHANGED=true" >> "$GITHUB_ENV"
+          elif git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qvE '^(docs/|Research/|README\.md$|CONTRIBUTING\.md$|LICENSE\.md$|AGENTS\.md$|\.specify/|\.agents/|\.claude/)'; then
+            echo "CODE_CHANGED=true" >> "$GITHUB_ENV"
+          else
+            echo "CODE_CHANGED=false" >> "$GITHUB_ENV"
+            echo "Documentation-only change. Skipping build and tests."
+          fi
 
       - name: Select Xcode
         run: |
@@ -43,13 +54,27 @@ jobs:
           xcodebuild -version
           xcrun simctl list runtimes available
 
+      - name: Restore package caches
+        if: env.CODE_CHANGED == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            Packages/*/.build
+            Packages/*/*/.build
+            build/SourcePackages
+          key: spm-xcode-27.2-${{ hashFiles('Packages/**/Package.swift', 'Packages/**/Package.resolved', 'SomaFuse.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+          restore-keys: spm-xcode-27.2-
+
       - name: Resolve simulator
+        if: env.CODE_CHANGED == 'true'
         run: |
           udid=$(xcrun simctl list devices available -j | jq -er --arg name "$SIMULATOR_NAME" --arg runtime "com.apple.CoreSimulator.SimRuntime.iOS-27-2" 'first(.devices[$runtime][]? | select(.name == $name and .isAvailable == true) | .udid)')
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
           echo "Using $SIMULATOR_NAME ($SIMULATOR_RUNTIME) $udid"
+          xcrun simctl boot "$udid" || true
 
       - name: Test packages
+        if: env.CODE_CHANGED == 'true'
         run: |
           for manifest in Packages/*/Package.swift Packages/*/*/Package.swift; do
             [ -e "$manifest" ] || continue
@@ -57,12 +82,16 @@ jobs:
           done
 
       - name: Build and run UI smoke test
+        if: env.CODE_CHANGED == 'true'
         run: |
+          xcrun simctl bootstatus "$SIMULATOR_UDID" -b
           xcodebuild test \
             -project SomaFuse.xcodeproj \
             -scheme SomaFuse \
             -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
             -derivedDataPath build/DerivedData \
+            -clonedSourcePackagesDirPath build/SourcePackages \
+            COMPILER_INDEX_STORE_ENABLE=NO \
             -parallel-testing-enabled NO \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
