@@ -31,6 +31,7 @@ struct LabSummaryView: View {
             }
             .padding()
         }
+        .background(Color(.systemGroupedBackground))
     }
 
     private func scaleCard(weight: Measurement<UnitMass>) -> some View {
