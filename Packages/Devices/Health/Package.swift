@@ -7,14 +7,8 @@ let package = Package(
     products: [
         .library(name: "SomaFuseHealthContext", targets: ["SomaFuseHealthContext"])
     ],
-    dependencies: [
-        .package(path: "../../Core")
-    ],
     targets: [
-        .target(
-            name: "SomaFuseHealthContext",
-            dependencies: [.product(name: "SomaFuseCore", package: "Core")]
-        ),
+        .target(name: "SomaFuseHealthContext"),
         .testTarget(name: "SomaFuseHealthContextTests", dependencies: ["SomaFuseHealthContext"])
     ]
 )
