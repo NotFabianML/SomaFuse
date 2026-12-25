@@ -1,0 +1,8 @@
+# Implementation tasks · weigh-in reminders
+
+**V2. All tasks are gated on [#21](https://github.com/NotFabianML/SomaFuse/issues/21).** Task IDs are local to this feature (R1 to R4). Create a linked issue per task before starting, from [#22](https://github.com/NotFabianML/SomaFuse/issues/22). Write failing tests first.
+
+- [ ] R1 [V2] Build the trigger and scheduler boundary in `App/Reminders`. Requires #21. Acceptance: unit tests with injected calendar and time zone cover weekday, hour, minute, time zone change and DST. `ReminderScheduler` fake covers schedule, replace, cancel. Content has fixed localized text, no badge, no `userInfo`.
+- [ ] R2 [V2] Add the Profile toggle, schedule pickers and preference in `App/Profile` and `App/Reminders/ReminderPreference.swift`. Requires R1. Acceptance: off by default. Permission requested only on toggle-on. Denied keeps the toggle off and shows the note with Open Settings. Preference lives in `UserDefaults` only. EN and ES strings from the [spec](spec.md#strings) ship together.
+- [ ] R3 [V2] Reconcile and erase in `App/Shared/AppModel.swift`. Requires R2. Acceptance: revoked permission turns the toggle off and cancels on launch and foreground. Time zone change reschedules. Toggle off leaves zero pending. Erase all clears pending request and keys. Tests prove each.
+- [ ] R4 [V2] Verify UI, accessibility and docs. Requires R3. Acceptance: UI test of the toggle with permission denied passes in English and Spanish on the simulator. Dynamic Type, VoiceOver labels and reduced motion checked. Info.plist has no background modes. [PRIVACY.md](../../PRIVACY.md) updated. Skipped device checks (locked-device delivery, Focus) are reported, never implied as passed.
