@@ -79,8 +79,14 @@ struct ProfileView: View {
 
     private var healthSection: some View {
         Section {
-            Button("Connect Apple Health", systemImage: "heart.text.square") { Task { await health.connect() } }
-                .accessibilityIdentifier("health-connect")
+            if health.isConnected {
+                Label("Apple Health connected", systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(.primary, .green)
+                    .accessibilityIdentifier("health-connected")
+            } else {
+                Button("Connect Apple Health", systemImage: "heart.text.square") { Task { await health.connect() } }
+                    .accessibilityIdentifier("health-connect")
+            }
             Text(healthStatus)
                 .font(.footnote)
                 .foregroundStyle(.mutedText)
