@@ -9,11 +9,17 @@ actor FakeWriter: WeightWriter {
     var failuresRemaining = 0
     var deleteFailures = 0
     var existing: [String: UUID] = [:]
+    var lookupFails = false
 
     func failDeletes(_ count: Int) { deleteFailures = count }
     func setExisting(_ identifier: String, _ id: UUID) { existing[identifier] = id }
 
-    func existingSampleID(syncIdentifier: String) async throws -> UUID? { existing[syncIdentifier] }
+    func failLookups() { lookupFails = true }
+
+    func existingSampleID(syncIdentifier: String) async throws -> UUID? {
+        if lookupFails { throw CoreError.missingInputs }
+        return existing[syncIdentifier]
+    }
 
     func failNext(_ count: Int) { failuresRemaining = count }
 
@@ -132,6 +138,15 @@ private func fixture(
         #expect(await writer.saved.count == 1)
         #expect(Set(await writer.saved) == pending)
         #expect(await queue.pendingIdentifiers.isEmpty)
+    }
+
+    @Test func failedDuplicateLookupStillWrites() async throws {
+        let (session, observations) = try fixture()
+        let writer = FakeWriter()
+        await writer.failLookups()
+        let queue = WeightExportQueue(writer: writer)
+        #expect(await queue.submit(setting: .on, session: session, observations: observations) == .written)
+        #expect(await writer.saved.count == 1)
     }
 
     @Test func repeatSubmitOfCompletedWriteDoesNothing() async throws {

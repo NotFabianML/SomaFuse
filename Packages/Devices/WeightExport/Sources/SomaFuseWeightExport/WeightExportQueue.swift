@@ -122,7 +122,7 @@ public actor WeightExportQueue {
         defer { inFlight.remove(identifier) }
         let sampleID: UUID
         do {
-            if let existing = try await writer.existingSampleID(syncIdentifier: identifier) {
+            if let existing = try? await writer.existingSampleID(syncIdentifier: identifier) {
                 sampleID = existing
             } else {
                 sampleID = try await writer.save(write)

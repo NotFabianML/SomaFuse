@@ -1586,6 +1586,16 @@
         }
       }
     },
+    "SomaFuse could not save your last weight to Apple Health. It will try again the next time you open the app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SomaFuse no pudo guardar tu último peso en Salud de Apple. Lo intentará de nuevo la próxima vez que abras la app."
+          }
+        }
+      }
+    },
     "SomaFuse could not get permission to save to Apple Health. Nothing was saved. You can change it in the Health app." : {
       "localizations" : {
         "es" : {
