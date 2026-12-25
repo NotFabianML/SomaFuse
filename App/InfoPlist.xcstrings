@@ -16,6 +16,38 @@
           }
         }
       }
+    },
+    "NSHealthShareUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SomaFuse reads workouts and sleep you choose so it can show context next to your readings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SomaFuse lee los entrenamientos y el sueño que elijas para mostrar contexto junto a tus mediciones."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SomaFuse saves scale weights you confirm, only if you turn this on."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SomaFuse guarda los pesos de la báscula que confirmes, solo si activas esta opción."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -16,6 +16,7 @@ final class AppModel {
     private(set) var readings: [Reading] = []
     private(set) var heightCentimeters: Double?
     private(set) var lab: [LabEntry] = []
+    let health = HealthConnection()
 
     private let directory: URL
     private var store: HealthStore?
@@ -45,7 +46,7 @@ final class AppModel {
 
     func save(_ measurement: ScaleMeasurement) async throws {
         let store = try openStore()
-        try await store.saveScale(measurement, at: .now, in: .current)
+        try await store.saveScale(measurement, at: .now, in: .current, export: health)
         try await refresh(from: store)
     }
 

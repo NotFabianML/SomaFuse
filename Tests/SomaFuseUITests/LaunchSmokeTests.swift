@@ -61,6 +61,18 @@ final class LaunchSmokeTests: XCTestCase {
     }
 
     @MainActor
+    func testProfileOffersAppleHealthWithExportOff() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launch()
+        app.tabBars.buttons["Profile"].tap()
+        XCTAssertTrue(app.buttons["health-connect"].waitForExistence(timeout: 5), "Missing Apple Health connect button")
+        let export = app.switches["health-export"]
+        XCTAssertTrue(export.exists, "Missing Apple Health export toggle")
+        XCTAssertEqual(export.value as? String, "0", "Export must default to off")
+        app.terminate()
+    }
+
+    @MainActor
     private static func app(language: String, locale: String) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]

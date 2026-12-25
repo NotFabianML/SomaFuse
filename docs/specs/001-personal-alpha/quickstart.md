@@ -12,6 +12,15 @@ xcodebuild test -project SomaFuse.xcodeproj -scheme SomaFuse \
 
 Set `SIMULATOR_UDID` to an available identifier from the first command. The smoke test launches Today in English and Spanish using simulator signing. For physical launch, renewal and the separate HealthKit signing probe, use the [personal build steps](../../RELEASE.md#personal-iphone-build).
 
+## T013 to T015 Apple Health wiring
+
+```sh
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild test -project SomaFuse.xcodeproj -scheme SomaFuse \
+  -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" -parallel-testing-enabled NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO
+```
+
+Ad-hoc signing embeds the HealthKit entitlement on the Simulator. The CI form with `CODE_SIGNING_ALLOWED=NO` still builds. The UI test only checks that Profile shows `health-connect` and `health-export` off, and must not trigger a Health prompt. For a manual check, tap Connect Apple Health and confirm the Workouts and Sleep read sheet shows the usage string. Real samples, write authorization, VoiceOver audio and Spanish prompts wait for #1 and a device.
+
 ## T010 equation registry
 
 Set `DEVELOPER_DIR` to the full Xcode directory, then run `swift test` in `Packages/Science`. The synthetic Swift Testing suite covers BMI units and provenance, missing profile or height, conflicting samples, topology, frequency, magnitude versus resistance and reactance, and refused models.

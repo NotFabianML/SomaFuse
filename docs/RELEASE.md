@@ -27,9 +27,10 @@ Recorded 2026-12-25 against develop with the [app-store-compliance](https://gith
 
 | Check | Status |
 |---|---|
-| Privacy manifest | `App/PrivacyInfo.xcprivacy` declares no tracking and no collected data. `FileManager.attributesOfItem` reads file protection inside the container, declared as File Timestamp `C617.1`. GRDB ships its own manifest in `GRDB_GRDB.bundle`. |
+| Privacy manifest | `App/PrivacyInfo.xcprivacy` declares no tracking and no collected data. `UserDefaults` holds only the Health opt-in preferences, declared as `CA92.1`. `FileManager.attributesOfItem` reads file protection inside the container, declared as File Timestamp `C617.1`. GRDB ships its own manifest in `GRDB_GRDB.bundle`. |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO`. The app uses only system file protection. |
-| Permission strings | `NSBluetoothAlwaysUsageDescription` is set in `Config/App.xcconfig` and localized in `App/InfoPlist.xcstrings` (English and Spanish). The prompt is untested on a device. The HealthKit string ships with its feature after gate #1. |
+| Permission strings | `NSBluetoothAlwaysUsageDescription` is set in `Config/App.xcconfig` and localized in `App/InfoPlist.xcstrings` (English and Spanish). The prompt is untested on a device. `NSHealthShareUsageDescription` and `NSHealthUpdateUsageDescription` are set the same way (English and Spanish); the Health read sheet shows the share string on the Simulator, and the write sheet and Spanish prompts are untested on a device. |
+| HealthKit entitlement | `App/SomaFuse.entitlements` sets only `com.apple.developer.healthkit`, referenced by `CODE_SIGN_ENTITLEMENTS` in `Config/App.xcconfig`. No background delivery and no clinical record access. Simulator builds use ad-hoc signing; the CI form `CODE_SIGNING_ALLOWED=NO` ignores it. A Personal Team device build must include the HealthKit capability; verify at [#1](https://github.com/NotFabianML/SomaFuse/issues/1). |
 | Data minimization | Weight-only use works without a profile. Height is optional. Exports go through the share sheet after a field preview and warning. |
 | Backup and deletion | Health storage and exports are excluded from backup. Per-reading deletion and full reset exist. No accounts, so account deletion is not applicable. |
 | Health claims (1.4.1, 5.1.3) | Lab labels estimates as not diagnoses, shows evidence status and refuses unverified models. HealthKit data is never used for advertising. |

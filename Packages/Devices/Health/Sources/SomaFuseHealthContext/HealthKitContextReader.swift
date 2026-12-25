@@ -7,16 +7,31 @@ public struct HealthKitContextReader: Sendable {
 
     public init() {}
 
+    private var readTypes: Set<HKObjectType>? {
+        guard let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) else { return nil }
+        return [HKObjectType.workoutType(), sleepType]
+    }
+
+    public func requestAuthorization() async -> HealthUnavailableReason? {
+        guard HKHealthStore.isHealthDataAvailable() else { return .healthDataUnavailable }
+        guard let types = readTypes else { return .healthDataUnavailable }
+        do {
+            try await HKHealthStore().requestAuthorization(toShare: [], read: types)
+            return nil
+        } catch {
+            return .notAuthorized
+        }
+    }
+
     public func context(for query: HealthContextQuery) async -> HealthContext {
         guard HKHealthStore.isHealthDataAvailable() else { return .unavailable(.healthDataUnavailable) }
         let store = HKHealthStore()
-        guard let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) else {
+        guard let types = readTypes, let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) else {
             return .unavailable(.healthDataUnavailable)
         }
-        let types: Set<HKObjectType> = [HKObjectType.workoutType(), sleepType]
-        do {
-            try await store.requestAuthorization(toShare: [], read: types)
-        } catch {
+        guard let status = try? await store.statusForAuthorizationRequest(toShare: [], read: types),
+              status == .unnecessary
+        else {
             return .unavailable(.notAuthorized)
         }
 

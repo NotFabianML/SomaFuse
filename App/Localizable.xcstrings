@@ -21,6 +21,16 @@
         }
       }
     },
+    "Access requested. Workouts you allow appear as flags on Trends." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acceso solicitado. Los entrenamientos que permitas aparecen como marcas en Tendencias."
+          }
+        }
+      }
+    },
     "Add a manual reading" : {
       "localizations" : {
         "es" : {
@@ -77,6 +87,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cualquier persona con este archivo puede leer tus lecturas. SomaFuse no puede proteger ni eliminar las copias que compartas."
+          }
+        }
+      }
+    },
+    "Apple Health" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salud de Apple"
+          }
+        }
+      }
+    },
+    "Apple Health access was not granted. You can change it in the Health app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se concedió acceso a Salud de Apple. Puedes cambiarlo en la app Salud."
+          }
+        }
+      }
+    },
+    "Apple Health is not available on this device." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salud de Apple no está disponible en este dispositivo."
           }
         }
       }
@@ -187,6 +227,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "Connect Apple Health" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar Salud de Apple"
           }
         }
       }
@@ -671,6 +721,16 @@
         }
       }
     },
+    "Not connected. SomaFuse works fully without Apple Health." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No conectado. SomaFuse funciona por completo sin Salud de Apple."
+          }
+        }
+      }
+    },
     "Not mine" : {
       "localizations" : {
         "es" : {
@@ -717,6 +777,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir Ajustes"
+          }
+        }
+      }
+    },
+    "Optional. SomaFuse reads workouts and sleep only to show context, and saves only scale weights you confirm, never manual readings. Change access in the Health app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcional. SomaFuse lee entrenamientos y sueño solo para mostrar contexto, y guarda únicamente los pesos de báscula que confirmes, nunca lecturas manuales. Cambia el acceso en la app Salud."
           }
         }
       }
@@ -771,6 +841,16 @@
         }
       }
     },
+    "Readings after a workout" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecturas tras un entrenamiento"
+          }
+        }
+      }
+    },
     "Readings stay on this iPhone. No account is needed." : {
       "localizations" : {
         "es" : {
@@ -821,6 +901,16 @@
         }
       }
     },
+    "Save scale weights to Apple Health" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar pesos de la báscula en Salud de Apple"
+          }
+        }
+      }
+    },
     "Scale" : {
       "localizations" : {
         "es" : {
@@ -847,6 +937,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compartir exportación"
+          }
+        }
+      }
+    },
+    "SomaFuse could not get permission to save to Apple Health. Nothing was saved. You can change it in the Health app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SomaFuse no obtuvo permiso para guardar en Salud de Apple. No se guardó nada. Puedes cambiarlo en la app Salud."
           }
         }
       }
@@ -897,6 +997,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo guardar la lectura. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "These readings were taken within 24 hours after a workout in Apple Health. Their values are unchanged." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas lecturas se tomaron en las 24 horas posteriores a un entrenamiento en Salud de Apple. Sus valores no cambian."
           }
         }
       }
@@ -1057,6 +1167,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solo peso. La báscula no envió impedancia."
+          }
+        }
+      }
+    },
+    "Workout earlier" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrenamiento previo"
           }
         }
       }
