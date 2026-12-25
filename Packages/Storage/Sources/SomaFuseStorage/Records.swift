@@ -38,7 +38,7 @@ enum Records {
         } else {
             try db.execute(
                 sql: "INSERT INTO profile_revision (id, created_at, height_centimeters) VALUES (?, ?, ?)",
-                arguments: args(key, profile.createdAt.timeIntervalSince1970, profile.inputs.heightCentimeters)
+                arguments: args(key, profile.createdAt.timeIntervalSinceReferenceDate, profile.inputs.heightCentimeters)
             )
         }
         try db.execute(
@@ -66,7 +66,7 @@ enum Records {
         try corrupt {
             Profile(
                 revision: ProfileRevisionID(try uuid(try row.decode(forColumn: "id"))),
-                createdAt: Date(timeIntervalSince1970: try row.decode(forColumn: "created_at")),
+                createdAt: Date(timeIntervalSinceReferenceDate: try row.decode(forColumn: "created_at")),
                 inputs: try ProfileInputs(heightCentimeters: try row.decode(forColumn: "height_centimeters"))
             )
         }
@@ -88,9 +88,9 @@ enum Records {
             """,
             arguments: args(
                 session.id.uuidString,
-                session.time.instant.timeIntervalSince1970,
+                session.time.instant.timeIntervalSinceReferenceDate,
                 session.time.utcOffsetSeconds,
-                clock?.instant.timeIntervalSince1970,
+                clock?.instant.timeIntervalSinceReferenceDate,
                 clock?.status.rawValue
             )
         )
@@ -138,7 +138,7 @@ enum Records {
             arguments: args(
                 id, observation.sessionID.uuidString, observation.metric.rawValue, origin.0, origin.1, kind,
                 scalar, lower, upper, missing, observation.inputUnit.rawValue,
-                source.provider.rawValue, source.key.rawValue, source.acquiredAt.timeIntervalSince1970, source.sampleID?.rawValue
+                source.provider.rawValue, source.key.rawValue, source.acquiredAt.timeIntervalSinceReferenceDate, source.sampleID?.rawValue
             )
         )
     }
@@ -205,12 +205,12 @@ enum Records {
             let clockStatus: String? = try row.decode(forColumn: "device_clock_status")
             let clock: DeviceClock? = try clockInstant.map { instant in
                 guard let status = clockStatus.flatMap(DeviceClock.Status.init(rawValue:)) else { throw StorageError.corruptRecord }
-                return DeviceClock(instant: Date(timeIntervalSince1970: instant), status: status)
+                return DeviceClock(instant: Date(timeIntervalSinceReferenceDate: instant), status: status)
             }
             return Session(
                 id: try uuid(try row.decode(forColumn: "id")),
                 time: try CaptureTime(
-                    instant: Date(timeIntervalSince1970: try row.decode(forColumn: "captured_at")),
+                    instant: Date(timeIntervalSinceReferenceDate: try row.decode(forColumn: "captured_at")),
                     utcOffsetSeconds: try row.decode(forColumn: "utc_offset_seconds"),
                     deviceClock: clock
                 ),
@@ -269,7 +269,7 @@ enum Records {
                 source: Source(
                     provider: Identifier(try required("source_provider")),
                     key: Identifier(try required("source_key")),
-                    acquiredAt: Date(timeIntervalSince1970: try required("source_acquired_at")),
+                    acquiredAt: Date(timeIntervalSinceReferenceDate: try required("source_acquired_at")),
                     sampleID: try sample.map { try Identifier($0) }
                 )
             )

@@ -73,7 +73,7 @@ private func estimate(
 }
 
 private func count(_ store: HealthStore, _ table: String) async throws -> Int {
-    try await store.inspect { try Int.fetchOne($0, sql: "SELECT COUNT(*) FROM \(table)") ?? -1 }
+    try await store.read { try Int.fetchOne($0, sql: "SELECT COUNT(*) FROM \(table)") ?? -1 }
 }
 
 private func backupExcluded(_ url: URL) throws -> Bool {
@@ -112,11 +112,13 @@ private struct MarkerFailingSecurity: FileSecurity {
         let directory = tempDirectory()
         defer { cleanup(directory) }
         let store = try await HealthStore.open(directory: directory)
-        let applied = try await store.inspect { try String.fetchAll($0, sql: "SELECT identifier FROM grdb_migrations ORDER BY identifier") }
+        let applied = try await store.read { try String.fetchAll($0, sql: "SELECT identifier FROM grdb_migrations ORDER BY identifier") }
         #expect(applied == ["v1-local-history"])
-        let enforced = try await store.inspect { try Int.fetchOne($0, sql: "PRAGMA foreign_keys") }
+        let enforced = try await store.read { try Int.fetchOne($0, sql: "PRAGMA foreign_keys") }
         #expect(enforced == 1)
-        let violations = try await store.inspect { try Row.fetchAll($0, sql: "PRAGMA foreign_key_check").count }
+        let secureDelete = try await store.read { try Int.fetchOne($0, sql: "PRAGMA secure_delete") }
+        #expect(secureDelete == 1)
+        let violations = try await store.read { try Row.fetchAll($0, sql: "PRAGMA foreign_key_check").count }
         #expect(violations == 0)
         try store.close()
     }
@@ -126,7 +128,7 @@ private struct MarkerFailingSecurity: FileSecurity {
         defer { cleanup(directory) }
         let store = try await HealthStore.open(directory: directory)
         await #expect(throws: (any Error).self) {
-            try await store.rawWrite {
+            try await store.write {
                 try $0.execute(
                     sql: """
                     INSERT INTO observation (id, session_id, metric, origin, input_kind, input_scalar, input_unit, source_provider, source_key, source_acquired_at)
@@ -151,7 +153,7 @@ private struct MarkerFailingSecurity: FileSecurity {
         let second = try await HealthStore.open(directory: directory, security: SystemFileSecurity(), migrations: Schema.migrations + [addition])
         let stored = try await second.session(id: id(1))
         #expect(stored?.observations.count == 1)
-        let applied = try await second.inspect { try String.fetchAll($0, sql: "SELECT identifier FROM grdb_migrations ORDER BY identifier") }
+        let applied = try await second.read { try String.fetchAll($0, sql: "SELECT identifier FROM grdb_migrations ORDER BY identifier") }
         #expect(applied == ["v1-local-history", "v2-test-addition"])
         try second.close()
     }
@@ -175,7 +177,7 @@ private struct MarkerFailingSecurity: FileSecurity {
         let reopened = try await HealthStore.open(directory: directory)
         let stored = try await reopened.session(id: id(1))
         #expect(stored?.observations.count == 1)
-        let tables = try await reopened.inspect { try String.fetchAll($0, sql: "SELECT name FROM sqlite_master WHERE name IN ('half_done', 'estimate_input')") }
+        let tables = try await reopened.read { try String.fetchAll($0, sql: "SELECT name FROM sqlite_master WHERE name IN ('half_done', 'estimate_input')") }
         #expect(tables == ["estimate_input"])
         try reopened.close()
     }
@@ -345,7 +347,7 @@ private struct MarkerFailingSecurity: FileSecurity {
             "UPDATE observation SET input_scalar = 0",
             "DELETE FROM observation"
         ] {
-            await #expect(throws: (any Error).self) { try await store.rawWrite { try $0.execute(sql: statement) } }
+            await #expect(throws: (any Error).self) { try await store.write { try $0.execute(sql: statement) } }
         }
         #expect(try await store.session(id: id(1))?.observations == [try observation(1, session: 1)])
         try store.close()
@@ -383,7 +385,7 @@ private struct MarkerFailingSecurity: FileSecurity {
         #expect(try await count(store, "observation") == 1)
         #expect(try await count(store, "estimate") == 0)
         #expect(try await count(store, "estimate_input") == 0)
-        let violations = try await store.inspect { try Row.fetchAll($0, sql: "PRAGMA foreign_key_check").count }
+        let violations = try await store.read { try Row.fetchAll($0, sql: "PRAGMA foreign_key_check").count }
         #expect(violations == 0)
         try store.close()
     }
@@ -461,8 +463,8 @@ private struct MarkerFailingSecurity: FileSecurity {
         try FileManager.default.removeItem(at: marker)
 
         let again = try await HealthStore.open(directory: directory)
-        let applied = try await again.inspect { try String.fetchAll($0, sql: "SELECT identifier FROM grdb_migrations ORDER BY identifier") }
-        let tables = try await again.inspect { try String.fetchAll($0, sql: "SELECT name FROM sqlite_master WHERE name = 'late_addition'") }
+        let applied = try await again.read { try String.fetchAll($0, sql: "SELECT identifier FROM grdb_migrations ORDER BY identifier") }
+        let tables = try await again.read { try String.fetchAll($0, sql: "SELECT name FROM sqlite_master WHERE name = 'late_addition'") }
         #expect(applied == ["v1-local-history"])
         #expect(tables.isEmpty)
         #expect(try await again.session(id: id(1)) != nil)

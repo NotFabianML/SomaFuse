@@ -35,6 +35,7 @@ public final class HealthStore: Sendable {
         try security.prepareDirectory(directory)
         var configuration = Configuration()
         configuration.label = "SomaFuse.HealthStore"
+        configuration.prepareDatabase { try $0.execute(sql: "PRAGMA secure_delete = ON") }
         let pool: DatabasePool
         do {
             pool = try DatabasePool(path: directory.appendingPathComponent(databaseName).path, configuration: configuration)
@@ -137,14 +138,6 @@ public final class HealthStore: Sendable {
             throw Self.map(error)
         }
     }
-
-    func inspect<T: Sendable>(_ query: @Sendable (Database) throws -> T) async throws -> T {
-        try await read(query)
-    }
-
-    func rawWrite(_ updates: @Sendable (Database) throws -> Void) async throws {
-        try await write(updates)
-    }
 }
 
 extension HealthStore {
@@ -203,10 +196,17 @@ extension HealthStore {
     }
 
     public func deleteSession(id: UUID) async throws -> Bool {
-        try await write { try Records.deleteSession($0, id: id) }
+        let deleted = try await write { try Records.deleteSession($0, id: id) }
+        await truncateLog()
+        return deleted
     }
 
     public func deleteProfile() async throws {
         try await write { try Records.deleteProfile($0) }
+        await truncateLog()
+    }
+
+    private func truncateLog() async {
+        _ = try? await pool.writeWithoutTransaction { try $0.checkpoint(.truncate) }
     }
 }
