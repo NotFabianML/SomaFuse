@@ -88,6 +88,8 @@ Set `DEVELOPER_DIR` to the full Xcode directory, then run `swift test --package-
 
 ## T008 manual reading
 
+Manual check: on Today, tap the bottom Weigh with scale action and confirm it opens the scale flow. Tap the toolbar plus, enter a weight, tap Save, and confirm the change since the previous reading appears.
+
 Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` and `testSpanishReadingIsSavedOnceAndSurvivesRelaunch` enter a synthetic weight, confirms ownership, saves, relaunches and checks one reading with value, unit and source. `testEnglishReadingLabHeightAndResetFlow` also taps `weigh-scale` first. The simulator has no usable Bluetooth, so it expects the `scale-failure` message and checks that `scale-manual` opens manual entry. The scale confirmation step needs the real scale and stays a device check. Debug builds read `SOMAFUSE_STORE_NAME` so each UI test uses its own empty store. Release builds always use the default store.
 
 ## T020 exports
@@ -109,6 +111,8 @@ Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` checks that Lab 
 ## T015 trends
 
 Workout flags use one batched Health query and are not run against real samples. Run `swift test` in `Packages/Science` for the rolling mean (sparse history, trailing window, missing days, kg/lb/jin unit switches). Both UI flows also open Trends and expect the chart.
+
+Manual check: in Trends, switch between 1M, 3M, 1Y and All and confirm the points change. Drag across the chart and confirm the value and date update.
 
 ## Feature acceptance scenarios
 

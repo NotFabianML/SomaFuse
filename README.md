@@ -1,6 +1,6 @@
 # SomaFuse
 
-A personal iPhone app for tracking body measurements and examining how estimates are made. The [development build](docs/specs/001-personal-alpha/quickstart.md) saves confirmed manual weight readings offline in English and Spanish, shows trends and a Lab of transparent estimates, and exports or erases local data. Scale capture and Apple Health access wait for physical device checks.
+A personal iPhone app for tracking body measurements and examining how estimates are made. The [development build](docs/specs/001-personal-alpha/quickstart.md) saves confirmed manual weight readings offline in English and Spanish, shows trends with 1M, 3M, 1Y and All ranges and a Lab of transparent estimates, and exports or erases local data. Scale capture and Apple Health access wait for physical device checks.
 
 The first release targets iOS 26+, English and Spanish, one local profile, a Xiaomi Mi Body Composition Scale 2 and optional Apple Watch Series 10 context through HealthKit. No account or network connection is required for the planned scale workflow.
 
@@ -13,7 +13,7 @@ Start with [the roadmap](docs/ROADMAP.md), [implementation plan](docs/specs/001-
 
 ## En español
 
-La versión de desarrollo guarda lecturas manuales de peso en el iPhone sin conexión, muestra tendencias y un Laboratorio con estimaciones transparentes, y permite exportar o borrar los datos locales. La báscula y el acceso a Salud esperan pruebas en dispositivos físicos. El acceso a Salud será opcional. El proyecto es de uso no comercial y no ofrece diagnósticos.
+La versión de desarrollo guarda lecturas manuales de peso en el iPhone sin conexión, muestra tendencias con rangos de 1M, 3M, 1Y y Todo, y un Laboratorio con estimaciones transparentes, y permite exportar o borrar los datos locales. La báscula y el acceso a Salud esperan pruebas en dispositivos físicos. El acceso a Salud será opcional. El proyecto es de uso no comercial y no ofrece diagnósticos.
 
 ## Scope
 
