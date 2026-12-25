@@ -21,6 +21,8 @@ The report is deterministic JSON. Only the `holdout` section supports conclusion
 
 `fixtures/bmi_cases.json` is shared with `Packages/Science/Registry/Tests/BodyMassIndexFixtureParityTests.swift`. Run `swift test --package-path Packages/Science` (with `DEVELOPER_DIR` set to full Xcode) to compare Swift BMI v1 with the same expected values within 1e-9.
 
+`fixtures/wu_cases.json` holds synthetic Wu 2015 fat-free mass cases (kg, cm, years, ohm). `validation/wu.py` is an independent stdlib implementation. The unit test asserts agreement within 1e-9 with the Swift test values in `Packages/Science/Registry/Tests/WuFatFreeMassTests.swift` and refusals outside age 16-75 and BMI 15.8-43.1.
+
 ## Fixture format
 
 `sessions[]` entries: `id`, `timestamp` (`YYYY-MM-DDTHH:MM:SSZ`), `device` (nullable), optional `reference` with `reference_timestamp`, and `condition`. Optional `pairing_window_seconds` overrides the default of 300.
