@@ -80,12 +80,20 @@ struct ProfileView: View {
     private var healthSection: some View {
         Section {
             if health.isConnected {
-                Label("Apple Health connected", systemImage: "checkmark.circle.fill")
-                    .foregroundStyle(.primary, .green)
-                    .accessibilityIdentifier("health-connected")
+                HStack {
+                    Image(systemName: "checkmark.circle.fill").foregroundStyle(.green).accessibilityHidden(true)
+                    Text("Apple Health connected")
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("health-connected")
             } else {
-                Button("Connect Apple Health", systemImage: "heart.text.square") { Task { await health.connect() } }
-                    .accessibilityIdentifier("health-connect")
+                Button { Task { await health.connect() } } label: {
+                    HStack {
+                        Image(systemName: "heart.text.square").accessibilityHidden(true)
+                        Text("Connect Apple Health")
+                    }
+                }
+                .accessibilityIdentifier("health-connect")
             }
             Text(healthStatus)
                 .font(.footnote)

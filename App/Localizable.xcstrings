@@ -31,6 +31,36 @@
         }
       }
     },
+    "1M" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1M"
+          }
+        }
+      }
+    },
+    "1Y" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1A"
+          }
+        }
+      }
+    },
+    "3M" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3M"
+          }
+        }
+      }
+    },
     "A vendor comparison, not a body composition measure." : {
       "localizations" : {
         "es" : {
@@ -111,6 +141,16 @@
         }
       }
     },
+    "All" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo"
+          }
+        }
+      }
+    },
     "All readings" : {
       "localizations" : {
         "es" : {
@@ -141,22 +181,22 @@
         }
       }
     },
-    "Apple Health connected" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salud de Apple conectado"
-          }
-        }
-      }
-    },
     "Apple Health access was not granted. You can change it in the Health app." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se concedió acceso a Salud de Apple. Puedes cambiarlo en la app Salud."
+          }
+        }
+      }
+    },
+    "Apple Health connected" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salud de Apple conectado"
           }
         }
       }
@@ -171,22 +211,22 @@
         }
       }
     },
+    "Average" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promedio"
+          }
+        }
+      }
+    },
     "Average window" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ventana del promedio"
-          }
-        }
-      }
-    },
-    "BMI" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "IMC"
           }
         }
       }
@@ -221,6 +261,16 @@
         }
       }
     },
+    "BMI" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IMC"
+          }
+        }
+      }
+    },
     "Body age" : {
       "localizations" : {
         "es" : {
@@ -237,6 +287,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grasa corporal"
+          }
+        }
+      }
+    },
+    "Body mass index" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Índice de masa corporal"
           }
         }
       }
@@ -271,22 +331,22 @@
         }
       }
     },
-    "CSV export" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportación CSV"
-          }
-        }
-      }
-    },
     "Cancel" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "cm" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cm"
           }
         }
       }
@@ -321,12 +381,32 @@
         }
       }
     },
+    "CSV export" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportación CSV"
+          }
+        }
+      }
+    },
     "Date" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fecha"
+          }
+        }
+      }
+    },
+    "Date range" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rango de fechas"
           }
         }
       }
@@ -367,6 +447,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cada estimación usa tu lectura más reciente y muestra su modelo, versión, datos de entrada y fuentes. Las estimaciones no son diagnósticos y ningún modelo se considera más preciso."
+          }
+        }
+      }
+    },
+    "Each model version is drawn as its own line. A vertical line marks where the model changed." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada versión del modelo se dibuja como su propia línea. Una línea vertical marca dónde cambió el modelo."
           }
         }
       }
@@ -521,36 +611,6 @@
         }
       }
     },
-    "History" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Historial"
-          }
-        }
-      }
-    },
-    "Model changed" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modelo cambiado"
-          }
-        }
-      }
-    },
-    "Profile changed" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perfil cambiado"
-          }
-        }
-      }
-    },
     "Height input" : {
       "localizations" : {
         "es" : {
@@ -671,6 +731,9 @@
         }
       }
     },
+    "kg/m²" : {
+
+    },
     "Kilograms" : {
       "localizations" : {
         "es" : {
@@ -721,6 +784,9 @@
         }
       }
     },
+    "Lower" : {
+
+    },
     "Manual entry" : {
       "localizations" : {
         "es" : {
@@ -747,6 +813,19 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Medido por la báscula"
+          }
+        }
+      }
+    },
+    "Model" : {
+
+    },
+    "Model changed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelo cambiado"
           }
         }
       }
@@ -981,6 +1060,16 @@
         }
       }
     },
+    "Profile changed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil cambiado"
+          }
+        }
+      }
+    },
     "Protein" : {
       "localizations" : {
         "es" : {
@@ -997,6 +1086,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reactancia"
+          }
+        }
+      }
+    },
+    "Reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura"
           }
         }
       }
@@ -1101,6 +1200,22 @@
         }
       }
     },
+    "Segment" : {
+
+    },
+    "Selected reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura seleccionada"
+          }
+        }
+      }
+    },
+    "Series" : {
+
+    },
     "Share export" : {
       "localizations" : {
         "es" : {
@@ -1147,6 +1262,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Súbete a la báscula"
+          }
+        }
+      }
+    },
+    "The dashed line is the average of the last %lld days, shown from 3 readings. The shaded band is one standard error." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La línea discontinua es el promedio de los últimos %lld días, visible desde 3 lecturas. La banda sombreada es un error estándar."
           }
         }
       }
@@ -1291,6 +1416,9 @@
         }
       }
     },
+    "Upper" : {
+
+    },
     "Verified formula" : {
       "localizations" : {
         "es" : {
@@ -1387,136 +1515,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tus datos"
-          }
-        }
-      }
-    },
-    "cm" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "cm"
-          }
-        }
-      }
-    },
-    "1M" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1M"
-          }
-        }
-      }
-    },
-    "3M" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "3M"
-          }
-        }
-      }
-    },
-    "1Y" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1A"
-          }
-        }
-      }
-    },
-    "All" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Todo"
-          }
-        }
-      }
-    },
-    "Date range" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rango de fechas"
-          }
-        }
-      }
-    },
-    "Reading" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lectura"
-          }
-        }
-      }
-    },
-    "Average" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Promedio"
-          }
-        }
-      }
-    },
-    "Model changed" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cambio de modelo"
-          }
-        }
-      }
-    },
-    "Selected reading" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lectura seleccionada"
-          }
-        }
-      }
-    },
-    "Body mass index" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Índice de masa corporal"
-          }
-        }
-      }
-    },
-    "The dashed line is the average of the last %lld days, shown from 3 readings. The shaded band is one standard error." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La línea discontinua es el promedio de los últimos %lld días, visible desde 3 lecturas. La banda sombreada es un error estándar."
-          }
-        }
-      }
-    },
-    "Each model version is drawn as its own line. A vertical line marks where the model changed." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada versión del modelo se dibuja como su propia línea. Una línea vertical marca dónde cambió el modelo."
           }
         }
       }
