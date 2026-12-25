@@ -86,3 +86,45 @@ private func trendPoint(_ observation: Observation) throws -> TrendPoint {
     #expect(summary.map(\.kilograms) == [70, 72])
     #expect(summary.map(\.date) == [start.addingTimeInterval(3 * day), start.addingTimeInterval(7 * day)])
 }
+
+@Test func windowVariantsKeepIdentityAndReachLongerHistory() {
+    let points = (0..<10).map { point(Double($0) * 5, 70) }
+    #expect(RollingMean.sevenDay.identifier == "rolling-mean-7d" && RollingMean.sevenDay.version == 1)
+    #expect(RollingMean.sevenDay.summarize(points).isEmpty)
+    #expect(RollingMean.fourteenDay.summarize(points).count == 8)
+    #expect(RollingMean.ninetyDay.identifier == "rolling-mean-90d")
+}
+
+private func estimate(_ dayOffset: Double, _ value: Double, version: Int) -> ModelEstimate {
+    ModelEstimate(
+        date: start.addingTimeInterval(dayOffset * day),
+        value: value,
+        modelIdentifier: "synthetic-model",
+        modelVersion: version
+    )
+}
+
+@Test func versionChangeSplitsSegmentsAndExposesBreakInstant() {
+    let estimates = [
+        estimate(0, 20, version: 1), estimate(1, 20, version: 1), estimate(2, 20, version: 1),
+        estimate(3, 30, version: 2), estimate(4, 30, version: 2), estimate(5, 30, version: 2)
+    ]
+    #expect(ModelEstimate.segments(estimates.shuffled()).map(\.modelVersion) == [1, 2])
+    #expect(ModelEstimate.breakInstants(estimates) == [start.addingTimeInterval(3 * day)])
+}
+
+@Test func windowNeverAveragesAcrossModelBreak() {
+    let estimates = [
+        estimate(0, 20, version: 1), estimate(1, 20, version: 1),
+        estimate(2, 30, version: 2), estimate(3, 30, version: 2), estimate(4, 30, version: 2)
+    ]
+    let segments = RollingMean.sevenDay.summarize(estimates)
+    #expect(segments.map(\.windows.count) == [0, 1])
+    #expect(segments[1].windows[0].mean == 30)
+}
+
+@Test func standardErrorIsUnavailableBelowMinimumSamples() throws {
+    #expect(RollingMean.standardError(of: [70, 71], minimumSamples: 3) == nil)
+    let standardError = try #require(RollingMean.standardError(of: [1, 2, 3], minimumSamples: 3))
+    #expect(abs(standardError - 1 / 3.0.squareRoot()) < 1e-12)
+}
