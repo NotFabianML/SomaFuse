@@ -6,7 +6,8 @@ let package = Package(
     platforms: [.iOS("26.0"), .macOS("26.0")],
     products: [
         .library(name: "SomaFuseScience", targets: ["SomaFuseScience"]),
-        .library(name: "SomaFuseSpectra", targets: ["SomaFuseSpectra"])
+        .library(name: "SomaFuseSpectra", targets: ["SomaFuseSpectra"]),
+        .library(name: "SomaFuseTrends", targets: ["SomaFuseTrends"])
     ],
     dependencies: [
         .package(name: "SomaFuseCore", path: "../Core")
@@ -31,6 +32,8 @@ let package = Package(
             name: "SomaFuseSpectraTests",
             dependencies: ["SomaFuseSpectra"],
             path: "Spectra/Tests"
-        )
+        ),
+        .target(name: "SomaFuseTrends", path: "Trends/Sources"),
+        .testTarget(name: "SomaFuseTrendsTests", dependencies: ["SomaFuseTrends"], path: "Trends/Tests")
     ]
 )

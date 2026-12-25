@@ -64,7 +64,17 @@ final class AppModel {
     }
 
     func eraseAll() async throws {
-        try await openStore().eraseAll()
+        let store = try openStore()
+        do {
+            try await store.eraseAll()
+        } catch {
+            await reopen()
+            throw error
+        }
+        await reopen()
+    }
+
+    private func reopen() async {
         store = nil
         readings = []
         heightCentimeters = nil
@@ -79,7 +89,7 @@ final class AppModel {
     }
 
     private func refresh(from store: HealthStore) async throws {
-        let sessions = try await store.recentSessions(limit: 50)
+        let sessions = try await store.recentSessions(limit: 1_000)
         let profile = try await store.activeProfile()
         readings = sessions.compactMap(Reading.init)
         heightCentimeters = profile?.inputs.heightCentimeters

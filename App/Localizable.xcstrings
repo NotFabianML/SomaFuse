@@ -1,6 +1,26 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "7-day average" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promedio de 7 días"
+          }
+        }
+      }
+    },
+    "A vendor comparison, not a body composition measure." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es una comparación del fabricante, no una medida de composición corporal."
+          }
+        }
+      }
+    },
     "Add a manual reading" : {
       "localizations" : {
         "es" : {
@@ -11,12 +31,32 @@
         }
       }
     },
+    "Add a valid height in Profile." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega una estatura válida en Perfil."
+          }
+        }
+      }
+    },
     "Add height (optional)" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agregar estatura (opcional)"
+          }
+        }
+      }
+    },
+    "Add readings to see them over time." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega lecturas para verlas a lo largo del tiempo."
           }
         }
       }
@@ -51,12 +91,62 @@
         }
       }
     },
+    "Basal metabolism" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metabolismo basal"
+          }
+        }
+      }
+    },
+    "Body age" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edad corporal"
+          }
+        }
+      }
+    },
     "Body fat" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grasa corporal"
+          }
+        }
+      }
+    },
+    "Body type" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo de cuerpo"
+          }
+        }
+      }
+    },
+    "Body water" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agua corporal"
+          }
+        }
+      }
+    },
+    "Bone mass" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa ósea"
           }
         }
       }
@@ -91,6 +181,16 @@
         }
       }
     },
+    "Date" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fecha"
+          }
+        }
+      }
+    },
     "Delete" : {
       "localizations" : {
         "es" : {
@@ -117,6 +217,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        }
+      }
+    },
+    "Dots are your saved readings. The dashed line is the average of the last 7 days when at least 3 readings exist. Days without readings are left empty." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los puntos son tus lecturas guardadas. La línea discontinua es el promedio de los últimos 7 días cuando hay al menos 3 lecturas. Los días sin lecturas quedan vacíos."
           }
         }
       }
@@ -221,6 +331,16 @@
         }
       }
     },
+    "Health score" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntuación de salud"
+          }
+        }
+      }
+    },
     "Height" : {
       "localizations" : {
         "es" : {
@@ -277,6 +397,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Historial no disponible"
+          }
+        }
+      }
+    },
+    "Ideal weight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso ideal"
           }
         }
       }
@@ -391,6 +521,16 @@
         }
       }
     },
+    "Measured by the scale" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medido por la báscula"
+          }
+        }
+      }
+    },
     "Muscle mass" : {
       "localizations" : {
         "es" : {
@@ -431,12 +571,52 @@
         }
       }
     },
+    "Needs independent validation first." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primero requiere validación independiente."
+          }
+        }
+      }
+    },
+    "Needs resistance and reactance, which this scale does not report." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere resistencia y reactancia, que esta báscula no informa."
+          }
+        }
+      }
+    },
+    "No compatible published equation for this scale." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay una ecuación publicada compatible con esta báscula."
+          }
+        }
+      }
+    },
     "No measurements yet" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aún no hay mediciones"
+          }
+        }
+      }
+    },
+    "No trend yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay tendencia"
           }
         }
       }
@@ -457,6 +637,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aún no está validado para usarse en SomaFuse."
+          }
+        }
+      }
+    },
+    "Only the vendor's own definition is available." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo está disponible la definición del fabricante."
           }
         }
       }
@@ -487,6 +677,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perfil"
+          }
+        }
+      }
+    },
+    "Protein" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proteína"
           }
         }
       }
@@ -561,12 +761,32 @@
         }
       }
     },
+    "Scale outputs" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos de la báscula"
+          }
+        }
+      }
+    },
     "Share export" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compartir exportación"
+          }
+        }
+      }
+    },
+    "The 13 outputs the scale vendor advertises and what SomaFuse can show for each." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los 13 datos que anuncia el fabricante de la báscula y lo que SomaFuse puede mostrar de cada uno."
           }
         }
       }
@@ -587,16 +807,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo guardar la lectura. Inténtalo de nuevo."
-          }
-        }
-      }
-    },
-    "The saved height is not valid." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La estatura guardada no es válida."
           }
         }
       }
@@ -627,6 +837,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hoy"
+          }
+        }
+      }
+    },
+    "Trends" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tendencias"
           }
         }
       }
@@ -667,6 +887,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fórmula verificada"
+          }
+        }
+      }
+    },
+    "Visceral fat" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grasa visceral"
           }
         }
       }

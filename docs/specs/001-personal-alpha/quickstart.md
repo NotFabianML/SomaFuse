@@ -57,7 +57,7 @@ Set `DEVELOPER_DIR` to the full Xcode directory, then run `swift test --package-
 
 ## T008 manual reading
 
-Run the T001 command. `testManualReadingIsSavedOnceAndSurvivesRelaunch` enters a synthetic weight in English and Spanish, confirms ownership, saves, relaunches and checks one reading with value, unit and source. Debug builds read `SOMAFUSE_STORE_NAME` so each UI test uses its own empty store. Release builds always use the default store.
+Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` and `testSpanishReadingIsSavedOnceAndSurvivesRelaunch` enter a synthetic weight, confirms ownership, saves, relaunches and checks one reading with value, unit and source. Debug builds read `SOMAFUSE_STORE_NAME` so each UI test uses its own empty store. Release builds always use the default store.
 
 ## T020 exports
 
@@ -65,7 +65,7 @@ Storage half only; the Profile UI is pending. With the full Xcode environment, r
 
 ## T020 profile controls
 
-Run the T001 command. `testEraseAllLeavesNoReadingsAfterRelaunch` saves a synthetic reading, erases local data from Profile and relaunches to an empty Today screen. Exports are purged when the export sheet closes and on next launch.
+Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` erases local data from Profile and relaunches to an empty Today screen. Exports are purged when the export sheet closes and on next launch.
 
 ## T019 research protocol
 
@@ -73,7 +73,11 @@ In `Research/validation`, run `python3 -m validation deidentify fixtures/paired_
 
 ## T012 Lab
 
-Run the T001 command. `testLabShowsBodyMassIndexWithInputsAfterHeightIsAdded` saves a synthetic weight, checks that Lab asks for height, adds 175 cm and expects BMI 22.9.
+Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` checks that Lab asks for height, adds 175 cm and expects BMI 22.9.
+
+## T015 trends
+
+Run `swift test` in `Packages/Science` for the rolling mean (sparse history, trailing window, missing days). Both UI flows also open Trends and expect the chart.
 
 ## Feature acceptance scenarios
 
