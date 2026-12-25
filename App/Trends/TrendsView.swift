@@ -42,7 +42,10 @@ struct TrendsView: View {
                                 .frame(minHeight: 240)
                                 .accessibilityIdentifier("weight-chart")
                         } footer: {
-                            Text("Dots are your saved readings. The dashed line is the average of the last 7 days when at least 3 readings exist. Days without readings are left empty.").foregroundStyle(.mutedText)
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("Dots are your saved readings. The dashed line is the average of the last 7 days when at least 3 readings exist. Days without readings are left empty.").foregroundStyle(.mutedText)
+                                DisclaimerText()
+                            }
                         }
                         if !flaggedReadings.isEmpty {
                             Section {

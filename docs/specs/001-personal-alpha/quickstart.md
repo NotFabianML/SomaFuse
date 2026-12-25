@@ -35,7 +35,7 @@ cd Packages/Devices/WeightExport
 xcodebuild build -scheme SomaFuseWeightExport -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
 ```
 
-On-device authorization, writes and deletes remain unverified until gate #1.
+The persisted queue, pending Health deletes and erase serialization are covered by synthetic tests. On-device authorization, writes and deletes remain unverified until gate #1.
 
 ## T011 output catalog
 
@@ -47,7 +47,7 @@ The same `swift test` run in `Packages/Science` covers `OutputCatalog.v1`: 13 un
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path Packages/Devices/Xiaomi
 ```
 
-Synthetic frames only. Real device frames are not covered and wait for #5.
+Synthetic frames only. Real device frames are not covered and wait for #5. Scale saves are idempotent in the app model.
 
 ## T007 foreground measurement session
 
@@ -57,7 +57,7 @@ cd Packages/Devices/Session
 xcodebuild build -scheme SomaFuseSession -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
 ```
 
-A fake scanner with synthetic frames covers permission denial, Bluetooth off, timeout, cancellation, repeat frames, late impedance and weight only. The `xcodebuild` run compiles the CoreBluetooth scanner. The real radio, permission prompt and scale are not covered and wait for #5.
+A fake scanner with synthetic frames covers permission denial, Bluetooth off, timeout, cancellation, repeat frames, late impedance and weight only. The `xcodebuild` run compiles the CoreBluetooth scanner. Session cancellation and Bluetooth state changes are hardened. The real radio, permission prompt and scale are not covered and wait for #5.
 
 ## T004 local storage
 
@@ -92,7 +92,7 @@ Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` and `testSpanish
 
 ## T020 exports
 
-Storage half only; the Profile UI is pending. With the full Xcode environment, run `swift test` in `Packages/Storage`. The `PortableExportTests` suite uses synthetic data and covers JSON v1 round trip with referential integrity and a rejected unknown schema version, the exact CSV v1 header, interval bounds in `value_lower` and `value_upper`, no export file written after `eraseAll()`, ISO 8601 timestamps with the capture offset, decimal points, blank unavailable values, RFC 4180 quoting and formula protection, removal of the partial file on cancellation, `purgeTemporaryExports()` and removal of the export directory by `eraseAll()`. Exports go to `Exports/` inside the protected, backup-excluded store directory. Share-sheet handoff, warnings and field preview need the Profile UI and a physical device and are not covered.
+Storage half; the Profile UI is covered below. With the full Xcode environment, run `swift test` in `Packages/Storage`. The `PortableExportTests` suite uses synthetic data and covers JSON v1 round trip with referential integrity and a rejected unknown schema version, the exact CSV v1 header, interval bounds in `value_lower` and `value_upper`, no export file written after `eraseAll()`, ISO 8601 timestamps with the capture offset, decimal points, blank unavailable values, RFC 4180 quoting and formula protection, removal of the partial file on cancellation, `purgeTemporaryExports()` and removal of the export directory by `eraseAll()`. Exports go to `Exports/` inside the protected, backup-excluded store directory. Share-sheet handoff, warnings and field preview need the Profile UI and a physical device and are not covered.
 
 ## T020 profile controls
 
@@ -108,7 +108,7 @@ Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` checks that Lab 
 
 ## T015 trends
 
-Run `swift test` in `Packages/Science` for the rolling mean (sparse history, trailing window, missing days, kg/lb/jin unit switches). Both UI flows also open Trends and expect the chart.
+Workout flags use one batched Health query and are not run against real samples. Run `swift test` in `Packages/Science` for the rolling mean (sparse history, trailing window, missing days, kg/lb/jin unit switches). Both UI flows also open Trends and expect the chart.
 
 ## Feature acceptance scenarios
 

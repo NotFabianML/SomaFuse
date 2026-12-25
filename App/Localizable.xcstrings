@@ -786,7 +786,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opcional. SomaFuse lee entrenamientos y sueño solo para mostrar contexto, y guarda únicamente los pesos de báscula que confirmes, nunca lecturas manuales. Cambia el acceso en la app Salud."
+            "value" : "Opcional. SomaFuse lee entrenamientos y sueño solo para mostrar contexto, y guarda únicamente los pesos de la báscula que confirmes, nunca lecturas manuales. Cambia el acceso en la app Salud."
           }
         }
       }
