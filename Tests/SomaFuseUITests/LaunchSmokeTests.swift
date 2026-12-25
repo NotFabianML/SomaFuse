@@ -3,9 +3,13 @@ import XCTest
 final class LaunchSmokeTests: XCTestCase {
     @MainActor
     private static func labEntry(_ app: XCUIApplication, _ identifier: String) -> XCUIElement {
-        let entry = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
-        for _ in 0..<8 where !entry.exists { app.swipeUp() }
-        return entry
+        scrollTo(app, app.descendants(matching: .any).matching(identifier: identifier).firstMatch)
+    }
+
+    @MainActor
+    private static func scrollTo(_ app: XCUIApplication, _ element: XCUIElement) -> XCUIElement {
+        for _ in 0..<8 where !element.exists { app.swipeUp() }
+        return element
     }
 
     @MainActor
@@ -66,7 +70,7 @@ final class LaunchSmokeTests: XCTestCase {
 
         Self.openLab(app, mode: "Technical")
         XCTAssertTrue(Self.labEntry(app, "lab-entry-wu-2015-ffm").label.contains("Unverified research estimate"), "Unverified label missing")
-        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Needs a scale reading with impedance")).firstMatch.waitForExistence(timeout: 3), "Fat-free mass impedance need missing")
+        XCTAssertTrue(Self.scrollTo(app, app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Needs a scale reading with impedance")).firstMatch).waitForExistence(timeout: 3), "Fat-free mass impedance need missing")
         for model in ["watson-1980-tbw", "mifflin-st-jeor-1990", "bmi-22-reference-weight"] {
             XCTAssertFalse(Self.labEntry(app, "lab-entry-\(model)").label.contains("Unavailable"), "\(model) not shown")
         }
