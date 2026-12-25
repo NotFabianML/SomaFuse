@@ -2,6 +2,7 @@ import Foundation
 import SomaFuseCore
 
 public protocol WeightWriter: Sendable {
+    func existingSampleID(syncIdentifier: String) async throws -> UUID?
     func save(_ write: WeightWrite) async throws -> UUID
     func delete(syncIdentifier: String) async throws
     func delete(sampleIDs: [UUID]) async throws
@@ -17,26 +18,37 @@ public enum WeightExportOutcome: Hashable, Sendable {
 public actor WeightExportQueue {
     private let writer: any WeightWriter
     private let persistence: (any WeightExportPersistence)?
-    private var state: WeightExportState
+    private var state = WeightExportState()
+    private var loaded: Bool
+    private var dirty = false
+    private var deferredDeletions: [UUID] = []
     private var inFlight: Set<String> = []
 
     public init(writer: any WeightWriter, persistence: (any WeightExportPersistence)? = nil) {
         self.writer = writer
         self.persistence = persistence
-        let data = try? persistence?.load()
-        state = data.flatMap { try? JSONDecoder().decode(WeightExportState.self, from: $0) } ?? WeightExportState()
+        if let persistence, let disk = Self.read(persistence) {
+            state = disk
+            loaded = true
+        } else {
+            loaded = persistence == nil
+        }
     }
 
     public var pendingIdentifiers: Set<String> { Set(state.pending.keys) }
     public var completedIdentifiers: Set<String> { Set(state.written.keys) }
+    public var pendingDeleteIdentifiers: Set<String> { state.pendingDeletes }
 
     public func samplesToDelete(for observationIDs: Set<UUID>) -> [UUID] {
         state.written.values.filter { observationIDs.contains($0.observationID) }.map(\.sampleID)
     }
 
     public func clear() throws {
-        state = WeightExportState()
         try persistence?.clear()
+        state = WeightExportState()
+        deferredDeletions = []
+        dirty = false
+        loaded = true
     }
 
     public func submit(
@@ -48,51 +60,120 @@ public actor WeightExportQueue {
         case .failure(let rejection):
             return .rejected(rejection)
         case .success(let write):
+            reloadIfNeeded()
             if state.written[write.syncIdentifier] != nil { return .alreadyWritten }
             state.pending[write.syncIdentifier] = write
-            persist()
+            dirty = true
+            flush()
             return await attempt(write.syncIdentifier)
         }
     }
 
-    public func retryPending() async {
+    public func retryPending(setting: WeightExportSetting) async {
+        reloadIfNeeded()
+        flush()
+        await processDeletes()
+        guard setting == .on else { return }
         for identifier in state.pending.keys.sorted() {
             _ = await attempt(identifier)
         }
     }
 
-    public func sessionDeleted(_ sessionID: UUID) async throws {
-        state.pending = state.pending.filter { $0.value.sessionID != sessionID }
-        persist()
+    public func sessionDeleted(_ sessionID: UUID) async {
+        reloadIfNeeded()
+        if loaded {
+            applyDeletion(of: sessionID)
+        } else {
+            deferredDeletions.append(sessionID)
+        }
+        flush()
+        await processDeletes()
+    }
+
+    private func applyDeletion(of sessionID: UUID) {
+        for (identifier, write) in state.pending where write.sessionID == sessionID {
+            state.pending[identifier] = nil
+            state.pendingDeletes.insert(identifier)
+        }
         for (identifier, sample) in state.written where sample.sessionID == sessionID {
-            try await writer.delete(syncIdentifier: identifier)
             state.written[identifier] = nil
-            persist()
+            state.pendingDeletes.insert(identifier)
+        }
+        dirty = true
+    }
+
+    private func processDeletes() async {
+        guard loaded else { return }
+        for identifier in state.pendingDeletes.sorted() {
+            do {
+                try await writer.delete(syncIdentifier: identifier)
+            } catch {
+                continue
+            }
+            state.pendingDeletes.remove(identifier)
+            dirty = true
+            flush()
         }
     }
 
     private func attempt(_ identifier: String) async -> WeightExportOutcome {
-        guard let write = state.pending[identifier], !inFlight.contains(identifier) else { return .pending }
+        guard loaded, let write = state.pending[identifier], !inFlight.contains(identifier) else { return .pending }
         inFlight.insert(identifier)
         defer { inFlight.remove(identifier) }
         let sampleID: UUID
         do {
-            sampleID = try await writer.save(write)
+            if let existing = try await writer.existingSampleID(syncIdentifier: identifier) {
+                sampleID = existing
+            } else {
+                sampleID = try await writer.save(write)
+            }
         } catch {
             return .pending
         }
         guard state.pending[identifier] != nil else {
-            try? await writer.delete(syncIdentifier: identifier)
+            if (try? await writer.delete(syncIdentifier: identifier)) == nil {
+                state.pendingDeletes.insert(identifier)
+                dirty = true
+                flush()
+            }
             return .pending
         }
         state.pending[identifier] = nil
         state.written[identifier] = WrittenSample(sessionID: write.sessionID, observationID: write.observationID, sampleID: sampleID)
-        persist()
+        dirty = true
+        flush()
         return .written
     }
 
-    private func persist() {
-        guard let persistence, let data = try? JSONEncoder().encode(state) else { return }
-        try? persistence.save(data)
+    private func reloadIfNeeded() {
+        guard !loaded, let persistence, let disk = Self.read(persistence) else { return }
+        var merged = disk
+        merged.pending.merge(state.pending) { _, memory in memory }
+        merged.written.merge(state.written) { _, memory in memory }
+        merged.pendingDeletes.formUnion(state.pendingDeletes)
+        state = merged
+        loaded = true
+        dirty = true
+        for sessionID in deferredDeletions { applyDeletion(of: sessionID) }
+        deferredDeletions = []
+    }
+
+    private func flush() {
+        guard dirty, loaded, let persistence else { return }
+        do {
+            try persistence.save(JSONEncoder().encode(state))
+            dirty = false
+        } catch {
+            dirty = true
+        }
+    }
+
+    private static func read(_ persistence: any WeightExportPersistence) -> WeightExportState? {
+        do {
+            guard let data = try persistence.load() else { return WeightExportState() }
+            return try JSONDecoder().decode(WeightExportState.self, from: data)
+        } catch {
+            return nil
+        }
     }
 }

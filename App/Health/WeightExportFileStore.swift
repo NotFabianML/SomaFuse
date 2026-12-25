@@ -27,8 +27,18 @@ nonisolated struct WeightExportFileStore: WeightExportPersistence {
 
     func save(_ data: Data) throws {
         try security.prepareDirectory(directory)
-        try data.write(to: file, options: .atomic)
-        try security.secure(file)
+        var options: Data.WritingOptions = [.atomic]
+        #if os(iOS) && !targetEnvironment(simulator)
+        options.insert(.completeFileProtectionUnlessOpen)
+        #endif
+        do {
+            try data.write(to: file, options: options)
+            try security.secure(file)
+            try security.verify(file)
+        } catch {
+            try? FileManager.default.removeItem(at: file)
+            throw error
+        }
     }
 
     func clear() throws {
