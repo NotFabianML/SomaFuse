@@ -17,6 +17,8 @@ Setup uses a free Xcode Personal Team. TestFlight and App Store distribution are
 
 ### HealthKit signing probe
 
+The 2026-12-25 run showed that the default build already carries the HealthKit entitlement on a Personal Team, so no separate probe worktree was needed (see [issue #1](https://github.com/NotFabianML/SomaFuse/issues/1)).
+
 In a disposable worktree, copy the local signing settings and choose a separate local bundle ID. Add only the HealthKit capability to the app target in Xcode. Build and run on the same iPhone. If provisioning succeeds, confirm `com.apple.developer.healthkit` is present in the signed app and allowed by the embedded profile. This probe needs no authorization request or sample access. If provisioning fails, record a redacted reason and retain the default entitlement-free build.
 
 Record the commit, Xcode and iOS versions, launch result, profile expiry and HealthKit outcome on [issue #1](https://github.com/NotFabianML/SomaFuse/issues/1). Keep worktree changes, signed binaries, provisioning profiles and device identifiers out of Git. [Supported iOS capabilities](https://developer.apple.com/help/account/reference/supported-capabilities-ios/) · [Configuring HealthKit](https://developer.apple.com/documentation/xcode/configuring-healthkit-access)

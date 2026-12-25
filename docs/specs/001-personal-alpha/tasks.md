@@ -6,6 +6,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
 
 - [ ] T001 Bootstrap iOS 26 and verify Personal Team signing in `SomaFuse.xcodeproj` [#1](https://github.com/NotFabianML/SomaFuse/issues/1). Start here. Create Swift 6 shared scheme and local signing overrides. Run on simulator and phone. Probe HealthKit entitlement separately, document renewal and verify a scale-only build.
   - The shared scheme and signing overrides are implemented. The [launch smoke test](quickstart.md#t001-local-build) passed in both languages on the iOS 27.3 simulator. [Physical signing and HealthKit](../../RELEASE.md#personal-iphone-build) remain acceptance gates.
+  - Personal Team device build signed with the HealthKit entitlement, installed and launched on iOS 27.0.1 with Xcode 27.3 (record on #1). On device: no prompts at launch, English Bluetooth prompt on Weigh with scale, Health sheet on Connect. Renewal pending.
 - [x] T002 [P] Run deterministic CI on macOS in `.github/workflows/ios.yml` [#2](https://github.com/NotFabianML/SomaFuse/issues/2). Requires [#1](https://github.com/NotFabianML/SomaFuse/issues/1). Build without signing, run packages and UI smoke tests on a supported simulator. Pin actions and record Xcode version. Check a failing test blocks integration.
   - Acceptance is recorded in [the CI negative proof](../../CI.md#negative-proof): hosted smoke passed, and a deliberately failing Core package test blocked PR #29 (`mergeStateStatus` BLOCKED).
 
@@ -18,6 +19,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
 ## US1
 
 - [ ] T005 [P] [US1] Characterize a physical Xiaomi weigh-in in `docs/DEVICES.md` [#5](https://github.com/NotFabianML/SomaFuse/issues/5). Requires [#1](https://github.com/NotFabianML/SomaFuse/issues/1). Confirm model, service, units and flag transitions on device. Compare display and decoded mass. Publish only synthetic equivalents covering stable, incomplete and repeated frames.
+  - Debug-only raw frame capture with SOMAFUSE_LOG_FRAMES=1 (#89). First physical weigh-in: decoded weight matched the scale display; impedance arrives in a final frame about 15-20 s after the weight settles, after the session had already ended.
 - [ ] T006 [US1] Test and implement scale decoding in `Packages/Devices/Xiaomi` [#6](https://github.com/NotFabianML/SomaFuse/issues/6). Requires [#3](https://github.com/NotFabianML/SomaFuse/issues/3), [#5](https://github.com/NotFabianML/SomaFuse/issues/5). Write fixtures before parser. Reject truncated or invalid frames. Test kg, lb, jin, missing impedance, invalid clock, removal and late impedance.
   - Decoder and synthetic fixtures implemented from documented layout; device confirmation waits for [#5](https://github.com/NotFabianML/SomaFuse/issues/5).
   - Session hardening on develop: decoder rejects invalid frames before any save; real frames still wait for [#5](https://github.com/NotFabianML/SomaFuse/issues/5).
@@ -40,6 +42,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
 - [ ] T012 [US2] Expose Lab comparisons and raw inputs in `App/Lab` [#12](https://github.com/NotFabianML/SomaFuse/issues/12). Requires [#8](https://github.com/NotFabianML/SomaFuse/issues/8), [#11](https://github.com/NotFabianML/SomaFuse/issues/11). Render provenance, assumptions, citations, model changes and missing reasons in both languages. Show side-by-side eligible estimates with no inferred truth ranking.
   - Lab v0 renders every registry entry from the latest reading in English and Spanish: BMI with weight and height inputs, model version, evidence status and citation, and a localized reason for each unavailable model. Available estimates are persisted per profile revision after each save, so earlier results survive height edits and stay listed in Lab. Compatible composition models wait for [T011](https://github.com/NotFabianML/SomaFuse/issues/11).
   - Lab: store state, actionable Add height, evidence badges; Profile: storage banner, auto export with warning first.
+  - Lab: per-model history with Model changed and Profile changed markers (#88).
 
 ## US3
 
@@ -54,6 +57,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
   - Trends v0: raw readings and a labeled 7-day rolling mean (`rolling-mean-7d` v1, at least 3 readings, no gap filling) in the latest reading's unit, with chart mark accessibility in English and Spanish. Workout flags: after Apple Health is connected, the latest 60 readings taken within the package's 24-hour window after a workout get a diamond mark and a `Workout earlier` row (SF Symbol plus text) without changing values; real samples are untested; model-break markers wait for persisted estimates.
   - Trends stay unit-safe across kg, lb and jin switches; flags use the batched query; device Dynamic Type and VoiceOver checks remain.
   - Trends: 1M/3M/1Y/All ranges, scrubbing, raw line, workout legend and BMI model-change markers.
+  - UI test covers ranges, the average chart, no Health prompt and See all in Trends (#87).
 
 ## US4
 
