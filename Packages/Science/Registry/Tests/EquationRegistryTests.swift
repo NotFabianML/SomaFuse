@@ -212,7 +212,7 @@ private func flags(_ evaluation: EquationEvaluation) throws -> Set<Identifier> {
         let unknownEvaluation = try EquationRegistry.v1.evaluate(
             EquationRegistry.kyle, sessionID: sessionID, snapshot: snapshot([observation(.resistance, 500, unit: .ohm)], caps: unknown)
         )
-        #expect(restrictions(unknownEvaluation) == [.incompatibleTopology, .incompatibleFrequency, .missingMeasurement, .unsupportedModel])
+        #expect(restrictions(unknownEvaluation) == [.incompatibleTopology, .missingMeasurement, .unsupportedModel])
         let absent = try EquationRegistry.v1.evaluate(
             EquationRegistry.kyle, sessionID: sessionID, snapshot: snapshot([observation(.resistance, 500, unit: .ohm)])
         )

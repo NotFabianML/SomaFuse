@@ -56,7 +56,8 @@ extension EquationRegistry {
             citations: entry.citations,
             outcome: outcome,
             estimate: try estimate(entry, sessionID: sessionID, snapshot: snapshot, lineage: weights, outcome: outcome),
-            bodyMassIndexInputs: resolved
+            bodyMassIndexInputs: resolved,
+            assumptions: entry.assumptions
         )
     }
 
@@ -93,7 +94,7 @@ extension EquationRegistry {
                     restrictions.insert(.incompatibleFrequency)
                 }
             case .unknown:
-                restrictions.insert(.incompatibleFrequency)
+                if !Self.canAssumeFrequency(entry) { restrictions.insert(.incompatibleFrequency) }
                 flags.insert(.frequenciesUnknown)
             }
             switch capabilities.impedanceComponents {
@@ -123,6 +124,17 @@ extension EquationRegistry {
             flags.insert(.magnitudeOnly)
         }
         return (restrictions, flags)
+    }
+
+    private static func canAssumeFrequency(_ entry: EquationEntry) -> Bool {
+        entry.evidence == .unverified && entry.requirement.frequencyHertz != nil
+    }
+
+    func assumptions(for entry: EquationEntry, flags: Set<QualityFlag>) -> [String] {
+        guard flags.contains(.frequenciesUnknown), Self.canAssumeFrequency(entry) else {
+            return entry.assumptions
+        }
+        return entry.assumptions + ["Frequency assumed to be 50 kHz from community firmware analysis; not confirmed for this scale."]
     }
 
     func resolveWeight(

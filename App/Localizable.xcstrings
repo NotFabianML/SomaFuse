@@ -851,6 +851,16 @@
         }
       }
     },
+    "Frequency assumed to be 50 kHz from community firmware analysis; not confirmed for this scale." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frecuencia asumida de 50 kHz según análisis comunitario del firmware; no confirmada para esta báscula."
+          }
+        }
+      }
+    },
     "impedance magnitude used as resistance" : {
       "localizations" : {
         "es" : {

@@ -83,7 +83,7 @@ struct LabEntry: Identifiable, Hashable {
         }
         inputs = entry.inputs
         formula = entry.formula
-        assumptions = entry.assumptions
+        assumptions = evaluation.assumptions
         weight = inputs.contains(.weight) ? readings.weight : nil
         let height = inputs.contains(.height) ? readings.heightCentimeters : nil
         heightCentimeters = height
