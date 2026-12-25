@@ -22,7 +22,7 @@ struct ReadingRow: View {
 
     private func signed(_ width: Measurement<UnitMass>.FormatStyle.UnitWidth, _ value: Double) -> String {
         Measurement(value: value, unit: displayUnit.mass)
-            .formatted(.measurement(width: width, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...2)).sign(strategy: .always())))
+            .formatted(.reading(width, signed: true))
     }
 
     @ViewBuilder

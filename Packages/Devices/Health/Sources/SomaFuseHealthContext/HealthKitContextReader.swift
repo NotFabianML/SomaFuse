@@ -4,8 +4,13 @@ import HealthKit
 
 public struct HealthKitContextReader: Sendable {
     private let lookback: TimeInterval = 48 * 3600
+    private let workoutWindow: TimeInterval = 24 * 3600
 
     public init() {}
+
+    private func excludingOwnApp(_ sources: Set<String>) -> Set<String> {
+        sources.union(Bundle.main.bundleIdentifier.map { [$0] } ?? [])
+    }
 
     private var readTypes: Set<HKObjectType>? {
         guard let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) else { return nil }
@@ -56,7 +61,7 @@ public struct HealthKitContextReader: Sendable {
                 deviceTimeZone: query.deviceTimeZone,
                 workoutWindow: query.workoutWindow,
                 allowedSources: query.allowedSources,
-                excludedSources: query.excludedSources.union(Bundle.main.bundleIdentifier.map { [$0] } ?? [])
+                excludedSources: excludingOwnApp(query.excludedSources)
             )
             return HealthContextBuilder.build(samples: samples, query: scoped)
         } catch {
@@ -66,10 +71,7 @@ public struct HealthKitContextReader: Sendable {
 
     public func workoutFlags(
         weighIns: [(id: UUID, at: Date)],
-        deviceTimeZone: TimeZone,
-        workoutWindow: TimeInterval = 24 * 3600,
-        allowedSources: Set<String>? = nil,
-        excludedSources: Set<String> = []
+        deviceTimeZone: TimeZone
     ) async -> Set<UUID> {
         guard let earliest = weighIns.map(\.at).min(), let latest = weighIns.map(\.at).max() else { return [] }
         guard HKHealthStore.isHealthDataAvailable(), let types = readTypes else { return [] }
@@ -90,8 +92,8 @@ public struct HealthKitContextReader: Sendable {
             workouts: fetched.map { map($0, kind: .workout) },
             deviceTimeZone: deviceTimeZone,
             workoutWindow: workoutWindow,
-            allowedSources: allowedSources,
-            excludedSources: excludedSources.union(Bundle.main.bundleIdentifier.map { [$0] } ?? [])
+            allowedSources: nil,
+            excludedSources: excludingOwnApp([])
         )
     }
 

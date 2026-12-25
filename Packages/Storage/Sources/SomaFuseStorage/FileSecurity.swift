@@ -18,8 +18,10 @@ public struct SystemFileSecurity: FileSecurity {
     #if os(iOS) && !targetEnvironment(simulator)
     static let protectionClass = FileProtectionType.completeUnlessOpen
     public var enforcement: FileProtectionEnforcement { .enforced }
+    private static let writeOptions: Data.WritingOptions = [.atomic, .completeFileProtectionUnlessOpen]
     #else
     public var enforcement: FileProtectionEnforcement { .unavailableOnPlatform }
+    private static let writeOptions: Data.WritingOptions = [.atomic]
     #endif
 
     public func prepareDirectory(_ url: URL) throws {
@@ -64,5 +66,20 @@ public struct SystemFileSecurity: FileSecurity {
             throw StorageError.protectionFailed
         }
         #endif
+    }
+
+    public func writeProtected(_ data: Data, to url: URL) throws {
+        try writeProtected(data, to: url, using: self)
+    }
+
+    func writeProtected(_ data: Data, to url: URL, using security: some FileSecurity) throws {
+        do {
+            try data.write(to: url, options: Self.writeOptions)
+            try security.secure(url)
+            try security.verify(url)
+        } catch {
+            try? FileManager.default.removeItem(at: url)
+            throw error
+        }
     }
 }

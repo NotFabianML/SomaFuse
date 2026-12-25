@@ -27,12 +27,7 @@ public struct WeightWrite: Hashable, Sendable, Codable {
 }
 
 public enum WeightExportMetadata {
-    public static let syncIdentifierKey = "HKMetadataKeySyncIdentifier"
     public static let syncIdentifierPrefix = "somafuse.weight."
-
-    public static func isSomaFuse(syncIdentifier: String?) -> Bool {
-        syncIdentifier?.hasPrefix(syncIdentifierPrefix) == true
-    }
 }
 
 public enum WeightExportPolicy {
