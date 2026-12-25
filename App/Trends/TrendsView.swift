@@ -144,7 +144,7 @@ struct TrendsView: View {
         return List {
             if let latest = rangePoints.last {
                 Section {
-                    SummaryCard(latest: latest, points: rangePoints, range: range, unit: displayUnit.mass)
+                    TrendSummaryCard(latest: latest, points: rangePoints, range: range, unit: displayUnit.mass)
                 }
             }
             Section {
@@ -212,7 +212,7 @@ struct TrendsView: View {
     }
 }
 
-private struct SummaryCard: View {
+private struct TrendSummaryCard: View {
     let latest: TrendPoint
     let points: [TrendPoint]
     let range: TrendRange
