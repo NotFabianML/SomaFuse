@@ -47,6 +47,10 @@ Storage half only; the Profile UI is pending. With the full Xcode environment, r
 
 Run the T001 command. `testEraseAllLeavesNoReadingsAfterRelaunch` saves a synthetic reading, erases local data from Profile and relaunches to an empty Today screen. Exports are purged when the export sheet closes and on next launch.
 
+## T019 research protocol
+
+In `Research/validation`, run `python3 -m validation deidentify fixtures/paired_sessions.json`. Expect pseudonymous IDs and 2000-based day-offset timestamps with no original IDs or dates. Unit tests check metric parity. The ethics checklist in `docs/VALIDATION.md` stays unchecked until independent review.
+
 ## Feature acceptance scenarios
 
 Run each scenario after its linked feature ships. T002 tracks CI.
