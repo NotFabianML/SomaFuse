@@ -18,8 +18,20 @@ extension HealthStore {
     }
 
     func saveHeight(_ centimeters: Double?, at instant: Date) async throws {
-        let inputs = try ProfileInputs(heightCentimeters: centimeters)
-        try await saveProfile(Profile(revision: ProfileRevisionID(), createdAt: instant, inputs: inputs))
+        try await saveInputs(at: instant) { try ProfileInputs(heightCentimeters: centimeters, birthDate: $0.birthDate, sex: $0.sex) }
+    }
+
+    func saveBirthDate(_ birthDate: Date?, at instant: Date) async throws {
+        try await saveInputs(at: instant) { try ProfileInputs(heightCentimeters: $0.heightCentimeters, birthDate: birthDate, sex: $0.sex) }
+    }
+
+    func saveSex(_ sex: BiologicalSex?, at instant: Date) async throws {
+        try await saveInputs(at: instant) { try ProfileInputs(heightCentimeters: $0.heightCentimeters, birthDate: $0.birthDate, sex: sex) }
+    }
+
+    private func saveInputs(at instant: Date, change: (ProfileInputs) throws -> ProfileInputs) async throws {
+        let current = try await activeProfile()?.inputs ?? ProfileInputs()
+        try await saveProfile(Profile(revision: ProfileRevisionID(), createdAt: instant, inputs: try change(current)))
         try await recordLatestEstimates()
     }
 

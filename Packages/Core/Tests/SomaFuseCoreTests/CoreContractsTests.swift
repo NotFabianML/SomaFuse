@@ -92,6 +92,23 @@ private func profile() throws -> Profile {
         #expect(throws: CoreError.nonPositiveHeight) { try ProfileInputs(heightCentimeters: 0) }
     }
 
+    @Test func birthDateAndSexAreValidatedAndBackwardCompatible() throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let birth = now.addingTimeInterval(-40 * 365.25 * 86_400)
+        #expect(throws: CoreError.invalidBirthDate) { try ProfileInputs(birthDate: now.addingTimeInterval(86_400), now: now) }
+        #expect(throws: CoreError.invalidBirthDate) { try ProfileInputs(birthDate: now.addingTimeInterval(-121 * 365.25 * 86_400), now: now) }
+
+        let inputs = try ProfileInputs(birthDate: birth, sex: .female, now: now)
+        #expect(inputs.ageYears(at: now) == 40)
+        #expect(inputs.ageYears(at: birth.addingTimeInterval(-86_400)) == nil)
+        let json = try String(decoding: JSONEncoder().encode(inputs), as: UTF8.self)
+        #expect(json.contains(#""sex":"female""#) && json.contains(#""birthDate":""#))
+        #expect(try JSONDecoder().decode(ProfileInputs.self, from: Data(json.utf8)).sex == .female)
+
+        let old = try JSONDecoder().decode(ProfileInputs.self, from: Data(#"{"heightCentimeters":170}"#.utf8))
+        #expect(old.birthDate == nil && old.sex == nil && old.heightCentimeters == 170)
+    }
+
     @Test func estimateLineageIsVerifiedAgainstSnapshot() throws {
         let weight = try observation(.weight, .scalar(Scalar(70)), unit: .kilogram)
         let snapshot = InputSnapshot(profile: try profile(), observations: [weight], capabilities: nil)

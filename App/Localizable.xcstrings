@@ -241,6 +241,26 @@
         }
       }
     },
+    "Birth date" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fecha de nacimiento"
+          }
+        }
+      }
+    },
+    "Birth date could not be saved. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo guardar la fecha de nacimiento. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
     "Bluetooth is off for SomaFuse. Allow it in Settings, or enter your weight manually." : {
       "localizations" : {
         "es" : {
@@ -571,6 +591,16 @@
         }
       }
     },
+    "Female" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Femenino"
+          }
+        }
+      }
+    },
     "For personal wellness only. Readings and estimates are not diagnoses." : {
       "localizations" : {
         "es" : {
@@ -786,6 +816,16 @@
     },
     "Lower" : {
 
+    },
+    "Male" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masculino"
+          }
+        }
+      }
     },
     "Manual entry" : {
       "localizations" : {
@@ -1030,6 +1070,16 @@
         }
       }
     },
+    "Optional. Used only to compute research estimates in Lab." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcional. Se usa solo para calcular estimaciones de investigación en Lab."
+          }
+        }
+      }
+    },
     "Phase angle" : {
       "localizations" : {
         "es" : {
@@ -1116,6 +1166,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las lecturas se quedan en este iPhone. No necesitas una cuenta."
+          }
+        }
+      }
+    },
+    "Remove birth date" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar fecha de nacimiento"
           }
         }
       }
@@ -1215,6 +1275,26 @@
     },
     "Series" : {
 
+    },
+    "Sex could not be saved. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo guardar el sexo. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Sex used by equations" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sexo usado por las ecuaciones"
+          }
+        }
+      }
     },
     "Share export" : {
       "localizations" : {
@@ -1418,6 +1498,16 @@
     },
     "Upper" : {
 
+    },
+    "Used only to compute research estimates in Lab. Stored on this iPhone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se usa solo para calcular estimaciones de investigación en Lab. Se guarda en este iPhone."
+          }
+        }
+      }
     },
     "Verified formula" : {
       "localizations" : {

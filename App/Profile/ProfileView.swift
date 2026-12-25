@@ -1,3 +1,4 @@
+import enum SomaFuseCore.BiologicalSex
 import SomaFuseStorage
 import SwiftUI
 
@@ -5,6 +6,8 @@ struct ProfileView: View {
     let model: AppModel
     @AppStorage(DisplayUnit.storageKey) private var displayUnit = DisplayUnit.localeDefault
     @State private var editingHeight = false
+    @State private var editingBirthDate = false
+    @State private var sexFailed = false
     @State private var exportRequest: ExportRequest?
     @State private var confirmingErase = false
     @State private var eraseFailed = false
@@ -20,6 +23,16 @@ struct ProfileView: View {
                         LabeledContent("Height") { heightText }
                     }
                     .accessibilityIdentifier("edit-height")
+                    Button { editingBirthDate = true } label: {
+                        LabeledContent("Birth date") { birthDateText }
+                    }
+                    .accessibilityIdentifier("edit-birth-date")
+                    Picker("Sex used by equations", selection: sexBinding) {
+                        Text("Not set").tag(BiologicalSex?.none)
+                        Text("Female").tag(BiologicalSex?.some(.female))
+                        Text("Male").tag(BiologicalSex?.some(.male))
+                    }
+                    .accessibilityIdentifier("sex-picker")
                     Picker("Units", selection: $displayUnit) {
                         ForEach(DisplayUnit.allCases) { unit in
                             Text(unit.label).tag(unit)
@@ -28,6 +41,12 @@ struct ProfileView: View {
                     .accessibilityIdentifier("units-picker")
                 } header: {
                     Text("Profile").foregroundStyle(.mutedText)
+                } footer: {
+                    if sexFailed {
+                        ErrorLabel(message: "Sex could not be saved. Try again.")
+                    } else {
+                        Text("Used only to compute research estimates in Lab. Stored on this iPhone.").foregroundStyle(.mutedText)
+                    }
                 }
                 .disabled(model.state != .ready)
                 healthSection
@@ -62,6 +81,16 @@ struct ProfileView: View {
                         editingHeight = false
                     },
                     cancel: { editingHeight = false }
+                )
+            }
+            .sheet(isPresented: $editingBirthDate) {
+                BirthDateEntryView(
+                    current: model.birthDate,
+                    save: { birthDate in
+                        try await model.saveBirthDate(birthDate)
+                        editingBirthDate = false
+                    },
+                    cancel: { editingBirthDate = false }
                 )
             }
             .sheet(item: $exportRequest) { request in
@@ -137,6 +166,31 @@ struct ProfileView: View {
         } else {
             Text("Not set")
         }
+    }
+
+    @ViewBuilder
+    private var birthDateText: some View {
+        if let birthDate = model.birthDate {
+            Text(birthDate, format: BirthDateEntryView.displayStyle)
+        } else {
+            Text("Not set")
+        }
+    }
+
+    private var sexBinding: Binding<BiologicalSex?> {
+        Binding(
+            get: { model.sex },
+            set: { sex in
+                Task {
+                    do {
+                        try await model.saveSex(sex)
+                        sexFailed = false
+                    } catch {
+                        sexFailed = true
+                    }
+                }
+            }
+        )
     }
 
     private func erase() async {
