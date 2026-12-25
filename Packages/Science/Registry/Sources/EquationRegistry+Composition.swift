@@ -4,12 +4,23 @@ import SomaFuseCore
 extension EquationRegistry {
     public static let plausibleImpedanceOhms = 200.0...1200.0
 
-    func evaluateComposition(_ entry: EquationEntry, sessionID: UUID, snapshot: InputSnapshot) throws -> EquationEvaluation {
+    public func consumedObservations(_ entry: EquationEntry, sessionID: UUID, in observations: [Observation]) -> [Observation] {
         let needs = Set(entry.inputs)
         var metrics = Set<Metric>()
         if needs.contains(.weight) || !needs.contains(.impedance) { metrics.insert(.weight) }
         if needs.contains(.impedance) { metrics.insert(.impedanceMagnitude) }
-        let lineage = snapshot.observations.filter { metrics.contains($0.metric) && $0.sessionID == sessionID }
+        return observations.filter { metrics.contains($0.metric) && $0.sessionID == sessionID }
+    }
+
+    public static func impedanceReading(in observations: [Observation]) -> Observation? {
+        observations
+            .filter { $0.metric == .impedanceMagnitude }
+            .max { ($0.source.acquiredAt, $0.id.uuidString) < ($1.source.acquiredAt, $1.id.uuidString) }
+    }
+
+    func evaluateComposition(_ entry: EquationEntry, sessionID: UUID, snapshot: InputSnapshot) throws -> EquationEvaluation {
+        let needs = Set(entry.inputs)
+        let lineage = consumedObservations(entry, sessionID: sessionID, in: snapshot.observations)
         if let blocked = try sessionGate(entry, sessionID: sessionID, snapshot: snapshot, lineage: lineage) { return blocked }
 
         var restrictions = Set<Restriction>()
@@ -53,8 +64,7 @@ extension EquationRegistry {
             let (missing, missingFlags) = impedanceRestrictions(entry, lineage: lineage, snapshot: snapshot)
             restrictions.formUnion(missing)
             flags.formUnion(missingFlags)
-            let magnitude = lineage.filter { $0.metric == .impedanceMagnitude }.sorted { $0.id.uuidString < $1.id.uuidString }
-            if case .scalar(let value)? = magnitude.first?.value {
+            if case .scalar(let value)? = Self.impedanceReading(in: lineage)?.value {
                 ohms = value.value
                 if !Self.plausibleImpedanceOhms.contains(value.value) {
                     restrictions.insert(.implausibleImpedance)
@@ -97,39 +107,68 @@ extension EquationRegistry {
             case .wu2015FatPercentage: return try quantity(fatMass / weight * 100, .percent)
             default: return outcome
             }
+        case .matias2021FatFreeMass:
+            do throws(MatiasFatFreeMass.ValidationError) {
+                return .available(try MatiasFatFreeMass.evaluate(
+                    MatiasFatFreeMassInputs(heightCentimeters: height, ageYears: age, isMale: isMale, resistanceOhms: ohms, weightKilograms: weight)
+                ))
+            } catch {
+                return try refusal(age: error == .ageOutOfRange, height: error == .invalidHeight)
+            }
         case .watson1980TotalBodyWater, .watson1980BodyWaterPercentage:
-            guard let water = try? WatsonTotalBodyWater.evaluate(
-                WatsonTotalBodyWaterInputs(weightKilograms: weight, heightCentimeters: height, ageYears: age, isMale: isMale)
-            ), let weight else { return try outOfRange() }
-            return calculation == .watson1980TotalBodyWater ? .available(water) : try quantity(water.value.value / weight * 100, .percent)
+            let water: Quantity
+            do throws(WatsonTotalBodyWater.ValidationError) {
+                water = try WatsonTotalBodyWater.evaluate(
+                    WatsonTotalBodyWaterInputs(weightKilograms: weight, heightCentimeters: height, ageYears: age, isMale: isMale)
+                )
+            } catch {
+                return try refusal(age: error == .ageOutOfRange, height: error == .invalidHeight)
+            }
+            guard let weight, calculation == .watson1980BodyWaterPercentage else { return .available(water) }
+            return try quantity(water.value.value / weight * 100, .percent)
         case .janssen2000SkeletalMuscle:
-            guard let muscle = try? JanssenSkeletalMuscle.evaluate(
-                JanssenSkeletalMuscleInputs(heightCentimeters: height, ageYears: age, isMale: isMale, resistanceOhms: ohms)
-            ) else { return try outOfRange() }
-            return .available(muscle)
+            do throws(JanssenSkeletalMuscle.ValidationError) {
+                return .available(try JanssenSkeletalMuscle.evaluate(
+                    JanssenSkeletalMuscleInputs(heightCentimeters: height, ageYears: age, isMale: isMale, resistanceOhms: ohms)
+                ))
+            } catch {
+                return try refusal(age: error == .ageOutOfRange, height: error == .invalidHeight)
+            }
         case .mifflinStJeor1990RestingEnergy:
-            guard let energy = try? MifflinStJeorRestingEnergy.evaluate(
-                MifflinStJeorRestingEnergyInputs(weightKilograms: weight, heightCentimeters: height, ageYears: age, isMale: isMale)
-            ) else { return try outOfRange() }
+            let energy: MifflinStJeorRestingEnergyResult
+            do throws(MifflinStJeorRestingEnergy.ValidationError) {
+                energy = try MifflinStJeorRestingEnergy.evaluate(
+                    MifflinStJeorRestingEnergyInputs(weightKilograms: weight, heightCentimeters: height, ageYears: age, isMale: isMale)
+                )
+            } catch {
+                return try refusal(age: error == .ageOutOfRange, height: error == .invalidHeight)
+            }
             return try quantity(energy.kilocaloriesPerDay, .kilocaloriePerDay)
         case .bodyMassIndex22ReferenceWeight:
-            guard let reference = try? BMIReferenceWeight.evaluate(BMIReferenceWeightInputs(heightCentimeters: height)) else {
-                return try outOfRange()
+            do throws(BMIReferenceWeight.ValidationError) {
+                return .available(try BMIReferenceWeight.evaluate(BMIReferenceWeightInputs(heightCentimeters: height)))
+            } catch {
+                return try refusal(age: false, height: error == .invalidHeight)
             }
-            return .available(reference)
         case .bodyMassIndex, .notImplemented:
-            return try outOfRange()
+            return try refusal(age: false, height: false)
         }
     }
 
     private func quantity(_ value: Double, _ unit: MeasurementUnit) throws -> EstimateOutcome {
         guard value.isFinite, value >= 0 else {
-            return .unavailable(try UnavailableReason(restrictions: [.unsupportedModel], qualityFlags: [Self.flag(.nonFiniteResult)]))
+            return try refused(value.isFinite ? .negativeResult : .nonFiniteResult, restriction: .unsupportedModel)
         }
         return .available(Quantity(value: try Scalar(value), unit: unit))
     }
 
-    private func outOfRange() throws -> EstimateOutcome {
-        .unavailable(try UnavailableReason(restrictions: [.unsupportedModel], qualityFlags: [Self.flag(.ageOutOfRange)]))
+    private func refusal(age: Bool, height: Bool) throws -> EstimateOutcome {
+        if age { return try refused(.ageOutOfRange, restriction: .unsupportedModel) }
+        if height { return try refused(.heightNotSet, restriction: .invalidHeight) }
+        return try refused(.nonFiniteResult, restriction: .unsupportedModel)
+    }
+
+    private func refused(_ flag: QualityFlag, restriction: Restriction) throws -> EstimateOutcome {
+        .unavailable(try UnavailableReason(restrictions: [restriction], qualityFlags: [Self.flag(flag)]))
     }
 }

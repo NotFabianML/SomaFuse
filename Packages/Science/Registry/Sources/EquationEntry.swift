@@ -19,6 +19,7 @@ public enum EvidenceStatus: String, Hashable, Sendable {
 public enum Calculation: String, Hashable, Sendable {
     case bodyMassIndex
     case wu2015FatFreeMass
+    case matias2021FatFreeMass
     case wu2015FatMass
     case wu2015FatPercentage
     case watson1980TotalBodyWater
@@ -31,7 +32,7 @@ public enum Calculation: String, Hashable, Sendable {
     var inputs: [EquationInput] {
         switch self {
         case .bodyMassIndex: [.weight, .height]
-        case .wu2015FatFreeMass, .wu2015FatMass, .wu2015FatPercentage: [.weight, .height, .age, .sex, .impedance]
+        case .wu2015FatFreeMass, .matias2021FatFreeMass, .wu2015FatMass, .wu2015FatPercentage: [.weight, .height, .age, .sex, .impedance]
         case .watson1980TotalBodyWater, .watson1980BodyWaterPercentage, .mifflinStJeor1990RestingEnergy: [.weight, .height, .age, .sex]
         case .janssen2000SkeletalMuscle: [.height, .age, .sex, .impedance]
         case .bodyMassIndex22ReferenceWeight: [.height]
@@ -43,6 +44,7 @@ public enum Calculation: String, Hashable, Sendable {
         switch self {
         case .bodyMassIndex: "W / H²"
         case .wu2015FatFreeMass: "FFM = 13.055 + 0.204 W + 0.394 H² / Z − 0.136 A + 8.125 S"
+        case .matias2021FatFreeMass: "FFM = −2.261 + 0.327 H² / Z + 0.525 W + 5.462 S"
         case .wu2015FatMass: "FM = W − FFM"
         case .wu2015FatPercentage: "FM / W × 100, FM = W − FFM"
         case .watson1980TotalBodyWater: "M: 2.447 − 0.09516 A + 0.1074 H + 0.3362 W · F: −2.097 + 0.1069 H + 0.2466 W"

@@ -41,9 +41,12 @@ struct LabEntry: Identifiable, Hashable {
     ) -> [LabEntry] {
         let observations = latest?.observations ?? []
         let snapshot = InputSnapshot(profile: profile, observations: observations)
-        let readings = Readings(observations: observations, profile: profile)
         let sessionID = latest?.session.id ?? UUID()
         return registry.entries.compactMap { entry in
+            let readings = Readings(
+                observations: registry.consumedObservations(entry, sessionID: sessionID, in: observations),
+                profile: profile
+            )
             guard let evaluation = try? registry.evaluate(entry.model, sessionID: sessionID, snapshot: snapshot) else { return nil }
             let stored = (latest?.estimates ?? []).compactMap { estimate -> HistoryRow? in
                 guard estimate.model.identifier == entry.model.identifier,
@@ -111,7 +114,7 @@ struct LabEntry: Identifiable, Hashable {
             let date = observations.map(\.source.acquiredAt).max()
             ageYears = date.flatMap { profile?.inputs.ageYears(at: $0) }
             sex = profile?.inputs.sex
-            if let magnitude = observations.first(where: { $0.metric == .impedanceMagnitude }), case .scalar(let ohms) = magnitude.value {
+            if case .scalar(let ohms)? = EquationRegistry.impedanceReading(in: observations)?.value {
                 impedanceOhms = ohms.value
             } else {
                 impedanceOhms = nil
@@ -220,10 +223,16 @@ enum LabGroup: CaseIterable {
 }
 
 extension LabEntry {
+    private func hasFlag(_ name: String) -> Bool {
+        qualityFlags.contains { $0.rawValue == name }
+    }
+
     func reason(for restriction: Restriction) -> LocalizedStringResource {
         switch restriction {
-        case .missingProfile where qualityFlags.contains(where: { $0.rawValue == "age-not-set" }): "Add your birth date in Profile."
-        case .missingProfile where qualityFlags.contains(where: { $0.rawValue == "sex-not-set" }): "Add your sex in Profile."
+        case .missingProfile where hasFlag("age-not-set") && hasFlag("sex-not-set"): "Add your birth date and sex in Profile."
+        case .missingProfile where hasFlag("age-not-set"): "Add your birth date in Profile."
+        case .missingProfile where hasFlag("sex-not-set"): "Add your sex in Profile."
+        case .unsupportedModel where hasFlag("estimate-below-zero"): "Estimate below zero; equation not valid for these inputs."
         case .missingMeasurement where inputs.contains(.impedance): "Needs a scale reading with impedance."
         default: restriction.explanation
         }

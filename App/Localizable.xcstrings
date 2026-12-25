@@ -41,6 +41,16 @@
         }
       }
     },
+    "1 L of body water counted as 1 kg" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 L de agua corporal contado como 1 kg"
+          }
+        }
+      }
+    },
     "1M" : {
       "localizations" : {
         "es" : {
@@ -147,6 +157,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agrega lecturas para verlas a lo largo del tiempo."
+          }
+        }
+      }
+    },
+    "Add your birth date and sex in Profile." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tu fecha de nacimiento y sexo en Perfil."
           }
         }
       }
@@ -621,6 +641,16 @@
         }
       }
     },
+    "Estimate below zero; equation not valid for these inputs." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación por debajo de cero; la ecuación no es válida con estos datos."
+          }
+        }
+      }
+    },
     "Export CSV" : {
       "localizations" : {
         "es" : {
@@ -697,6 +727,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Femenino"
+          }
+        }
+      }
+    },
+    "Fitted in athletes, so it may not suit your body type" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustada en atletas, así que puede no ajustarse a tu tipo de cuerpo"
           }
         }
       }
@@ -1276,6 +1316,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proteína"
+          }
+        }
+      }
+    },
+    "Published with whole-body (hand-to-foot) resistance; this scale measures foot-to-foot" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publicada con resistencia de cuerpo entero (mano a pie); esta báscula mide de pie a pie"
           }
         }
       }
