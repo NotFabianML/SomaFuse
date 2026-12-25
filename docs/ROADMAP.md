@@ -13,3 +13,25 @@
 | V2 | T022–024 | Evaluate watchOS, glanceable features, non-health preferences and advanced trends |
 
 All research is part of V1. An inconclusive result is acceptable when reproducible and disclosed. Unsupported outputs stay unavailable. No additional vendor integration is scheduled. Community extensions follow the adapter contract.
+
+## V2 evaluation: watch companion and widgets (T022)
+
+Status: evaluation only. No feature is approved for build. Each approved feature needs its own spec under `docs/specs/`.
+
+Default stance: no health values on the Lock Screen or in notifications without explicit opt-in. Values stay inside the app unless the user turns on a specific surface.
+
+Context: HealthKit on iPhone already receives Watch-sourced samples (T013). A watch app would add a second target and a second HealthKit surface for little new data.
+
+| Feature | Benefit | Privacy risk | Signing and entitlements | Recommendation |
+|---|---|---|---|---|
+| Home Screen widget ([WidgetKit](https://developer.apple.com/documentation/widgetkit)) | Latest weight at a glance | Value visible to anyone who sees the Home Screen | Widget extension target; App Group to share data. Personal Team: verify App Group | Defer. Needs an extension and shared store for small gain over Today. |
+| Lock Screen widget ([WidgetKit](https://developer.apple.com/documentation/widgetkit)) | Quick check without unlocking | Shows health values on a locked device | Same as Home Screen widget | Reject for values. Revisit only a value-free "open SomaFuse" shortcut. |
+| Live Activity ([ActivityKit](https://developer.apple.com/documentation/activitykit)) | Shows a measurement session in progress | Session state and values appear on Lock Screen and Dynamic Island | Widget extension, activity support key in Info.plist. Personal Team: verify | Reject. Weigh-ins last seconds, so the surface adds little and exposes values. |
+| Reminders (local notifications) | Weekly weigh-in nudge | Lock Screen text. Risk is low if text has no values | Notification permission only. No entitlement. Works on Personal Team | Approve for spec. Opt-in, off by default, generic text only (for example "Time to weigh in"). |
+| watchOS app ([watchOS](https://developer.apple.com/documentation/watchos-apps)) | Wrist glance and quick view | Values on the wrist and in shared glances | Watch target, HealthKit on watch, device pairing. Likely needs paid team for distribution. Verify | Defer. iPhone HealthKit already gives Watch context. Revisit when a user need is shown. |
+
+Next steps:
+
+- Write a separate spec for reminders before any code. Test denial, missing permission and text that contains no values.
+- Do not start widget or watch work until #21 closes and a paid team or device test settles the entitlement questions.
+- Re-check [Apple review rule 5.1.3](https://developer.apple.com/app-store/review/guidelines/#health-and-health-research) before any surface shows health values outside the app.
