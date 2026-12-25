@@ -76,7 +76,7 @@ The Mi Scale 2 reports foot-to-foot single-frequency impedance magnitude. Jansse
 
 ### Recommendation
 
-1. Implement Wu 2015 fat-free mass first, once T005 confirms 50 kHz and that bytes 9–10 carry |Z| in ohm, and T009 maps the Zepp metrics. It is the only candidate here with every coefficient read from open full text, a foot-to-foot 50 kHz magnitude input and a reported SEE (3.17 kg). Fat mass (kg) = weight − FFM and body fat % = 100 × fat mass / weight from the same session would be a separately versioned derivation. Register it with its population (healthy Taiwanese, 16–75 y, BMI 15.8–43.1 kg/m²) and refuse inputs outside those ranges.
+1. Wu 2015 fat-free mass is implemented and shown in Lab as unverified, now that T005 confirmed that bytes 9–10 carry |Z| on the device and T009 mapped the Zepp metrics. The 50 kHz frequency is assumed from public documentation. It is the only candidate here with every coefficient read from open full text, a foot-to-foot 50 kHz magnitude input and a reported SEE (3.17 kg). Fat mass (kg) = weight − FFM and body fat % = 100 × fat mass / weight from the same session would be a separately versioned derivation. Register it with its population (healthy Taiwanese, 16–75 y, BMI 15.8–43.1 kg/m²) and refuse inputs outside those ranges.
 2. Consider Jebb 2000 body fat % second, only after the height-unit inconsistency is resolved from the source. It has a four-compartment reference but no stated frequency.
 
 Neither equation was developed on a Xiaomi scale. Electrode area, contact pressure and the analyser circuit can shift measured impedance: Nuñez reports about 15 Ω between pad and gel electrodes. The coefficients are therefore not known to transfer.
