@@ -4,7 +4,6 @@
     "CFBundleName" : {
       "comment" : "Bundle name",
       "extractionState" : "extracted_with_value",
-      "shouldTranslate" : false,
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -12,9 +11,11 @@
             "value" : "SomaFuse"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
     "NSBluetoothAlwaysUsageDescription" : {
+      "comment" : "Privacy - Bluetooth Always Usage Description",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -31,6 +32,7 @@
       }
     },
     "NSHealthShareUsageDescription" : {
+      "comment" : "Privacy - Health Share Usage Description",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -47,6 +49,7 @@
       }
     },
     "NSHealthUpdateUsageDescription" : {
+      "comment" : "Privacy - Health Update Usage Description",
       "localizations" : {
         "en" : {
           "stringUnit" : {
