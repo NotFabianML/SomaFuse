@@ -31,7 +31,8 @@ private func snapshot(
     impedance: Double? = 520,
     birthDate: Date? = birth,
     sex: BiologicalSex? = .female,
-    weight: Double = 60
+    weight: Double = 60,
+    capabilities: CapabilityDescriptor = footToFoot
 ) throws -> InputSnapshot {
     var observations = [try observation(.weight, weight, .kilogram)]
     if let impedance { observations.append(try observation(.impedanceMagnitude, impedance, .ohm)) }
@@ -40,7 +41,7 @@ private func snapshot(
         createdAt: instant,
         inputs: ProfileInputs(heightCentimeters: 160, birthDate: birthDate, sex: sex, now: instant)
     )
-    return InputSnapshot(profile: profile, observations: observations, capabilities: footToFoot)
+    return InputSnapshot(profile: profile, observations: observations, capabilities: capabilities)
 }
 
 private func outcome(_ model: ModelIdentity, _ input: InputSnapshot) throws -> EstimateOutcome {
@@ -61,6 +62,22 @@ private let impedanceModels = [EquationRegistry.wu, EquationRegistry.matias, Equ
 private let profileModels = impedanceModels + [EquationRegistry.watson, EquationRegistry.watsonPercentage, EquationRegistry.mifflin]
 
 @Suite struct CompositionRegistryTests {
+    @Test func wuEvaluatesWithUnknownFrequency() throws {
+        let capabilities = try CapabilityDescriptor(
+            metrics: [],
+            acquisitionMode: .known(.liveStream),
+            electrodePath: .known(.footToFoot),
+            frequencies: .unknown,
+            impedanceComponents: .known([.magnitude])
+        )
+        let evaluation = try EquationRegistry.v1.evaluate(
+            EquationRegistry.wu, sessionID: sessionID, snapshot: snapshot(capabilities: capabilities)
+        )
+        #expect(value(evaluation.outcome) != nil)
+        #expect(evaluation.qualityFlags.map(\.rawValue) == ["frequencies-unknown"])
+        #expect(evaluation.assumptions.contains("Frequency assumed to be 50 kHz from community firmware analysis; not confirmed for this scale."))
+    }
+
     @Test func everyEntryEvaluatesFromCompleteInputs() throws {
         let input = try snapshot()
         let all = impedanceModels + [EquationRegistry.watson, EquationRegistry.watsonPercentage, EquationRegistry.mifflin, EquationRegistry.referenceWeight]

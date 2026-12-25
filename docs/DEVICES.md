@@ -33,7 +33,7 @@ Decoder choices:
 - Impedance is nil when the flag is clear, the value is 0 or the value is 0xFFF0 or above.
 - Weight 0 or 0xFFF0 and above is `invalidWeight`. Other lengths than 13 are `truncated` or `oversized`.
 - Observations are produced only for stabilized frames with the load present. Late impedance arrives as a later frame with the same weight, and merging is T007.
-- The capability descriptor declares foot-to-foot, magnitude only and unknown frequency. 50 kHz stays an assumption.
+- The capability descriptor declares foot-to-foot, magnitude only and unknown frequency. Unverified Lab estimates that require a specific frequency can proceed under the recorded 50 kHz assumption.
 
 T005 must confirm on the real device:
 

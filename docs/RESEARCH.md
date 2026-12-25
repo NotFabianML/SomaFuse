@@ -85,7 +85,7 @@ Neither equation was developed on a Xiaomi scale. Electrode area, contact pressu
 
 Under [VALIDATION.md](VALIDATION.md):
 
-- Signal gate (T005): confirm on the device that the frequency is 50 kHz and the value is |Z| in ohm. Until then the registry requirement must not be met, and the model returns its restriction.
+- Signal gate (T005): confirm on the device that the frequency is 50 kHz and the value is |Z| in ohm. Unverified Lab estimates that require a specific frequency can proceed with unknown scale frequency under the recorded 50 kHz assumption.
 - Numerical fixtures: independent synthetic cases recomputed from the published equation outside Swift. Python versus Swift parity at 1e-9, as for BMI v1. Boundary cases at and beyond the development ranges for age, BMI, height and impedance must return unavailable with a reason. Missing profile, missing impedance and magnitude-only rejection need tests too.
 - Repeatability: within-condition SD and CV of the estimate under stable conditions (T016 harness). Repeatability alone does not establish accuracy.
 - Accuracy: only against an independent reference such as DXA or a four-compartment model, paired within 300 s where feasible, with temporal holdout and at least 10 eligible holdout pairs. Fewer pairs yields `inconclusive: insufficient reference`. Report bias with its 95 % interval, MAE and coverage. Agreement with Zepp is not accuracy.
