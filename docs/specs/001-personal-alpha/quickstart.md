@@ -28,6 +28,10 @@ xcodebuild build -scheme SomaFuseWeightExport -destination 'generic/platform=iOS
 
 On-device authorization, writes and deletes remain unverified until gate #1.
 
+## T011 output catalog
+
+The same `swift test` run in `Packages/Science` covers `OutputCatalog.v1`: 13 unique outputs, reasons for every unavailable output, muscle mass never linked to fat-free mass, BMI estimated and weight measured. Compatible composition equations are not implemented and wait for #9.
+
 ## T004 local storage
 
 The tests use synthetic data in temporary directories. Use the same full Xcode environment as T001.
