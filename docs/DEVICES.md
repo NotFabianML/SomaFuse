@@ -49,6 +49,16 @@ T005 must confirm on the real device:
 
 Collect locally with consent. Compare the displayed unit and mass, wait for a settled reading, test weight-only and interrupted sessions, confirm ownership and record only redacted conclusions. No background guarantee.
 
+## Frame capture (Debug only)
+
+Launch the Debug build on the phone and start a scale weigh-in:
+
+```sh
+xcrun devicectl device process launch --console --environment-variables '{"SOMAFUSE_LOG_FRAMES":"1"}' --device <device> <bundle id>
+```
+
+Captured frames contain body weight. Keep them local and never commit them. Derive synthetic fixtures only by replacing the mass bytes and timestamps.
+
 ## Foreground session (T007)
 
 `Packages/Devices/Session` runs one foreground scan for service data 0x181B through `CoreBluetoothScanner`, behind the `AdvertisementScanner` protocol. `MeasurementSession.run(timeout:)` returns one `Candidate` (weight, unit, optional impedance, device clock) or a failure: `permissionDenied`, `bluetoothOff`, `unsupported`, `timedOut`, `cancelled`.

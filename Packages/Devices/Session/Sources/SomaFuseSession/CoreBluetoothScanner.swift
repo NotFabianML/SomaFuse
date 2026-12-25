@@ -1,5 +1,6 @@
 #if canImport(CoreBluetooth)
 @preconcurrency import CoreBluetooth
+import Foundation
 import Synchronization
 
 public final class CoreBluetoothScanner: NSObject, AdvertisementScanner, CBCentralManagerDelegate, @unchecked Sendable {
@@ -105,6 +106,13 @@ public final class CoreBluetoothScanner: NSObject, AdvertisementScanner, CBCentr
     ) {
         guard let services = advertisementData[CBAdvertisementDataServiceDataKey] as? [CBUUID: Data],
               let data = services[Self.bodyComposition] else { return }
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["SOMAFUSE_LOG_FRAMES"] == "1" {
+            let time = Date().ISO8601Format(.init(includingFractionalSeconds: true))
+            let bytes = data.map { String(format: "%02x", $0) }.joined(separator: " ")
+            print("frame \(time) \(bytes)")
+        }
+        #endif
         _ = state.withLock { $0.sink }?.yield(.advertisement([UInt8](data)))
     }
 }
