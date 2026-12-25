@@ -32,6 +32,7 @@ Context: HealthKit on iPhone already receives Watch-sourced samples (T013). A wa
 
 Next steps:
 
+- Reminders spec: [feature 002](specs/002-reminders/spec.md).
 - Write a separate spec for reminders before any code. Test denial, missing permission and text that contains no values.
 - Do not start widget or watch work until #21 closes and a paid team or device test settles the entitlement questions.
 - Re-check [Apple review rule 5.1.3](https://developer.apple.com/app-store/review/guidelines/#health-and-health-research) before any surface shows health values outside the app.
