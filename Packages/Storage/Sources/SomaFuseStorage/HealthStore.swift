@@ -1,5 +1,6 @@
 import Foundation
 import GRDB
+import Synchronization
 import SomaFuseCore
 
 public enum SaveOutcome: Hashable, Sendable {
@@ -21,6 +22,7 @@ public final class HealthStore: Sendable {
     private let pool: DatabasePool
     private let directory: URL
     private let security: any FileSecurity
+    private let erased = Mutex(false)
 
     private init(pool: DatabasePool, directory: URL, security: any FileSecurity) {
         self.pool = pool
@@ -100,9 +102,12 @@ public final class HealthStore: Sendable {
     }
 
     public func eraseAll() async throws {
-        try close()
+        erased.withLock { $0 = true }
         let manager = FileManager.default
         let database = directory.appendingPathComponent(Self.databaseName)
+        var failed = false
+        do { try removeExportDirectory() } catch { failed = true }
+        do { try pool.close() } catch { failed = true }
         do {
             for file in [database] + Self.sidecarSuffixes.map({ URL(fileURLWithPath: database.path + $0) })
             where manager.fileExists(atPath: file.path) {
@@ -113,8 +118,9 @@ public final class HealthStore: Sendable {
                 try manager.removeItem(at: directory)
             }
         } catch {
-            throw StorageError.deletionFailed
+            failed = true
         }
+        if failed { throw StorageError.deletionFailed }
     }
 
     static func map(_ error: any Error) -> StorageError {
@@ -246,11 +252,24 @@ extension HealthStore {
         return try writeExport(data, fileExtension: format.fileExtension)
     }
 
-    private func writeExport(_ data: Data, fileExtension: String) throws -> URL {
+    #if os(iOS) && !targetEnvironment(simulator)
+    private static let exportWriteOptions: Data.WritingOptions = [.atomic, .completeFileProtectionUnlessOpen]
+    #else
+    private static let exportWriteOptions: Data.WritingOptions = [.atomic]
+    #endif
+
+    func writeExport(_ data: Data, fileExtension: String) throws -> URL {
+        try erased.withLock { isErased in
+            guard !isErased else { throw StorageError.exportFailed }
+            return try writeExportFile(data, fileExtension: fileExtension)
+        }
+    }
+
+    private func writeExportFile(_ data: Data, fileExtension: String) throws -> URL {
         try security.prepareDirectory(exportDirectory)
         let file = exportDirectory.appendingPathComponent("somafuse-export-\(UUID().uuidString).\(fileExtension)")
         do {
-            try data.write(to: file)
+            try data.write(to: file, options: Self.exportWriteOptions)
             try security.secure(file)
             try security.verify(file)
             try Task.checkCancellation()
@@ -263,6 +282,9 @@ extension HealthStore {
     }
 
     private func truncateLog() async {
-        _ = try? await pool.writeWithoutTransaction { try $0.checkpoint(.truncate) }
+        for attempt in 1...4 {
+            if (try? await pool.writeWithoutTransaction { try $0.checkpoint(.truncate) }) != nil { return }
+            try? await Task.sleep(for: .milliseconds(20 * attempt))
+        }
     }
 }
