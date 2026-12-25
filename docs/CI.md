@@ -4,7 +4,7 @@ Workflow: [`.github/workflows/ios.yml`](../.github/workflows/ios.yml). Tracks [#
 
 ## Check
 
-- Required check name: **`iOS CI`** (job name `ios`). Configure branch protection on `develop` to require this check.
+- Required check name: **`iOS CI`** (job name `ios`). Already configured on `develop` to require this check.
 - Runs on pull requests targeting `develop` and on pushes to `develop`. Fork pull requests run with a read-only token and no secrets.
 - Runner label: `xcode-27`. Job timeout: 25 minutes.
 - Toolchain: Xcode 27.2 (build 27B52) at `/Applications/Xcode_27.2.app`, iOS 27.2 simulator runtime, device `iPhone 18 Pro`. The job records `xcodebuild -version` and available runtimes in its log.
@@ -22,13 +22,18 @@ Every `run` step uses `bash -eo pipefail`; any failing command fails the job.
 
 ## Negative proof
 
-Before relying on the gate, confirm a failing test blocks integration:
+Verified (T002 acceptance):
 
-1. Push a throwaway branch from `develop` that changes an assertion in `Tests/SomaFuseUITests/LaunchSmokeTests.swift` to fail.
-2. Open a pull request into `develop` and confirm `iOS CI` is red and merge is blocked.
-3. Close the pull request and delete the branch without merging.
+- Hosted smoke passed: https://github.com/NotFabianML/SomaFuse/actions/runs/51813203534
+- A deliberately failing Core package test run blocked integration: https://github.com/NotFabianML/SomaFuse/actions/runs/51814238869. PR #29 reported `mergeStateStatus` BLOCKED.
+- PR #29 and its branches were cleaned up afterwards.
 
-Record the run URL and Xcode version in issue #2.
+Reusable proof procedure (repeat after changing the required check or workflow):
+
+1. Push a throwaway branch from `develop` that makes one test fail: a package test under `Packages/*` or the `LaunchSmokeTests.swift` assertion.
+2. Open a pull request into `develop`, confirm `iOS CI` is red, and confirm `mergeStateStatus` is BLOCKED.
+3. Record the run URL and Xcode version in issue #2.
+4. Close the pull request and delete the branch without merging.
 
 ## Local equivalent
 
