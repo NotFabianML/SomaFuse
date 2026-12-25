@@ -1,0 +1,71 @@
+import SwiftUI
+
+struct LabView: View {
+    let model: AppModel
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Text("Each estimate uses your latest reading and shows its model, version, inputs and sources. Estimates are not diagnoses, and no model is ranked as more accurate.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                }
+                ForEach(model.lab) { entry in
+                    Section {
+                        LabEntryView(entry: entry)
+                    } header: {
+                        Text(entry.metric.label)
+                    }
+                }
+            }
+            .navigationTitle("Lab")
+        }
+    }
+}
+
+private struct LabEntryView: View {
+    let entry: LabEntry
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if let result = entry.result {
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text(result, format: .number.precision(.fractionLength(1)))
+                        .font(.title.weight(.semibold))
+                        .monospacedDigit()
+                    Text(verbatim: "kg/m²").foregroundStyle(.secondary)
+                }
+            } else {
+                Text("Unavailable").font(.headline)
+            }
+            Text(verbatim: "\(entry.model.identifier.rawValue) · \(entry.model.version.rawValue)")
+                .font(.caption.monospaced())
+                .foregroundStyle(.secondary)
+            Text(entry.isVerified ? "Verified formula" : "Unverified research model")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+        ForEach(entry.restrictions, id: \.self) { restriction in
+            Label { Text(restriction.explanation) } icon: { Image(systemName: "info.circle") }
+                .font(.callout)
+        }
+        if let weight = entry.weight {
+            LabeledContent("Weight input") {
+                Text(weight, format: .reading(.abbreviated))
+            }
+        }
+        if let height = entry.heightCentimeters {
+            LabeledContent("Height input") {
+                Text(Measurement(value: height, unit: UnitLength.centimeters), format: .measurement(width: .abbreviated, usage: .asProvided))
+            }
+        }
+        ForEach(entry.citations, id: \.url) { citation in
+            Link(destination: citation.url) {
+                Label { Text(verbatim: citation.title) } icon: { Image(systemName: "book") }
+            }
+            .font(.callout)
+        }
+    }
+}

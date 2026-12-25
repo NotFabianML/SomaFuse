@@ -21,12 +21,42 @@
         }
       }
     },
+    "Add your height in Profile." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega tu estatura en Perfil."
+          }
+        }
+      }
+    },
     "Anyone with this file can read your readings. SomaFuse cannot protect or delete copies you share." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cualquier persona con este archivo puede leer tus lecturas. SomaFuse no puede proteger ni eliminar las copias que compartas."
+          }
+        }
+      }
+    },
+    "BMI" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IMC"
+          }
+        }
+      }
+    },
+    "Body fat" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grasa corporal"
           }
         }
       }
@@ -87,6 +117,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        }
+      }
+    },
+    "Each estimate uses your latest reading and shows its model, version, inputs and sources. Estimates are not diagnoses, and no model is ranked as more accurate." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada estimación usa tu lectura más reciente y muestra su modelo, versión, datos de entrada y fuentes. Las estimaciones no son diagnósticos y ningún modelo se considera más preciso."
           }
         }
       }
@@ -171,6 +211,16 @@
         }
       }
     },
+    "Fat-free mass" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa libre de grasa"
+          }
+        }
+      }
+    },
     "Height" : {
       "localizations" : {
         "es" : {
@@ -187,6 +237,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo guardar la estatura. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Height input" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estatura usada"
           }
         }
       }
@@ -217,6 +277,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Historial no disponible"
+          }
+        }
+      }
+    },
+    "Impedance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedancia"
           }
         }
       }
@@ -257,6 +327,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exportación JSON"
+          }
+        }
+      }
+    },
+    "Lab" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laboratorio"
           }
         }
       }
@@ -311,6 +391,46 @@
         }
       }
     },
+    "Muscle mass" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa muscular"
+          }
+        }
+      }
+    },
+    "Needs a different electrode path than this scale uses." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere una ruta de electrodos distinta a la de esta báscula."
+          }
+        }
+      }
+    },
+    "Needs a different measurement frequency." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere una frecuencia de medición distinta."
+          }
+        }
+      }
+    },
+    "Needs a measurement the latest reading does not have." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere una medición que la lectura más reciente no tiene."
+          }
+        }
+      }
+    },
     "No measurements yet" : {
       "localizations" : {
         "es" : {
@@ -331,6 +451,16 @@
         }
       }
     },
+    "Not validated for use in SomaFuse yet." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no está validado para usarse en SomaFuse."
+          }
+        }
+      }
+    },
     "Optional. Used only for BMI. Leave empty to remove it." : {
       "localizations" : {
         "es" : {
@@ -341,12 +471,32 @@
         }
       }
     },
+    "Phase angle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ángulo de fase"
+          }
+        }
+      }
+    },
     "Profile" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perfil"
+          }
+        }
+      }
+    },
+    "Reactance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reactancia"
           }
         }
       }
@@ -367,6 +517,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elimina lecturas, perfil y exportaciones pendientes de este iPhone. Los registros en Salud de Apple y los archivos que compartiste no cambian."
+          }
+        }
+      }
+    },
+    "Resistance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resistencia"
           }
         }
       }
@@ -431,6 +591,16 @@
         }
       }
     },
+    "The saved height is not valid." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La estatura guardada no es válida."
+          }
+        }
+      }
+    },
     "This cannot be undone." : {
       "localizations" : {
         "es" : {
@@ -461,6 +631,16 @@
         }
       }
     },
+    "Unavailable" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No disponible"
+          }
+        }
+      }
+    },
     "Unit" : {
       "localizations" : {
         "es" : {
@@ -471,12 +651,42 @@
         }
       }
     },
+    "Unverified research model" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelo de investigación sin verificar"
+          }
+        }
+      }
+    },
+    "Verified formula" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fórmula verificada"
+          }
+        }
+      }
+    },
     "Weight" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peso"
+          }
+        }
+      }
+    },
+    "Weight input" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso usado"
           }
         }
       }

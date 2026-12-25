@@ -10,7 +10,7 @@
 			developmentRegion = en;
 			knownRegions = (en, es, Base);
 			mainGroup = A00000000000000000000002;
-			packageReferences = (A00000000000000000000020, A00000000000000000000021);
+			packageReferences = (A00000000000000000000020, A00000000000000000000021, A00000000000000000000027);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A00000000000000000000003;
 			projectDirPath = "";
@@ -78,7 +78,7 @@
 			dependencies = ();
 			fileSystemSynchronizedGroups = (A00000000000000000000004);
 			name = SomaFuse;
-			packageProductDependencies = (A00000000000000000000022, A00000000000000000000023);
+			packageProductDependencies = (A00000000000000000000022, A00000000000000000000023, A00000000000000000000028);
 			productName = SomaFuse;
 			productReference = A00000000000000000000006;
 			productType = "com.apple.product-type.application";
@@ -216,7 +216,7 @@
 		A00000000000000000000024 = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
-			files = (A00000000000000000000025, A00000000000000000000026);
+			files = (A00000000000000000000025, A00000000000000000000026, A00000000000000000000029);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A00000000000000000000025 = {
@@ -226,6 +226,19 @@
 		A00000000000000000000026 = {
 			isa = PBXBuildFile;
 			productRef = A00000000000000000000023;
+		};
+		A00000000000000000000027 = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Science;
+		};
+		A00000000000000000000028 = {
+			isa = XCSwiftPackageProductDependency;
+			package = A00000000000000000000027;
+			productName = SomaFuseScience;
+		};
+		A00000000000000000000029 = {
+			isa = PBXBuildFile;
+			productRef = A00000000000000000000028;
 		};
 	};
 	rootObject = A00000000000000000000001;

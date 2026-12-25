@@ -67,6 +67,10 @@ Run the T001 command. `testEraseAllLeavesNoReadingsAfterRelaunch` saves a synthe
 
 In `Research/validation`, run `python3 -m validation deidentify fixtures/paired_sessions.json`. Expect pseudonymous IDs and 2000-based day-offset timestamps with no original IDs or dates. Unit tests check metric parity. The ethics checklist in `docs/VALIDATION.md` stays unchecked until independent review.
 
+## T012 Lab
+
+Run the T001 command. `testLabShowsBodyMassIndexWithInputsAfterHeightIsAdded` saves a synthetic weight, checks that Lab asks for height, adds 175 cm and expects BMI 22.9.
+
 ## Feature acceptance scenarios
 
 Run each scenario after its linked feature ships. T002 tracks CI.
