@@ -56,6 +56,8 @@ Collect locally with consent. Compare the displayed unit and mass, wait for a se
 - The final frame has byte 1 set to `0xA6`. It carries impedance about 15–20 s after the weight settles and also marks the load as removed.
 - The scale rebroadcasts the previous result at scan start.
 
+The `observedWeighIn` test fixtures follow the observed 13-byte `0x181B` layout. They cover unstable (`0x04`), settled (`0x24` with impedance word `0x0000`), measuring (`0x24` with `0xFFFE`), final (`0xA6` with impedance), and a rebroadcast of an earlier final frame. All fixture weights, impedance readings, and timestamps are synthetic. No real measurement values were recorded in the fixtures or this guide.
+
 ## Frame capture (Debug only)
 
 Launch the Debug build on the phone and start a scale weigh-in:
