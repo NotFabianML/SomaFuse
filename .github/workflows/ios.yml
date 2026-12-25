@@ -1,0 +1,69 @@
+name: iOS CI
+
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-ci-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+env:
+  XCODE_DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  SIMULATOR_NAME: iPhone 18 Pro
+  SIMULATOR_RUNTIME: iOS 27.2
+
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
+
+jobs:
+  ios:
+    name: iOS CI
+    runs-on: xcode-27
+    timeout-minutes: 25
+    steps:
+      - name: Check out pinned commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode
+        run: |
+          test -d "$XCODE_DEVELOPER_DIR"
+          echo "DEVELOPER_DIR=$XCODE_DEVELOPER_DIR" >> "$GITHUB_ENV"
+
+      - name: Record toolchain
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes available
+
+      - name: Resolve simulator
+        run: |
+          udid=$(xcrun simctl list devices available -j | jq -er --arg name "$SIMULATOR_NAME" --arg runtime "com.apple.CoreSimulator.SimRuntime.iOS-27-2" 'first(.devices[$runtime][]? | select(.name == $name and .isAvailable == true) | .udid)')
+          echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
+          echo "Using $SIMULATOR_NAME ($SIMULATOR_RUNTIME) $udid"
+
+      - name: Test packages
+        run: |
+          for manifest in Packages/*/Package.swift; do
+            [ -e "$manifest" ] || continue
+            swift test --package-path "$(dirname "$manifest")"
+          done
+
+      - name: Build and run UI smoke test
+        run: |
+          xcodebuild test \
+            -project SomaFuse.xcodeproj \
+            -scheme SomaFuse \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
+            -derivedDataPath build/DerivedData \
+            -parallel-testing-enabled NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=
