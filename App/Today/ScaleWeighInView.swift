@@ -10,6 +10,7 @@ struct ScaleWeighInView: View {
     @State private var phase = Phase.scanning
     @State private var isSaving = false
     @State private var saveFailed = false
+    @State private var saved = false
 
     private enum Phase {
         case scanning
@@ -70,11 +71,11 @@ struct ScaleWeighInView: View {
                         }
                     }
                     .buttonStyle(.borderedProminent)
-                    .disabled(isSaving)
+                    .disabled(isSaving || saved)
                     .accessibilityIdentifier("scale-confirm")
                     Button("Not mine", action: cancel)
                         .frame(maxWidth: .infinity)
-                        .disabled(isSaving)
+                        .disabled(isSaving || saved)
                         .accessibilityIdentifier("scale-discard")
                 } footer: {
                     if saveFailed {
@@ -104,7 +105,10 @@ struct ScaleWeighInView: View {
     }
 
     private func scan() async {
-        switch await ScaleWeighIn.run() {
+        guard case .scanning = phase else { return }
+        let result = await ScaleWeighIn.run()
+        guard !Task.isCancelled else { return }
+        switch result {
         case .measured(let measurement):
             phase = .reviewing(measurement)
         case .failed(let failure):
@@ -114,12 +118,13 @@ struct ScaleWeighInView: View {
     }
 
     private func submit(_ measurement: ScaleMeasurement) async {
-        guard !isSaving else { return }
+        guard !isSaving, !saved else { return }
         isSaving = true
         saveFailed = false
         defer { isSaving = false }
         do {
             try await save(measurement)
+            saved = true
         } catch is CancellationError {
         } catch {
             saveFailed = true

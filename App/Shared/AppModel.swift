@@ -41,13 +41,13 @@ final class AppModel {
     func save(_ entry: ManualWeightEntry) async throws {
         let store = try openStore()
         try await store.saveManual(entry, at: .now, in: .current)
-        try await refresh(from: store)
+        try? await refresh(from: store)
     }
 
     func save(_ measurement: ScaleMeasurement) async throws {
         let store = try openStore()
-        try await store.saveScale(measurement, at: .now, in: .current, export: health)
-        try await refresh(from: store)
+        try await store.saveScale(measurement, export: health)
+        try? await refresh(from: store)
     }
 
     func saveHeight(_ centimeters: Double?) async throws {
