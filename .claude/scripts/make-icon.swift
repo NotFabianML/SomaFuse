@@ -29,9 +29,8 @@ let center = CGPoint(x: 512, y: 425)
 let gaugeRadius: CGFloat = 345
 let strokeWidth: CGFloat = 92
 let hubRadius: CGFloat = 64
-let needleAngle: CGFloat = .pi / 3.4
-let needleLength: CGFloat = 235
-let waveAmplitude: CGFloat = 40
+let needleAngle: CGFloat = .pi / 3
+let needleLength: CGFloat = 250
 
 func drawMark(in context: CGContext, color: CGColor) {
     context.setStrokeColor(color)
@@ -49,20 +48,12 @@ func drawMark(in context: CGContext, color: CGColor) {
     )
     context.strokePath()
 
-    let direction = CGPoint(x: cos(needleAngle), y: sin(needleAngle))
-    let normal = CGPoint(x: -direction.y, y: direction.x)
-    context.setLineWidth(strokeWidth * 0.7)
-    let steps = 48
-    for step in 0...steps {
-        let t = CGFloat(step) / CGFloat(steps)
-        let along = t * needleLength
-        let offset = waveAmplitude * sin(2 * .pi * t)
-        let point = CGPoint(
-            x: center.x + direction.x * along + normal.x * offset,
-            y: center.y + direction.y * along + normal.y * offset
-        )
-        step == 0 ? context.move(to: point) : context.addLine(to: point)
-    }
+    context.setLineWidth(strokeWidth * 0.62)
+    context.move(to: center)
+    context.addLine(to: CGPoint(
+        x: center.x + cos(needleAngle) * needleLength,
+        y: center.y + sin(needleAngle) * needleLength
+    ))
     context.strokePath()
 
     context.fillEllipse(in: CGRect(
