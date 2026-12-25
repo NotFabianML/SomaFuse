@@ -34,7 +34,10 @@ final class LaunchSmokeTests: XCTestCase {
         app.buttons["height-save"].tap()
         app.tabBars.buttons["Lab"].tap()
         XCTAssertTrue(app.staticTexts["21.6"].waitForExistence(timeout: 5), "New BMI missing after height edit")
-        XCTAssertTrue(app.descendants(matching: .any)["earlier-result"].firstMatch.label.contains("22.9"), "Earlier BMI not kept")
+        app.buttons["History"].firstMatch.tap()
+        let rows = app.descendants(matching: .any).matching(identifier: "history-row")
+        XCTAssertTrue(rows.element(boundBy: 1).waitForExistence(timeout: 5) && rows.element(boundBy: 1).label.contains("22.9"), "Earlier BMI not in history")
+        XCTAssertTrue(rows.element(boundBy: 0).label.contains("Profile changed"), "Profile change not marked")
 
         app.tabBars.buttons["Profile"].tap()
         app.buttons["Export JSON"].tap()

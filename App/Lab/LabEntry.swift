@@ -12,14 +12,18 @@ struct LabEntry: Identifiable, Hashable {
     let weight: Measurement<UnitMass>?
     let heightCentimeters: Double?
     let citations: [Citation]
-    let earlier: [EarlierResult]
+    let history: [HistoryRow]
 
     var id: ModelIdentity { model }
 
-    struct EarlierResult: Hashable {
+    struct HistoryRow: Hashable {
         let value: Double
+        let version: Identifier
+        let revision: ProfileRevisionID?
         let heightCentimeters: Double?
-        let profileSavedAt: Date?
+        let date: Date?
+        var modelChanged = false
+        var profileChanged = false
     }
 
     static func entries(
@@ -32,20 +36,25 @@ struct LabEntry: Identifiable, Hashable {
         let sessionID = latest?.session.id ?? UUID()
         return registry.entries.compactMap { entry in
             guard let evaluation = try? registry.evaluate(entry.model, sessionID: sessionID, snapshot: snapshot) else { return nil }
-            let earlier = (latest?.estimates ?? []).compactMap { estimate -> EarlierResult? in
-                guard estimate.model == entry.model,
-                      estimate.inputs.profileRevision != profile?.revision,
+            let stored = (latest?.estimates ?? []).compactMap { estimate -> HistoryRow? in
+                guard estimate.model.identifier == entry.model.identifier,
+                      estimate.model != entry.model || estimate.inputs.profileRevision != profile?.revision,
                       case .available(let quantity) = estimate.outcome
                 else { return nil }
                 let used = estimate.inputs.profileRevision.flatMap { profiles[$0] }
-                return EarlierResult(value: quantity.value.value, heightCentimeters: used?.inputs.heightCentimeters, profileSavedAt: used?.createdAt)
+                return HistoryRow(
+                    value: quantity.value.value,
+                    version: estimate.model.version,
+                    revision: estimate.inputs.profileRevision,
+                    heightCentimeters: used?.inputs.heightCentimeters,
+                    date: used?.createdAt
+                )
             }
-            return LabEntry(entry: entry, evaluation: evaluation, earlier: earlier.sorted { ($0.profileSavedAt ?? .distantPast) > ($1.profileSavedAt ?? .distantPast) })
+            return LabEntry(entry: entry, evaluation: evaluation, profile: profile, stored: stored)
         }
     }
 
-    private init(entry: EquationEntry, evaluation: EquationEvaluation, earlier: [EarlierResult]) {
-        self.earlier = earlier
+    private init(entry: EquationEntry, evaluation: EquationEvaluation, profile: Profile?, stored: [HistoryRow]) {
         model = entry.model
         metric = entry.metric
         isVerified = entry.evidence == .verified
@@ -64,7 +73,22 @@ struct LabEntry: Identifiable, Hashable {
         } else {
             weight = nil
         }
-        heightCentimeters = inputs?.heightCentimeters.value
+        let height = inputs?.heightCentimeters.value
+        heightCentimeters = height
+        let current = result.map {
+            HistoryRow(value: $0, version: entry.model.version, revision: profile?.revision, heightCentimeters: height, date: profile?.createdAt)
+        }
+        history = Self.annotated((stored + [current].compactMap { $0 }).sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) })
+    }
+
+    private static func annotated(_ rows: [HistoryRow]) -> [HistoryRow] {
+        rows.enumerated().map { index, row in
+            guard rows.indices.contains(index + 1) else { return row }
+            var row = row
+            row.modelChanged = row.version != rows[index + 1].version
+            row.profileChanged = row.revision != rows[index + 1].revision
+            return row
+        }
     }
 }
 
