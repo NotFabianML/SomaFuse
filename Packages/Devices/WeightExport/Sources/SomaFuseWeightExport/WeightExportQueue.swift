@@ -23,6 +23,7 @@ public actor WeightExportQueue {
     private var dirty = false
     private var deferredDeletions: [UUID] = []
     private var inFlight: Set<String> = []
+    private var generation = 0
 
     public init(writer: any WeightWriter, persistence: (any WeightExportPersistence)? = nil) {
         self.writer = writer
@@ -45,6 +46,7 @@ public actor WeightExportQueue {
 
     public func clear() throws {
         try persistence?.clear()
+        generation += 1
         state = WeightExportState()
         deferredDeletions = []
         dirty = false
@@ -54,7 +56,8 @@ public actor WeightExportQueue {
     public func submit(
         setting: WeightExportSetting,
         session: Session,
-        observations: [Observation]
+        observations: [Observation],
+        canWrite: @Sendable () async -> Bool = { true }
     ) async -> WeightExportOutcome {
         switch WeightExportPolicy.plan(setting: setting, session: session, observations: observations) {
         case .failure(let rejection):
@@ -65,17 +68,19 @@ public actor WeightExportQueue {
             state.pending[write.syncIdentifier] = write
             dirty = true
             flush()
-            return await attempt(write.syncIdentifier)
+            return await attempt(write.syncIdentifier, canWrite: canWrite)
         }
     }
 
-    public func retryPending(setting: WeightExportSetting) async {
+    public func retryPending(setting: WeightExportSetting, canWrite: @Sendable () async -> Bool = { true }) async {
+        let generation = self.generation
         reloadIfNeeded()
         flush()
         await processDeletes()
         guard setting == .on else { return }
         for identifier in state.pending.keys.sorted() {
-            _ = await attempt(identifier)
+            guard generation == self.generation else { return }
+            _ = await attempt(identifier, canWrite: canWrite)
         }
     }
 
@@ -104,20 +109,24 @@ public actor WeightExportQueue {
 
     private func processDeletes() async {
         guard loaded else { return }
+        let generation = self.generation
         for identifier in state.pendingDeletes.sorted() {
+            guard generation == self.generation else { return }
             do {
                 try await writer.delete(syncIdentifier: identifier)
             } catch {
                 continue
             }
+            guard generation == self.generation else { return }
             state.pendingDeletes.remove(identifier)
             dirty = true
             flush()
         }
     }
 
-    private func attempt(_ identifier: String) async -> WeightExportOutcome {
+    private func attempt(_ identifier: String, canWrite: @Sendable () async -> Bool) async -> WeightExportOutcome {
         guard loaded, let write = state.pending[identifier], !inFlight.contains(identifier) else { return .pending }
+        let generation = self.generation
         inFlight.insert(identifier)
         defer { inFlight.remove(identifier) }
         let sampleID: UUID
@@ -125,13 +134,16 @@ public actor WeightExportQueue {
             if let existing = try? await writer.existingSampleID(syncIdentifier: identifier) {
                 sampleID = existing
             } else {
+                guard await canWrite(), !Task.isCancelled, generation == self.generation,
+                      state.pending[identifier] != nil else { return .pending }
                 sampleID = try await writer.save(write)
             }
         } catch {
             return .pending
         }
+        guard generation == self.generation else { return .pending }
         guard state.pending[identifier] != nil else {
-            if (try? await writer.delete(syncIdentifier: identifier)) == nil {
+            if (try? await writer.delete(syncIdentifier: identifier)) == nil, generation == self.generation {
                 state.pendingDeletes.insert(identifier)
                 dirty = true
                 flush()

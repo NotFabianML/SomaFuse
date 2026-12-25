@@ -47,6 +47,11 @@ final class HealthConnection {
 
     var isConnected: Bool { status == .connected }
 
+    var exportConsent: @MainActor @Sendable () -> Bool {
+        let generation = exportGeneration
+        return { self.exportEnabled && self.exportGeneration == generation }
+    }
+
     func connect() async {
         switch await reader.requestAuthorization() {
         case nil:
@@ -73,7 +78,7 @@ final class HealthConnection {
             guard generation == exportGeneration else { return }
             exportEnabled = true
             exportProblem = nil
-            await queue.retryPending(setting: .on)
+            await queue.retryPending(setting: .on, canWrite: exportConsent)
         } catch HealthKitWeightWriterError.unavailable {
             guard generation == exportGeneration else { return }
             exportEnabled = false
@@ -97,7 +102,7 @@ final class HealthConnection {
             }
         }
         guard generation == exportGeneration else { return }
-        await queue.retryPending(setting: exportEnabled ? .on : .off)
+        await queue.retryPending(setting: exportEnabled ? .on : .off, canWrite: exportConsent)
         if exportProblem == .writeFailed, await queue.pendingIdentifiers.isEmpty { exportProblem = nil }
     }
 
