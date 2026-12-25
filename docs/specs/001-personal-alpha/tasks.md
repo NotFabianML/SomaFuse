@@ -5,7 +5,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
 ## Setup
 
 - [ ] T001 Bootstrap iOS 26 and verify Personal Team signing in `SomaFuse.xcodeproj` [#1](https://github.com/NotFabianML/SomaFuse/issues/1). Start here. Create Swift 6 shared scheme and local signing overrides. Run on simulator and phone. Probe HealthKit entitlement separately, document renewal and verify a scale-only build.
-  - The shared scheme, signing overrides and [launch smoke test](quickstart.md#t001-local-build) are implemented. [Physical signing and HealthKit](../../RELEASE.md#personal-iphone-build) remain acceptance gates.
+  - The shared scheme and signing overrides are implemented. The [launch smoke test](quickstart.md#t001-local-build) passed in both languages on the iOS 27.3 simulator. [Physical signing and HealthKit](../../RELEASE.md#personal-iphone-build) remain acceptance gates.
 - [ ] T002 [P] Run deterministic CI on macOS in `.github/workflows/ios.yml` [#2](https://github.com/NotFabianML/SomaFuse/issues/2). Requires [#1](https://github.com/NotFabianML/SomaFuse/issues/1). Build without signing, run packages and UI smoke tests on a supported simulator. Pin actions and record Xcode version. Check a failing test blocks integration.
 
 ## Foundation
