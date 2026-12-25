@@ -21,6 +21,16 @@
         }
       }
     },
+    "%lld years" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld años"
+          }
+        }
+      }
+    },
     "%lld-day average, %@" : {
       "localizations" : {
         "es" : {
@@ -57,6 +67,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "3M"
+          }
+        }
+      }
+    },
+    "A population convention for BMI 22, not a target." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una convención poblacional para un IMC de 22, no una meta."
           }
         }
       }
@@ -131,12 +151,42 @@
         }
       }
     },
+    "Add your birth date in Profile." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tu fecha de nacimiento en Perfil."
+          }
+        }
+      }
+    },
     "Add your height in Profile." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agrega tu estatura en Perfil."
+          }
+        }
+      }
+    },
+    "Add your sex in Profile." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tu sexo en Perfil."
+          }
+        }
+      }
+    },
+    "Age input" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edad usada"
           }
         }
       }
@@ -207,6 +257,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salud de Apple no está disponible en este dispositivo."
+          }
+        }
+      }
+    },
+    "Assumption" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supuesto"
           }
         }
       }
@@ -337,6 +397,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agua corporal"
+          }
+        }
+      }
+    },
+    "Body water share of weight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agua corporal como parte del peso"
           }
         }
       }
@@ -511,6 +581,16 @@
         }
       }
     },
+    "Equation" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ecuación"
+          }
+        }
+      }
+    },
     "Erase" : {
       "localizations" : {
         "es" : {
@@ -571,12 +651,32 @@
         }
       }
     },
+    "Fat mass" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa grasa"
+          }
+        }
+      }
+    },
     "Fat-free mass" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Masa libre de grasa"
+          }
+        }
+      }
+    },
+    "Fat-free mass, fat mass and fat %" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa libre de grasa, masa grasa y % de grasa"
           }
         }
       }
@@ -701,6 +801,36 @@
         }
       }
     },
+    "Impedance input" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedancia usada"
+          }
+        }
+      }
+    },
+    "impedance magnitude used as resistance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "magnitud de impedancia usada como resistencia"
+          }
+        }
+      }
+    },
+    "Impedance outside plausible range." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedancia fuera del rango plausible."
+          }
+        }
+      }
+    },
     "Imported" : {
       "localizations" : {
         "es" : {
@@ -757,6 +887,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exportación JSON"
+          }
+        }
+      }
+    },
+    "kcal/day" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kcal/día"
           }
         }
       }
@@ -906,6 +1046,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Requiere una medición que la lectura más reciente no tiene."
+          }
+        }
+      }
+    },
+    "Needs a scale reading with impedance." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necesita una lectura de la báscula con impedancia."
           }
         }
       }
@@ -1170,6 +1320,26 @@
         }
       }
     },
+    "Reference weight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso de referencia"
+          }
+        }
+      }
+    },
+    "Reference weight at BMI 22" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso de referencia con IMC 22"
+          }
+        }
+      }
+    },
     "Remove birth date" : {
       "localizations" : {
         "es" : {
@@ -1196,6 +1366,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resistencia"
+          }
+        }
+      }
+    },
+    "Resting energy" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energía en reposo"
           }
         }
       }
@@ -1286,6 +1466,16 @@
         }
       }
     },
+    "Sex input" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sexo usado"
+          }
+        }
+      }
+    },
     "Sex used by equations" : {
       "localizations" : {
         "es" : {
@@ -1302,6 +1492,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compartir exportación"
+          }
+        }
+      }
+    },
+    "Skeletal muscle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Músculo esquelético"
+          }
+        }
+      }
+    },
+    "Skeletal muscle mass" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa muscular esquelética"
+          }
+        }
+      }
+    },
+    "Skeletal muscle mass, not the scale vendor's muscle value." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa muscular esquelética, no el valor de «músculo» del fabricante de la báscula."
           }
         }
       }
@@ -1446,6 +1666,16 @@
         }
       }
     },
+    "Total body water" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agua corporal total"
+          }
+        }
+      }
+    },
     "Trends" : {
       "localizations" : {
         "es" : {
@@ -1486,12 +1716,22 @@
         }
       }
     },
-    "Unverified research model" : {
+    "Unverified research estimate" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modelo de investigación sin verificar"
+            "value" : "Estimación de investigación sin verificar"
+          }
+        }
+      }
+    },
+    "Unverified values come from published equations that are not validated for this foot-to-foot scale. They may differ from other apps." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los valores sin verificar provienen de ecuaciones publicadas que no están validadas para esta báscula de pie a pie. Pueden diferir de otras apps."
           }
         }
       }

@@ -78,6 +78,7 @@ public enum MeasurementDimension: String, Hashable, Sendable, Codable {
     case angle
     case ratio
     case bodyMassIndex
+    case energyRate
 }
 
 public enum MeasurementUnit: String, Hashable, Sendable, Codable {
@@ -88,6 +89,7 @@ public enum MeasurementUnit: String, Hashable, Sendable, Codable {
     case degree
     case percent
     case kilogramPerSquareMeter
+    case kilocaloriePerDay
 
     public var dimension: MeasurementDimension {
         switch self {
@@ -96,6 +98,7 @@ public enum MeasurementUnit: String, Hashable, Sendable, Codable {
         case .degree: .angle
         case .percent: .ratio
         case .kilogramPerSquareMeter: .bodyMassIndex
+        case .kilocaloriePerDay: .energyRate
         }
     }
 

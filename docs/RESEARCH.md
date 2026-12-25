@@ -117,3 +117,7 @@ Values were viewed locally and are not recorded. This table lists metric definit
 ## Fusion
 
 Start with context flags and matched comparisons. Keep the scale baseline visible. Use the [validation protocol](VALIDATION.md) to evaluate calibration and any deterministic context rule. No learning algorithms. A closer match to Zepp establishes agreement only.
+
+## Impedance plausibility gate
+
+Impedance-based entries refuse |Z| outside 200–1200 Ω with the restriction `implausibleImpedance` ("impedance outside plausible range"). The idea comes from MyOhm's gates. The threshold is chosen independently of MyOhm and is not taken from any published equation.

@@ -18,6 +18,13 @@ public struct EquationRegistry: Sendable {
     public static let moissl = model("moissl-2006", "unverified")
     public static let chamney = model("chamney-2007", "unverified")
     public static let wu = model("wu-2015-ffm", "unverified")
+    public static let wuFatMass = model("wu-2015-fat-mass", "unverified")
+    public static let wuFatPercentage = model("wu-2015-fat-percentage", "unverified")
+    public static let watson = model("watson-1980-tbw", "unverified")
+    public static let watsonPercentage = model("watson-1980-tbw-percentage", "unverified")
+    public static let janssen = model("janssen-2000-smm", "unverified")
+    public static let mifflin = model("mifflin-st-jeor-1990", "unverified")
+    public static let referenceWeight = model("bmi-22-reference-weight", "unverified")
 
     public static let v1: EquationRegistry = {
         let cdc = Citation(title: "CDC · About BMI", url: link("https://www.cdc.gov/bmi/about/index.html"))
@@ -28,6 +35,15 @@ public struct EquationRegistry: Sendable {
         let wu = Citation(
             title: "Wu et al. · foot-to-foot BIA fat-free mass in healthy Asian individuals, Nutr J 14:52, Table 3 equation 2",
             url: link("https://doi.org/10.1186/s12937-015-0041-0")
+        )
+        let watson = Citation(title: "Watson et al. · total body water volumes for adult males and females, Am J Clin Nutr 33:27", url: link("https://doi.org/10.1093/ajcn/33.1.27"))
+        let janssen = Citation(title: "Janssen et al. · skeletal muscle mass by bioelectrical impedance, J Appl Physiol 89:465", url: link("https://doi.org/10.1152/jappl.2000.89.2.465"))
+        let mifflin = Citation(title: "Mifflin et al. · predictive equation for resting energy expenditure, Am J Clin Nutr 51:241", url: link("https://doi.org/10.1093/ajcn/51.2.241"))
+        let wuRequirement = SignalRequirement(
+            electrodePath: .footToFoot,
+            frequencyHertz: 50_000,
+            minimumFrequencyCount: 1,
+            components: [.magnitude]
         )
         let spectroscopy = SignalRequirement(
             electrodePath: .handToFoot,
@@ -90,14 +106,76 @@ public struct EquationRegistry: Sendable {
                 metric: .fatFreeMass,
                 evidence: .unverified,
                 calculation: .wu2015FatFreeMass,
-                requirement: SignalRequirement(
-                    electrodePath: .footToFoot,
-                    frequencyHertz: 50_000,
-                    minimumFrequencyCount: 1,
-                    components: [.magnitude]
-                ),
+                requirement: wuRequirement,
                 population: "Healthy Asian adults and adolescents, n = 554, age 16-75 y, BMI 15.8-43.1 kg/m2. Foot-to-foot 50 kHz impedance against DXA. SEE 3.17 kg, r2 0.92. Uses height in cm, weight in kg, age in years, sex and impedance in ohm. Research use only.",
                 citations: [wu]
+            ),
+            EquationEntry(
+                model: Self.wuFatMass,
+                metric: .fatMass,
+                evidence: .unverified,
+                calculation: .wu2015FatMass,
+                requirement: wuRequirement,
+                population: "Weight minus Wu fat-free mass from the same reading. Inherits the Wu population and error.",
+                citations: [wu],
+                source: Self.wu
+            ),
+            EquationEntry(
+                model: Self.wuFatPercentage,
+                metric: .bodyFatPercentage,
+                evidence: .unverified,
+                calculation: .wu2015FatPercentage,
+                requirement: wuRequirement,
+                population: "Fat mass divided by weight times 100, from Wu fat-free mass of the same reading. Inherits the Wu population and error.",
+                citations: [wu],
+                source: Self.wu
+            ),
+            EquationEntry(
+                model: Self.watson,
+                metric: .totalBodyWater,
+                evidence: .unverified,
+                calculation: .watson1980TotalBodyWater,
+                requirement: .none,
+                population: "Adults 18 y and older. Litres from weight, height, age and sex, taken as 1 kg per litre. Research use only.",
+                citations: [watson]
+            ),
+            EquationEntry(
+                model: Self.watsonPercentage,
+                metric: .bodyWaterPercentage,
+                evidence: .unverified,
+                calculation: .watson1980BodyWaterPercentage,
+                requirement: .none,
+                population: "Watson total body water divided by weight times 100. Adults 18 y and older.",
+                citations: [watson],
+                source: Self.watson
+            ),
+            EquationEntry(
+                model: Self.janssen,
+                metric: .skeletalMuscleMass,
+                evidence: .unverified,
+                calculation: .janssen2000SkeletalMuscle,
+                requirement: wuRequirement,
+                population: "Adults 18-86 y, whole-body resistance against MRI. Skeletal muscle mass, not a vendor muscle value. Research use only.",
+                citations: [janssen],
+                assumptions: ["impedance magnitude used as resistance"]
+            ),
+            EquationEntry(
+                model: Self.mifflin,
+                metric: .restingEnergy,
+                evidence: .unverified,
+                calculation: .mifflinStJeor1990RestingEnergy,
+                requirement: .none,
+                population: "Adults 19-78 y. Resting energy expenditure in kcal/day from weight, height, age and sex.",
+                citations: [mifflin]
+            ),
+            EquationEntry(
+                model: Self.referenceWeight,
+                metric: .referenceWeight,
+                evidence: .unverified,
+                calculation: .bodyMassIndex22ReferenceWeight,
+                requirement: .none,
+                population: "Weight at BMI 22 kg/m2 for your height. A population convention, not a target.",
+                citations: [cdc]
             )
         ]
         guard let registry = try? EquationRegistry(entries: entries) else { preconditionFailure("duplicate registry model") }
@@ -132,7 +210,8 @@ public struct EquationRegistry: Sendable {
         }
         return switch entry.calculation {
         case .bodyMassIndex: try evaluateBodyMassIndex(entry, sessionID: sessionID, snapshot: snapshot)
-        case .notImplemented, .wu2015FatFreeMass: try evaluateImpedance(entry, sessionID: sessionID, snapshot: snapshot)
+        case .notImplemented: try evaluateImpedance(entry, sessionID: sessionID, snapshot: snapshot)
+        default: try evaluateComposition(entry, sessionID: sessionID, snapshot: snapshot)
         }
     }
 }
@@ -154,6 +233,7 @@ enum QualityFlag: String {
     case sexNotSet = "sex-not-set"
     case ageOutOfRange = "age-outside-published-range"
     case bodyMassIndexOutOfRange = "body-mass-index-outside-published-range"
+    case impedanceOutsidePlausibleRange = "impedance-outside-plausible-range"
 }
 
 extension EquationRegistry {

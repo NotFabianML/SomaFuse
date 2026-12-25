@@ -11,6 +11,13 @@ struct LabEntry: Identifiable, Hashable {
     let restrictions: [Restriction]
     let weight: Measurement<UnitMass>?
     let heightCentimeters: Double?
+    let ageYears: Int?
+    let sex: BiologicalSex?
+    let impedanceOhms: Double?
+    let inputs: [EquationInput]
+    let formula: String
+    let assumptions: [String]
+    let qualityFlags: Set<Identifier>
     let citations: [Citation]
     let history: [HistoryRow]
 
@@ -32,7 +39,9 @@ struct LabEntry: Identifiable, Hashable {
         profiles: [ProfileRevisionID: Profile] = [:],
         registry: EquationRegistry = .v1
     ) -> [LabEntry] {
-        let snapshot = InputSnapshot(profile: profile, observations: latest?.observations ?? [])
+        let observations = latest?.observations ?? []
+        let snapshot = InputSnapshot(profile: profile, observations: observations)
+        let readings = Readings(observations: observations, profile: profile)
         let sessionID = latest?.session.id ?? UUID()
         return registry.entries.compactMap { entry in
             guard let evaluation = try? registry.evaluate(entry.model, sessionID: sessionID, snapshot: snapshot) else { return nil }
@@ -50,11 +59,11 @@ struct LabEntry: Identifiable, Hashable {
                     date: used?.createdAt
                 )
             }
-            return LabEntry(entry: entry, evaluation: evaluation, profile: profile, stored: stored)
+            return LabEntry(entry: entry, evaluation: evaluation, profile: profile, readings: readings, stored: stored)
         }
     }
 
-    private init(entry: EquationEntry, evaluation: EquationEvaluation, profile: Profile?, stored: [HistoryRow]) {
+    private init(entry: EquationEntry, evaluation: EquationEvaluation, profile: Profile?, readings: Readings, stored: [HistoryRow]) {
         model = entry.model
         metric = entry.metric
         isVerified = entry.evidence == .verified
@@ -63,22 +72,51 @@ struct LabEntry: Identifiable, Hashable {
         case .available(let quantity):
             result = quantity.value.value
             restrictions = []
+            qualityFlags = []
         case .unavailable(let reason):
             result = nil
             restrictions = reason.restrictions.sorted { $0.rawValue < $1.rawValue }
+            qualityFlags = reason.qualityFlags
         }
-        let inputs = evaluation.bodyMassIndexInputs
-        if let inputs, case .scalar(let raw) = inputs.rawWeight, let unit = inputs.rawWeightUnit.mass {
-            weight = Measurement(value: raw.value, unit: unit)
-        } else {
-            weight = nil
-        }
-        let height = inputs?.heightCentimeters.value
+        inputs = entry.inputs
+        formula = entry.formula
+        assumptions = entry.assumptions
+        weight = inputs.contains(.weight) ? readings.weight : nil
+        let height = inputs.contains(.height) ? readings.heightCentimeters : nil
         heightCentimeters = height
+        ageYears = inputs.contains(.age) ? readings.ageYears : nil
+        sex = inputs.contains(.sex) ? readings.sex : nil
+        impedanceOhms = inputs.contains(.impedance) ? readings.impedanceOhms : nil
         let current = result.map {
             HistoryRow(value: $0, version: entry.model.version, revision: profile?.revision, heightCentimeters: height, date: profile?.createdAt)
         }
         history = Self.annotated((stored + [current].compactMap { $0 }).sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) })
+    }
+
+    private struct Readings {
+        let weight: Measurement<UnitMass>?
+        let heightCentimeters: Double?
+        let ageYears: Int?
+        let sex: BiologicalSex?
+        let impedanceOhms: Double?
+
+        init(observations: [Observation], profile: Profile?) {
+            let weightReading = observations.first { $0.metric == .weight }
+            if let weightReading, case .scalar(let raw) = weightReading.input, let unit = weightReading.inputUnit.mass {
+                weight = Measurement(value: raw.value, unit: unit)
+            } else {
+                weight = nil
+            }
+            heightCentimeters = profile?.inputs.heightCentimeters
+            let date = observations.map(\.source.acquiredAt).max()
+            ageYears = date.flatMap { profile?.inputs.ageYears(at: $0) }
+            sex = profile?.inputs.sex
+            if let magnitude = observations.first(where: { $0.metric == .impedanceMagnitude }), case .scalar(let ohms) = magnitude.value {
+                impedanceOhms = ohms.value
+            } else {
+                impedanceOhms = nil
+            }
+        }
     }
 
     private static func annotated(_ rows: [HistoryRow]) -> [HistoryRow] {
@@ -99,7 +137,13 @@ extension Metric {
         case .bodyMassIndex: "BMI"
         case .bodyFatPercentage: "Body fat"
         case .fatFreeMass: "Fat-free mass"
+        case .fatMass: "Fat mass"
+        case .totalBodyWater: "Total body water"
+        case .bodyWaterPercentage: "Body water share of weight"
         case .muscleMass: "Muscle mass"
+        case .skeletalMuscleMass: "Skeletal muscle mass"
+        case .restingEnergy: "Resting energy"
+        case .referenceWeight: "Reference weight at BMI 22"
         case .impedanceMagnitude: "Impedance"
         case .resistance: "Resistance"
         case .reactance: "Reactance"
@@ -117,6 +161,71 @@ extension Restriction {
         case .incompatibleTopology: "Needs a different electrode path than this scale uses."
         case .incompatibleFrequency: "Needs a different measurement frequency."
         case .unsupportedModel: "Not validated for use in SomaFuse yet."
+        case .implausibleImpedance: "Impedance outside plausible range."
+        }
+    }
+}
+
+extension Metric {
+    var unit: LocalizedStringResource {
+        switch self {
+        case .bodyMassIndex: "kg/m²"
+        case .bodyFatPercentage, .bodyWaterPercentage: "%"
+        case .totalBodyWater: "L"
+        case .restingEnergy: "kcal/day"
+        default: "kg"
+        }
+    }
+
+    var fractionDigits: Int { self == .restingEnergy ? 0 : 1 }
+
+    var note: LocalizedStringResource? {
+        switch self {
+        case .skeletalMuscleMass: "Skeletal muscle mass, not the scale vendor's muscle value."
+        case .referenceWeight: "A population convention for BMI 22, not a target."
+        default: nil
+        }
+    }
+}
+
+enum LabGroup: CaseIterable {
+    case bodyMassIndex
+    case composition
+    case bodyWater
+    case skeletalMuscle
+    case restingEnergy
+    case referenceWeight
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .bodyMassIndex: "Body mass index"
+        case .composition: "Fat-free mass, fat mass and fat %"
+        case .bodyWater: "Body water"
+        case .skeletalMuscle: "Skeletal muscle"
+        case .restingEnergy: "Resting energy"
+        case .referenceWeight: "Reference weight"
+        }
+    }
+
+    func contains(_ metric: Metric) -> Bool {
+        switch self {
+        case .bodyMassIndex: metric == .bodyMassIndex
+        case .composition: [.fatFreeMass, .fatMass, .bodyFatPercentage].contains(metric)
+        case .bodyWater: [.totalBodyWater, .bodyWaterPercentage].contains(metric)
+        case .skeletalMuscle: metric == .skeletalMuscleMass
+        case .restingEnergy: metric == .restingEnergy
+        case .referenceWeight: metric == .referenceWeight
+        }
+    }
+}
+
+extension LabEntry {
+    func reason(for restriction: Restriction) -> LocalizedStringResource {
+        switch restriction {
+        case .missingProfile where qualityFlags.contains(where: { $0.rawValue == "age-not-set" }): "Add your birth date in Profile."
+        case .missingProfile where qualityFlags.contains(where: { $0.rawValue == "sex-not-set" }): "Add your sex in Profile."
+        case .missingMeasurement where inputs.contains(.impedance): "Needs a scale reading with impedance."
+        default: restriction.explanation
         }
     }
 }

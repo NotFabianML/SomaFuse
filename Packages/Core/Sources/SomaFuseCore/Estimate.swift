@@ -67,6 +67,7 @@ public enum Restriction: String, Hashable, Sendable, Codable {
     case incompatibleTopology
     case incompatibleFrequency
     case unsupportedModel
+    case implausibleImpedance
 }
 
 public struct UnavailableReason: Hashable, Sendable, Codable {
