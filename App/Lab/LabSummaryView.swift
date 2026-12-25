@@ -1,0 +1,147 @@
+import SomaFuseCore
+import SwiftUI
+
+struct LabSummaryView: View {
+    let summary: LabSummary
+    @Environment(\.displayUnit) private var displayUnit
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 12) {
+                ForEach(summary.cards) { card in
+                    NavigationLink {
+                        List {
+                            ForEach(card.detail) { LabEntryView(entry: $0, offersHeight: false) {} }
+                        }
+                        .navigationTitle(Text(card.kind.name))
+                    } label: {
+                        SummaryCardView(card: card)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("summary-card-\(card.kind.identifier)")
+                }
+                if let weight = summary.weight {
+                    scaleCard(weight: weight)
+                }
+                if !summary.unavailable.isEmpty {
+                    unavailableCard
+                }
+                DisclaimerText(text: "Estimates come from published equations not validated for this scale. They may differ from other apps.")
+                    .padding(.horizontal, 4)
+            }
+            .padding()
+        }
+        .background(Color(.systemGroupedBackground))
+    }
+
+    private func scaleCard(weight: Measurement<UnitMass>) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("From your scale").font(.headline)
+            HStack(alignment: .firstTextBaseline) {
+                Text("Weight").foregroundStyle(.mutedText)
+                Spacer()
+                Text(weight.displayed(in: displayUnit), format: .reading(.abbreviated))
+                    .font(.title3.weight(.semibold))
+                    .monospacedDigit()
+            }
+            HStack(alignment: .firstTextBaseline) {
+                Text("Impedance").foregroundStyle(.mutedText)
+                Spacer()
+                if let ohms = summary.impedanceOhms {
+                    Text(ohms, format: .number.precision(.fractionLength(0)))
+                        .font(.title3.weight(.semibold))
+                        .monospacedDigit()
+                    + Text(verbatim: " Ω").font(.title3.weight(.semibold))
+                } else {
+                    Text(verbatim: "—").font(.title3)
+                }
+            }
+            Text(summary.impedanceOhms == nil
+                 ? "Weigh barefoot on the scale to measure it."
+                 : "Electrical resistance measured through your feet; used for the estimates above.")
+                .font(.callout)
+                .foregroundStyle(.mutedText)
+        }
+        .summaryCardStyle()
+        .accessibilityElement(children: .combine)
+    }
+
+    private var unavailableCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Not available yet").font(.headline)
+            ForEach(summary.unavailable) { row in
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Image(systemName: "info.circle").foregroundStyle(.mutedText)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(row.reason.text)
+                        Text(row.kinds.map { String(localized: $0.name) }.formatted(.list(type: .and, width: .narrow)))
+                            .font(.callout)
+                            .foregroundStyle(.mutedText)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .summaryCardStyle()
+    }
+}
+
+private struct SummaryCardView: View {
+    let card: SummaryCard
+
+    var body: some View {
+        let entry = card.primary
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(card.kind.name).font(.subheadline.weight(.semibold)).foregroundStyle(.mutedText)
+                Spacer()
+                badge(for: entry)
+            }
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(entry.result ?? 0, format: .number.precision(.fractionLength(entry.metric.fractionDigits)))
+                    .font(.system(.largeTitle, design: .rounded, weight: .semibold))
+                    .monospacedDigit()
+                Text(entry.metric.unit).foregroundStyle(.mutedText)
+            }
+            Text(card.kind.meaning).font(.callout)
+            if let alternative = card.alternative, let value = alternative.result {
+                let digits = alternative.metric.fractionDigits
+                Group {
+                    if alternative.metric == .totalBodyWater {
+                        Text("\(value, format: .number.precision(.fractionLength(digits))) L of water")
+                    } else {
+                        Text("Another equation: \(value, format: .number.precision(.fractionLength(digits))) kg")
+                    }
+                }
+                .font(.callout)
+                .foregroundStyle(.mutedText)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .summaryCardStyle()
+        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
+    private func badge(for entry: LabEntry) -> some View {
+        HStack(spacing: 4) {
+            if entry.isVerified {
+                Image(systemName: "checkmark.seal").foregroundStyle(Color.body)
+                Text("Verified")
+            } else {
+                Image(systemName: "flask").foregroundStyle(.orange)
+                Text("Estimate")
+            }
+        }
+        .font(.caption)
+        .foregroundStyle(.mutedText)
+    }
+}
+
+private extension View {
+    func summaryCardStyle() -> some View {
+        padding()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+    }
+}
