@@ -37,6 +37,8 @@ Recorded 2026-12-25 against develop with the [app-store-compliance](https://gith
 | Privacy policy URL | Open. Required before TestFlight or App Store distribution. |
 | Physical checks | Open. File protection, locked-device writes, backup exclusion, permission prompts and VoiceOver need a physical iPhone. |
 
+Full item-by-item review with evidence and open gaps: [COMPLIANCE.md](COMPLIANCE.md).
+
 ## For every release candidate
 
 - [ ] Verify clean build and tests, iOS 26 minimum, current supported SDK and a physical iPhone. Target test configuration is iPhone 17 Pro on reported iOS 27.0.1, pending verification.
