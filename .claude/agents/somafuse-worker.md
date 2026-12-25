@@ -25,6 +25,11 @@ Build and test:
 - Never use the "iPhone 18 Pro" simulator.
 - Before committing, discard Xcode auto-edits: `Package.resolved` changes that touch only `originHash`, and catalog extraction noise.
 
+Time budget:
+- Finish within 20 minutes. At about 15 minutes, stop adding scope: commit what works, open the PR, and list the rest as skipped.
+- If the same command fails 3 times, or a fix attempt fails twice, stop and report the exact error instead of retrying.
+- Never loop waiting for a busy simulator or a hosted CI run. Use your own slot. If it is busy, report that instead of waiting.
+
 Deliver:
 - Add no co-author trailers to commits and no generated-by lines to PR bodies.
 - Push and open a PR into `develop`. The body names the issue (`Part of #N.`), then a summary, the tests run with counts and times, and what was not run.
