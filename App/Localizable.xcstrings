@@ -101,12 +101,12 @@
         }
       }
     },
-    "Access requested. Workouts you allow appear as flags on Trends." : {
+    "About you" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acceso solicitado. Los entrenamientos que permitas aparecen como marcas en Tendencias."
+            "value" : "Sobre ti"
           }
         }
       }
@@ -471,6 +471,16 @@
         }
       }
     },
+    "Connected. Workouts you allow appear on Trends." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado. Los entrenamientos que permitas aparecen en Tendencias."
+          }
+        }
+      }
+    },
     "Create export" : {
       "localizations" : {
         "es" : {
@@ -637,6 +647,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Borrar todos los datos locales?"
+          }
+        }
+      }
+    },
+    "Erasing removes your readings and profile from this iPhone. Apple Health and files you shared are not changed." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar elimina tus lecturas y tu perfil de este iPhone. Salud de Apple y los archivos que compartiste no cambian."
           }
         }
       }
@@ -951,9 +971,7 @@
         }
       }
     },
-    "kg/m²" : {
-
-    },
+    "kg/m²" : {},
     "Kilograms" : {
       "localizations" : {
         "es" : {
@@ -1004,9 +1022,7 @@
         }
       }
     },
-    "Lower" : {
-
-    },
+    "Lower" : {},
     "Male" : {
       "localizations" : {
         "es" : {
@@ -1047,9 +1063,7 @@
         }
       }
     },
-    "Model" : {
-
-    },
+    "Model" : {},
     "Model changed" : {
       "localizations" : {
         "es" : {
@@ -1250,16 +1264,6 @@
         }
       }
     },
-    "Optional. SomaFuse reads workouts and sleep only to show context, and saves only scale weights you confirm, never manual readings. Change access in the Health app." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opcional. SomaFuse lee entrenamientos y sueño solo para mostrar contexto, y guarda únicamente los pesos de la báscula que confirmes, nunca lecturas manuales. Cambia el acceso en la app Salud."
-          }
-        }
-      }
-    },
     "Optional. Used only for BMI. Leave empty to remove it." : {
       "localizations" : {
         "es" : {
@@ -1410,16 +1414,6 @@
         }
       }
     },
-    "Removes readings, profile and pending exports from this iPhone. Records in Apple Health and files you shared stay where they are." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elimina lecturas, perfil y exportaciones pendientes de este iPhone. Los registros en Salud de Apple y los archivos que compartiste no cambian."
-          }
-        }
-      }
-    },
     "Resistance" : {
       "localizations" : {
         "es" : {
@@ -1500,9 +1494,7 @@
         }
       }
     },
-    "Segment" : {
-
-    },
+    "Segment" : {},
     "Selected reading" : {
       "localizations" : {
         "es" : {
@@ -1513,8 +1505,16 @@
         }
       }
     },
-    "Series" : {
-
+    "Series" : {},
+    "Sex" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sexo"
+          }
+        }
+      }
     },
     "Sex could not be saved. Try again." : {
       "localizations" : {
@@ -1536,22 +1536,22 @@
         }
       }
     },
-    "Sex used by equations" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sexo usado por las ecuaciones"
-          }
-        }
-      }
-    },
     "Share export" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compartir exportación"
+          }
+        }
+      }
+    },
+    "Show weight in" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar peso en"
           }
         }
       }
@@ -1602,6 +1602,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SomaFuse no obtuvo permiso para guardar en Salud de Apple. No se guardó nada. Puedes cambiarlo en la app Salud."
+          }
+        }
+      }
+    },
+    "SomaFuse saves only the weights you confirm from your scale. Manual readings and estimates are never written. You can change access in the Health app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SomaFuse guarda solo los pesos que confirmes desde tu báscula. Nunca escribe lecturas manuales ni estimaciones. Puedes cambiar el acceso en la app Salud."
           }
         }
       }
@@ -1806,15 +1816,13 @@
         }
       }
     },
-    "Upper" : {
-
-    },
-    "Used only to compute research estimates in Lab. Stored on this iPhone." : {
+    "Upper" : {},
+    "Used only on this iPhone to calculate estimates." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se usa solo para calcular estimaciones de investigación en Lab. Se guarda en este iPhone."
+            "value" : "Se usa solo en este iPhone para calcular estimaciones."
           }
         }
       }

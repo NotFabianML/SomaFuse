@@ -15,62 +15,13 @@ struct ProfileView: View {
     var body: some View {
         NavigationStack {
             Form {
-                if model.state == .unavailable {
-                    Section { ErrorLabel(message: "Local storage could not be opened. Existing readings were not changed.") }
-                }
-                Section {
-                    Button { editingHeight = true } label: {
-                        LabeledContent("Height") { heightText }
-                    }
-                    .accessibilityIdentifier("edit-height")
-                    Button { editingBirthDate = true } label: {
-                        LabeledContent("Birth date") { birthDateText }
-                    }
-                    .accessibilityIdentifier("edit-birth-date")
-                    Picker("Sex used by equations", selection: sexBinding) {
-                        Text("Not set").tag(BiologicalSex?.none)
-                        Text("Female").tag(BiologicalSex?.some(.female))
-                        Text("Male").tag(BiologicalSex?.some(.male))
-                    }
-                    .accessibilityIdentifier("sex-picker")
-                    Picker("Units", selection: $displayUnit) {
-                        ForEach(DisplayUnit.allCases) { unit in
-                            Text(unit.label).tag(unit)
-                        }
-                    }
-                    .accessibilityIdentifier("units-picker")
-                } header: {
-                    Text("Profile").foregroundStyle(.mutedText)
-                } footer: {
-                    if sexFailed {
-                        ErrorLabel(message: "Sex could not be saved. Try again.")
-                    } else {
-                        Text("Used only to compute research estimates in Lab. Stored on this iPhone.").foregroundStyle(.mutedText)
-                    }
-                }
-                .disabled(model.state != .ready)
+                aboutYouSection
+                    .disabled(model.state != .ready)
+                unitsSection
+                    .disabled(model.state != .ready)
                 healthSection
                     .disabled(model.state != .ready)
-                Section {
-                    Button("Export JSON", systemImage: "curlybraces") { exportRequest = ExportRequest(format: .json) }
-                    Button("Export CSV", systemImage: "tablecells") { exportRequest = ExportRequest(format: .csv) }
-                } header: {
-                    Text("Your data").foregroundStyle(.mutedText)
-                } footer: {
-                    Text("Exports are created on this iPhone and shared only where you choose.").foregroundStyle(.mutedText)
-                }
-                .disabled(model.state != .ready)
-                Section {
-                    Button("Erase all local data", systemImage: "trash", role: .destructive) { confirmingErase = true }
-                        .accessibilityIdentifier("erase-all")
-                } footer: {
-                    if eraseFailed {
-                        ErrorLabel(message: "Local data could not be erased. Try again.")
-                    } else {
-                        Text("Removes readings, profile and pending exports from this iPhone. Records in Apple Health and files you shared stay where they are.").foregroundStyle(.mutedText)
-                    }
-                }
-                .disabled(model.state == .loading)
+                dataSection
             }
             .navigationTitle("Profile")
             .sheet(isPresented: $editingHeight) {
@@ -104,6 +55,80 @@ struct ProfileView: View {
         }
     }
 
+    private var aboutYouSection: some View {
+        Section {
+            Button { editingHeight = true } label: {
+                LabeledContent("Height") { heightText }
+            }
+            .accessibilityIdentifier("edit-height")
+            Button { editingBirthDate = true } label: {
+                LabeledContent("Birth date") { birthDateText }
+            }
+            .accessibilityIdentifier("edit-birth-date")
+            Picker("Sex", selection: sexBinding) {
+                Text("Not set").tag(BiologicalSex?.none)
+                Text("Female").tag(BiologicalSex?.some(.female))
+                Text("Male").tag(BiologicalSex?.some(.male))
+            }
+            .accessibilityIdentifier("sex-picker")
+        } header: {
+            Text("About you").foregroundStyle(.mutedText)
+        } footer: {
+            if sexFailed {
+                ErrorLabel(message: "Sex could not be saved. Try again.")
+            } else {
+                Text("Used only on this iPhone to calculate estimates.").foregroundStyle(.mutedText)
+            }
+        }
+    }
+
+    private var unitsSection: some View {
+        Section {
+            Picker("Show weight in", selection: $displayUnit) {
+                ForEach(DisplayUnit.allCases) { unit in
+                    Text(unit.label).tag(unit)
+                }
+            }
+            .accessibilityIdentifier("units-picker")
+        } header: {
+            Text("Units").foregroundStyle(.mutedText)
+        }
+    }
+
+    private var dataSection: some View {
+        Section {
+            if model.state == .unavailable {
+                ErrorLabel(message: "Local storage could not be opened. Existing readings were not changed.")
+            }
+            Button { exportRequest = ExportRequest(format: .json) } label: { iconLabel("Export JSON", systemImage: "curlybraces") }
+                .disabled(model.state != .ready)
+            Button { exportRequest = ExportRequest(format: .csv) } label: { iconLabel("Export CSV", systemImage: "tablecells") }
+                .disabled(model.state != .ready)
+            Button(role: .destructive) { confirmingErase = true } label: { iconLabel("Erase all local data", systemImage: "trash") }
+                .accessibilityIdentifier("erase-all")
+                .disabled(model.state == .loading)
+        } header: {
+            Text("Your data").foregroundStyle(.mutedText)
+        } footer: {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Exports are created on this iPhone and shared only where you choose.")
+                if eraseFailed {
+                    ErrorLabel(message: "Local data could not be erased. Try again.")
+                } else {
+                    Text("Erasing removes your readings and profile from this iPhone. Apple Health and files you shared are not changed.")
+                }
+            }
+            .foregroundStyle(.mutedText)
+        }
+    }
+
+    private func iconLabel(_ title: LocalizedStringResource, systemImage: String) -> some View {
+        HStack {
+            Image(systemName: systemImage).accessibilityHidden(true)
+            Text(title)
+        }
+    }
+
     private var health: HealthConnection { model.health }
 
     private var healthSection: some View {
@@ -117,10 +142,7 @@ struct ProfileView: View {
                 .accessibilityIdentifier("health-connected")
             } else {
                 Button { Task { await health.connect() } } label: {
-                    HStack {
-                        Image(systemName: "heart.text.square").accessibilityHidden(true)
-                        Text("Connect Apple Health")
-                    }
+                    iconLabel("Connect Apple Health", systemImage: "heart.text.square")
                 }
                 .accessibilityIdentifier("health-connect")
             }
@@ -139,14 +161,14 @@ struct ProfileView: View {
         } header: {
             Text("Apple Health").foregroundStyle(.mutedText)
         } footer: {
-            Text("Optional. SomaFuse reads workouts and sleep only to show context, and saves only scale weights you confirm, never manual readings. Change access in the Health app.").foregroundStyle(.mutedText)
+            Text("SomaFuse saves only the weights you confirm from your scale. Manual readings and estimates are never written. You can change access in the Health app.").foregroundStyle(.mutedText)
         }
     }
 
     private var healthStatus: LocalizedStringResource {
         switch health.status {
         case .notConnected: "Not connected. SomaFuse works fully without Apple Health."
-        case .connected: "Access requested. Workouts you allow appear as flags on Trends."
+        case .connected: "Connected. Workouts you allow appear on Trends."
         case .unavailable: "Apple Health is not available on this device."
         case .notAuthorized: "Apple Health access was not granted. You can change it in the Health app."
         }
