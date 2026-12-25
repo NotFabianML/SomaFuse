@@ -1,13 +1,20 @@
 # Acceptance runbook
 
-The repository starts with specifications. Run the following after T001 creates the scheme and T002 establishes CI. Use Xcode on macOS with an installed iOS 26+ simulator.
+## T001 local build
+
+Use Xcode 26 or later with an iOS 26+ simulator runtime. If the command line defaults to the standalone Command Line Tools, set `DEVELOPER_DIR` to the full Xcode developer directory for this session.
 
 ```sh
 xcodebuild -project SomaFuse.xcodeproj -scheme SomaFuse -showdestinations
-xcodebuild test -project SomaFuse.xcodeproj -scheme SomaFuse -destination "platform=iOS Simulator,id=$SIMULATOR_UDID"
+xcodebuild test -project SomaFuse.xcodeproj -scheme SomaFuse \
+  -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" -parallel-testing-enabled NO
 ```
 
-Set SIMULATOR_UDID to an available identifier from the first command. Use a local signing team and unique bundle ID for the phone. Never commit provisioning files.
+Set `SIMULATOR_UDID` to an available identifier from the first command. The smoke test launches Today in English and Spanish using simulator signing. For physical launch, renewal and the separate HealthKit signing probe, use the [personal build steps](../../RELEASE.md#personal-iphone-build).
+
+## Feature acceptance scenarios
+
+Run each scenario after its linked feature ships. T002 tracks CI.
 
 1. Replay the [fixture](../../DEVICES.md) twice, confirm once and reopen offline. Expect one session with matching units. Remove impedance and verify missing reasons.
 2. Run Lab with synthetic profile revisions. Ensure the historical result is unchanged and unsupported models stay unavailable.

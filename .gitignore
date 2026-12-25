@@ -1,0 +1,7 @@
+.DS_Store
+/Config/Signing.local.xcconfig
+/DerivedData/
+*.xcresult
+xcuserdata/
+*.mobileprovision
+*.provisionprofile

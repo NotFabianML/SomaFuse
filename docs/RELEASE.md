@@ -1,6 +1,23 @@
 # From personal builds to review
 
-Start with a free Xcode Personal Team. Use a unique local bundle identifier and automatic signing. Check the HealthKit capability on physical hardware. Record renewal requirements and preserve the local container on updates. Maintain an entitlement-free build if unavailable. No paid enrollment, TestFlight or submission is part of setup.
+## Personal iPhone build
+
+1. Add your Apple Account in Xcode settings, connect and trust an unlocked iPhone, and enable Developer Mode. Identify your Personal Team in Xcode.
+2. Create the ignored file `Config/Signing.local.xcconfig` with your own values. The shared app target uses automatic signing and reads this file for Debug and Release.
+
+   ```xcconfig
+   DEVELOPMENT_TEAM = YOUR_TEAM_ID
+   PRODUCT_BUNDLE_IDENTIFIER = com.example.replace-with-your-unique-identifier
+   ```
+
+3. Open `SomaFuse.xcodeproj`, select the shared `SomaFuse` scheme and the iPhone, then Run. The default build should open Today without Health or Bluetooth prompts. It is the entitlement-free foundation for the future scale workflow.
+4. Personal Team provisioning profiles expire seven days from issuance. Rebuild and install over the existing app with the same team and bundle ID. Confirm the app still opens after renewal and check container continuity once storage ships. Keep profiles and signing details local. [Apple developer account overview](https://developer.apple.com/help/account/basics/about-your-developer-account/#enable-a-personal-team-in-xcode)
+
+### HealthKit signing probe
+
+In a disposable worktree, copy the local signing settings and choose a separate local bundle ID. Add only the HealthKit capability to the app target in Xcode. Build and run on the same iPhone. If provisioning succeeds, confirm `com.apple.developer.healthkit` is present in the signed app and allowed by the embedded profile. This probe needs no authorization request or sample access. If provisioning fails, record a redacted reason and retain the default entitlement-free build.
+
+Record the commit, Xcode and iOS versions, launch result, profile expiry and HealthKit outcome on [issue #1](https://github.com/NotFabianML/SomaFuse/issues/1). Keep worktree changes, signed binaries, provisioning profiles and device identifiers out of Git. [Supported iOS capabilities](https://developer.apple.com/help/account/reference/supported-capabilities-ios/) · [Configuring HealthKit](https://developer.apple.com/documentation/xcode/configuring-healthkit-access)
 
 ## For every release candidate
 
