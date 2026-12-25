@@ -67,7 +67,7 @@ extension Restriction {
     var explanation: LocalizedStringResource {
         switch self {
         case .missingProfile: "Add your height in Profile."
-        case .invalidHeight: "The saved height is not valid."
+        case .invalidHeight: "Add a valid height in Profile."
         case .missingMeasurement: "Needs a measurement the latest reading does not have."
         case .incompatibleTopology: "Needs a different electrode path than this scale uses."
         case .incompatibleFrequency: "Needs a different measurement frequency."
