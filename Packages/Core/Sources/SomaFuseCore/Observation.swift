@@ -5,7 +5,13 @@ public enum Metric: String, Hashable, Sendable, Codable {
     case bodyMassIndex
     case bodyFatPercentage
     case fatFreeMass
+    case fatMass
+    case totalBodyWater
+    case bodyWaterPercentage
     case muscleMass
+    case skeletalMuscleMass
+    case restingEnergy
+    case referenceWeight
     case impedanceMagnitude
     case resistance
     case reactance
@@ -13,9 +19,10 @@ public enum Metric: String, Hashable, Sendable, Codable {
 
     public var dimension: MeasurementDimension {
         switch self {
-        case .weight, .fatFreeMass, .muscleMass: .mass
+        case .weight, .fatFreeMass, .fatMass, .totalBodyWater, .muscleMass, .skeletalMuscleMass, .referenceWeight: .mass
         case .bodyMassIndex: .bodyMassIndex
-        case .bodyFatPercentage: .ratio
+        case .bodyFatPercentage, .bodyWaterPercentage: .ratio
+        case .restingEnergy: .energyRate
         case .impedanceMagnitude, .resistance, .reactance: .resistance
         case .phaseAngle: .angle
         }
@@ -28,6 +35,7 @@ public enum Metric: String, Hashable, Sendable, Codable {
         case .ratio: .percent
         case .resistance: .ohm
         case .angle: .degree
+        case .energyRate: .kilocaloriePerDay
         }
     }
 

@@ -2,6 +2,13 @@ import XCTest
 
 final class LaunchSmokeTests: XCTestCase {
     @MainActor
+    private static func labEntry(_ app: XCUIApplication, _ identifier: String) -> XCUIElement {
+        let entry = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+        for _ in 0..<8 where !entry.exists { app.swipeUp() }
+        return entry
+    }
+
+    @MainActor
     func testEnglishReadingLabHeightAndResetFlow() {
         let app = Self.app(language: "en", locale: "en_US")
         app.launch()
@@ -47,6 +54,14 @@ final class LaunchSmokeTests: XCTestCase {
         app.buttons["sex-picker"].tap()
         app.buttons["Female"].tap()
         XCTAssertTrue(app.buttons["sex-picker"].label.contains("Female"), "Sex not shown")
+
+        app.tabBars.buttons["Lab"].tap()
+        XCTAssertTrue(Self.labEntry(app, "lab-entry-wu-2015-ffm").label.contains("Unverified research estimate"), "Unverified label missing")
+        XCTAssertTrue(app.staticTexts["Needs a scale reading with impedance."].firstMatch.exists, "Fat-free mass impedance need missing")
+        for model in ["watson-1980-tbw", "mifflin-st-jeor-1990", "bmi-22-reference-weight"] {
+            XCTAssertFalse(Self.labEntry(app, "lab-entry-\(model)").label.contains("Unavailable"), "\(model) not shown")
+        }
+        app.tabBars.buttons["Profile"].tap()
 
         app.buttons["Export JSON"].tap()
         XCTAssertTrue(app.buttons["export-create"].waitForExistence(timeout: 5))

@@ -1,3 +1,4 @@
+import SomaFuseCore
 import SwiftUI
 
 struct LabView: View {
@@ -9,11 +10,14 @@ struct LabView: View {
             StoreStateView(state: model.state) {
                 List {
                     let heightPromptID = model.lab.first { $0.restrictions.contains(where: \.needsHeight) }?.id
-                    ForEach(model.lab) { entry in
+                    ForEach(LabGroup.allCases, id: \.self) { group in
+                        let entries = model.lab.filter { group.contains($0.metric) }
                         Section {
-                            LabEntryView(entry: entry, offersHeight: entry.id == heightPromptID) { editingHeight = true }
+                            ForEach(entries) { entry in
+                                LabEntryView(entry: entry, offersHeight: entry.id == heightPromptID) { editingHeight = true }
+                            }
                         } header: {
-                            Text(verbatim: entry.model.identifier.rawValue).foregroundStyle(.mutedText)
+                            Text(group.title).foregroundStyle(.mutedText)
                         }
                     }
                     Section {
@@ -23,6 +27,7 @@ struct LabView: View {
                     } footer: {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("The outputs the scale vendor advertises and what SomaFuse can show for each.")
+                            Text("Unverified values come from published equations that are not validated for this foot-to-foot scale. They may differ from other apps.")
                             DisclaimerText(text: "Each estimate uses your latest reading and shows its model, version, inputs and sources. Estimates are not diagnoses, and no model is ranked as more accurate.")
                         }
                         .foregroundStyle(.mutedText)
@@ -76,10 +81,10 @@ private struct LabEntryView: View {
             Text(entry.metric.label).font(.subheadline).foregroundStyle(.mutedText)
             if let result = entry.result {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text(result, format: .number.precision(.fractionLength(1)))
+                    Text(result, format: .number.precision(.fractionLength(entry.metric.fractionDigits)))
                         .font(.title.weight(.semibold))
                         .monospacedDigit()
-                    Text(verbatim: "kg/m²").foregroundStyle(.mutedText)
+                    Text(entry.metric.unit).foregroundStyle(.mutedText)
                 }
             } else {
                 Text("Unavailable").font(.headline)
@@ -88,23 +93,43 @@ private struct LabEntryView: View {
                 .font(.caption.monospaced())
                 .foregroundStyle(.mutedText)
             if entry.isVerified {
-                Label("Verified formula", systemImage: "checkmark.seal")
-                    .font(.caption)
-                    .foregroundStyle(.mutedText)
+                HStack(spacing: 4) {
+                    Image(systemName: "checkmark.seal")
+                    Text("Verified formula")
+                }
+                .font(.caption)
+                .foregroundStyle(.mutedText)
             } else {
-                Label { Text("Unverified research model") } icon: { Image(systemName: "flask").foregroundStyle(.orange) }
-                    .font(.caption)
-                    .foregroundStyle(.mutedText)
+                HStack(spacing: 4) {
+                    Image(systemName: "flask").foregroundStyle(.orange)
+                    Text("Unverified research estimate")
+                }
+                .font(.caption)
+                .foregroundStyle(.mutedText)
+            }
+            if let note = entry.metric.note {
+                Text(note).font(.caption).foregroundStyle(.mutedText)
             }
         }
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("lab-entry-\(entry.model.identifier.rawValue)")
         ForEach(entry.restrictions, id: \.self) { restriction in
-            Label { Text(restriction.explanation) } icon: { Image(systemName: "info.circle") }
-                .font(.callout)
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Image(systemName: "info.circle")
+                Text(entry.reason(for: restriction))
+            }
+            .font(.callout)
+            .accessibilityElement(children: .combine)
         }
         if offersHeight {
             Button("Add height", action: addHeight)
                 .accessibilityIdentifier("lab-add-height")
+        }
+        if !entry.formula.isEmpty {
+            LabeledContent("Equation") { Text(verbatim: entry.formula).font(.callout.monospaced()) }
+        }
+        ForEach(entry.assumptions, id: \.self) { assumption in
+            LabeledContent("Assumption") { Text(LocalizedStringKey(assumption)) }
         }
         if let weight = entry.weight {
             LabeledContent("Weight input") {
@@ -116,9 +141,18 @@ private struct LabEntryView: View {
                 HeightText(centimeters: height)
             }
         }
+        if let age = entry.ageYears {
+            LabeledContent("Age input") { Text("\(age) years") }
+        }
+        if let sex = entry.sex {
+            LabeledContent("Sex input") { Text(sex == .female ? "Female" : "Male") }
+        }
+        if let ohms = entry.impedanceOhms {
+            LabeledContent("Impedance input") { Text(ohms, format: .number.precision(.fractionLength(0))) + Text(verbatim: " Ω") }
+        }
         if entry.history.count > 1 {
             DisclosureGroup("History") {
-                ForEach(entry.history, id: \.self) { HistoryRowView(row: $0) }
+                ForEach(entry.history, id: \.self) { HistoryRowView(row: $0, metric: entry.metric) }
             }
         }
         ForEach(entry.citations, id: \.url) { citation in
@@ -132,14 +166,15 @@ private struct LabEntryView: View {
 
 private struct HistoryRowView: View {
     let row: LabEntry.HistoryRow
+    let metric: Metric
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(row.value, format: .number.precision(.fractionLength(1)))
+                Text(row.value, format: .number.precision(.fractionLength(metric.fractionDigits)))
                     .font(.headline)
                     .monospacedDigit()
-                Text(verbatim: "kg/m²").foregroundStyle(.mutedText)
+                Text(metric.unit).foregroundStyle(.mutedText)
             }
             if let date = row.date {
                 Text(date, format: .dateTime.year().month().day().hour().minute())

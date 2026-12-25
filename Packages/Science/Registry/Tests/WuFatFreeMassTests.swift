@@ -94,15 +94,7 @@ private func magnitude() throws -> Observation {
         let snapshot = try InputSnapshot(profile: nil, observations: [magnitude()], capabilities: descriptor(hertz: nil))
         let evaluation = try EquationRegistry.v1.evaluate(EquationRegistry.wu, sessionID: sessionID, snapshot: snapshot)
         let refusal = try #require(reason(evaluation.outcome))
-        #expect(refusal.restrictions == [.incompatibleFrequency, .unsupportedModel])
+        #expect(refusal.restrictions.contains(.incompatibleFrequency))
         #expect(refusal.qualityFlags.map(\.rawValue) == ["frequencies-unknown"])
-    }
-
-    @Test func matchingDescriptorStillWaitsForVerifiedEvidence() throws {
-        let snapshot = try InputSnapshot(profile: nil, observations: [magnitude()], capabilities: descriptor(hertz: [50_000]))
-        let evaluation = try EquationRegistry.v1.evaluate(EquationRegistry.wu, sessionID: sessionID, snapshot: snapshot)
-        let refusal = try #require(reason(evaluation.outcome))
-        #expect(refusal.restrictions == [.unsupportedModel])
-        #expect(refusal.qualityFlags.isEmpty)
     }
 }

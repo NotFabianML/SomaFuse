@@ -8,21 +8,7 @@ extension EquationRegistry {
 
         var restrictions = Set<Restriction>()
         var flags = Set<QualityFlag>()
-        var kilograms: [(Observation, Scalar)] = []
-
-        for weight in weights {
-            if case .scalar(let value) = weight.value, value.value > 0 {
-                kilograms.append((weight, value))
-            } else {
-                restrictions.insert(.missingMeasurement)
-                if case .missing = weight.value {} else { flags.insert(.invalidWeight) }
-            }
-        }
-        if weights.isEmpty { restrictions.insert(.missingMeasurement) }
-        if Self.weightsConflict(kilograms.map(\.1.value)) {
-            restrictions.insert(.missingMeasurement)
-            flags.insert(.conflictingWeight)
-        }
+        let chosen = resolveWeight(weights, restrictions: &restrictions, flags: &flags)
 
         var height: Scalar?
         if let profile = snapshot.profile {
@@ -36,7 +22,7 @@ extension EquationRegistry {
             restrictions.insert(.missingProfile)
         }
 
-        guard restrictions.isEmpty, let height, let chosen = kilograms.min(by: { $0.0.id.uuidString < $1.0.id.uuidString }) else {
+        guard restrictions.isEmpty, let height, let chosen else {
             return try makeEvaluation(entry, sessionID: sessionID, snapshot: snapshot, lineage: weights, restrictions: restrictions, flags: flags)
         }
 
@@ -79,8 +65,15 @@ extension EquationRegistry {
         let lineage = snapshot.observations.filter { relevant.contains($0.metric) && $0.sessionID == sessionID }
         if let blocked = try sessionGate(entry, sessionID: sessionID, snapshot: snapshot, lineage: lineage) { return blocked }
 
+        var (restrictions, flags) = impedanceRestrictions(entry, lineage: lineage, snapshot: snapshot)
+        restrictions.insert(.unsupportedModel)
+
+        return try makeEvaluation(entry, sessionID: sessionID, snapshot: snapshot, lineage: lineage, restrictions: restrictions, flags: flags)
+    }
+
+    func impedanceRestrictions(_ entry: EquationEntry, lineage: [Observation], snapshot: InputSnapshot) -> (Set<Restriction>, Set<QualityFlag>) {
         let requirement = entry.requirement
-        var restrictions: Set<Restriction> = entry.evidence == .verified ? [] : [.unsupportedModel]
+        var restrictions = Set<Restriction>()
         var flags = Set<QualityFlag>()
 
         if let capabilities = snapshot.capabilities {
@@ -129,10 +122,29 @@ extension EquationRegistry {
            !(lineage.contains { $0.metric == .resistance } && lineage.contains { $0.metric == .reactance }) {
             flags.insert(.magnitudeOnly)
         }
+        return (restrictions, flags)
+    }
 
-        if restrictions.isEmpty { restrictions.insert(.unsupportedModel) }
-
-        return try makeEvaluation(entry, sessionID: sessionID, snapshot: snapshot, lineage: lineage, restrictions: restrictions, flags: flags)
+    func resolveWeight(
+        _ weights: [Observation],
+        restrictions: inout Set<Restriction>,
+        flags: inout Set<QualityFlag>
+    ) -> (Observation, Scalar)? {
+        var kilograms: [(Observation, Scalar)] = []
+        for weight in weights {
+            if case .scalar(let value) = weight.value, value.value > 0 {
+                kilograms.append((weight, value))
+            } else {
+                restrictions.insert(.missingMeasurement)
+                if case .missing = weight.value {} else { flags.insert(.invalidWeight) }
+            }
+        }
+        if weights.isEmpty { restrictions.insert(.missingMeasurement) }
+        if Self.weightsConflict(kilograms.map(\.1.value)) {
+            restrictions.insert(.missingMeasurement)
+            flags.insert(.conflictingWeight)
+        }
+        return kilograms.min { $0.0.id.uuidString < $1.0.id.uuidString }
     }
 
     static let weightConflictToleranceKilograms = 1e-6
