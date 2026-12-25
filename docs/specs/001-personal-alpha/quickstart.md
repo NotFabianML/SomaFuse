@@ -27,6 +27,10 @@ swift test
 
 They cover migration, rollback after a failed migration or an injected protection failure inside a migration, failed transactions, relaunch, backup exclusion on the directory, database and sidecars, deletion with sidecars and `secure_delete`. Rerun on a simulator with `xcodebuild test -scheme SomaFuseStorage -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO`. On the Simulator and macOS, file protection is reported as `unavailableOnPlatform`. Physical file-protection enforcement, locked-device behavior and real backup exclusion need a physical iPhone and are not covered.
 
+## T016 validation harness
+
+In `Research/validation`, run `python3 -m unittest discover -s tests -t .` and `python3 -m validation report fixtures/paired_sessions.json`. Expect a conclusive holdout. Run the report on `fixtures/sparse_reference.json` and expect `inconclusive: insufficient reference`. Then run `swift test` in `Packages/Science` to check BMI parity against `fixtures/bmi_cases.json`.
+
 ## Feature acceptance scenarios
 
 Run each scenario after its linked feature ships. T002 tracks CI.
