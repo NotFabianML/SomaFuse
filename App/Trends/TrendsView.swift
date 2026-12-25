@@ -74,9 +74,7 @@ struct TrendsView: View {
         TrendRange(rawValue: rangeID) ?? .quarter
     }
 
-    private var displayUnit: UnitMass {
-        model.readings.first?.weight.unit ?? .kilograms
-    }
+    @Environment(\.displayUnit) private var displayUnit
 
     private var flaggedReadings: [Reading] {
         model.readings.filter { model.health.workoutFlags.contains($0.id) }
@@ -150,7 +148,7 @@ struct TrendsView: View {
                     domain: start...max(now, start.addingTimeInterval(86_400)),
                     windowDays: window.rawValue,
                     modelLabel: window.modelLabel,
-                    unit: displayUnit,
+                    unit: displayUnit.mass,
                     flagged: Set(flaggedReadings.map(\.capturedAt))
                 )
                 .frame(minHeight: 240)
@@ -216,6 +214,7 @@ private struct FlagRefresh: Hashable {
 private struct WorkoutFlagRow: View {
     let reading: Reading
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.displayUnit) private var displayUnit
 
     private var layout: AnyLayout {
         dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout())
@@ -225,7 +224,7 @@ private struct WorkoutFlagRow: View {
         layout {
             Text(reading.capturedAt, format: .dateTime.day().month().year().hour().minute())
             Spacer(minLength: 8)
-            Text(reading.weight, format: .reading(.abbreviated)).monospacedDigit()
+            Text(reading.weight.displayed(in: displayUnit), format: .reading(.abbreviated)).monospacedDigit()
             Label("Workout earlier", systemImage: "figure.run")
                 .font(.footnote)
                 .foregroundStyle(.mutedText)

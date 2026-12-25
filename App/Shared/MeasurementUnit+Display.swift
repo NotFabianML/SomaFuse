@@ -2,7 +2,7 @@ import Foundation
 import SomaFuseCore
 
 extension MeasurementUnit {
-    static let manualWeightUnits: [MeasurementUnit] = [.kilogram, .pound]
+    static let manualWeightUnits: [MeasurementUnit] = [.kilogram, .pound, .jin]
 
     var mass: UnitMass? {
         switch self {

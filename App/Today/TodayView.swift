@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TodayView: View {
     let model: AppModel
+    let showTrends: () -> Void
     @State private var sheet: Sheet?
     @State private var pendingDeletion: Reading?
     @State private var deletionFailed = false
@@ -104,6 +105,8 @@ struct TodayView: View {
                             ReadingRow(reading: reading, previous: nil, isProminent: false)
                                 .deletable { pendingDeletion = reading }
                         }
+                        Button("See all in Trends", action: showTrends)
+                            .accessibilityIdentifier("see-all-trends")
                     } header: {
                         Text("History").foregroundStyle(.mutedText)
                     }
@@ -153,13 +156,16 @@ private struct ReadingRow: View {
     let previous: Reading?
     let isProminent: Bool
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.displayUnit) private var displayUnit
+
+    private var weight: Measurement<UnitMass> { reading.weight.displayed(in: displayUnit) }
 
     private var change: Double? {
-        previous.map { reading.weight.value - $0.weight.converted(to: reading.weight.unit).value }
+        previous.map { weight.value - $0.weight.displayed(in: displayUnit).value }
     }
 
     private func signed(_ width: Measurement<UnitMass>.FormatStyle.UnitWidth, _ value: Double) -> String {
-        Measurement(value: value, unit: reading.weight.unit)
+        Measurement(value: value, unit: displayUnit.mass)
             .formatted(.measurement(width: width, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...2)).sign(strategy: .always())))
     }
 
@@ -184,10 +190,10 @@ private struct ReadingRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(reading.weight, format: .reading(.abbreviated))
+            Text(weight, format: .reading(.abbreviated))
                 .font(isProminent ? .largeTitle.weight(.semibold) : .title3)
                 .monospacedDigit()
-                .accessibilityLabel(Text(reading.weight, format: .reading(.wide)))
+                .accessibilityLabel(Text(weight, format: .reading(.wide)))
             if isProminent, let change {
                 changeLabel(change)
                     .font(.subheadline)

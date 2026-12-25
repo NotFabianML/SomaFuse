@@ -7,6 +7,7 @@ struct ScaleWeighInView: View {
     let cancel: () -> Void
 
     @Environment(\.openURL) private var openURL
+    @Environment(\.displayUnit) private var displayUnit
     @State private var phase = Phase.scanning
     @State private var isSaving = false
     @State private var saveFailed = false
@@ -49,7 +50,7 @@ struct ScaleWeighInView: View {
         case .reviewing(let measurement):
             List {
                 Section {
-                    if let weight = measurement.weight {
+                    if let weight = measurement.weight?.displayed(in: displayUnit) {
                         Text(weight, format: .reading(.abbreviated))
                             .font(.largeTitle.weight(.semibold))
                             .monospacedDigit()

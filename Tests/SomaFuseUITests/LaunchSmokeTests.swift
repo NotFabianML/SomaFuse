@@ -61,6 +61,27 @@ final class LaunchSmokeTests: XCTestCase {
     }
 
     @MainActor
+    func testPoundsDisplayUnitDrivesEntryRowsAndHeight() {
+        let app = Self.app(language: "en", locale: "en_US", unit: "pound")
+        app.launch()
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "154")
+        let latest = app.descendants(matching: .any)["latest-reading"]
+        XCTAssertTrue(latest.label.contains("154 pounds"), "Missing pounds: \(latest.label)")
+        app.tabBars.buttons["Profile"].tap()
+        app.buttons["edit-height"].tap()
+        let feet = app.textFields["height-feet"]
+        XCTAssertTrue(feet.waitForExistence(timeout: 5), "Missing feet field")
+        feet.tap()
+        feet.typeText("5")
+        app.textFields["height-inches"].tap()
+        app.textFields["height-inches"].typeText("9")
+        app.buttons["height-save"].tap()
+        XCTAssertTrue(app.buttons["edit-height"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["edit-height"].label.contains("5 ft 9 in"), "Missing imperial height: \(app.buttons["edit-height"].label)")
+        app.terminate()
+    }
+
+    @MainActor
     func testProfileOffersAppleHealthWithExportOff() {
         let app = Self.app(language: "en", locale: "en_US")
         app.launch()
@@ -107,9 +128,9 @@ final class LaunchSmokeTests: XCTestCase {
     }
 
     @MainActor
-    private static func app(language: String, locale: String) -> XCUIApplication {
+    private static func app(language: String, locale: String, unit: String = "kilogram") -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale, "-displayUnit", unit]
         app.launchEnvironment["SOMAFUSE_STORE_NAME"] = "UITest-\(UUID().uuidString)"
         return app
     }
