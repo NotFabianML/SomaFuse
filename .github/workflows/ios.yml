@@ -71,7 +71,6 @@ jobs:
           udid=$(xcrun simctl list devices available -j | jq -er --arg name "$SIMULATOR_NAME" --arg runtime "com.apple.CoreSimulator.SimRuntime.iOS-27-2" 'first(.devices[$runtime][]? | select(.name == $name and .isAvailable == true) | .udid)')
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
           echo "Using $SIMULATOR_NAME ($SIMULATOR_RUNTIME) $udid"
-          xcrun simctl boot "$udid" || true
 
       - name: Test packages
         if: env.CODE_CHANGED == 'true'
@@ -84,7 +83,6 @@ jobs:
       - name: Build and run UI smoke test
         if: env.CODE_CHANGED == 'true'
         run: |
-          xcrun simctl bootstatus "$SIMULATOR_UDID" -b
           xcodebuild test \
             -project SomaFuse.xcodeproj \
             -scheme SomaFuse \
