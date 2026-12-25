@@ -19,7 +19,7 @@ extension EquationRegistry {
             }
         }
         if weights.isEmpty { restrictions.insert(.missingMeasurement) }
-        if Set(kilograms.map(\.1)).count > 1 {
+        if Self.weightsConflict(kilograms.map(\.1.value)) {
             restrictions.insert(.missingMeasurement)
             flags.insert(.conflictingWeight)
         }
@@ -130,7 +130,16 @@ extension EquationRegistry {
             flags.insert(.magnitudeOnly)
         }
 
+        if restrictions.isEmpty { restrictions.insert(.unsupportedModel) }
+
         return try makeEvaluation(entry, sessionID: sessionID, snapshot: snapshot, lineage: lineage, restrictions: restrictions, flags: flags)
+    }
+
+    static let weightConflictToleranceKilograms = 1e-6
+
+    static func weightsConflict(_ kilograms: [Double]) -> Bool {
+        guard let low = kilograms.min(), let high = kilograms.max() else { return false }
+        return high - low > weightConflictToleranceKilograms
     }
 
     func sessionGate(
