@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from validation.bmi import body_mass_index
+from validation.deidentify import deidentify
 from validation.holdout import temporal_split
 from validation.metrics import paired_metrics, repeatability
 from validation.pairing import REFERENCE_OUTSIDE_WINDOW, load_fixture
@@ -70,6 +71,24 @@ class BodyMassIndexParityTests(unittest.TestCase):
                 self.assertIsNotNone(case["unavailable_reason"], case["id"])
             else:
                 self.assertAlmostEqual(computed, case["expected_bmi"], delta=1e-9, msg=case["id"])
+
+
+class DeidentifyTests(unittest.TestCase):
+    def test_export_drops_identifiers_and_preserves_metrics(self):
+        fixture = load_fixture(FIXTURES / "paired_sessions.json")
+        exported = deidentify(fixture)
+        text = json.dumps(exported)
+        for original in fixture["sessions"]:
+            self.assertNotIn(original["id"], text)
+            self.assertNotIn(original["timestamp"], text)
+            self.assertNotIn(original.get("reference_timestamp", "absent"), text)
+        self.assertNotIn("2026", text)
+        self.assertNotIn("T07:", text)
+        self.assertEqual({row["timestamp"][11:] for row in exported["sessions"]}, {"00:00:00Z"})
+        before, after = build_report(fixture), build_report(exported)
+        for report in (before, after):
+            del report["fixture"]
+        self.assertEqual(before, after)
 
 
 if __name__ == "__main__":

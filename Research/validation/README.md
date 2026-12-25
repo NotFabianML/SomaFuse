@@ -12,6 +12,7 @@ From this directory:
 python3 -m unittest discover -s tests -t .
 python3 -m validation report fixtures/paired_sessions.json
 python3 -m validation report fixtures/sparse_reference.json
+python3 -m validation deidentify fixtures/paired_sessions.json
 ```
 
 The report is deterministic JSON. Only the `holdout` section supports conclusions.
