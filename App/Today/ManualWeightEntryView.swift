@@ -1,3 +1,4 @@
+import SomaFuseCore
 import SwiftUI
 
 struct ManualWeightEntryView: View {
@@ -6,8 +7,8 @@ struct ManualWeightEntryView: View {
 
     @Environment(\.locale) private var locale
     @State private var text = ""
-    @State private var unit = ManualWeightUnit.kilogram
-    @State private var error: ManualWeightError?
+    @State private var unit = MeasurementUnit.kilogram
+    @State private var message: LocalizedStringResource?
     @State private var confirmed = false
     @State private var isSaving = false
     @FocusState private var weightFocused: Bool
@@ -19,20 +20,21 @@ struct ManualWeightEntryView: View {
                     TextField("Weight", text: $text)
                         .keyboardType(.decimalPad)
                         .focused($weightFocused)
+                        .accessibilityIdentifier("manual-weight-field")
                         .disabled(isSaving)
-                        .onChange(of: text) { error = nil }
+                        .onChange(of: text) { message = nil }
                     Picker("Unit", selection: $unit) {
-                        ForEach(ManualWeightUnit.allCases) { unit in
-                            Text(unit.label)
-                                .accessibilityLabel(Text(unit.accessibilityLabel))
+                        ForEach(MeasurementUnit.manualWeightUnits, id: \.self) { unit in
+                            Text(verbatim: unit.mass?.name(.short, locale: locale) ?? unit.rawValue)
+                                .accessibilityLabel(unit.mass?.name(.long, locale: locale) ?? unit.rawValue)
                                 .tag(unit)
                         }
                     }
                     .pickerStyle(.segmented)
                     .disabled(isSaving)
                 } footer: {
-                    if let error {
-                        Text(error.message)
+                    if let message {
+                        Text(message)
                             .foregroundStyle(.red)
                             .accessibilityIdentifier("manual-weight-error")
                     }
@@ -74,18 +76,18 @@ struct ManualWeightEntryView: View {
 
     private func submit() async {
         guard !isSaving, confirmed else { return }
-        switch ManualWeightParser.parse(text, locale: locale) {
+        switch DecimalInput.positiveValue(from: text, locale: locale) {
         case .failure(let failure):
-            error = failure
+            message = failure.weightMessage
         case .success(let value):
             isSaving = true
-            error = nil
+            message = nil
             defer { isSaving = false }
             do {
                 try await save(ManualWeightEntry(value: value, unit: unit))
             } catch is CancellationError {
             } catch {
-                self.error = .saveFailed
+                message = "The reading could not be saved. Try again."
             }
         }
     }
