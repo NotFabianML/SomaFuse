@@ -25,8 +25,6 @@ struct ManualWeightEntryView: View {
                     TextField("Weight", text: $text)
                         .keyboardType(.decimalPad)
                         .focused($weightFocused)
-                        .submitLabel(.done)
-                        .onSubmit { Task { await submit() } }
                         .accessibilityIdentifier("manual-weight-field")
                         .disabled(isSaving)
                         .onChange(of: text) { message = nil }

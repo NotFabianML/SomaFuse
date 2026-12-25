@@ -6,6 +6,6 @@ struct ErrorLabel: View {
     var body: some View {
         Label { Text(message) } icon: { Image(systemName: "exclamationmark.circle") }
             .foregroundStyle(.red)
-            .onAppear { AccessibilityNotification.Announcement(String(localized: message)).post() }
+            .onChange(of: String(localized: message), initial: true) { _, text in AccessibilityNotification.Announcement(text).post() }
     }
 }

@@ -95,7 +95,7 @@ private func trendPoint(_ observation: Observation) throws -> TrendPoint {
     #expect(RollingMean.ninetyDay.identifier == "rolling-mean-90d")
 }
 
-private func estimate(_ dayOffset: Double, _ value: Double, version: Int) -> ModelEstimate {
+private func estimate(_ dayOffset: Double, _ value: Double, version: String) -> ModelEstimate {
     ModelEstimate(
         date: start.addingTimeInterval(dayOffset * day),
         value: value,
@@ -106,17 +106,17 @@ private func estimate(_ dayOffset: Double, _ value: Double, version: Int) -> Mod
 
 @Test func versionChangeSplitsSegmentsAndExposesBreakInstant() {
     let estimates = [
-        estimate(0, 20, version: 1), estimate(1, 20, version: 1), estimate(2, 20, version: 1),
-        estimate(3, 30, version: 2), estimate(4, 30, version: 2), estimate(5, 30, version: 2)
+        estimate(0, 20, version: "1"), estimate(1, 20, version: "1"), estimate(2, 20, version: "1"),
+        estimate(3, 30, version: "2"), estimate(4, 30, version: "2"), estimate(5, 30, version: "2")
     ]
-    #expect(ModelEstimate.segments(estimates.shuffled()).map(\.modelVersion) == [1, 2])
+    #expect(ModelEstimate.segments(estimates.shuffled()).map(\.modelVersion) == ["1", "2"])
     #expect(ModelEstimate.breakInstants(estimates) == [start.addingTimeInterval(3 * day)])
 }
 
 @Test func windowNeverAveragesAcrossModelBreak() {
     let estimates = [
-        estimate(0, 20, version: 1), estimate(1, 20, version: 1),
-        estimate(2, 30, version: 2), estimate(3, 30, version: 2), estimate(4, 30, version: 2)
+        estimate(0, 20, version: "1"), estimate(1, 20, version: "1"),
+        estimate(2, 30, version: "2"), estimate(3, 30, version: "2"), estimate(4, 30, version: "2")
     ]
     let segments = RollingMean.sevenDay.summarize(estimates)
     #expect(segments.map(\.windows.count) == [0, 1])

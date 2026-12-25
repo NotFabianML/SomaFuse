@@ -66,6 +66,7 @@ final class HealthConnection {
             exportProblem = nil
             return
         }
+        exportProblem = nil
         do {
             try await writer.requestAuthorization()
             guard generation == exportGeneration else { return }

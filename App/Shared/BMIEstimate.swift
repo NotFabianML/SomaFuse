@@ -22,6 +22,6 @@ struct BMIEstimate: Hashable {
     }
 
     var modelEstimate: ModelEstimate {
-        ModelEstimate(date: date, value: value, modelIdentifier: modelIdentifier, modelVersion: Int(modelVersion) ?? 0)
+        ModelEstimate(date: date, value: value, modelIdentifier: modelIdentifier, modelVersion: modelVersion)
     }
 }

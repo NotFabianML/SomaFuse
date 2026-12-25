@@ -75,6 +75,8 @@ struct TrendsView: View {
     }
 
     @Environment(\.displayUnit) private var displayUnit
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var now = Date.now
 
     private var flaggedReadings: [Reading] {
         model.readings.filter { model.health.workoutFlags.contains($0.id) }
@@ -86,7 +88,7 @@ struct TrendsView: View {
 
     private var points: [TrendPoint] {
         model.readings
-            .map { TrendPoint(date: $0.capturedAt, kilograms: $0.weight.converted(to: .kilograms).value) }
+            .map { TrendPoint(id: $0.id, date: $0.capturedAt, kilograms: $0.weight.converted(to: .kilograms).value) }
             .sorted { $0.date < $1.date }
     }
 
@@ -97,6 +99,8 @@ struct TrendsView: View {
                     await model.health.refreshFlags(for: model.readings.map { ($0.id, $0.capturedAt) })
                 }
                 .navigationTitle("Trends")
+                .onAppear { now = .now }
+                .onChange(of: scenePhase) { if scenePhase == .active { now = .now } }
         }
     }
 
@@ -123,9 +127,9 @@ struct TrendsView: View {
     }
 
     private var trends: some View {
-        let now = Date.now
         let allPoints = points
         let start = range.start(now: now, earliest: allPoints.first?.date ?? now)
+        let flaggedInRange = flaggedReadings.filter { $0.capturedAt >= start }
         return List {
             Section {
                 Picker("Date range", selection: $rangeID) {
@@ -149,7 +153,7 @@ struct TrendsView: View {
                     windowDays: window.rawValue,
                     modelLabel: window.modelLabel,
                     unit: displayUnit.mass,
-                    flagged: Set(flaggedReadings.map(\.capturedAt))
+                    flagged: Set(flaggedInRange.map(\.id))
                 )
                 .frame(minHeight: 240)
                 .accessibilityIdentifier("weight-chart")
@@ -172,9 +176,9 @@ struct TrendsView: View {
                     Text("Each model version is drawn as its own line. A vertical line marks where the model changed.").foregroundStyle(.mutedText)
                 }
             }
-            if !flaggedReadings.isEmpty {
+            if !flaggedInRange.isEmpty {
                 Section {
-                    ForEach(flaggedReadings) { reading in
+                    ForEach(flaggedInRange) { reading in
                         WorkoutFlagRow(reading: reading)
                     }
                 } header: {
@@ -242,7 +246,7 @@ private struct WeightChart: View {
     let windowDays: Int
     let modelLabel: String
     let unit: UnitMass
-    let flagged: Set<Date>
+    let flagged: Set<UUID>
     @State private var selectedDate: Date?
 
     private var selected: TrendPoint? {
@@ -260,7 +264,7 @@ private struct WeightChart: View {
 
     var body: some View {
         Chart {
-            ForEach(points, id: \.self) { point in
+            ForEach(points) { point in
                 LineMark(x: .value("Date", point.date), y: .value("Weight", value(point.kilograms)), series: .value("Series", "Raw"))
                     .foregroundStyle(Color.body.opacity(0.5))
                     .lineStyle(StrokeStyle(lineWidth: 1))
@@ -283,8 +287,8 @@ private struct WeightChart: View {
                     .accessibilityLabel(Text("\(windowDays)-day average, \(modelLabel)"))
                     .accessibilityValue(spoken(point.kilograms))
             }
-            ForEach(points, id: \.self) { point in
-                let isFlagged = flagged.contains(point.date)
+            ForEach(points) { point in
+                let isFlagged = flagged.contains(point.id)
                 let mark = PointMark(x: .value("Date", point.date), y: .value("Weight", value(point.kilograms)))
                     .symbolSize(60)
                     .accessibilityLabel(Text(point.date, format: .dateTime.day().month().year()))

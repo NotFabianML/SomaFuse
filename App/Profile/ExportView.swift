@@ -8,6 +8,8 @@ struct ExportView: View {
 
     @State private var file: URL?
     @State private var failed = false
+    @State private var isCreating = false
+    @State private var attempt = 0
 
     private var fields: [String] {
         switch format {
@@ -30,10 +32,11 @@ struct ExportView: View {
                 Section {
                     if let file {
                         ShareLink(item: file) { Label("Share export", systemImage: "square.and.arrow.up") }
-                    } else if failed {
-                        Button("Create export") { Task { await create() } }
-                    } else {
+                    } else if isCreating {
                         ProgressView("Creating export")
+                    } else {
+                        Button("Create export") { attempt += 1 }
+                            .accessibilityIdentifier("export-create")
                     }
                 } footer: {
                     if failed {
@@ -46,17 +49,21 @@ struct ExportView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done", action: done) }
             }
-            .task { await create() }
+            .task(id: attempt) { await create() }
             .onDisappear { model.discardExports() }
         }
     }
 
     private func create() async {
+        guard attempt > 0 else { return }
         failed = false
+        isCreating = true
+        defer { isCreating = false }
         do {
-            file = try await model.export(format)
+            let created = try await model.export(format)
+            if Task.isCancelled { model.discardExports() } else { file = created }
         } catch {
-            failed = true
+            if Task.isCancelled { model.discardExports() } else { failed = true }
         }
     }
 }

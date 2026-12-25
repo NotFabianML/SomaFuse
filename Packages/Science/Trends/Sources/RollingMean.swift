@@ -1,10 +1,12 @@
 import Foundation
 
-public struct TrendPoint: Hashable, Sendable {
+public struct TrendPoint: Hashable, Sendable, Identifiable {
+    public let id: UUID
     public let date: Date
     public let kilograms: Double
 
-    public init(date: Date, kilograms: Double) {
+    public init(id: UUID = UUID(), date: Date, kilograms: Double) {
+        self.id = id
         self.date = date
         self.kilograms = kilograms
     }
