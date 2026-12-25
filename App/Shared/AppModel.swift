@@ -16,6 +16,7 @@ final class AppModel {
     private(set) var readings: [Reading] = []
     private(set) var heightCentimeters: Double?
     private(set) var lab: [LabEntry] = []
+    private(set) var bmiEstimates: [BMIEstimate] = []
     let health = HealthConnection()
 
     private let directory: URL
@@ -95,6 +96,7 @@ final class AppModel {
         readings = []
         heightCentimeters = nil
         lab = []
+        bmiEstimates = []
         state = .loading
         await load()
     }
@@ -108,6 +110,7 @@ final class AppModel {
         let sessions = try await store.recentSessions(limit: 1_000)
         let profile = try await store.activeProfile()
         readings = sessions.compactMap(Reading.init)
+        bmiEstimates = sessions.flatMap(BMIEstimate.estimates)
         heightCentimeters = profile?.inputs.heightCentimeters
         lab = LabEntry.entries(latest: sessions.first, profile: profile, profiles: try await store.profiles(usedBy: sessions.first))
     }
