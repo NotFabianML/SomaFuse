@@ -132,6 +132,23 @@ private func flags(_ evaluation: EquationEvaluation) throws -> Set<Identifier> {
         #expect(identical.estimate?.inputs.observationIDs.count == 2)
     }
 
+    @Test func sameWeightInPoundsAndKilogramsIsNotAConflict() throws {
+        let pounds = 154.3
+        let kilograms = pounds * 0.45359237
+        let same = try EquationRegistry.v1.evaluate(
+            EquationRegistry.bodyMassIndex,
+            sessionID: sessionID,
+            snapshot: snapshot([observation(.weight, pounds, unit: .pound), observation(.weight, kilograms, unit: .kilogram)])
+        )
+        guard case .available = same.outcome else { Issue.record("unavailable"); return }
+        let apart = try EquationRegistry.v1.evaluate(
+            EquationRegistry.bodyMassIndex,
+            sessionID: sessionID,
+            snapshot: snapshot([observation(.weight, 70, unit: .kilogram), observation(.weight, 70.1, unit: .kilogram)])
+        )
+        #expect(try flags(apart).map(\.rawValue) == ["conflicting-weight-samples"])
+    }
+
     @Test func guardsInvalidWeightsAndNonFiniteResults() throws {
         let zero = try EquationRegistry.v1.evaluate(
             EquationRegistry.bodyMassIndex, sessionID: sessionID, snapshot: snapshot([observation(.weight, 0, unit: .kilogram)])
@@ -212,6 +229,26 @@ private func flags(_ evaluation: EquationEvaluation) throws -> Set<Identifier> {
         let multiple = try capabilities(path: .known(.handToFoot), hertz: [5_000, 50_000, 500_000], components: [.resistance, .reactance])
         let evaluation = try EquationRegistry.v1.evaluate(
             EquationRegistry.moissl, sessionID: sessionID, snapshot: snapshot(observations, caps: multiple)
+        )
+        #expect(restrictions(evaluation) == [.unsupportedModel])
+    }
+
+    @Test func verifiedImpedanceEntryWithMatchingCapabilitiesStillReportsAReason() throws {
+        let entry = EquationEntry(
+            model: EquationRegistry.kyle,
+            metric: .fatFreeMass,
+            evidence: .verified,
+            calculation: .notImplemented,
+            requirement: SignalRequirement(electrodePath: .handToFoot, frequencyHertz: 50_000, components: [.resistance, .reactance]),
+            population: "Synthetic",
+            citations: []
+        )
+        let registry = try EquationRegistry(entries: [entry])
+        let caps = try capabilities(path: .known(.handToFoot), hertz: [50_000], components: [.resistance, .reactance])
+        let evaluation = try registry.evaluate(
+            EquationRegistry.kyle,
+            sessionID: sessionID,
+            snapshot: snapshot([observation(.resistance, 500, unit: .ohm), observation(.reactance, 60, unit: .ohm)], caps: caps)
         )
         #expect(restrictions(evaluation) == [.unsupportedModel])
     }
