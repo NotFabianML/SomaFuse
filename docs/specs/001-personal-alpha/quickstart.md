@@ -39,7 +39,9 @@ The persisted queue, pending Health deletes and erase serialization are covered 
 
 ## T011 output catalog
 
-The same `swift test` run in `Packages/Science` covers `OutputCatalog.v1`: 13 unique outputs, reasons for every unavailable output, muscle mass never linked to fat-free mass, BMI estimated and weight measured. Compatible composition equations are not implemented and wait for #9.
+The same `swift test` run in `Packages/Science` covers `OutputCatalog.v1`: 13 unique outputs, reasons for every unavailable output, muscle mass never linked to fat-free mass, BMI estimated and weight measured. Composition estimates appear in Lab as unverified research estimates (#103); none is verified.
+
+Manual check (physical scale, not yet run): set birth date and sex in Profile, weigh barefoot on the scale, and confirm Lab shows the unverified estimates with citations.
 
 ## T006 Xiaomi decoding
 
