@@ -28,6 +28,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
   - Manual path shipped: empty-state onboarding, optional height profile, confirmed manual weight saved once to `HealthStore`, reopened offline with source and units. UI test passes in English and Spanish on the iOS 27.3 simulator. Scale capture and shared-scale ownership wait for [T007](https://github.com/NotFabianML/SomaFuse/issues/7).
   - Scale path wired with ownership confirmation; simulator shows the unsupported fallback; device run waits for [#5](https://github.com/NotFabianML/SomaFuse/issues/5).
   - Scale saves are idempotent and keep the captured time; no device run yet.
+  - Today: bottom Weigh with scale action, toolbar Save on manual entry, manual fallback while scanning, change since previous reading, delete errors surfaced, history limited to 14.
 
 ## US2
 
@@ -38,6 +39,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
   - Output catalog v1 documents all 13 outputs with typed reasons, shown in Lab in English and Spanish; compatible composition equations wait for #9.
 - [ ] T012 [US2] Expose Lab comparisons and raw inputs in `App/Lab` [#12](https://github.com/NotFabianML/SomaFuse/issues/12). Requires [#8](https://github.com/NotFabianML/SomaFuse/issues/8), [#11](https://github.com/NotFabianML/SomaFuse/issues/11). Render provenance, assumptions, citations, model changes and missing reasons in both languages. Show side-by-side eligible estimates with no inferred truth ranking.
   - Lab v0 renders every registry entry from the latest reading in English and Spanish: BMI with weight and height inputs, model version, evidence status and citation, and a localized reason for each unavailable model. Available estimates are persisted per profile revision after each save, so earlier results survive height edits and stay listed in Lab. Compatible composition models wait for [T011](https://github.com/NotFabianML/SomaFuse/issues/11).
+  - Lab: store state, actionable Add height, evidence badges; Profile: storage banner, auto export with warning first.
 
 ## US3
 
@@ -51,6 +53,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
   - Window picker (7/14/30/90 d) and SE band in Trends.
   - Trends v0: raw readings and a labeled 7-day rolling mean (`rolling-mean-7d` v1, at least 3 readings, no gap filling) in the latest reading's unit, with chart mark accessibility in English and Spanish. Workout flags: after Apple Health is connected, the latest 60 readings taken within the package's 24-hour window after a workout get a diamond mark and a `Workout earlier` row (SF Symbol plus text) without changing values; real samples are untested; model-break markers wait for persisted estimates.
   - Trends stay unit-safe across kg, lb and jin switches; flags use the batched query; device Dynamic Type and VoiceOver checks remain.
+  - Trends: 1M/3M/1Y/All ranges, scrubbing, raw line, workout legend and BMI model-change markers.
 
 ## US4
 
@@ -60,8 +63,6 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
   - Evidence: `Research/calibration` tests pass on synthetic fixtures only; no accuracy claim and no user-facing correction ships, see [VALIDATION](../../VALIDATION.md#calibration-and-fusion-t017).
 - [x] T018 [P] [US4] Support spectroscopy research through fixtures in `Packages/Science/Spectra` [#18](https://github.com/NotFabianML/SomaFuse/issues/18). Requires [#10](https://github.com/NotFabianML/SomaFuse/issues/10). Test synthetic complex spectra and known fit parameters. Reject poor fits, single frequency and missing phase. Keep hardware integration out of scope.
   - Evidence: `SomaFuseSpectra` Cole fit tests pass on synthetic spectra, see [quickstart](quickstart.md#t018-spectroscopy-fixtures) and [RESEARCH](../../RESEARCH.md#spectroscopy-harness-t018).
-- [ ] T019 [P] [US4] Prepare voluntary research collaboration protocol in `docs/VALIDATION.md` [#19](https://github.com/NotFabianML/SomaFuse/issues/19). Requires [#16](https://github.com/NotFabianML/SomaFuse/issues/16). Draft purpose, consent, withdrawal, retention, de-identification and independent ethics review checklist. Validate with synthetic data. No recruitment or automatic sharing.
-- [ ] T018 [P] [US4] Support spectroscopy research through fixtures in `Packages/Science/Spectra` [#18](https://github.com/NotFabianML/SomaFuse/issues/18). Requires [#10](https://github.com/NotFabianML/SomaFuse/issues/10). Test synthetic complex spectra and known fit parameters. Reject poor fits, single frequency and missing phase. Keep hardware integration out of scope.
 - [x] T019 [P] [US4] Prepare voluntary research collaboration protocol in `docs/VALIDATION.md` [#19](https://github.com/NotFabianML/SomaFuse/issues/19). Requires [#16](https://github.com/NotFabianML/SomaFuse/issues/16). Draft purpose, consent, withdrawal, retention, de-identification and independent ethics review checklist. Validate with synthetic data. No recruitment or automatic sharing.
   - Evidence: protocol drafted in `docs/VALIDATION.md`; `validation deidentify` and its unit test pass on synthetic data. Ethics review checklist remains unchecked by design. No recruitment or sharing.
 
