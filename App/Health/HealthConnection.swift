@@ -16,10 +16,11 @@ final class HealthConnection {
     enum ExportProblem: Equatable {
         case unavailable
         case notAuthorized
+        case writeFailed
     }
 
     private(set) var status: Status
-    private(set) var exportProblem: ExportProblem?
+    var exportProblem: ExportProblem?
     private(set) var workoutFlags: Set<UUID> = []
     var exportEnabled: Bool {
         didSet { defaults.set(exportEnabled, forKey: Key.export) }
@@ -97,6 +98,7 @@ final class HealthConnection {
         }
         guard generation == exportGeneration else { return }
         await queue.retryPending(setting: exportEnabled ? .on : .off)
+        if exportProblem == .writeFailed, await queue.pendingIdentifiers.isEmpty { exportProblem = nil }
     }
 
     func eraseExportQueue() async throws {
