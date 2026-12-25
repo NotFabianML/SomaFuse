@@ -77,6 +77,34 @@ final class LaunchSmokeTests: XCTestCase {
     }
 
     @MainActor
+    func testLabShowsBodyMassIndexWithInputsAfterHeightIsAdded() {
+        let app = Self.app(language: "en", locale: "en_US", store: UUID().uuidString)
+        app.launch()
+        app.buttons["Add a manual reading"].firstMatch.tap()
+        let field = app.textFields["manual-weight-field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText("70")
+        app.switches["This reading is mine"].switches.firstMatch.tap()
+        app.buttons["manual-weight-save"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["latest-reading"].waitForExistence(timeout: 5))
+
+        app.tabBars.buttons["Lab"].tap()
+        XCTAssertTrue(app.staticTexts["Add your height in Profile."].waitForExistence(timeout: 5))
+
+        app.tabBars.buttons["Profile"].tap()
+        app.buttons["edit-height"].tap()
+        let height = app.textFields["height-field"]
+        XCTAssertTrue(height.waitForExistence(timeout: 5))
+        height.tap()
+        height.typeText("175")
+        app.buttons["height-save"].tap()
+
+        app.tabBars.buttons["Lab"].tap()
+        XCTAssertTrue(app.staticTexts["22.9"].waitForExistence(timeout: 5))
+        app.terminate()
+    }
+
+    @MainActor
     private static func app(language: String, locale: String, store: String) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]

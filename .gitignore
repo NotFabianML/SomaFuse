@@ -8,3 +8,4 @@ xcuserdata/
 .venv/
 __pycache__/
 .build/
+.claude/worktrees/

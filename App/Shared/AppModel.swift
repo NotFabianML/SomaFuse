@@ -15,6 +15,7 @@ final class AppModel {
     private(set) var state = State.loading
     private(set) var readings: [Reading] = []
     private(set) var heightCentimeters: Double?
+    private(set) var lab: [LabEntry] = []
 
     private let directory: URL
     private var store: HealthStore?
@@ -43,8 +44,9 @@ final class AppModel {
     }
 
     func saveHeight(_ centimeters: Double?) async throws {
-        try await openStore().saveHeight(centimeters, at: .now)
-        heightCentimeters = centimeters
+        let store = try openStore()
+        try await store.saveHeight(centimeters, at: .now)
+        try await refresh(from: store)
     }
 
     func delete(_ reading: Reading) async throws {
@@ -66,6 +68,7 @@ final class AppModel {
         store = nil
         readings = []
         heightCentimeters = nil
+        lab = []
         state = .loading
         await load()
     }
@@ -76,7 +79,10 @@ final class AppModel {
     }
 
     private func refresh(from store: HealthStore) async throws {
-        readings = try await store.recentSessions(limit: 50).compactMap(Reading.init)
-        heightCentimeters = try await store.activeHeight()
+        let sessions = try await store.recentSessions(limit: 50)
+        let profile = try await store.activeProfile()
+        readings = sessions.compactMap(Reading.init)
+        heightCentimeters = profile?.inputs.heightCentimeters
+        lab = LabEntry.entries(latest: sessions.first, profile: profile)
     }
 }

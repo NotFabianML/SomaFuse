@@ -15,6 +15,7 @@ struct ProfileView: View {
                     Button { editingHeight = true } label: {
                         LabeledContent("Height") { heightText }
                     }
+                    .accessibilityIdentifier("edit-height")
                 }
                 Section {
                     Button("Export JSON", systemImage: "curlybraces") { exportRequest = ExportRequest(format: .json) }

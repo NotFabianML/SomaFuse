@@ -12,8 +12,4 @@ extension HealthStore {
         let inputs = try ProfileInputs(heightCentimeters: centimeters)
         try await saveProfile(Profile(revision: ProfileRevisionID(), createdAt: instant, inputs: inputs))
     }
-
-    func activeHeight() async throws -> Double? {
-        try await activeProfile()?.inputs.heightCentimeters
-    }
 }
