@@ -79,7 +79,7 @@ Set `DEVELOPER_DIR` to the full Xcode directory, then run `swift test --package-
 
 ## T008 manual reading
 
-Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` and `testSpanishReadingIsSavedOnceAndSurvivesRelaunch` enter a synthetic weight, confirms ownership, saves, relaunches and checks one reading with value, unit and source. Debug builds read `SOMAFUSE_STORE_NAME` so each UI test uses its own empty store. Release builds always use the default store.
+Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` and `testSpanishReadingIsSavedOnceAndSurvivesRelaunch` enter a synthetic weight, confirms ownership, saves, relaunches and checks one reading with value, unit and source. `testEnglishReadingLabHeightAndResetFlow` also taps `weigh-scale` first. The simulator has no usable Bluetooth, so it expects the `scale-failure` message and checks that `scale-manual` opens manual entry. The scale confirmation step needs the real scale and stays a device check. Debug builds read `SOMAFUSE_STORE_NAME` so each UI test uses its own empty store. Release builds always use the default store.
 
 ## T020 exports
 

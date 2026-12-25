@@ -7,6 +7,7 @@ struct TodayView: View {
 
     private enum Sheet: String, Identifiable {
         case manualReading
+        case scale
         case height
 
         var id: Self { self }
@@ -18,7 +19,9 @@ struct TodayView: View {
                 .navigationTitle("Today")
                 .toolbar {
                     if model.state == .ready {
-                        ToolbarItem(placement: .primaryAction) {
+                        ToolbarItemGroup(placement: .primaryAction) {
+                            Button("Weigh with scale", systemImage: "scalemass") { sheet = .scale }
+                                .accessibilityIdentifier("weigh-scale")
                             Button("Add a manual reading", systemImage: "plus") { sheet = .manualReading }
                         }
                     }
@@ -32,6 +35,15 @@ struct TodayView: View {
                         try await model.save(entry)
                         self.sheet = nil
                     },
+                    cancel: { self.sheet = nil }
+                )
+            case .scale:
+                ScaleWeighInView(
+                    save: { measurement in
+                        try await model.save(measurement)
+                        self.sheet = nil
+                    },
+                    enterManually: { self.sheet = .manualReading },
                     cancel: { self.sheet = nil }
                 )
             case .height:
@@ -65,8 +77,11 @@ struct TodayView: View {
                 } description: {
                     Text("Readings stay on this iPhone. No account is needed.")
                 } actions: {
-                    Button("Add a manual reading") { sheet = .manualReading }
+                    Button("Weigh with scale") { sheet = .scale }
                         .buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("weigh-scale")
+                    Button("Add a manual reading") { sheet = .manualReading }
+                        .buttonStyle(.bordered)
                     Button("Add height (optional)") { sheet = .height }
                 }
                 .frame(maxWidth: .infinity)

@@ -12,7 +12,7 @@ Setup uses a free Xcode Personal Team. TestFlight and App Store distribution are
    PRODUCT_BUNDLE_IDENTIFIER = com.example.replace-with-your-unique-identifier
    ```
 
-3. Open `SomaFuse.xcodeproj`, select the shared `SomaFuse` scheme and the iPhone, then Run. The default build should open Today without Health or Bluetooth prompts. It is the entitlement-free foundation for the future scale workflow.
+3. Open `SomaFuse.xcodeproj`, select the shared `SomaFuse` scheme and the iPhone, then Run. The default build should open Today without Health or Bluetooth prompts. Bluetooth is requested only when you tap Weigh with scale. It is the entitlement-free foundation for the future scale workflow.
 4. Personal Team provisioning profiles expire seven days from issuance. Rebuild and install over the existing app with the same team and bundle ID. Confirm the app still opens after renewal and check container continuity once storage ships. Keep profiles and signing details local. [Apple developer account overview](https://developer.apple.com/help/account/basics/about-your-developer-account/#enable-a-personal-team-in-xcode)
 
 ### HealthKit signing probe
@@ -29,7 +29,7 @@ Recorded 2026-12-25 against develop with the [app-store-compliance](https://gith
 |---|---|
 | Privacy manifest | `App/PrivacyInfo.xcprivacy` declares no tracking and no collected data. `FileManager.attributesOfItem` reads file protection inside the container, declared as File Timestamp `C617.1`. GRDB ships its own manifest in `GRDB_GRDB.bundle`. |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO`. The app uses only system file protection. |
-| Permission strings | None yet. Bluetooth and HealthKit strings ship with their features after gates #1 and #5, in English and Spanish. |
+| Permission strings | `NSBluetoothAlwaysUsageDescription` is set in `Config/App.xcconfig` and localized in `App/InfoPlist.xcstrings` (English and Spanish). The prompt is untested on a device. The HealthKit string ships with its feature after gate #1. |
 | Data minimization | Weight-only use works without a profile. Height is optional. Exports go through the share sheet after a field preview and warning. |
 | Backup and deletion | Health storage and exports are excluded from backup. Per-reading deletion and full reset exist. No accounts, so account deletion is not applicable. |
 | Health claims (1.4.1, 5.1.3) | Lab labels estimates as not diagnoses, shows evidence status and refuses unverified models. HealthKit data is never used for advertising. |

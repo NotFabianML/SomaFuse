@@ -1,0 +1,60 @@
+import Foundation
+import SomaFuseCore
+import SomaFuseSession
+import SomaFuseXiaomi
+
+struct ScaleMeasurement: Hashable, Sendable {
+    let value: Double
+    let unit: MeasurementUnit
+    let impedanceOhms: Double?
+
+    var weight: Measurement<UnitMass>? {
+        unit.mass.map { Measurement(value: value, unit: $0) }
+    }
+
+    init(_ candidate: Candidate) {
+        value = candidate.weight
+        unit = candidate.unit
+        impedanceOhms = candidate.impedanceOhms
+    }
+
+    func confirmedReading(at instant: Date, in timeZone: TimeZone) throws -> (session: Session, observations: [Observation]) {
+        let sessionID = UUID()
+        let time = try CaptureTime(instant: instant, utcOffsetSeconds: timeZone.secondsFromGMT(for: instant))
+        let source = Source(
+            provider: try Identifier("xiaomi"),
+            key: try Identifier("mi-body-composition-scale-2"),
+            acquiredAt: instant,
+            sampleID: nil
+        )
+        let observations = try MiScaleFrame.observations(
+            weight: value, unit: unit, impedanceOhms: impedanceOhms, sessionID: sessionID, source: source)
+        return (Session(id: sessionID, time: time, state: .confirmed), observations)
+    }
+}
+
+enum ScaleResult {
+    case measured(ScaleMeasurement)
+    case failed(SessionFailure)
+}
+
+enum ScaleWeighIn {
+    static func run(timeout: Duration = .seconds(60)) async -> ScaleResult {
+        switch await MeasurementSession(scanner: CoreBluetoothScanner()).run(timeout: timeout) {
+        case .candidate(let candidate): .measured(ScaleMeasurement(candidate))
+        case .failed(let failure): .failed(failure)
+        }
+    }
+}
+
+extension SessionFailure {
+    var message: LocalizedStringResource? {
+        switch self {
+        case .permissionDenied: "Bluetooth is off for SomaFuse. Allow it in Settings, or enter your weight manually."
+        case .bluetoothOff: "Bluetooth is turned off. Turn it on, or enter your weight manually."
+        case .unsupported: "This device cannot use Bluetooth. Enter your weight manually."
+        case .timedOut: "No reading arrived. Try again, or enter your weight manually."
+        case .cancelled: nil
+        }
+    }
+}
