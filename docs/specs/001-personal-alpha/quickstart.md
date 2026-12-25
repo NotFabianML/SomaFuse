@@ -39,6 +39,10 @@ Set `DEVELOPER_DIR` to the full Xcode directory, then run `swift test --package-
 
 Run the T001 command. `testManualReadingIsSavedOnceAndSurvivesRelaunch` enters a synthetic weight in English and Spanish, confirms ownership, saves, relaunches and checks one reading with value, unit and source. Debug builds read `SOMAFUSE_STORE_NAME` so each UI test uses its own empty store. Release builds always use the default store.
 
+## T020 exports
+
+Storage half only; the Profile UI is pending. With the full Xcode environment, run `swift test` in `Packages/Storage`. The `PortableExportTests` suite uses synthetic data and covers JSON v1 round trip with referential integrity and a rejected unknown schema version, the exact CSV v1 header, ISO 8601 timestamps with the capture offset, decimal points, blank unavailable values, RFC 4180 quoting and formula protection, removal of the partial file on cancellation, `purgeTemporaryExports()` and removal of the export directory by `eraseAll()`. Exports go to `Exports/` inside the protected, backup-excluded store directory. Share-sheet handoff, warnings and field preview need the Profile UI and a physical device and are not covered.
+
 ## Feature acceptance scenarios
 
 Run each scenario after its linked feature ships. T002 tracks CI.

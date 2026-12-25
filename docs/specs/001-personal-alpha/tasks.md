@@ -48,6 +48,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
 ## US5
 
 - [ ] T020 [P] [US5] Ship portable exports and deletion controls in `App/Profile` [#20](https://github.com/NotFabianML/SomaFuse/issues/20). Requires [#4](https://github.com/NotFabianML/SomaFuse/issues/4), [#8](https://github.com/NotFabianML/SomaFuse/issues/8). Test CSV and versioned JSON round trips, export warnings, temporary file cleanup, selective deletion and full local reset. Explain separate HealthKit records.
+  - Storage export and cleanup implemented; Profile UI pending.
 - [ ] T021 [US5] Audit accessibility, privacy and release readiness in `docs/RELEASE.md` [#21](https://github.com/NotFabianML/SomaFuse/issues/21). Requires [#2](https://github.com/NotFabianML/SomaFuse/issues/2), [#14](https://github.com/NotFabianML/SomaFuse/issues/14), [#17](https://github.com/NotFabianML/SomaFuse/issues/17), [#18](https://github.com/NotFabianML/SomaFuse/issues/18), [#19](https://github.com/NotFabianML/SomaFuse/issues/19), [#20](https://github.com/NotFabianML/SomaFuse/issues/20). Run bilingual UI tests and Instruments on device. Verify all privacy and license disclosures, permission strings, measured-only writes, backup exclusions and review notes. Report unresolved gates.
 
 ## V2

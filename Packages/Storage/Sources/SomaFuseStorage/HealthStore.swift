@@ -15,6 +15,7 @@ public struct StoredSession: Hashable, Sendable {
 
 public final class HealthStore: Sendable {
     static let databaseName = "health.sqlite"
+    static let exportDirectoryName = "Exports"
     static let sidecarSuffixes = ["-wal", "-shm", "-journal"]
 
     private let pool: DatabasePool
@@ -107,6 +108,7 @@ public final class HealthStore: Sendable {
             where manager.fileExists(atPath: file.path) {
                 try manager.removeItem(at: file)
             }
+            try removeExportDirectory()
             if try manager.contentsOfDirectory(atPath: directory.path).isEmpty {
                 try manager.removeItem(at: directory)
             }
@@ -204,6 +206,60 @@ extension HealthStore {
     public func deleteProfile() async throws {
         try await write { try Records.deleteProfile($0) }
         await truncateLog()
+    }
+
+    private var exportDirectory: URL {
+        directory.appendingPathComponent(Self.exportDirectoryName, isDirectory: true)
+    }
+
+    private func removeExportDirectory() throws {
+        guard FileManager.default.fileExists(atPath: exportDirectory.path) else { return }
+        try FileManager.default.removeItem(at: exportDirectory)
+    }
+
+    public func purgeTemporaryExports() throws {
+        do {
+            try removeExportDirectory()
+        } catch {
+            throw StorageError.deletionFailed
+        }
+    }
+
+    public func export(_ format: ExportFormat, selection: ExportSelection) async throws -> URL {
+        let snapshot = try await read { db in
+            let ids = try String.fetchAll(db, sql: "SELECT id FROM session ORDER BY captured_at, id")
+            let sessions = try ids.compactMap { text -> StoredSession? in
+                guard let id = UUID(uuidString: text) else { throw StorageError.corruptRecord }
+                return try Records.stored(db, sessionID: id)
+            }
+            let revisions = Set(sessions.flatMap(\.estimates).compactMap(\.inputs.profileRevision))
+            let profiles = try revisions.compactMap { try Records.profile(db, revision: $0) }
+            return (sessions, profiles)
+        }
+        let data: Data
+        switch format {
+        case .json:
+            data = try PortableExport.json(PortableExport.document(sessions: snapshot.0, profiles: snapshot.1, selection: selection))
+        case .csv:
+            data = PortableExport.csv(sessions: snapshot.0, selection: selection)
+        }
+        return try writeExport(data, fileExtension: format.fileExtension)
+    }
+
+    private func writeExport(_ data: Data, fileExtension: String) throws -> URL {
+        try security.prepareDirectory(exportDirectory)
+        let file = exportDirectory.appendingPathComponent("somafuse-export-\(UUID().uuidString).\(fileExtension)")
+        do {
+            try data.write(to: file)
+            try security.secure(file)
+            try security.verify(file)
+            try Task.checkCancellation()
+            return file
+        } catch {
+            try? FileManager.default.removeItem(at: file)
+            if error is CancellationError || error is StorageError { throw error }
+            throw StorageError.exportFailed
+        }
     }
 
     private func truncateLog() async {
