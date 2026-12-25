@@ -10,3 +10,5 @@ Read [.specify/memory/constitution.md](.specify/memory/constitution.md), [the pl
 6. Update affected specs and issue evidence. Avoid credentials, signing teams, health logs and personal screenshots. Do not install third-party hooks or run external scripts without reviewing them.
 
 This is currently a planning repository. Do not assume a workspace, scheme or CI runner exists until setup lands.
+
+Spec Kit is configured for Codex and Claude in this repository. Use the existing feature pointer for the personal alpha and follow the linked issue for the task and branch. Keep the approved spec, plan and task list when using the implementation workflow.
