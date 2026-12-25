@@ -77,6 +77,16 @@ final class HealthConnection {
         }
     }
 
+    func reset() async throws {
+        defaults.removeObject(forKey: Key.connected)
+        defaults.removeObject(forKey: Key.export)
+        status = .notConnected
+        exportEnabled = false
+        exportProblem = nil
+        workoutFlags = []
+        try await queue.clear()
+    }
+
     func refreshFlags(for readings: [(id: UUID, capturedAt: Date)]) async {
         guard isConnected else {
             workoutFlags = []

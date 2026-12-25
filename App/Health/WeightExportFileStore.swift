@@ -1,8 +1,10 @@
 import Foundation
+import SomaFuseStorage
 import SomaFuseWeightExport
 
 nonisolated struct WeightExportFileStore: WeightExportPersistence {
     let directory: URL
+    private let security = SystemFileSecurity()
 
     @MainActor
     static var standard: WeightExportFileStore {
@@ -24,32 +26,13 @@ nonisolated struct WeightExportFileStore: WeightExportPersistence {
     }
 
     func save(_ data: Data) throws {
-        try prepareDirectory()
-        #if os(iOS) && !targetEnvironment(simulator)
-        try data.write(to: file, options: [.atomic, .completeFileProtectionUnlessOpen])
-        #else
+        try security.prepareDirectory(directory)
         try data.write(to: file, options: .atomic)
-        #endif
-        try excludeFromBackup(file)
+        try security.secure(file)
     }
 
     func clear() throws {
         guard FileManager.default.fileExists(atPath: directory.path) else { return }
         try FileManager.default.removeItem(at: directory)
-    }
-
-    private func prepareDirectory() throws {
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        try excludeFromBackup(directory)
-        #if os(iOS) && !targetEnvironment(simulator)
-        try FileManager.default.setAttributes([.protectionKey: FileProtectionType.completeUnlessOpen], ofItemAtPath: directory.path)
-        #endif
-    }
-
-    private func excludeFromBackup(_ url: URL) throws {
-        var target = url
-        var values = URLResourceValues()
-        values.isExcludedFromBackup = true
-        try target.setResourceValues(values)
     }
 }
