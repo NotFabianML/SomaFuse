@@ -17,6 +17,7 @@ public struct EquationRegistry: Sendable {
     public static let matias = model("matias-2020", "unverified")
     public static let moissl = model("moissl-2006", "unverified")
     public static let chamney = model("chamney-2007", "unverified")
+    public static let wu = model("wu-2015-ffm", "unverified")
 
     public static let v1: EquationRegistry = {
         let cdc = Citation(title: "CDC · About BMI", url: link("https://www.cdc.gov/bmi/about/index.html"))
@@ -24,6 +25,10 @@ public struct EquationRegistry: Sendable {
         let matias = Citation(title: "Matias et al. · athlete-specific BIA data", url: link("https://pubmed.ncbi.nlm.nih.gov/32770535/"))
         let moissl = Citation(title: "Moissl et al. · spectroscopy body composition model", url: link("https://doi.org/10.1088/0967-3334/27/9/012"))
         let chamney = Citation(title: "Chamney et al. · spectroscopy body composition model", url: link("https://doi.org/10.1093/ajcn/85.1.80"))
+        let wu = Citation(
+            title: "Wu et al. · foot-to-foot BIA fat-free mass in healthy Asian individuals, Nutr J 14:52, Table 3 equation 2",
+            url: link("https://doi.org/10.1186/s12937-015-0041-0")
+        )
         let spectroscopy = SignalRequirement(
             electrodePath: .handToFoot,
             minimumFrequencyCount: 2,
@@ -79,6 +84,20 @@ public struct EquationRegistry: Sendable {
                 requirement: spectroscopy,
                 population: "Candidate for a separate spectroscopy harness. Needs suitable spectra and verified fit residuals.",
                 citations: [chamney]
+            ),
+            EquationEntry(
+                model: Self.wu,
+                metric: .fatFreeMass,
+                evidence: .unverified,
+                calculation: .wu2015FatFreeMass,
+                requirement: SignalRequirement(
+                    electrodePath: .footToFoot,
+                    frequencyHertz: 50_000,
+                    minimumFrequencyCount: 1,
+                    components: [.magnitude]
+                ),
+                population: "Healthy Asian adults and adolescents, n = 554, age 16-75 y, BMI 15.8-43.1 kg/m2. Foot-to-foot 50 kHz impedance against DXA. SEE 3.17 kg, r2 0.92. Uses height in cm, weight in kg, age in years, sex and impedance in ohm. Research use only.",
+                citations: [wu]
             )
         ]
         guard let registry = try? EquationRegistry(entries: entries) else { preconditionFailure("duplicate registry model") }
@@ -113,7 +132,7 @@ public struct EquationRegistry: Sendable {
         }
         return switch entry.calculation {
         case .bodyMassIndex: try evaluateBodyMassIndex(entry, sessionID: sessionID, snapshot: snapshot)
-        case .notImplemented: try evaluateImpedance(entry, sessionID: sessionID, snapshot: snapshot)
+        case .notImplemented, .wu2015FatFreeMass: try evaluateImpedance(entry, sessionID: sessionID, snapshot: snapshot)
         }
     }
 }
@@ -131,6 +150,10 @@ enum QualityFlag: String {
     case componentsUnknown = "impedance-components-unknown"
     case magnitudeOnly = "magnitude-is-not-resistance-or-reactance"
     case duplicateObservation = "duplicate-observation-id"
+    case ageNotSet = "age-not-set"
+    case sexNotSet = "sex-not-set"
+    case ageOutOfRange = "age-outside-published-range"
+    case bodyMassIndexOutOfRange = "body-mass-index-outside-published-range"
 }
 
 extension EquationRegistry {
