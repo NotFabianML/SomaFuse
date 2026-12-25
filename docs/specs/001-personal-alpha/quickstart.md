@@ -35,6 +35,10 @@ In `Research/validation`, run `python3 -m unittest discover -s tests -t .` and `
 
 Set `DEVELOPER_DIR` to the full Xcode directory, then run `swift test --package-path Packages/Science`. The `SomaFuseSpectraTests` suite uses synthetic Cole spectra and covers parameter recovery, modest noise, a two-dispersion and a patternless spectrum rejected, single frequency, too few frequencies, missing phase and non-finite values. No hardware is involved.
 
+## T013 Health context
+
+Set `DEVELOPER_DIR` to the full Xcode directory, then run `swift test --package-path Packages/Devices/Health`. The `HealthContextTests` suite uses synthetic samples and covers empty results, overlapping sleep, source filtering with self-import exclusion, deletion and delayed deltas, and time zone night boundaries. In `Packages/Devices/Health`, run `xcodebuild build -scheme SomaFuseHealthContext -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO` to compile the HealthKit reader. Authorization, revocation and real samples need a signed device and are not run.
+
 ## T008 manual reading
 
 Run the T001 command. `testManualReadingIsSavedOnceAndSurvivesRelaunch` enters a synthetic weight in English and Spanish, confirms ownership, saves, relaunches and checks one reading with value, unit and source. Debug builds read `SOMAFUSE_STORE_NAME` so each UI test uses its own empty store. Release builds always use the default store.

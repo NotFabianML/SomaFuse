@@ -51,7 +51,7 @@ jobs:
 
       - name: Test packages
         run: |
-          for manifest in Packages/*/Package.swift; do
+          for manifest in Packages/*/Package.swift Packages/*/*/Package.swift; do
             [ -e "$manifest" ] || continue
             swift test --package-path "$(dirname "$manifest")"
           done
