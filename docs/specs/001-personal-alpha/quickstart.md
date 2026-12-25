@@ -35,7 +35,7 @@ cd Packages/Devices/WeightExport
 xcodebuild build -scheme SomaFuseWeightExport -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
 ```
 
-The persisted queue, pending Health deletes and erase serialization are covered by synthetic tests. On 2026-12-25, Health export wrote nothing before #108. Recheck writes after #108. Authorization and deletes still need verification.
+Synthetic tests cover the persisted queue, pending Health deletes, opt-out mid-batch and relaunch after erase during a write. On 2026-12-25, Health export wrote nothing before #108. Recheck writes after #108. Authorization and deletes still need verification.
 
 ## T011 output catalog
 
