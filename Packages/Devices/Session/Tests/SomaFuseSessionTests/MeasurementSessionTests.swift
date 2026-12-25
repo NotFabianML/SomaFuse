@@ -7,7 +7,7 @@ import SomaFuseXiaomi
 final class FakeScanner: AdvertisementScanner {
     private let result: Mutex<ScanStart>
     private let stops = Mutex(0)
-    private let sink: AsyncStream<[UInt8]>.Continuation?
+    private let sink: AsyncStream<ScanEvent>.Continuation?
 
     var stopCount: Int { stops.withLock { $0 } }
 
@@ -16,9 +16,13 @@ final class FakeScanner: AdvertisementScanner {
         sink = nil
     }
 
-    init(frames: [String], keepOpen: Bool = true) {
-        let (stream, sink) = AsyncStream<[UInt8]>.makeStream()
-        frames.forEach { sink.yield(Self.bytes($0)) }
+    convenience init(frames: [String], keepOpen: Bool = true) {
+        self.init(events: frames.map { .advertisement(Self.bytes($0)) }, keepOpen: keepOpen)
+    }
+
+    init(events: [ScanEvent], keepOpen: Bool = true) {
+        let (stream, sink) = AsyncStream<ScanEvent>.makeStream()
+        events.forEach { sink.yield($0) }
         if !keepOpen { sink.finish() }
         result = Mutex(.scanning(stream))
         self.sink = sink
@@ -28,6 +32,38 @@ final class FakeScanner: AdvertisementScanner {
     func stop() { stops.withLock { $0 += 1 }; sink?.finish() }
 
     static func bytes(_ hex: String) -> [UInt8] { hex.split(separator: " ").map { UInt8($0, radix: 16)! } }
+}
+
+final class HangingScanner: AdvertisementScanner {
+    private struct State {
+        var stops = 0
+        var stopped = false
+        var waiting: CheckedContinuation<ScanStart, Never>?
+    }
+
+    private let state = Mutex(State())
+
+    var stopCount: Int { state.withLock { $0.stops } }
+
+    func start() async -> ScanStart {
+        await withCheckedContinuation { continuation in
+            let alreadyStopped = state.withLock { state in
+                if !state.stopped { state.waiting = continuation }
+                return state.stopped
+            }
+            if alreadyStopped { continuation.resume(returning: .unsupported) }
+        }
+    }
+
+    func stop() {
+        let waiting = state.withLock { state in
+            defer { state.waiting = nil }
+            state.stops += 1
+            state.stopped = true
+            return state.waiting
+        }
+        waiting?.resume(returning: .unsupported)
+    }
 }
 
 enum Frames {
@@ -105,6 +141,30 @@ struct MeasurementSessionTests {
     func removedFrameBeforeStableFrameIsIgnored() async {
         let scanner = FakeScanner(frames: [Frames.removed])
         #expect(await session(scanner).run(timeout: .milliseconds(80)) == .failed(.timedOut))
+        #expect(scanner.stopCount == 1)
+    }
+
+    @Test
+    func cancellationDuringStartReturnsCancelled() async {
+        let scanner = HangingScanner()
+        let task = Task { await MeasurementSession(scanner: scanner).run(timeout: .seconds(30)) }
+        try? await Task.sleep(for: .milliseconds(50))
+        task.cancel()
+        #expect(await task.value == .failed(.cancelled))
+        #expect(scanner.stopCount == 1)
+    }
+
+    @Test
+    func timeoutDuringStartReturnsTimedOut() async {
+        let scanner = HangingScanner()
+        #expect(await MeasurementSession(scanner: scanner).run(timeout: .milliseconds(80)) == .failed(.timedOut))
+        #expect(scanner.stopCount == 1)
+    }
+
+    @Test
+    func bluetoothTurnedOffMidScanReturnsBluetoothOff() async {
+        let scanner = FakeScanner(events: [.advertisement(FakeScanner.bytes(Frames.settling)), .stopped(.bluetoothOff)])
+        #expect(await session(scanner).run(timeout: .seconds(5)) == .failed(.bluetoothOff))
         #expect(scanner.stopCount == 1)
     }
 

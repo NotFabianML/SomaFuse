@@ -1,3 +1,4 @@
+import Synchronization
 import SomaFuseXiaomi
 
 public struct MeasurementSession: Sendable {
@@ -12,24 +13,40 @@ public struct MeasurementSession: Sendable {
     }
 
     public func run(timeout: Duration) async -> SessionOutcome {
-        defer { scanner.stop() }
+        let stopper = ScannerStopper(scanner)
+        defer { stopper.stop() }
         guard !Task.isCancelled else { return .failed(.cancelled) }
 
-        let payloads: AsyncStream<[UInt8]>
-        switch await scanner.start() {
-        case .scanning(let stream): payloads = stream
-        case .permissionDenied: return .failed(.permissionDenied)
-        case .bluetoothOff: return .failed(.bluetoothOff)
-        case .unsupported: return .failed(.unsupported)
+        let clock = ContinuousClock()
+        let end = clock.now + timeout
+        let started = await withTaskCancellationHandler {
+            await start(until: end, clock: clock, stopper: stopper)
+        } onCancel: {
+            stopper.stop()
+        }
+        guard !Task.isCancelled else { return .failed(.cancelled) }
+
+        let payloads: AsyncStream<ScanEvent>
+        switch started {
+        case .none: return .failed(.timedOut)
+        case .scanning(let stream)?: payloads = stream
+        case .permissionDenied?: return .failed(.permissionDenied)
+        case .bluetoothOff?: return .failed(.bluetoothOff)
+        case .unsupported?: return .failed(.unsupported)
         }
 
         let (events, sink) = AsyncStream<Event>.makeStream()
         let pump = Task {
-            for await payload in payloads { sink.yield(.payload(payload)) }
+            for await event in payloads {
+                switch event {
+                case .advertisement(let payload): sink.yield(.payload(payload))
+                case .stopped(let failure): sink.yield(.scannerStopped(failure))
+                }
+            }
             sink.yield(.ended)
         }
         let deadline = Task {
-            try? await Task.sleep(for: timeout)
+            try? await Task.sleep(until: end, clock: clock)
             sink.yield(.deadline)
         }
         var settle: Task<Void, Never>?
@@ -41,11 +58,14 @@ public struct MeasurementSession: Sendable {
 
         return await withTaskCancellationHandler {
             var candidate: Candidate?
+            var generation = 0
             for await event in events {
                 switch event {
                 case .cancelled: return .failed(.cancelled)
                 case .deadline, .ended: return candidate.map(SessionOutcome.candidate) ?? .failed(.timedOut)
-                case .settled: if let candidate { return .candidate(candidate) }
+                case .scannerStopped(let failure): return candidate.map(SessionOutcome.candidate) ?? .failed(failure)
+                case .settled(let settledGeneration):
+                    if settledGeneration == generation, let candidate { return .candidate(candidate) }
                 case .payload(let bytes):
                     guard case .success(let frame) = MiScaleFrame.decode(bytes), frame.isStabilized else { continue }
                     if frame.isLoadRemoved {
@@ -56,10 +76,12 @@ public struct MeasurementSession: Sendable {
                     let merged = Candidate.merging(candidate, frame)
                     guard merged != candidate else { continue }
                     candidate = merged
+                    generation += 1
+                    let current = generation
                     settle?.cancel()
                     settle = Task {
                         try? await Task.sleep(for: settleWindow)
-                        if !Task.isCancelled { sink.yield(.settled) }
+                        if !Task.isCancelled { sink.yield(.settled(current)) }
                     }
                 }
             }
@@ -68,13 +90,43 @@ public struct MeasurementSession: Sendable {
             sink.yield(.cancelled)
         }
     }
+
+    private func start(until end: ContinuousClock.Instant, clock: ContinuousClock, stopper: ScannerStopper) async -> ScanStart? {
+        await withTaskGroup(of: ScanStart?.self) { group in
+            group.addTask { await scanner.start() }
+            group.addTask {
+                try? await Task.sleep(until: end, clock: clock)
+                return nil
+            }
+            let first = await group.next() ?? nil
+            if first == nil { stopper.stop() }
+            group.cancelAll()
+            return first
+        }
+    }
+}
+
+private final class ScannerStopper: Sendable {
+    private let scanner: any AdvertisementScanner
+    private let stopped = Mutex(false)
+
+    init(_ scanner: any AdvertisementScanner) { self.scanner = scanner }
+
+    func stop() {
+        let first = stopped.withLock { stopped in
+            defer { stopped = true }
+            return !stopped
+        }
+        if first { scanner.stop() }
+    }
 }
 
 private enum Event: Sendable {
     case payload([UInt8])
-    case settled
+    case settled(Int)
     case deadline
     case ended
+    case scannerStopped(SessionFailure)
     case cancelled
 }
 

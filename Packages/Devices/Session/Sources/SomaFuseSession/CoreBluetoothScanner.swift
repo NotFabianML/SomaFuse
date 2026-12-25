@@ -6,8 +6,8 @@ public final class CoreBluetoothScanner: NSObject, AdvertisementScanner, CBCentr
     private struct State {
         var manager: CBCentralManager?
         var waiting: CheckedContinuation<ScanStart, Never>?
-        var sink: AsyncStream<[UInt8]>.Continuation?
-        var stream: AsyncStream<[UInt8]>?
+        var sink: AsyncStream<ScanEvent>.Continuation?
+        var stream: AsyncStream<ScanEvent>?
     }
 
     private static var bodyComposition: CBUUID { CBUUID(string: "181B") }
@@ -20,7 +20,7 @@ public final class CoreBluetoothScanner: NSObject, AdvertisementScanner, CBCentr
         await withCheckedContinuation { continuation in
             let manager: CBCentralManager? = state.withLock { state in
                 guard state.manager == nil else { return nil }
-                let (stream, sink) = AsyncStream<[UInt8]>.makeStream(bufferingPolicy: .bufferingNewest(64))
+                let (stream, sink) = AsyncStream<ScanEvent>.makeStream(bufferingPolicy: .bufferingNewest(64))
                 state.stream = stream
                 state.sink = sink
                 state.waiting = continuation
@@ -44,24 +44,57 @@ public final class CoreBluetoothScanner: NSObject, AdvertisementScanner, CBCentr
     }
 
     public func centralManagerDidUpdateState(_ central: CBCentralManager) {
-        let result: ScanStart?
-        switch central.state {
-        case .unknown, .resetting: result = nil
-        case .unauthorized: result = .permissionDenied
-        case .poweredOff: result = .bluetoothOff
-        case .unsupported: result = .unsupported
-        case .poweredOn:
-            central.scanForPeripherals(
-                withServices: [Self.bodyComposition],
-                options: [CBCentralManagerScanOptionAllowDuplicatesKey: true])
-            result = state.withLock { $0.stream.map(ScanStart.scanning) }
-        @unknown default: result = .unsupported
+        let action: StateAction = state.withLock { state in
+            guard state.manager === central else { return .none }
+            guard let waiting = state.waiting else {
+                guard let failure = Self.failure(for: central.state), let sink = state.sink else { return .none }
+                return .end(sink, failure)
+            }
+            switch central.state {
+            case .unknown, .resetting: return .none
+            case .poweredOn:
+                guard let stream = state.stream else { return .none }
+                central.scanForPeripherals(
+                    withServices: [Self.bodyComposition],
+                    options: [CBCentralManagerScanOptionAllowDuplicatesKey: true])
+                state.waiting = nil
+                return .begin(waiting, .scanning(stream))
+            case .unauthorized:
+                state.waiting = nil
+                return .begin(waiting, .permissionDenied)
+            case .poweredOff:
+                state.waiting = nil
+                return .begin(waiting, .bluetoothOff)
+            case .unsupported:
+                state.waiting = nil
+                return .begin(waiting, .unsupported)
+            @unknown default:
+                state.waiting = nil
+                return .begin(waiting, .unsupported)
+            }
         }
-        guard let result else { return }
-        state.withLock { state in
-            defer { state.waiting = nil }
-            return state.waiting
-        }?.resume(returning: result)
+        switch action {
+        case .none: break
+        case .begin(let waiting, let result): waiting.resume(returning: result)
+        case .end(let sink, let failure):
+            sink.yield(.stopped(failure))
+            sink.finish()
+        }
+    }
+
+    private enum StateAction {
+        case none
+        case begin(CheckedContinuation<ScanStart, Never>, ScanStart)
+        case end(AsyncStream<ScanEvent>.Continuation, SessionFailure)
+    }
+
+    private static func failure(for state: CBManagerState) -> SessionFailure? {
+        switch state {
+        case .unauthorized: .permissionDenied
+        case .poweredOff, .resetting: .bluetoothOff
+        case .unsupported: .unsupported
+        default: nil
+        }
     }
 
     public func centralManager(
@@ -72,7 +105,7 @@ public final class CoreBluetoothScanner: NSObject, AdvertisementScanner, CBCentr
     ) {
         guard let services = advertisementData[CBAdvertisementDataServiceDataKey] as? [CBUUID: Data],
               let data = services[Self.bodyComposition] else { return }
-        _ = state.withLock { $0.sink }?.yield([UInt8](data))
+        _ = state.withLock { $0.sink }?.yield(.advertisement([UInt8](data)))
     }
 }
 #endif
