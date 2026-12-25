@@ -253,11 +253,9 @@ private func flags(_ evaluation: EquationEvaluation) throws -> Set<Identifier> {
         #expect(restrictions(evaluation) == [.unsupportedModel])
     }
 
-    @Test func athleteAndUnregisteredModelsAreUnsupported() throws {
+    @Test func unregisteredModelsAreUnsupported() throws {
         let caps = try capabilities(path: .known(.handToFoot), hertz: [50_000], components: [.resistance, .reactance])
         let input = try snapshot([observation(.resistance, 500, unit: .ohm), observation(.reactance, 60, unit: .ohm)], caps: caps)
-        let matias = try EquationRegistry.v1.evaluate(EquationRegistry.matias, sessionID: sessionID, snapshot: input)
-        #expect(restrictions(matias) == [.unsupportedModel])
         let foreign = ModelIdentity(identifier: try Identifier("myohm-unknown"), version: try Identifier("1"))
         let refused = try EquationRegistry.v1.evaluate(foreign, sessionID: sessionID, snapshot: input)
         #expect(restrictions(refused) == [.unsupportedModel])

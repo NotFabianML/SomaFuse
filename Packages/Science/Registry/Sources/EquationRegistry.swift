@@ -14,7 +14,7 @@ public struct EquationRegistry: Sendable {
 
     public static let bodyMassIndex = model("bmi", "1")
     public static let kyle = model("kyle-2001", "unverified")
-    public static let matias = model("matias-2020", "unverified")
+    public static let matias = model("matias-2021-ffm", "unverified")
     public static let moissl = model("moissl-2006", "unverified")
     public static let chamney = model("chamney-2007", "unverified")
     public static let wu = model("wu-2015-ffm", "unverified")
@@ -29,7 +29,7 @@ public struct EquationRegistry: Sendable {
     public static let v1: EquationRegistry = {
         let cdc = Citation(title: "CDC · About BMI", url: link("https://www.cdc.gov/bmi/about/index.html"))
         let kyle = Citation(title: "Kyle et al. · single prediction equation for BIA in adults", url: link("https://pubmed.ncbi.nlm.nih.gov/11312069/"))
-        let matias = Citation(title: "Matias et al. · athlete-specific BIA data", url: link("https://pubmed.ncbi.nlm.nih.gov/32770535/"))
+        let matias = Citation(title: "Matias et al. · fat-free mass BIA equation for athletes, Int J Sports Med 2021;42:27-32", url: link("https://doi.org/10.1055/a-1179-6236"))
         let moissl = Citation(title: "Moissl et al. · spectroscopy body composition model", url: link("https://doi.org/10.1088/0967-3334/27/9/012"))
         let chamney = Citation(title: "Chamney et al. · spectroscopy body composition model", url: link("https://doi.org/10.1093/ajcn/85.1.80"))
         let wu = Citation(
@@ -39,6 +39,7 @@ public struct EquationRegistry: Sendable {
         let watson = Citation(title: "Watson et al. · total body water volumes for adult males and females, Am J Clin Nutr 33:27", url: link("https://doi.org/10.1093/ajcn/33.1.27"))
         let janssen = Citation(title: "Janssen et al. · skeletal muscle mass by bioelectrical impedance, J Appl Physiol 89:465", url: link("https://doi.org/10.1152/jappl.2000.89.2.465"))
         let mifflin = Citation(title: "Mifflin et al. · predictive equation for resting energy expenditure, Am J Clin Nutr 51:241", url: link("https://doi.org/10.1093/ajcn/51.2.241"))
+        let litreAssumption = "1 L of body water counted as 1 kg"
         let wuRequirement = SignalRequirement(
             electrodePath: .footToFoot,
             frequencyHertz: 50_000,
@@ -78,10 +79,14 @@ public struct EquationRegistry: Sendable {
                 model: Self.matias,
                 metric: .fatFreeMass,
                 evidence: .unverified,
-                calculation: .notImplemented,
-                requirement: SignalRequirement(components: [.resistance, .reactance]),
-                population: "Athlete-specific data and a different pathway. Not a default for an adult foot-to-foot scale.",
-                citations: [matias]
+                calculation: .matias2021FatFreeMass,
+                requirement: wuRequirement,
+                population: "Elite athletes, n = 142, age 22.9 ± 5.0 y, 50 kHz phase-sensitive impedance against a four-compartment model. Applied to ages 18-40 y. Not a default for the general population. Research use only.",
+                citations: [matias],
+                assumptions: [
+                    "impedance magnitude used as resistance",
+                    "Fitted in athletes, so it may not suit your body type"
+                ]
             ),
             EquationEntry(
                 model: Self.moissl,
@@ -137,7 +142,8 @@ public struct EquationRegistry: Sendable {
                 calculation: .watson1980TotalBodyWater,
                 requirement: .none,
                 population: "Adults 18 y and older. Litres from weight, height, age and sex, taken as 1 kg per litre. Research use only.",
-                citations: [watson]
+                citations: [watson],
+                assumptions: [litreAssumption]
             ),
             EquationEntry(
                 model: Self.watsonPercentage,
@@ -147,7 +153,8 @@ public struct EquationRegistry: Sendable {
                 requirement: .none,
                 population: "Watson total body water divided by weight times 100. Adults 18 y and older.",
                 citations: [watson],
-                source: Self.watson
+                source: Self.watson,
+                assumptions: [litreAssumption]
             ),
             EquationEntry(
                 model: Self.janssen,
@@ -155,9 +162,12 @@ public struct EquationRegistry: Sendable {
                 evidence: .unverified,
                 calculation: .janssen2000SkeletalMuscle,
                 requirement: wuRequirement,
-                population: "Adults 18-86 y, whole-body resistance against MRI. Skeletal muscle mass, not a vendor muscle value. Research use only.",
+                population: "Adults 18-86 y, whole-body (hand-to-foot) resistance against MRI, while this scale measures foot-to-foot. Skeletal muscle mass, not a vendor muscle value. Research use only.",
                 citations: [janssen],
-                assumptions: ["impedance magnitude used as resistance"]
+                assumptions: [
+                    "impedance magnitude used as resistance",
+                    "Published with whole-body (hand-to-foot) resistance; this scale measures foot-to-foot"
+                ]
             ),
             EquationEntry(
                 model: Self.mifflin,
@@ -222,6 +232,7 @@ enum QualityFlag: String {
     case conflictingWeight = "conflicting-weight-samples"
     case invalidWeight = "invalid-weight-sample"
     case nonFiniteResult = "non-finite-result"
+    case negativeResult = "estimate-below-zero"
     case heightNotSet = "height-not-set"
     case capabilitiesMissing = "capabilities-missing"
     case electrodePathUnknown = "electrode-path-unknown"

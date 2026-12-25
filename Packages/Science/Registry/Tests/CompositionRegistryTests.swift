@@ -30,9 +30,10 @@ private let footToFoot = try! CapabilityDescriptor(
 private func snapshot(
     impedance: Double? = 520,
     birthDate: Date? = birth,
-    sex: BiologicalSex? = .female
+    sex: BiologicalSex? = .female,
+    weight: Double = 60
 ) throws -> InputSnapshot {
-    var observations = [try observation(.weight, 60, .kilogram)]
+    var observations = [try observation(.weight, weight, .kilogram)]
     if let impedance { observations.append(try observation(.impedanceMagnitude, impedance, .ohm)) }
     let profile = try Profile(
         revision: ProfileRevisionID(),
@@ -56,7 +57,7 @@ private func reason(_ outcome: EstimateOutcome) -> UnavailableReason? {
     return reason
 }
 
-private let impedanceModels = [EquationRegistry.wu, EquationRegistry.wuFatMass, EquationRegistry.wuFatPercentage, EquationRegistry.janssen]
+private let impedanceModels = [EquationRegistry.wu, EquationRegistry.matias, EquationRegistry.wuFatMass, EquationRegistry.wuFatPercentage, EquationRegistry.janssen]
 private let profileModels = impedanceModels + [EquationRegistry.watson, EquationRegistry.watsonPercentage, EquationRegistry.mifflin]
 
 @Suite struct CompositionRegistryTests {
@@ -78,7 +79,7 @@ private let profileModels = impedanceModels + [EquationRegistry.watson, Equation
 
     @Test func janssenRecordsItsResistanceAssumption() throws {
         let entry = try #require(EquationRegistry.v1.entry(for: EquationRegistry.janssen))
-        #expect(entry.assumptions == ["impedance magnitude used as resistance"])
+        #expect(entry.assumptions.contains("impedance magnitude used as resistance"))
     }
 
     @Test func missingProfileInputsAreRefused() throws {
@@ -106,7 +107,27 @@ private let profileModels = impedanceModels + [EquationRegistry.watson, Equation
     @Test func ageOutsideEquationRangeIsRefused() throws {
         let child = Date(timeIntervalSince1970: 1_700_000_000 - 10 * 366 * 86_400)
         for model in profileModels {
-            #expect(try #require(reason(outcome(model, snapshot(birthDate: child)))).restrictions == [.unsupportedModel])
+            let refused = try #require(reason(outcome(model, snapshot(birthDate: child))))
+            #expect(refused.restrictions == [.unsupportedModel])
+            #expect(refused.qualityFlags.map(\.rawValue) == ["age-outside-published-range"])
         }
+    }
+
+    @Test func fatMassBelowZeroHasItsOwnFlag() throws {
+        let input = try snapshot(impedance: 200, weight: 41)
+        let refused = try #require(reason(outcome(EquationRegistry.wuFatMass, input)))
+        #expect(refused.restrictions == [.unsupportedModel])
+        #expect(refused.qualityFlags.map(\.rawValue) == ["estimate-below-zero"])
+    }
+
+    @Test func matiasComparesWithWuAndKeepsItsAgeRange() throws {
+        let entry = try #require(EquationRegistry.v1.entry(for: EquationRegistry.matias))
+        #expect(entry.evidence == .unverified)
+        #expect(entry.assumptions.contains("impedance magnitude used as resistance"))
+        let expected = -2.261 + 0.327 * 160 * 160 / 520 + 0.525 * 60
+        #expect(abs(try #require(value(outcome(EquationRegistry.matias, snapshot()))) - expected) < 1e-9)
+        let older = Date(timeIntervalSince1970: 1_700_000_000 - 45 * 366 * 86_400)
+        let refused = try #require(reason(outcome(EquationRegistry.matias, snapshot(birthDate: older))))
+        #expect(refused.qualityFlags.map(\.rawValue) == ["age-outside-published-range"])
     }
 }
