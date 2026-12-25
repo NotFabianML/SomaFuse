@@ -47,6 +47,10 @@ They cover migration, rollback after a failed migration or an injected protectio
 
 In `Research/validation`, run `python3 -m unittest discover -s tests -t .` and `python3 -m validation report fixtures/paired_sessions.json`. Expect a conclusive holdout. Run the report on `fixtures/sparse_reference.json` and expect `inconclusive: insufficient reference`. Then run `swift test` in `Packages/Science` to check BMI parity against `fixtures/bmi_cases.json`.
 
+## T017 calibration and fusion
+
+In `Research/calibration`, run `python3 -m unittest discover -s tests -t .`, then `python3 -m calibration report fixtures/calibration_improved.json` (expect `improved`), `fixtures/calibration_drift.json` (expect `not_improved`, offset withdrawn) and `fixtures/calibration_sparse.json` (expect offset `inconclusive`). Fixtures are synthetic. No physical test applies.
+
 ## T018 spectroscopy fixtures
 
 Set `DEVELOPER_DIR` to the full Xcode directory, then run `swift test --package-path Packages/Science`. The `SomaFuseSpectraTests` suite uses synthetic Cole spectra and covers parameter recovery, modest noise, a two-dispersion and a patternless spectrum rejected, single frequency, too few frequencies, missing phase and non-finite values. No hardware is involved.

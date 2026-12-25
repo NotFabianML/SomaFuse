@@ -34,6 +34,21 @@ Keep study outputs separate from health advice. Review anomalous readings, devic
 - Swift parity: `fixtures/bmi_cases.json` is evaluated by Python and by Swift BMI v1 (tolerance 1e-9, unavailable cases must match).
 - Limits: synthetic data only, one participant per fixture, no multiplicity or covariate adjustment, no ML. Thresholds are placeholders to be reviewed before any real data use.
 
+## Calibration and fusion (T017)
+
+`Research/calibration` evaluates a personal offset and a fixed fusion rule against the raw scale baseline. It reuses `Research/validation` metrics, pairing and temporal split. Everything is deterministic, stdlib-only and has no ML. Protocol version 1 is the `PROTOCOL` constant in `calibration/protocol.py`, fixed before any holdout is inspected.
+
+- Baseline: raw scale reading, no correction.
+- Comparable: condition `morning-fasted` with an independent reference within 300 seconds, as in T016.
+- Personal offset v1 (`personal-offset`, version 1): mean of reference minus device over comparable development pairs only (earliest 70%). Needs at least 10 pairs, otherwise no offset and baseline is used. The model records protocol version, fitted-on window, n, offset and 95% interval.
+- Holdout: comparable pairs in the later 30%, at least 10 or the result is `inconclusive`. Offset beats baseline only if holdout MAE improves by more than 0.05 kg. Bias is reported for both.
+- Drift: if holdout baseline bias differs from development baseline bias by more than 0.3 kg, the offset is withdrawn, baseline is used and the result is `not_improved`.
+- Reset: an explicit reset clears the model, records the event and the discarded model, and returns baseline readings.
+- Fusion rule `exclude-after-workout` (version 1): a reading is excluded if a workout ended in the context 0 to 6 hours before it. Evaluated on holdout by comparing baseline on all comparable pairs with the fused retained pairs, with coverage reported. No learned weights.
+- Report: `python3 -m calibration report <fixture>` prints JSON with `offset`, `fusion`, `reset_check` and a `conclusion` of `improved`, `not_improved` or `inconclusive` plus reasons. `improved` if either method improves, else `inconclusive` if either is inconclusive, else `not_improved`.
+
+Limitations: fixtures are synthetic, one participant each and built to exercise the rules. Results make no accuracy claim about any scale, person or device. Thresholds are placeholders pending review. Nothing here changes user-facing readings. No offset or fusion rule may be promoted to production without a separate review on real, consented, independently referenced data. If real data is inconclusive, publish that and the limitations rather than a correction.
+
 ## Voluntary collaboration protocol (T019)
 
 Draft for independent review. It is not legal advice and approves nothing. V1 has no recruitment, no automatic sharing and no in-app enrollment.
