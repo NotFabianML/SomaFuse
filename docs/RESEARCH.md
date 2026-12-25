@@ -9,7 +9,7 @@ Treat the Xiaomi as foot-to-foot with a single magnitude signal, pending [device
 | Output | Planned treatment |
 |---|---|
 | Weight | Direct stabilized kg with display conversion |
-| BMI | kg divided by squared height in metres, if valid |
+| BMI | kg divided by squared height in metres, if valid. BMI v1 uses a positive scalar weight in kg and height in metres from validated cm, per the [CDC definition](https://www.cdc.gov/bmi/about/index.html). Unit kg/m². No category, diagnosis, threshold or accuracy claim. Conflicting weight samples, a missing profile or height and non-finite results stay unavailable with reasons. |
 | Body fat % | Compatible versioned estimate. Derive fat kg from total kg times percent divided by 100. |
 | Muscle mass | Priority comparison. Retain the vendor definition and unit. Verify a compatible equation or display an explicitly user-entered vendor reference. Never equate it with skeletal muscle or fat-free mass. |
 | Body water | Model estimate with explicit units. Avoid hydration diagnoses. |
@@ -29,6 +29,8 @@ Inspect [MyOhm's Swift implementation](https://github.com/santifs/myohm/blob/3b6
 - [Matias](https://pubmed.ncbi.nlm.nih.gov/32770535/) uses athlete-specific data and a different pathway. [Houtkooper](https://doi.org/10.1152/jappl.1992.72.1.366) concerns youth. Neither is a default for an adult foot-to-foot scale.
 - [Moissl](https://doi.org/10.1088/0967-3334/27/9/012) and [Chamney](https://doi.org/10.1093/ajcn/85.1.80) are candidates for a separate spectroscopy test harness. Require suitable spectra and verify fit residuals before inference.
 - Review [foot-to-foot research](https://pubmed.ncbi.nlm.nih.gov/9107636/), the [equation review](https://pubmed.ncbi.nlm.nih.gov/38812005/) and [consumer device validation](https://pubmed.ncbi.nlm.nih.gov/36404739/) before enabling any model. Record population, units, protocol, reference method, error and licensing in its registry entry.
+
+The local `Packages/Science` Registry (T010) holds one verified entry, BMI v1. Kyle, Matias, Moissl and Chamney are registered as unverified with the citations above, so they always return `unsupportedModel` plus any topology, frequency or measurement restriction. Their entries record necessary signals only (Kyle: hand-to-foot path, 50 kHz, resistance and reactance; Moissl and Chamney: hand-to-foot path, more than one frequency, resistance and reactance). Meeting them does not enable a model. Impedance magnitude never satisfies resistance or reactance. Models from MyOhm or any unregistered identifier are refused with `unsupportedModel`. The unverified entries use fat-free mass as a reserved target for T011 and produce no output. No equation code is reproduced.
 
 ## Fusion
 

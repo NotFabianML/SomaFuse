@@ -1,0 +1,174 @@
+import Foundation
+import SomaFuseCore
+
+public struct EquationRegistry: Sendable {
+    public let entries: [EquationEntry]
+
+    public init(entries: [EquationEntry]) throws {
+        var seen = Set<ModelIdentity>()
+        for entry in entries where !seen.insert(entry.model).inserted {
+            throw CoreError.lineageMismatch
+        }
+        self.entries = entries
+    }
+
+    public static let bodyMassIndex = model("bmi", "1")
+    public static let kyle = model("kyle-2001", "unverified")
+    public static let matias = model("matias-2020", "unverified")
+    public static let moissl = model("moissl-2006", "unverified")
+    public static let chamney = model("chamney-2007", "unverified")
+
+    public static let v1: EquationRegistry = {
+        let cdc = Citation(title: "CDC · About BMI", url: link("https://www.cdc.gov/bmi/about/index.html"))
+        let kyle = Citation(title: "Kyle et al. · single prediction equation for BIA in adults", url: link("https://pubmed.ncbi.nlm.nih.gov/11312069/"))
+        let matias = Citation(title: "Matias et al. · athlete-specific BIA data", url: link("https://pubmed.ncbi.nlm.nih.gov/32770535/"))
+        let moissl = Citation(title: "Moissl et al. · spectroscopy body composition model", url: link("https://doi.org/10.1088/0967-3334/27/9/012"))
+        let chamney = Citation(title: "Chamney et al. · spectroscopy body composition model", url: link("https://doi.org/10.1093/ajcn/85.1.80"))
+        let spectroscopy = SignalRequirement(
+            electrodePath: .handToFoot,
+            minimumFrequencyCount: 2,
+            components: [.resistance, .reactance]
+        )
+        let entries = [
+            EquationEntry(
+                model: bodyMassIndex,
+                metric: .bodyMassIndex,
+                evidence: .verified,
+                calculation: .bodyMassIndex,
+                requirement: .none,
+                population: "Weight in kg divided by squared height in metres from validated cm. No category, diagnosis or threshold.",
+                citations: [cdc]
+            ),
+            EquationEntry(
+                model: Self.kyle,
+                metric: .fatFreeMass,
+                evidence: .unverified,
+                calculation: .notImplemented,
+                requirement: SignalRequirement(
+                    electrodePath: .handToFoot,
+                    frequencyHertz: 50_000,
+                    minimumFrequencyCount: 1,
+                    components: [.resistance, .reactance]
+                ),
+                population: "Requires compatible whole-body resistance and reactance. Blocked on the foot-to-foot magnitude signal.",
+                citations: [kyle]
+            ),
+            EquationEntry(
+                model: Self.matias,
+                metric: .fatFreeMass,
+                evidence: .unverified,
+                calculation: .notImplemented,
+                requirement: SignalRequirement(components: [.resistance, .reactance]),
+                population: "Athlete-specific data and a different pathway. Not a default for an adult foot-to-foot scale.",
+                citations: [matias]
+            ),
+            EquationEntry(
+                model: Self.moissl,
+                metric: .fatFreeMass,
+                evidence: .unverified,
+                calculation: .notImplemented,
+                requirement: spectroscopy,
+                population: "Candidate for a separate spectroscopy harness. Needs suitable spectra and verified fit residuals.",
+                citations: [moissl]
+            ),
+            EquationEntry(
+                model: Self.chamney,
+                metric: .fatFreeMass,
+                evidence: .unverified,
+                calculation: .notImplemented,
+                requirement: spectroscopy,
+                population: "Candidate for a separate spectroscopy harness. Needs suitable spectra and verified fit residuals.",
+                citations: [chamney]
+            )
+        ]
+        guard let registry = try? EquationRegistry(entries: entries) else { preconditionFailure("duplicate registry model") }
+        return registry
+    }()
+
+    private static func model(_ identifier: String, _ version: String) -> ModelIdentity {
+        guard let id = try? Identifier(identifier), let ver = try? Identifier(version) else {
+            preconditionFailure("blank registry identifier")
+        }
+        return ModelIdentity(identifier: id, version: ver)
+    }
+
+    private static func link(_ text: String) -> URL {
+        guard let url = URL(string: text) else { preconditionFailure("invalid registry citation") }
+        return url
+    }
+
+    public func entry(for model: ModelIdentity) -> EquationEntry? {
+        entries.first { $0.model == model }
+    }
+
+    public func evaluate(_ model: ModelIdentity, sessionID: UUID, snapshot: InputSnapshot) throws -> EquationEvaluation {
+        guard let entry = entry(for: model) else {
+            return EquationEvaluation(
+                model: model,
+                citations: [],
+                outcome: .unavailable(try UnavailableReason(restrictions: [.unsupportedModel], qualityFlags: [Self.flag(.unregisteredModel)])),
+                estimate: nil,
+                bodyMassIndexInputs: nil
+            )
+        }
+        return switch entry.calculation {
+        case .bodyMassIndex: try evaluateBodyMassIndex(entry, sessionID: sessionID, snapshot: snapshot)
+        case .notImplemented: try evaluateImpedance(entry, sessionID: sessionID, snapshot: snapshot)
+        }
+    }
+}
+
+enum QualityFlag: String {
+    case unregisteredModel = "unregistered-model"
+    case foreignSession = "foreign-session-observation"
+    case conflictingWeight = "conflicting-weight-samples"
+    case invalidWeight = "invalid-weight-sample"
+    case nonFiniteResult = "non-finite-result"
+    case heightNotSet = "height-not-set"
+    case capabilitiesMissing = "capabilities-missing"
+    case electrodePathUnknown = "electrode-path-unknown"
+    case frequenciesUnknown = "frequencies-unknown"
+    case componentsUnknown = "impedance-components-unknown"
+    case magnitudeOnly = "magnitude-is-not-resistance-or-reactance"
+    case duplicateObservation = "duplicate-observation-id"
+}
+
+extension EquationRegistry {
+    static func flag(_ flag: QualityFlag) throws -> Identifier {
+        try Identifier(flag.rawValue)
+    }
+
+    func makeEvaluation(
+        _ entry: EquationEntry,
+        sessionID: UUID,
+        snapshot: InputSnapshot,
+        lineage: [Observation],
+        restrictions: Set<Restriction>,
+        flags: Set<QualityFlag>
+    ) throws -> EquationEvaluation {
+        let reason = try UnavailableReason(restrictions: restrictions, qualityFlags: Set(flags.map(Self.flag)))
+        return try EquationEvaluation(
+            model: entry.model,
+            citations: entry.citations,
+            outcome: .unavailable(reason),
+            estimate: estimate(entry, sessionID: sessionID, snapshot: snapshot, lineage: lineage, outcome: .unavailable(reason)),
+            bodyMassIndexInputs: nil
+        )
+    }
+
+    func estimate(
+        _ entry: EquationEntry,
+        sessionID: UUID,
+        snapshot: InputSnapshot,
+        lineage: [Observation],
+        outcome: EstimateOutcome
+    ) throws -> Estimate? {
+        guard !lineage.isEmpty else { return nil }
+        let inputs = try EstimateInputs(
+            observationIDs: lineage.map(\.id),
+            profileRevision: snapshot.profile?.revision,
+            capabilities: snapshot.capabilities
+        )
+        return try Estimate(sessionID: sessionID, model: entry.model, metric: entry.metric, inputs: inputs, outcome: outcome)
+    }
+}
