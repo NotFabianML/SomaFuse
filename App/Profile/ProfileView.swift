@@ -11,6 +11,9 @@ struct ProfileView: View {
     var body: some View {
         NavigationStack {
             Form {
+                if model.state == .unavailable {
+                    Section { ErrorLabel(message: "Local storage could not be opened. Existing readings were not changed.") }
+                }
                 Section {
                     Button { editingHeight = true } label: {
                         LabeledContent("Height") { heightText }
@@ -19,7 +22,9 @@ struct ProfileView: View {
                 } header: {
                     Text("Profile").foregroundStyle(.mutedText)
                 }
+                .disabled(model.state != .ready)
                 healthSection
+                    .disabled(model.state != .ready)
                 Section {
                     Button("Export JSON", systemImage: "curlybraces") { exportRequest = ExportRequest(format: .json) }
                     Button("Export CSV", systemImage: "tablecells") { exportRequest = ExportRequest(format: .csv) }
@@ -28,18 +33,19 @@ struct ProfileView: View {
                 } footer: {
                     Text("Exports are created on this iPhone and shared only where you choose.").foregroundStyle(.mutedText)
                 }
+                .disabled(model.state != .ready)
                 Section {
                     Button("Erase all local data", systemImage: "trash", role: .destructive) { confirmingErase = true }
                         .accessibilityIdentifier("erase-all")
                 } footer: {
                     if eraseFailed {
-                        Text("Local data could not be erased. Try again.").foregroundStyle(.red)
+                        ErrorLabel(message: "Local data could not be erased. Try again.")
                     } else {
                         Text("Removes readings, profile and pending exports from this iPhone. Records in Apple Health and files you shared stay where they are.").foregroundStyle(.mutedText)
                     }
                 }
+                .disabled(model.state == .loading)
             }
-            .disabled(model.state != .ready)
             .navigationTitle("Profile")
             .sheet(isPresented: $editingHeight) {
                 HeightEntryView(
@@ -78,7 +84,7 @@ struct ProfileView: View {
             )
             .accessibilityIdentifier("health-export")
             if let problem = health.exportProblem {
-                Text(exportProblemText(problem)).font(.footnote).foregroundStyle(.red)
+                ErrorLabel(message: exportProblemText(problem)).font(.footnote)
             }
         } header: {
             Text("Apple Health").foregroundStyle(.mutedText)

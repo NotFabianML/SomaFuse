@@ -2,30 +2,43 @@ import SwiftUI
 
 struct LabView: View {
     let model: AppModel
+    @State private var editingHeight = false
 
     var body: some View {
         NavigationStack {
-            List {
-                Section {
-                    DisclaimerText(text: "Each estimate uses your latest reading and shows its model, version, inputs and sources. Estimates are not diagnoses, and no model is ranked as more accurate.")
-                        .font(.callout)
-                }
-                ForEach(model.lab) { entry in
-                    Section {
-                        LabEntryView(entry: entry)
-                    } header: {
-                        Text(entry.metric.label).foregroundStyle(.mutedText)
+            StoreStateView(state: model.state) {
+                List {
+                    ForEach(model.lab) { entry in
+                        Section {
+                            LabEntryView(entry: entry) { editingHeight = true }
+                        } header: {
+                            Text(verbatim: entry.model.identifier.rawValue).foregroundStyle(.mutedText)
+                        }
                     }
-                }
-                Section {
-                    ForEach(CatalogRow.rows()) { CatalogRowView(row: $0) }
-                } header: {
-                    Text("Scale outputs").foregroundStyle(.mutedText)
-                } footer: {
-                    Text("The 13 outputs the scale vendor advertises and what SomaFuse can show for each.").foregroundStyle(.mutedText)
+                    Section {
+                        ForEach(CatalogRow.rows()) { CatalogRowView(row: $0) }
+                    } header: {
+                        Text("Scale outputs").foregroundStyle(.mutedText)
+                    } footer: {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("The outputs the scale vendor advertises and what SomaFuse can show for each.")
+                            DisclaimerText(text: "Each estimate uses your latest reading and shows its model, version, inputs and sources. Estimates are not diagnoses, and no model is ranked as more accurate.")
+                        }
+                        .foregroundStyle(.mutedText)
+                    }
                 }
             }
             .navigationTitle("Lab")
+            .sheet(isPresented: $editingHeight) {
+                HeightEntryView(
+                    current: model.heightCentimeters,
+                    save: { centimeters in
+                        try await model.saveHeight(centimeters)
+                        editingHeight = false
+                    },
+                    cancel: { editingHeight = false }
+                )
+            }
         }
     }
 }
@@ -53,9 +66,11 @@ private struct CatalogRowView: View {
 
 private struct LabEntryView: View {
     let entry: LabEntry
+    let addHeight: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
+            Text(entry.metric.label).font(.subheadline).foregroundStyle(.mutedText)
             if let result = entry.result {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     Text(result, format: .number.precision(.fractionLength(1)))
@@ -69,14 +84,24 @@ private struct LabEntryView: View {
             Text(verbatim: "\(entry.model.identifier.rawValue) · \(entry.model.version.rawValue)")
                 .font(.caption.monospaced())
                 .foregroundStyle(.mutedText)
-            Text(entry.isVerified ? "Verified formula" : "Unverified research model")
-                .font(.caption)
-                .foregroundStyle(.mutedText)
+            if entry.isVerified {
+                Label("Verified formula", systemImage: "checkmark.seal")
+                    .font(.caption)
+                    .foregroundStyle(.mutedText)
+            } else {
+                Label { Text("Unverified research model") } icon: { Image(systemName: "flask").foregroundStyle(.orange) }
+                    .font(.caption)
+                    .foregroundStyle(.mutedText)
+            }
         }
         .accessibilityElement(children: .combine)
         ForEach(entry.restrictions, id: \.self) { restriction in
             Label { Text(restriction.explanation) } icon: { Image(systemName: "info.circle") }
                 .font(.callout)
+            if restriction.needsHeight {
+                Button("Add height", action: addHeight)
+                    .accessibilityIdentifier("lab-add-height")
+            }
         }
         if let weight = entry.weight {
             LabeledContent("Weight input") {

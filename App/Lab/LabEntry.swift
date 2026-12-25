@@ -96,3 +96,7 @@ extension Restriction {
         }
     }
 }
+
+extension Restriction {
+    var needsHeight: Bool { self == .missingProfile || self == .invalidHeight }
+}

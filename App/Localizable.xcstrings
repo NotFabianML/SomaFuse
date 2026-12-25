@@ -71,6 +71,16 @@
         }
       }
     },
+    "Add height" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agregar estatura"
+          }
+        }
+      }
+    },
     "Add height (optional)" : {
       "localizations" : {
         "es" : {
@@ -277,6 +287,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Crear exportación"
+          }
+        }
+      }
+    },
+    "Creating export" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creando exportación"
           }
         }
       }
@@ -1041,22 +1061,22 @@
         }
       }
     },
-    "The 13 outputs the scale vendor advertises and what SomaFuse can show for each." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los 13 datos que anuncia el fabricante de la báscula y lo que SomaFuse puede mostrar de cada uno."
-          }
-        }
-      }
-    },
     "The export could not be created. Try again." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo crear la exportación. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "The outputs the scale vendor advertises and what SomaFuse can show for each." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las salidas que anuncia el fabricante de la báscula y lo que SomaFuse puede mostrar de cada una."
           }
         }
       }
