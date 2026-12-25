@@ -18,9 +18,37 @@ struct LabView: View {
                         Text(entry.metric.label)
                     }
                 }
+                Section {
+                    ForEach(CatalogRow.rows()) { CatalogRowView(row: $0) }
+                } header: {
+                    Text("Scale outputs")
+                } footer: {
+                    Text("The 13 outputs the scale vendor advertises and what SomaFuse can show for each.")
+                }
             }
             .navigationTitle("Lab")
         }
+    }
+}
+
+private struct CatalogRowView: View {
+    let row: CatalogRow
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(row.id.label).font(.headline)
+            switch row.status {
+            case .measured:
+                Text("Measured by the scale").foregroundStyle(.secondary)
+            case .estimated(let model):
+                Text(verbatim: "\(model.identifier.rawValue) · \(model.version.rawValue)")
+                    .font(.callout.monospaced())
+                    .foregroundStyle(.secondary)
+            case .unavailable(let reasons):
+                ForEach(reasons, id: \.self) { Text($0.explanation).font(.callout).foregroundStyle(.secondary) }
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
