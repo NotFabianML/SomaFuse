@@ -16,6 +16,18 @@ Set `SIMULATOR_UDID` to an available identifier from the first command. The smok
 
 Set `DEVELOPER_DIR` to the full Xcode directory, then run `swift test` in `Packages/Science`. The synthetic Swift Testing suite covers BMI units and provenance, missing profile or height, conflicting samples, topology, frequency, magnitude versus resistance and reactance, and refused models.
 
+## T014 weight export
+
+The policy and queue tests use synthetic sessions and a fake writer, so no HealthKit authorization or entitlement is needed. `HealthKitWeightWriter` is only compiled, not run.
+
+```sh
+swift test --package-path Packages/Devices/WeightExport
+cd Packages/Devices/WeightExport
+xcodebuild build -scheme SomaFuseWeightExport -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+```
+
+On-device authorization, writes and deletes remain unverified until gate #1.
+
 ## T004 local storage
 
 The tests use synthetic data in temporary directories. Use the same full Xcode environment as T001.
