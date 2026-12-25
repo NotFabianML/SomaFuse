@@ -361,16 +361,6 @@
         }
       }
     },
-    "Earlier result" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resultado anterior"
-          }
-        }
-      }
-    },
     "Enter a valid number." : {
       "localizations" : {
         "es" : {
@@ -517,6 +507,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo guardar la estatura. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "History" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historial"
+          }
+        }
+      }
+    },
+    "Model changed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelo cambiado"
+          }
+        }
+      }
+    },
+    "Profile changed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil cambiado"
           }
         }
       }

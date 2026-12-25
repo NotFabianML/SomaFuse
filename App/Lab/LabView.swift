@@ -116,18 +116,10 @@ private struct LabEntryView: View {
                 HeightText(centimeters: height)
             }
         }
-        ForEach(entry.earlier, id: \.self) { result in
-            LabeledContent {
-                Text(result.value, format: .number.precision(.fractionLength(1)))
-                    .monospacedDigit()
-            } label: {
-                Text("Earlier result")
-                if let height = result.heightCentimeters {
-                    HeightText(centimeters: height)
-                }
+        if entry.history.count > 1 {
+            DisclosureGroup("History") {
+                ForEach(entry.history, id: \.self) { HistoryRowView(row: $0) }
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("earlier-result")
         }
         ForEach(entry.citations, id: \.url) { citation in
             Link(destination: citation.url) {
@@ -135,5 +127,40 @@ private struct LabEntryView: View {
             }
             .font(.callout)
         }
+    }
+}
+
+private struct HistoryRowView: View {
+    let row: LabEntry.HistoryRow
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(row.value, format: .number.precision(.fractionLength(1)))
+                    .font(.headline)
+                    .monospacedDigit()
+                Text(verbatim: "kg/m²").foregroundStyle(.mutedText)
+            }
+            if let date = row.date {
+                Text(date, format: .dateTime.year().month().day().hour().minute())
+                    .font(.callout)
+                    .foregroundStyle(.mutedText)
+            }
+            Text(verbatim: row.version.rawValue)
+                .font(.caption.monospaced())
+                .foregroundStyle(.mutedText)
+            if let height = row.heightCentimeters {
+                LabeledContent("Height input") { HeightText(centimeters: height) }
+                    .font(.callout)
+            }
+            if row.modelChanged {
+                Label("Model changed", systemImage: "arrow.triangle.2.circlepath").font(.caption)
+            }
+            if row.profileChanged {
+                Label("Profile changed", systemImage: "person.crop.circle.badge.checkmark").font(.caption)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("history-row")
     }
 }
