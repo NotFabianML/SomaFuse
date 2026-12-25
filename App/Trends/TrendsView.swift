@@ -2,8 +2,33 @@ import Charts
 import SomaFuseTrends
 import SwiftUI
 
+private enum TrendWindow: Int, CaseIterable, Identifiable {
+    case seven = 7
+    case fourteen = 14
+    case thirty = 30
+    case ninety = 90
+
+    var id: Int { rawValue }
+
+    var rolling: RollingMean {
+        switch self {
+        case .seven: .sevenDay
+        case .fourteen: .fourteenDay
+        case .thirty: .thirtyDay
+        case .ninety: .ninetyDay
+        }
+    }
+
+    var modelLabel: String { "\(rolling.identifier) v\(rolling.version)" }
+}
+
 struct TrendsView: View {
     let model: AppModel
+    @AppStorage("trendsWindowDays") private var windowDays = TrendWindow.seven.rawValue
+
+    private var window: TrendWindow {
+        TrendWindow(rawValue: windowDays) ?? .seven
+    }
 
     private var displayUnit: UnitMass {
         model.readings.first?.weight.unit ?? .kilograms
@@ -33,9 +58,18 @@ struct TrendsView: View {
                 } else {
                     List {
                         Section {
+                            Picker("Average window", selection: $windowDays) {
+                                ForEach(TrendWindow.allCases) { option in
+                                    Text("\(option.rawValue) d").tag(option.rawValue)
+                                }
+                            }
+                            .pickerStyle(.segmented)
+                            .accessibilityIdentifier("window-picker")
                             WeightChart(
                                 points: points,
-                                rolling: RollingMean.sevenDay.summarize(points),
+                                rolling: window.rolling.summarize(points),
+                                windowDays: window.rawValue,
+                                modelLabel: window.modelLabel,
                                 unit: displayUnit,
                                 flagged: Set(flaggedReadings.map(\.capturedAt))
                             )
@@ -43,7 +77,8 @@ struct TrendsView: View {
                                 .accessibilityIdentifier("weight-chart")
                         } footer: {
                             VStack(alignment: .leading, spacing: 8) {
-                                Text("Dots are your saved readings. The dashed line is the average of the last 7 days when at least 3 readings exist. Days without readings are left empty.").foregroundStyle(.mutedText)
+                                Text("Dots are your saved readings. The dashed line is the average of the last \(window.rawValue) days when at least 3 readings exist. The shaded band is one standard error. Days without readings are left empty.").foregroundStyle(.mutedText)
+                                Text(verbatim: window.modelLabel).font(.footnote).foregroundStyle(.mutedText)
                                 DisclaimerText()
                             }
                         }
@@ -100,6 +135,8 @@ private struct WorkoutFlagRow: View {
 private struct WeightChart: View {
     let points: [TrendPoint]
     let rolling: [RollingPoint]
+    let windowDays: Int
+    let modelLabel: String
     let unit: UnitMass
     let flagged: Set<Date>
 
@@ -122,10 +159,20 @@ private struct WeightChart: View {
                     .accessibilityValue(Text(verbatim: isFlagged ? spoken(point.kilograms) + ", " + String(localized: "Workout earlier") : spoken(point.kilograms)))
             }
             ForEach(rolling, id: \.self) { point in
-                LineMark(x: .value("Date", point.date), y: .value("7-day average", value(point.kilograms)))
+                AreaMark(
+                    x: .value("Date", point.date),
+                    yStart: .value("Lower", value(point.kilograms - point.standardError)),
+                    yEnd: .value("Upper", value(point.kilograms + point.standardError))
+                )
+                .foregroundStyle(Color.primary.opacity(0.12))
+                .accessibilityLabel(Text("Standard error band"))
+                .accessibilityValue(spoken(point.standardError))
+            }
+            ForEach(rolling, id: \.self) { point in
+                LineMark(x: .value("Date", point.date), y: .value("Average", value(point.kilograms)))
                     .foregroundStyle(Color.primary.opacity(0.7))
                     .lineStyle(StrokeStyle(lineWidth: 2, dash: [5, 4]))
-                    .accessibilityLabel(Text("7-day average"))
+                    .accessibilityLabel(Text("\(windowDays)-day average, \(modelLabel)"))
                     .accessibilityValue(spoken(point.kilograms))
             }
         }

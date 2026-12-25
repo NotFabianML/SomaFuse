@@ -1,12 +1,22 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "7-day average" : {
+    "%lld d" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Promedio de 7 días"
+            "value" : "%lld d"
+          }
+        }
+      }
+    },
+    "%lld-day average, %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promedio de %lld días, %@"
           }
         }
       }
@@ -117,6 +127,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salud de Apple no está disponible en este dispositivo."
+          }
+        }
+      }
+    },
+    "Average window" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventana del promedio"
           }
         }
       }
@@ -291,12 +311,12 @@
         }
       }
     },
-    "Dots are your saved readings. The dashed line is the average of the last 7 days when at least 3 readings exist. Days without readings are left empty." : {
+    "Dots are your saved readings. The dashed line is the average of the last %lld days when at least 3 readings exist. The shaded band is one standard error. Days without readings are left empty." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los puntos son tus lecturas guardadas. La línea discontinua es el promedio de los últimos 7 días cuando hay al menos 3 lecturas. Los días sin lecturas quedan vacíos."
+            "value" : "Los puntos son tus lecturas guardadas. La línea discontinua es el promedio de los últimos %lld días cuando hay al menos 3 lecturas. La banda sombreada es un error estándar. Los días sin lecturas quedan vacíos."
           }
         }
       }
@@ -967,6 +987,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es posible que otra persona se haya subido a esta báscula. Guarda la lectura solo si es tuya."
+          }
+        }
+      }
+    },
+    "Standard error band" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banda de error estándar"
           }
         }
       }
