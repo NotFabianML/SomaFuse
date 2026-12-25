@@ -72,13 +72,88 @@ jobs:
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
           echo "Using $SIMULATOR_NAME ($SIMULATOR_RUNTIME) $udid"
 
+      - name: Select affected packages
+        if: env.CODE_CHANGED == 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          # Pull requests test changed packages plus their transitive local dependents.
+          # Anything else (non-docs files outside Packages/, workflow_dispatch) tests all.
+          changed=""
+          select_all=0
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            changed=$(git diff --name-only "origin/$BASE_REF...HEAD")
+          else
+            select_all=1
+          fi
+          CHANGED_FILES="$changed" SELECT_ALL="$select_all" OUT="$RUNNER_TEMP/packages.txt" python3 - <<'PY'
+          import glob, os, re, sys
+          docs = re.compile(r'^(docs/|Research/|README\.md$|CONTRIBUTING\.md$|LICENSE\.md$|AGENTS\.md$|\.specify/|\.agents/|\.claude/)')
+          changed = [f for f in os.environ.get("CHANGED_FILES", "").splitlines() if f.strip()]
+          pkgs = sorted(os.path.dirname(m) for m in glob.glob("Packages/*/Package.swift") + glob.glob("Packages/*/*/Package.swift"))
+          deps = {}
+          for p in pkgs:
+              text = open(os.path.join(p, "Package.swift")).read()
+              found = re.findall(r'\.package\([^)]*?path:\s*"([^"]+)"', text)
+              deps[p] = {os.path.normpath(os.path.join(p, d)) for d in found} & set(pkgs)
+          reason = None
+          hit = set()
+          if os.environ.get("SELECT_ALL") == "1":
+              reason = "manual run"
+          for f in changed:
+              if docs.match(f):
+                  continue
+              owner = [p for p in pkgs if f.startswith(p + "/")]
+              if owner:
+                  hit.add(max(owner, key=len))
+              else:
+                  reason = reason or "non-package change: " + f
+          if reason:
+              selected = pkgs
+              print("Testing all packages (%s)" % reason)
+          else:
+              selected = set(hit)
+              grew = True
+              while grew:
+                  grew = False
+                  for p in pkgs:
+                      if p not in selected and deps[p] & selected:
+                          selected.add(p)
+                          grew = True
+              selected = sorted(selected)
+              print("Changed packages: " + (" ".join(sorted(hit)) or "none"))
+          print("Selected packages: " + (" ".join(selected) or "none"))
+          open(os.environ["OUT"], "w").write("".join(p + "\n" for p in selected))
+          PY
+
       - name: Test packages
         if: env.CODE_CHANGED == 'true'
         run: |
-          for manifest in Packages/*/Package.swift Packages/*/*/Package.swift; do
-            [ -e "$manifest" ] || continue
-            swift test --package-path "$(dirname "$manifest")"
+          max=$(sysctl -n hw.ncpu)
+          logdir="$RUNNER_TEMP/package-logs"
+          mkdir -p "$logdir"
+          pids=(); names=()
+          while IFS= read -r pkg; do
+            [ -n "$pkg" ] || continue
+            while [ "$(jobs -rp | wc -l | tr -d ' ')" -ge "$max" ]; do sleep 1; done
+            log="$logdir/$(echo "$pkg" | tr '/' '_').log"
+            swift test --package-path "$pkg" > "$log" 2>&1 &
+            pids+=($!); names+=("$pkg")
+          done < "$RUNNER_TEMP/packages.txt"
+          failed=0
+          for i in "${!pids[@]}"; do
+            pkg=${names[$i]}
+            log="$logdir/$(echo "$pkg" | tr '/' '_').log"
+            if wait "${pids[$i]}"; then
+              echo "PASS $pkg"
+            else
+              echo "FAIL $pkg"
+              echo "::group::Log for $pkg"; cat "$log"; echo "::endgroup::"
+              failed=1
+            fi
           done
+          [ "$failed" -eq 0 ]
 
       - name: Build and run UI smoke test
         if: env.CODE_CHANGED == 'true'

@@ -18,10 +18,14 @@ Workflow: [`.github/workflows/ios.yml`](../.github/workflows/ios.yml). Tracks [#
 1. Check out the pinned commit without persisted credentials.
 2. Select Xcode and record the toolchain.
 3. Resolve the `iPhone 18 Pro` simulator on iOS 27.2. The job fails if it is missing.
-4. Run `swift test` for each `Packages/*/Package.swift`. Packages that do not exist are skipped; a test failure fails the job.
+4. Select affected packages, then run their `swift test` in parallel (see below). A failure in any package fails the job.
 5. Run the `SomaFuse` scheme's UI smoke test on that simulator with signing disabled.
 
 Every `run` step uses `bash -eo pipefail`; any failing command fails the job.
+
+## Package selection
+
+On pull requests the job diffs against the base branch and tests a package when its directory changed or when any package it depends on changed, transitively. The graph is read from the `.package(path:)` entries of each `Package.swift`, so it is never hard-coded. Any change outside `Packages/` that is not documentation-only (workflow, `App/`, `Tests/`, project file, `Config/`), or a file under `Packages/` that belongs to no package, tests every package, as does `workflow_dispatch`. Selected packages run as background `swift test` jobs capped at `sysctl -n hw.ncpu`, with one log each; the step prints PASS or FAIL per package, dumps the log of each failure and fails if any failed. The UI smoke test still runs whenever code changed.
 
 ## Negative proof
 
