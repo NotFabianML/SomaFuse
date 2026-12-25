@@ -341,16 +341,6 @@
         }
       }
     },
-    "Dots are your saved readings. The dashed line is the average of the last %lld days when at least 3 readings exist. The shaded band is one standard error. Days without readings are left empty." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los puntos son tus lecturas guardadas. La línea discontinua es el promedio de los últimos %lld días cuando hay al menos 3 lecturas. La banda sombreada es un error estándar. Los días sin lecturas quedan vacíos."
-          }
-        }
-      }
-    },
     "Each estimate uses your latest reading and shows its model, version, inputs and sources. Estimates are not diagnoses, and no model is ranked as more accurate." : {
       "localizations" : {
         "es" : {
@@ -1297,6 +1287,126 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "cm"
+          }
+        }
+      }
+    },
+    "1M" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1M"
+          }
+        }
+      }
+    },
+    "3M" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3M"
+          }
+        }
+      }
+    },
+    "1Y" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1A"
+          }
+        }
+      }
+    },
+    "All" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo"
+          }
+        }
+      }
+    },
+    "Date range" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rango de fechas"
+          }
+        }
+      }
+    },
+    "Reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura"
+          }
+        }
+      }
+    },
+    "Average" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promedio"
+          }
+        }
+      }
+    },
+    "Model changed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambio de modelo"
+          }
+        }
+      }
+    },
+    "Selected reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura seleccionada"
+          }
+        }
+      }
+    },
+    "Body mass index" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Índice de masa corporal"
+          }
+        }
+      }
+    },
+    "The dashed line is the average of the last %lld days, shown from 3 readings. The shaded band is one standard error." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La línea discontinua es el promedio de los últimos %lld días, visible desde 3 lecturas. La banda sombreada es un error estándar."
+          }
+        }
+      }
+    },
+    "Each model version is drawn as its own line. A vertical line marks where the model changed." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada versión del modelo se dibuja como su propia línea. Una línea vertical marca dónde cambió el modelo."
           }
         }
       }
