@@ -527,3 +527,107 @@ private struct MarkerFailingSecurity: FileSecurity {
         #expect(!FileManager.default.fileExists(atPath: directory.appendingPathComponent("health.sqlite").path))
     }
 }
+
+private func exportFiles(_ directory: URL) -> [URL] {
+    let exports = directory.appendingPathComponent("Exports")
+    return (try? FileManager.default.contentsOfDirectory(at: exports, includingPropertiesForKeys: nil)) ?? []
+}
+
+private func seededStore(_ directory: URL, provider: String = "synthetic") async throws -> (HealthStore, Profile) {
+    let store = try await HealthStore.open(directory: directory)
+    let profile = Profile(revision: ProfileRevisionID(id(90)), createdAt: instant, inputs: try ProfileInputs(heightCentimeters: 170))
+    try await store.saveProfile(profile)
+    let reactance = try observation(2, session: 1, metric: .reactance, value: .scalar(Scalar(-3.25)), unit: .ohm)
+    let weight = try Observation(
+        id: id(1), sessionID: id(1), metric: .weight, origin: .measured,
+        input: .scalar(Scalar(150.5)), inputUnit: .pound,
+        source: Source(provider: ident(provider), key: ident("scale-1"), acquiredAt: instant, sampleID: nil)
+    )
+    let missing = try observation(3, session: 1, metric: .phaseAngle, value: .missing(.notMeasured), unit: .degree)
+    let bmi = try estimate(session: 1, observations: [1], profile: profile.revision)
+    _ = try await store.saveConfirmed(session(1), observations: [weight, reactance, missing], estimates: [bmi])
+    return (store, profile)
+}
+
+@Suite struct PortableExportTests {
+    @Test func jsonV1RoundTripsWithReferentialIntegrity() async throws {
+        let directory = tempDirectory()
+        defer { cleanup(directory) }
+        let (store, profile) = try await seededStore(directory)
+        let stored = try #require(try await store.session(id: id(1)))
+
+        let file = try await store.export(.json, selection: ExportSelection(includeEstimates: true))
+        let document = try PortableDocument.decode(Data(contentsOf: file))
+
+        #expect(document.schemaVersion == 1)
+        #expect(document.sessions == [stored.session])
+        #expect(Set(document.observations) == Set(stored.observations))
+        #expect(document.estimates == stored.estimates)
+        #expect(document.profileRevisions == [profile])
+
+        let withoutEstimates = try await store.export(.json, selection: ExportSelection())
+        let minimal = try PortableDocument.decode(Data(contentsOf: withoutEstimates))
+        #expect(minimal.estimates.isEmpty && minimal.profileRevisions.isEmpty)
+
+        let broken = try String(contentsOf: file, encoding: .utf8).replacingOccurrences(of: "\"schemaVersion\" : 1", with: "\"schemaVersion\" : 2")
+        #expect(throws: StorageError.unsupportedExportVersion) { _ = try PortableDocument.decode(Data(broken.utf8)) }
+        #expect(throws: StorageError.missingReference) {
+            _ = try PortableDocument(sessions: [], observations: stored.observations, profileRevisions: [], estimates: [])
+        }
+    }
+
+    @Test func csvV1HeaderTimestampsQuotingFormulaProtectionAndBlanks() async throws {
+        let directory = tempDirectory()
+        defer { cleanup(directory) }
+        let (store, _) = try await seededStore(directory, provider: "=SUM(1,2)\"x\"")
+
+        let file = try await store.export(.csv, selection: ExportSelection(includeEstimates: true))
+        let text = try String(contentsOf: file, encoding: .utf8)
+        let lines = text.components(separatedBy: "\r\n")
+
+        #expect(lines[0] == "session_id,captured_at,metric,value,unit,origin,source,model_version,unavailable_reason")
+        #expect(text.hasSuffix("\r\n"))
+        #expect(text.contains("2023-11-14T17:13:20-05:00"))
+        #expect(text.contains(",weight,68.2"))
+        #expect(text.contains("\"'=SUM(1,2)\"\"x\"\"\""))
+        #expect(text.contains(",reactance,-3.25,ohm,"))
+        #expect(lines.contains { $0.contains(",phaseAngle,,degree,measured,") && $0.hasSuffix(",,notMeasured") })
+        #expect(lines.contains { $0.contains(",bodyMassIndex,68.3,") && $0.contains("synthetic-bmi@1") })
+        #expect(!text.contains("scale-1"))
+        #expect(PortableExport.protectedFromFormula("\tx") == "'\tx")
+        #expect(PortableExport.protectedFromFormula("@a") == "'@a")
+        #expect(PortableExport.quoted("a\nb") == "\"a\nb\"")
+    }
+
+    @Test func cancelledExportLeavesNoPartialFile() async throws {
+        let directory = tempDirectory()
+        defer { cleanup(directory) }
+        let (store, _) = try await seededStore(directory)
+
+        let task = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try await store.export(.csv, selection: ExportSelection())
+        }
+        await #expect(throws: (any Error).self) { _ = try await task.value }
+
+        #expect(exportFiles(directory).isEmpty)
+    }
+
+    @Test func purgeRemovesLeftoverExportsAndEraseAllRemovesExportDirectory() async throws {
+        let directory = tempDirectory()
+        defer { cleanup(directory) }
+        let (store, _) = try await seededStore(directory)
+        let exported = try await store.export(.json, selection: ExportSelection())
+        #expect(try backupExcluded(exported))
+        #expect(try backupExcluded(exported.deletingLastPathComponent()))
+
+        try store.purgeTemporaryExports()
+        #expect(!FileManager.default.fileExists(atPath: exported.path))
+        try store.purgeTemporaryExports()
+
+        _ = try await store.export(.csv, selection: ExportSelection())
+        #expect(exportFiles(directory).count == 1)
+        try await store.eraseAll()
+        #expect(!FileManager.default.fileExists(atPath: directory.path))
+    }
+}

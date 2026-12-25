@@ -1,8 +1,9 @@
 import SwiftUI
 
 struct TodayView: View {
-    let model: TodayModel
+    let model: AppModel
     @State private var sheet: Sheet?
+    @State private var pendingDeletion: Reading?
 
     private enum Sheet: String, Identifiable {
         case manualReading
@@ -17,7 +18,9 @@ struct TodayView: View {
                 .navigationTitle("Today")
                 .toolbar {
                     if model.state == .ready {
-                        ToolbarItem(placement: .primaryAction) { addMenu }
+                        ToolbarItem(placement: .primaryAction) {
+                            Button("Add a manual reading", systemImage: "plus") { sheet = .manualReading }
+                        }
                     }
                 }
         }
@@ -74,24 +77,36 @@ struct TodayView: View {
                 if let latest = model.readings.first {
                     Section("Latest") {
                         ReadingRow(reading: latest, isProminent: true)
+                            .deletable { pendingDeletion = latest }
                     }
                 }
                 if model.readings.count > 1 {
                     Section("History") {
-                        ForEach(model.readings.dropFirst()) { ReadingRow(reading: $0, isProminent: false) }
+                        ForEach(model.readings.dropFirst()) { reading in
+                            ReadingRow(reading: reading, isProminent: false)
+                                .deletable { pendingDeletion = reading }
+                        }
                     }
                 }
             }
+            .confirmationDialog(
+                "Delete this reading?",
+                isPresented: Binding(get: { pendingDeletion != nil }, set: { if !$0 { pendingDeletion = nil } }),
+                titleVisibility: .visible,
+                presenting: pendingDeletion
+            ) { reading in
+                Button("Delete", role: .destructive) { Task { try? await model.delete(reading) } }
+            } message: { _ in
+                Text("It is removed from this iPhone. Copies in Apple Health or exported files are not affected.")
+            }
         }
     }
+}
 
-    private var addMenu: some View {
-        Menu {
-            Button("Add a manual reading", systemImage: "square.and.pencil") { sheet = .manualReading }
-            Button(model.heightCentimeters == nil ? "Add height (optional)" : "Edit height", systemImage: "ruler") { sheet = .height }
-        } label: {
-            Label("Add", systemImage: "plus")
-        }
+private extension View {
+    func deletable(_ action: @escaping () -> Void) -> some View {
+        swipeActions { Button("Delete", systemImage: "trash", role: .destructive, action: action) }
+            .contextMenu { Button("Delete", systemImage: "trash", role: .destructive, action: action) }
     }
 }
 

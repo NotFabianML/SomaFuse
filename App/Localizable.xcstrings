@@ -1,16 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Add" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agregar"
-          }
-        }
-      }
-    },
     "Add a manual reading" : {
       "localizations" : {
         "es" : {
@@ -31,6 +21,26 @@
         }
       }
     },
+    "Anyone with this file can read your readings. SomaFuse cannot protect or delete copies you share." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cualquier persona con este archivo puede leer tus lecturas. SomaFuse no puede proteger ni eliminar las copias que compartas."
+          }
+        }
+      }
+    },
+    "CSV export" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportación CSV"
+          }
+        }
+      }
+    },
     "Cancel" : {
       "localizations" : {
         "es" : {
@@ -41,12 +51,42 @@
         }
       }
     },
-    "Edit height" : {
+    "Create export" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Editar estatura"
+            "value" : "Crear exportación"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar"
+          }
+        }
+      }
+    },
+    "Delete this reading?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar esta lectura?"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
           }
         }
       }
@@ -67,6 +107,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ingresa un peso."
+          }
+        }
+      }
+    },
+    "Erase" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar"
+          }
+        }
+      }
+    },
+    "Erase all local data" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar todos los datos locales"
+          }
+        }
+      }
+    },
+    "Erase all local data?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Borrar todos los datos locales?"
+          }
+        }
+      }
+    },
+    "Export CSV" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar CSV"
+          }
+        }
+      }
+    },
+    "Export JSON" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar JSON"
+          }
+        }
+      }
+    },
+    "Exports are created on this iPhone and shared only where you choose." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las exportaciones se crean en este iPhone y solo se comparten donde elijas."
           }
         }
       }
@@ -131,12 +231,52 @@
         }
       }
     },
+    "Included fields" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campos incluidos"
+          }
+        }
+      }
+    },
+    "It is removed from this iPhone. Copies in Apple Health or exported files are not affected." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se elimina de este iPhone. Las copias en Salud de Apple o en archivos exportados no cambian."
+          }
+        }
+      }
+    },
+    "JSON export" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportación JSON"
+          }
+        }
+      }
+    },
     "Latest" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Más reciente"
+          }
+        }
+      }
+    },
+    "Local data could not be erased. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron borrar los datos locales. Inténtalo de nuevo."
           }
         }
       }
@@ -181,6 +321,16 @@
         }
       }
     },
+    "Not set" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin definir"
+          }
+        }
+      }
+    },
     "Optional. Used only for BMI. Leave empty to remove it." : {
       "localizations" : {
         "es" : {
@@ -191,12 +341,32 @@
         }
       }
     },
+    "Profile" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil"
+          }
+        }
+      }
+    },
     "Readings stay on this iPhone. No account is needed." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las lecturas se quedan en este iPhone. No necesitas una cuenta."
+          }
+        }
+      }
+    },
+    "Removes readings, profile and pending exports from this iPhone. Records in Apple Health and files you shared stay where they are." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina lecturas, perfil y exportaciones pendientes de este iPhone. Los registros en Salud de Apple y los archivos que compartiste no cambian."
           }
         }
       }
@@ -231,12 +401,42 @@
         }
       }
     },
+    "Share export" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir exportación"
+          }
+        }
+      }
+    },
+    "The export could not be created. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo crear la exportación. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
     "The reading could not be saved. Try again." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo guardar la lectura. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "This cannot be undone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta acción no se puede deshacer."
           }
         }
       }
@@ -287,6 +487,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El peso debe ser mayor que cero."
+          }
+        }
+      }
+    },
+    "Your data" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus datos"
           }
         }
       }

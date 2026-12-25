@@ -3,7 +3,7 @@ import Observation
 import SomaFuseStorage
 
 @Observable
-final class TodayModel {
+final class AppModel {
     enum State {
         case loading
         case ready
@@ -28,6 +28,7 @@ final class TodayModel {
         do {
             let store = try await HealthStore.open(directory: directory)
             self.store = store
+            try? store.purgeTemporaryExports()
             try await refresh(from: store)
             state = .ready
         } catch {
@@ -44,6 +45,29 @@ final class TodayModel {
     func saveHeight(_ centimeters: Double?) async throws {
         try await openStore().saveHeight(centimeters, at: .now)
         heightCentimeters = centimeters
+    }
+
+    func delete(_ reading: Reading) async throws {
+        let store = try openStore()
+        _ = try await store.deleteSession(id: reading.id)
+        try await refresh(from: store)
+    }
+
+    func export(_ format: ExportFormat) async throws -> URL {
+        try await openStore().export(format, selection: ExportSelection())
+    }
+
+    func discardExports() {
+        try? store?.purgeTemporaryExports()
+    }
+
+    func eraseAll() async throws {
+        try await openStore().eraseAll()
+        store = nil
+        readings = []
+        heightCentimeters = nil
+        state = .loading
+        await load()
     }
 
     private func openStore() throws -> HealthStore {

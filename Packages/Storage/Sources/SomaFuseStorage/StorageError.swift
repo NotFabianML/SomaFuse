@@ -14,5 +14,7 @@ public enum StorageError: Error, Hashable, Sendable {
     case constraintViolation
     case corruptRecord
     case deletionFailed
+    case exportFailed
+    case unsupportedExportVersion
     case databaseFailure
 }
