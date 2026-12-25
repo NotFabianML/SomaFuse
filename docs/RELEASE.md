@@ -21,6 +21,21 @@ In a disposable worktree, copy the local signing settings and choose a separate 
 
 Record the commit, Xcode and iOS versions, launch result, profile expiry and HealthKit outcome on [issue #1](https://github.com/NotFabianML/SomaFuse/issues/1). Keep worktree changes, signed binaries, provisioning profiles and device identifiers out of Git. [Supported iOS capabilities](https://developer.apple.com/help/account/reference/supported-capabilities-ios/) · [Configuring HealthKit](https://developer.apple.com/documentation/xcode/configuring-healthkit-access)
 
+## Compliance baseline
+
+Recorded 2026-12-25 against develop with the [app-store-compliance](https://github.com/mjmirza/app-store-compliance) checklist (OpenRoots Agent License 2.3, consulted only) and Apple's guidelines. Recheck before any distribution.
+
+| Check | Status |
+|---|---|
+| Privacy manifest | `App/PrivacyInfo.xcprivacy` declares no tracking and no collected data. `FileManager.attributesOfItem` reads file protection inside the container, declared as File Timestamp `C617.1`. GRDB ships its own manifest in `GRDB_GRDB.bundle`. |
+| Export compliance | `ITSAppUsesNonExemptEncryption = NO`. The app uses only system file protection. |
+| Permission strings | None yet. Bluetooth and HealthKit strings ship with their features after gates #1 and #5, in English and Spanish. |
+| Data minimization | Weight-only use works without a profile. Height is optional. Exports go through the share sheet after a field preview and warning. |
+| Backup and deletion | Health storage and exports are excluded from backup. Per-reading deletion and full reset exist. No accounts, so account deletion is not applicable. |
+| Health claims (1.4.1, 5.1.3) | Lab labels estimates as not diagnoses, shows evidence status and refuses unverified models. HealthKit data is never used for advertising. |
+| Privacy policy URL | Open. Required before TestFlight or App Store distribution. |
+| Physical checks | Open. File protection, locked-device writes, backup exclusion, permission prompts and VoiceOver need a physical iPhone. |
+
 ## For every release candidate
 
 - [ ] Verify clean build and tests, iOS 26 minimum, current supported SDK and a physical iPhone. Target test configuration is iPhone 17 Pro on reported iOS 27.0.1, pending verification.
