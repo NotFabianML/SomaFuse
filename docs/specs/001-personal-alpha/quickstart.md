@@ -72,7 +72,7 @@ They cover migration, rollback after a failed migration or an injected protectio
 
 ## T016 validation harness
 
-In `Research/validation`, run `python3 -m unittest discover -s tests -t .` and `python3 -m validation report fixtures/paired_sessions.json`. Expect a conclusive holdout. Run the report on `fixtures/sparse_reference.json` and expect `inconclusive: insufficient reference`. Then run `swift test` in `Packages/Science` to check BMI parity against `fixtures/bmi_cases.json`. The same unittest run checks Wu 2015 fat-free mass parity at 1e-9 against `fixtures/wu_cases.json` (`python3 -m unittest discover -s tests -t .`). Both suites also check Watson total body water and Janssen skeletal muscle mass against `fixtures/watson_cases.json` and `fixtures/janssen_cases.json` at 1e-9 kg, including age bounds and missing inputs.
+In `Research/validation`, run `python3 -m unittest discover -s tests -t .` and `python3 -m validation report fixtures/paired_sessions.json`. Expect a conclusive holdout. Run the report on `fixtures/sparse_reference.json` and expect `inconclusive: insufficient reference`. Then run `swift test` in `Packages/Science` to check BMI parity against `fixtures/bmi_cases.json`. The same unittest run checks Wu 2015 fat-free mass parity at 1e-9 against `fixtures/wu_cases.json` (`python3 -m unittest discover -s tests -t .`). Both suites also check Watson total body water and Janssen skeletal muscle mass against `fixtures/watson_cases.json` and `fixtures/janssen_cases.json` at 1e-9 kg, including age bounds and missing inputs. Both suites also check Mifflin–St Jeor resting energy expenditure and BMI 22 reference weight using synthetic shared fixtures at 1e-9 kcal/day and 1e-9 kg, respectively.
 
 ## T017 calibration and fusion
 

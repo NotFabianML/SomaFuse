@@ -1,0 +1,32 @@
+{
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "male-19",
+      "weight_kg": 80,
+      "height_cm": 180,
+      "age_years": 19,
+      "sex": "M",
+      "expected_kcal_per_day": 1835,
+      "unavailable_reason": null
+    },
+    {
+      "id": "female-78",
+      "weight_kg": 60,
+      "height_cm": 160,
+      "age_years": 78,
+      "sex": "F",
+      "expected_kcal_per_day": 1049,
+      "unavailable_reason": null
+    },
+    {
+      "id": "age-above-range",
+      "weight_kg": 60,
+      "height_cm": 160,
+      "age_years": 79,
+      "sex": "F",
+      "expected_kcal_per_day": null,
+      "unavailable_reason": "age_out_of_range"
+    }
+  ]
+}

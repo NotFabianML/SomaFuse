@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "height-150",
+      "height_cm": 150,
+      "expected_kg": 49.5,
+      "unavailable_reason": null
+    },
+    {
+      "id": "height-180",
+      "height_cm": 180,
+      "expected_kg": 71.28,
+      "unavailable_reason": null
+    },
+    {
+      "id": "missing-height",
+      "height_cm": null,
+      "expected_kg": null,
+      "unavailable_reason": "missing_input"
+    }
+  ]
+}
