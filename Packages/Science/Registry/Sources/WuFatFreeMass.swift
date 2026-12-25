@@ -1,10 +1,5 @@
 import SomaFuseCore
 
-public enum BiologicalSex: String, Hashable, Sendable {
-    case female
-    case male
-}
-
 public struct WuFatFreeMassInputs: Hashable, Sendable {
     public let weightKilograms: Double?
     public let heightCentimeters: Double?

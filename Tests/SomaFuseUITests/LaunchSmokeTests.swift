@@ -40,6 +40,14 @@ final class LaunchSmokeTests: XCTestCase {
         XCTAssertTrue(rows.element(boundBy: 0).label.contains("Profile changed"), "Profile change not marked")
 
         app.tabBars.buttons["Profile"].tap()
+        app.buttons["edit-birth-date"].tap()
+        app.buttons["birth-date-save"].tap()
+        XCTAssertTrue(app.buttons["edit-birth-date"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["edit-birth-date"].label.contains("Not set"), "Birth date not shown")
+        app.buttons["sex-picker"].tap()
+        app.buttons["Female"].tap()
+        XCTAssertTrue(app.buttons["sex-picker"].label.contains("Female"), "Sex not shown")
+
         app.buttons["Export JSON"].tap()
         XCTAssertTrue(app.buttons["export-create"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["Share export"].exists, "Export created before the user asked")

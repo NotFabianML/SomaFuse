@@ -23,6 +23,11 @@ enum Records {
         return value
     }
 
+    private static func sex(_ text: String) throws -> BiologicalSex {
+        guard let value = BiologicalSex(rawValue: text) else { throw StorageError.corruptRecord }
+        return value
+    }
+
     private static func corrupt<T>(_ body: () throws -> T) throws -> T {
         do {
             return try body()
@@ -37,8 +42,14 @@ enum Records {
             guard stored == profile else { throw StorageError.conflict }
         } else {
             try db.execute(
-                sql: "INSERT INTO profile_revision (id, created_at, height_centimeters) VALUES (?, ?, ?)",
-                arguments: args(key, profile.createdAt.timeIntervalSinceReferenceDate, profile.inputs.heightCentimeters)
+                sql: "INSERT INTO profile_revision (id, created_at, height_centimeters, birth_date, sex) VALUES (?, ?, ?, ?, ?)",
+                arguments: args(
+                    key,
+                    profile.createdAt.timeIntervalSinceReferenceDate,
+                    profile.inputs.heightCentimeters,
+                    profile.inputs.birthDate?.timeIntervalSinceReferenceDate,
+                    profile.inputs.sex?.rawValue
+                )
             )
         }
         try db.execute(
@@ -67,7 +78,11 @@ enum Records {
             Profile(
                 revision: ProfileRevisionID(try uuid(try row.decode(forColumn: "id"))),
                 createdAt: Date(timeIntervalSinceReferenceDate: try row.decode(forColumn: "created_at")),
-                inputs: try ProfileInputs(heightCentimeters: try row.decode(forColumn: "height_centimeters"))
+                inputs: try ProfileInputs(
+                    heightCentimeters: try row.decode(forColumn: "height_centimeters"),
+                    birthDate: (try row.decode(forColumn: "birth_date") as Double?).map(Date.init(timeIntervalSinceReferenceDate:)),
+                    sex: (try row.decode(forColumn: "sex") as String?).map(sex)
+                )
             )
         }
     }

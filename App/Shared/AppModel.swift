@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import enum SomaFuseCore.BiologicalSex
 import SomaFuseStorage
 
 @Observable
@@ -15,6 +16,8 @@ final class AppModel {
     private(set) var state = State.loading
     private(set) var readings: [Reading] = []
     private(set) var heightCentimeters: Double?
+    private(set) var birthDate: Date?
+    private(set) var sex: BiologicalSex?
     private(set) var lab: [LabEntry] = []
     private(set) var bmiEstimates: [BMIEstimate] = []
     let health = HealthConnection()
@@ -58,6 +61,18 @@ final class AppModel {
         try await refresh(from: store)
     }
 
+    func saveBirthDate(_ birthDate: Date?) async throws {
+        let store = try openStore()
+        try await store.saveBirthDate(birthDate, at: .now)
+        try await refresh(from: store)
+    }
+
+    func saveSex(_ sex: BiologicalSex?) async throws {
+        let store = try openStore()
+        try await store.saveSex(sex, at: .now)
+        try await refresh(from: store)
+    }
+
     func delete(_ reading: Reading) async throws {
         let store = try openStore()
         _ = try await store.deleteSession(id: reading.id)
@@ -98,6 +113,8 @@ final class AppModel {
         store = nil
         readings = []
         heightCentimeters = nil
+        birthDate = nil
+        sex = nil
         lab = []
         bmiEstimates = []
         state = .loading
@@ -115,6 +132,8 @@ final class AppModel {
         readings = sessions.compactMap(Reading.init)
         bmiEstimates = sessions.flatMap(BMIEstimate.estimates)
         heightCentimeters = profile?.inputs.heightCentimeters
+        birthDate = profile?.inputs.birthDate
+        sex = profile?.inputs.sex
         lab = LabEntry.entries(latest: sessions.first, profile: profile, profiles: try await store.profiles(usedBy: sessions.first))
     }
 }
