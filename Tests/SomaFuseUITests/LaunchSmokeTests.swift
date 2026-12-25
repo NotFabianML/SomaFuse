@@ -99,6 +99,18 @@ final class LaunchSmokeTests: XCTestCase {
         Self.saveReading(app, add: "Agregar lectura manual", owner: "Esta lectura es mía", typed: "72,5")
         Self.relaunchAndExpectReading(app, spoken: "72,5 kilogramos", source: "Entrada manual")
         Self.expectTrendChart(app)
+
+        app.tabBars.buttons["Perfil"].tap()
+        app.buttons["edit-birth-date"].tap()
+        app.buttons["birth-date-save"].tap()
+        XCTAssertTrue(app.buttons["edit-birth-date"].waitForExistence(timeout: 5) && !app.buttons["edit-birth-date"].label.contains("Sin definir"), "Birth date not shown")
+        app.buttons["sex-picker"].tap()
+        app.buttons["Femenino"].tap()
+        XCTAssertTrue(app.buttons["sex-picker"].label.contains("Femenino"), "Sex not shown")
+
+        app.tabBars.buttons["Laboratorio"].tap()
+        XCTAssertTrue(Self.labEntry(app, "lab-entry-wu-2015-ffm").label.contains("Estimación de investigación sin verificar"), "Unverified label missing")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Necesita una lectura de la báscula con impedancia")).firstMatch.waitForExistence(timeout: 3), "Fat-free mass impedance need missing")
         app.terminate()
     }
 
