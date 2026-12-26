@@ -3,7 +3,6 @@ import SwiftUI
 struct TodayView: View {
     let model: AppModel
     @State private var sheet: Sheet?
-    @State private var pendingDeletion: Reading?
     @State private var manualSaves = 0
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -109,7 +108,7 @@ struct TodayView: View {
                 if let latest = model.readings.first {
                     Section {
                         ReadingRow(reading: latest, previous: model.readings.dropFirst().first, isProminent: true)
-                            .deletable { pendingDeletion = latest }
+                            .deletable { try await model.delete(latest) }
                     } header: {
                         Text("Latest").foregroundStyle(.tint)
                     }
@@ -118,7 +117,7 @@ struct TodayView: View {
                     Section {
                         ForEach(model.readings.dropFirst().prefix(Self.historyLimit)) { reading in
                             ReadingRow(reading: reading, previous: nil, isProminent: false)
-                                .deletable { pendingDeletion = reading }
+                                .deletable { try await model.delete(reading) }
                         }
                         NavigationLink("All readings") { AllReadingsView(model: model) }
                             .accessibilityIdentifier("all-readings")
@@ -132,7 +131,6 @@ struct TodayView: View {
             .settling(value: model.showsProfileSetup)
             .settling(value: ReadingsKey(count: model.readings.count, firstID: model.readings.first?.id))
             .safeAreaInset(edge: .bottom) { weighButton }
-            .deletingReadings(model: model, pending: $pendingDeletion)
         }
     }
 
