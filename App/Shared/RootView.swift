@@ -7,6 +7,17 @@ enum AppTab: Hashable {
     case profile
 }
 
+extension AppTab {
+    var accent: Color {
+        switch self {
+        case .today: Accent.today
+        case .trends: Accent.trends
+        case .lab: Accent.lab
+        case .profile: Accent.profile
+        }
+    }
+}
+
 struct RootView: View {
     let model: AppModel
     @State private var selection = AppTab.today
@@ -27,7 +38,7 @@ struct RootView: View {
                 ProfileView(model: model)
             }
         }
-        .tint(Color.body)
+        .tint(selection.accent)
         .environment(\.displayUnit, displayUnit)
     }
 }

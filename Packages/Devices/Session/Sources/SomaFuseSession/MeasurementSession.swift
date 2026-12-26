@@ -20,7 +20,7 @@ public struct MeasurementSession: Sendable {
         self.impedanceWindow = impedanceWindow
     }
 
-    public func run(timeout: Duration) async -> SessionOutcome {
+    public func run(timeout: Duration, progress: @escaping @Sendable (SessionProgress) -> Void = { _ in }) async -> SessionOutcome {
         let stopper = ScannerStopper(scanner)
         defer { stopper.stop() }
         guard !Task.isCancelled else { return .failed(.cancelled) }
@@ -77,8 +77,12 @@ public struct MeasurementSession: Sendable {
                 case .settled(let settledGeneration):
                     if settledGeneration == generation, let candidate { return .candidate(candidate) }
                 case .payload(let sender, let bytes):
-                    guard case .success(let frame) = MiScaleFrame.decode(bytes), frame.isStabilized,
+                    guard case .success(let frame) = MiScaleFrame.decode(bytes),
                           lockedSender == nil || lockedSender == sender else { continue }
+                    guard frame.isStabilized else {
+                        progress(.weighing(frame.weight, frame.unit))
+                        continue
+                    }
                     if frame.isLoadRemoved {
                         guard var held = candidate else { continue }
                         held.absorb(frame)
@@ -92,6 +96,7 @@ public struct MeasurementSession: Sendable {
                     lockedSender = sender
                     candidate = merged
                     isWaitingForImpedance = startsImpedanceWait
+                    progress(isWaitingForImpedance ? .awaitingImpedance(merged) : .locked(merged))
                     let window = isWaitingForImpedance ? impedanceWindow : settleWindow
                     generation += 1
                     let current = generation

@@ -257,7 +257,7 @@ struct CompositionTrendsSections: View {
                 .foregroundStyle(.mutedText)
             }
         } header: {
-            Text("Differences between formulas").foregroundStyle(.mutedText)
+            Text("Differences between formulas").foregroundStyle(.tint)
         } footer: {
             VStack(alignment: .leading) {
                 Text("Mean ± SD of A − B")

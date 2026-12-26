@@ -1,6 +1,46 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Looking for your scale" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando tu báscula"
+          }
+        }
+      }
+    },
+    "Measuring body composition. Stay barefoot on the scale." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midiendo la composición corporal. Sigue sin calzado sobre la báscula."
+          }
+        }
+      }
+    },
+    "Reading saved" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura guardada"
+          }
+        }
+      }
+    },
+    "Scale found. Hold still." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Báscula encontrada. No te muevas."
+          }
+        }
+      }
+    },
     "Weekly weigh-in reminder" : {
       "localizations" : {
         "es" : {
@@ -2611,6 +2651,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pesar con la báscula"
+          }
+        }
+      }
+    },
+    "Weighing" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesando"
           }
         }
       }

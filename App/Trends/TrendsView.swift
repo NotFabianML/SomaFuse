@@ -129,6 +129,7 @@ struct TrendsView: View {
                     await model.health.refreshFlags(for: model.readings.map { ($0.id, $0.capturedAt) })
                 }
                 .navigationTitle("Trends")
+                .sectionAccent(Accent.trends)
                 .onAppear { now = .now }
                 .onChange(of: scenePhase) { if scenePhase == .active { now = .now } }
         }
@@ -271,7 +272,7 @@ struct TrendsView: View {
                         WorkoutFlagRow(reading: reading)
                     }
                 } header: {
-                    Text("Readings after a workout").foregroundStyle(.mutedText)
+                    Text("Readings after a workout").foregroundStyle(.tint)
                 } footer: {
                     Text("These readings were taken within 24 hours after a workout in Apple Health. Their values are unchanged.").foregroundStyle(.mutedText)
                 }
@@ -318,7 +319,7 @@ private struct ChartLegend: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            entry(Text("Each reading"), systemImage: "circle.fill", color: .body)
+            entry(Text("Each reading"), systemImage: "circle.fill", color: Accent.trends)
             if showsWorkout {
                 entry(Text("After a workout"), systemImage: "circle", color: .activity)
             }
@@ -442,7 +443,7 @@ private struct WeightChart: View {
                 } else if isShortSleep {
                     mark.foregroundStyle(Color.sleep).symbol(.diamond.strokeBorder(lineWidth: 2))
                 } else {
-                    mark.foregroundStyle(Color.body).symbol(.circle)
+                    mark.foregroundStyle(Accent.trends).symbol(.circle)
                 }
             }
             if let selected {

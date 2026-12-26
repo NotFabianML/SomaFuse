@@ -21,6 +21,7 @@ struct TodayView: View {
         NavigationStack {
             content
                 .navigationTitle("Today")
+                .sectionAccent(Accent.today)
                 .toolbar {
                     if model.state == .ready {
                         ToolbarItem(placement: .primaryAction) {
@@ -41,10 +42,7 @@ struct TodayView: View {
                 )
             case .scale:
                 ScaleWeighInView(
-                    save: { measurement in
-                        try await model.save(measurement)
-                        self.sheet = nil
-                    },
+                    save: { measurement in try await model.save(measurement) },
                     enterManually: { self.sheet = .manualReading },
                     cancel: { self.sheet = nil }
                 )
@@ -96,7 +94,7 @@ struct TodayView: View {
                         ReadingRow(reading: latest, previous: model.readings.dropFirst().first, isProminent: true)
                             .deletable { pendingDeletion = latest }
                     } header: {
-                        Text("Latest").foregroundStyle(.mutedText)
+                        Text("Latest").foregroundStyle(.tint)
                     }
                 }
                 if model.readings.count > 1 {
@@ -110,7 +108,7 @@ struct TodayView: View {
                         Button("See all in Trends", action: showTrends)
                             .accessibilityIdentifier("see-all-trends")
                     } header: {
-                        Text("History").foregroundStyle(.mutedText)
+                        Text("History").foregroundStyle(.tint)
                     }
                 }
                 Section {} footer: { DisclaimerText() }
