@@ -403,6 +403,76 @@
         }
       }
     },
+    "Set up your profile" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configura tu perfil"
+          }
+        }
+      }
+    },
+    "Set up" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurar"
+          }
+        }
+      }
+    },
+    "Dismiss" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descartar"
+          }
+        }
+      }
+    },
+    "Add %@ to see body composition estimates." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega %@ para ver estimaciones de composición corporal."
+          }
+        }
+      }
+    },
+    "height" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "estatura"
+          }
+        }
+      }
+    },
+    "birth date" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fecha de nacimiento"
+          }
+        }
+      }
+    },
+    "sex" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sexo"
+          }
+        }
+      }
+    },
     "Add height (optional)" : {
       "localizations" : {
         "es" : {
