@@ -255,7 +255,7 @@ private struct ChartLegend: View {
             }
             entry(Text("\(windowDays)-day average"), systemImage: "minus", color: .primary)
             if showsVariation {
-                entry(Text("Typical day-to-day variation"), systemImage: "square.fill", color: .primary.opacity(0.12))
+                entry(Text("Uncertainty of the average"), systemImage: "square.fill", color: .primary.opacity(0.12))
             }
         }
         .font(.footnote)
@@ -341,7 +341,7 @@ private struct WeightChart: View {
                     )
                     .interpolationMethod(.catmullRom)
                     .foregroundStyle(Color.primary.opacity(0.12))
-                    .accessibilityLabel(Text("Typical day-to-day variation"))
+                    .accessibilityLabel(Text("Uncertainty of the average"))
                     .accessibilityValue(spoken(point.standardError))
                 }
             }

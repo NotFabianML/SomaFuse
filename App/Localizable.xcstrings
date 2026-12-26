@@ -361,12 +361,12 @@
         }
       }
     },
-    "Another equation: %@ kg" : {
+    "Another equation: %@ %@" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otra ecuación: %@ kg"
+            "value" : "Otra ecuación: %@ %@"
           }
         }
       }
@@ -2125,12 +2125,12 @@
         }
       }
     },
-    "Typical day-to-day variation" : {
+    "Uncertainty of the average" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Variación diaria típica"
+            "value" : "Incertidumbre del promedio"
           }
         }
       }
