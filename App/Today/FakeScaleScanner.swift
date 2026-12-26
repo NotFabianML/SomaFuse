@@ -12,9 +12,11 @@ struct FakeScaleScanner: AdvertisementScanner {
         [0x02, 0xA6, 0xEA, 0x07, 0x01, 0x01, 0x08, 0x00, 0x20, 0xF4, 0x01, 0xB0, 0x36]
     ]
 
+    static let sender = UUID(uuidString: "00000000-0000-0000-0000-00000000C0DE")!
+
     func start() async -> ScanStart {
         .scanning(AsyncStream { continuation in
-            for payload in Self.weighIn { continuation.yield(.advertisement(payload)) }
+            for payload in Self.weighIn { continuation.yield(.advertisement(sender: Self.sender, payload)) }
             continuation.finish()
         })
     }

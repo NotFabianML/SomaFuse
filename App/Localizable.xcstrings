@@ -1875,6 +1875,16 @@
         }
       }
     },
+    "Source: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuente: %@"
+          }
+        }
+      }
+    },
     "Step onto the scale barefoot and stay there until it finishes." : {
       "localizations" : {
         "es" : {

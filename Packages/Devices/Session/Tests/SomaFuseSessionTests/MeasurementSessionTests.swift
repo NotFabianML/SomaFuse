@@ -1,3 +1,4 @@
+import Foundation
 import Synchronization
 import Testing
 import SomaFuseCore
@@ -9,6 +10,9 @@ final class FakeScanner: AdvertisementScanner {
     private let stops = Mutex(0)
     private let sink: AsyncStream<ScanEvent>.Continuation?
 
+    static let sender = UUID(uuidString: "00000000-0000-0000-0000-00000000000A")!
+    static let otherSender = UUID(uuidString: "00000000-0000-0000-0000-00000000000B")!
+
     var stopCount: Int { stops.withLock { $0 } }
 
     init(_ failure: ScanStart) {
@@ -17,7 +21,7 @@ final class FakeScanner: AdvertisementScanner {
     }
 
     convenience init(frames: [String], keepOpen: Bool = true) {
-        self.init(events: frames.map { .advertisement(Self.bytes($0)) }, keepOpen: keepOpen)
+        self.init(events: frames.map { .advertisement(sender: Self.sender, Self.bytes($0)) }, keepOpen: keepOpen)
     }
 
     init(events: [ScanEvent], keepOpen: Bool = true) {
@@ -32,7 +36,7 @@ final class FakeScanner: AdvertisementScanner {
     func stop() { stops.withLock { $0 += 1 }; sink?.finish() }
 
     func send(_ frame: String) {
-        sink?.yield(.advertisement(Self.bytes(frame)))
+        sink?.yield(.advertisement(sender: Self.sender, Self.bytes(frame)))
     }
 
     static func bytes(_ hex: String) -> [UInt8] { hex.split(separator: " ").map { UInt8($0, radix: 16)! } }
@@ -129,6 +133,18 @@ struct MeasurementSessionTests {
     }
 
     @Test
+    func framesFromOtherSendersAreIgnoredAfterLocking() async {
+        let scanner = FakeScanner(events: [
+            .advertisement(sender: FakeScanner.sender, FakeScanner.bytes(Frames.weightOnly)),
+            .advertisement(sender: FakeScanner.otherSender, FakeScanner.bytes(Frames.withImpedance)),
+            .advertisement(sender: FakeScanner.sender, FakeScanner.bytes(Frames.weightOnly))
+        ])
+        let outcome = await session(scanner).run(timeout: .seconds(5))
+        #expect(outcome == .candidate(try! candidate(impedance: nil)))
+        #expect(scanner.stopCount == 1)
+    }
+
+    @Test
     func weightOnlyCandidateFinishesAfterSettleWindow() async {
         let scanner = FakeScanner(frames: [Frames.weightOnly, Frames.weightOnly])
         let outcome = await session(scanner).run(timeout: .seconds(5))
@@ -199,13 +215,13 @@ struct MeasurementSessionTests {
 
     @Test
     func bluetoothTurnedOffMidScanReturnsBluetoothOff() async {
-        let scanner = FakeScanner(events: [.advertisement(FakeScanner.bytes(Frames.settling)), .stopped(.bluetoothOff)])
+        let scanner = FakeScanner(events: [.advertisement(sender: FakeScanner.sender, FakeScanner.bytes(Frames.settling)), .stopped(.bluetoothOff)])
         #expect(await session(scanner).run(timeout: .seconds(5)) == .failed(.bluetoothOff))
         #expect(scanner.stopCount == 1)
     }
 
     private func candidate(impedance: Double?) throws -> Candidate {
         let frame = try MiScaleFrame.decode(FakeScanner.bytes(Frames.weightOnly)).get()
-        return Candidate(weight: 62.5, unit: .kilogram, impedanceOhms: impedance, deviceClock: frame.deviceClock)
+        return Candidate(weight: 62.5, unit: .kilogram, impedanceOhms: impedance, deviceClock: frame.deviceClock, sender: FakeScanner.sender)
     }
 }

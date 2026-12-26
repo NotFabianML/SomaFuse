@@ -1,3 +1,4 @@
+import Foundation
 import Synchronization
 import SomaFuseXiaomi
 
@@ -46,7 +47,7 @@ public struct MeasurementSession: Sendable {
         let pump = Task {
             for await event in payloads {
                 switch event {
-                case .advertisement(let payload): sink.yield(.payload(payload))
+                case .advertisement(let sender, let payload): sink.yield(.payload(sender, payload))
                 case .stopped(let failure): sink.yield(.scannerStopped(failure))
                 }
             }
@@ -65,6 +66,7 @@ public struct MeasurementSession: Sendable {
 
         return await withTaskCancellationHandler {
             var candidate: Candidate?
+            var lockedSender: UUID?
             var isWaitingForImpedance = false
             var generation = 0
             for await event in events {
@@ -74,14 +76,16 @@ public struct MeasurementSession: Sendable {
                 case .scannerStopped(let failure): return candidate.map(SessionOutcome.candidate) ?? .failed(failure)
                 case .settled(let settledGeneration):
                     if settledGeneration == generation, let candidate { return .candidate(candidate) }
-                case .payload(let bytes):
-                    guard case .success(let frame) = MiScaleFrame.decode(bytes), frame.isStabilized else { continue }
+                case .payload(let sender, let bytes):
+                    guard case .success(let frame) = MiScaleFrame.decode(bytes), frame.isStabilized,
+                          lockedSender == nil || lockedSender == sender else { continue }
+                    lockedSender = sender
                     if frame.isLoadRemoved {
                         guard var held = candidate else { continue }
                         held.absorb(frame)
                         return .candidate(held)
                     }
-                    let merged = Candidate.merging(candidate, frame)
+                    let merged = Candidate.merging(candidate, frame, from: sender)
                     let candidateChanged = merged != candidate
                     let startsImpedanceWait = frame.isImpedancePending && merged.impedanceOhms == nil
                         && (candidateChanged || !isWaitingForImpedance)
@@ -135,7 +139,7 @@ private final class ScannerStopper: Sendable {
 }
 
 private enum Event: Sendable {
-    case payload([UInt8])
+    case payload(UUID, [UInt8])
     case settled(Int)
     case deadline
     case ended
@@ -144,11 +148,11 @@ private enum Event: Sendable {
 }
 
 private extension Candidate {
-    static func merging(_ current: Candidate?, _ frame: MiScaleFrame) -> Candidate {
+    static func merging(_ current: Candidate?, _ frame: MiScaleFrame, from sender: UUID) -> Candidate {
         guard var current, current.weight == frame.weight, current.unit == frame.unit else {
             return Candidate(
                 weight: frame.weight, unit: frame.unit,
-                impedanceOhms: frame.impedanceOhms, deviceClock: frame.deviceClock)
+                impedanceOhms: frame.impedanceOhms, deviceClock: frame.deviceClock, sender: sender)
         }
         current.absorb(frame)
         return current
@@ -156,6 +160,6 @@ private extension Candidate {
 
     mutating func absorb(_ frame: MiScaleFrame) {
         guard weight == frame.weight, unit == frame.unit, impedanceOhms == nil else { return }
-        self = Candidate(weight: weight, unit: unit, impedanceOhms: frame.impedanceOhms, deviceClock: deviceClock)
+        self = Candidate(weight: weight, unit: unit, impedanceOhms: frame.impedanceOhms, deviceClock: deviceClock, sender: sender)
     }
 }
