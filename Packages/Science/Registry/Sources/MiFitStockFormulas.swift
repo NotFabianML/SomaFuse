@@ -132,7 +132,7 @@ public struct MiFitStockFormulas: Sendable {
         return clamp(years, 15, 80)
     }
 
-    private var fatScale: [Double] {
+    var fatScale: [Double] {
         let female: [(Double, [Double])] = [
             (12, [12, 21, 30, 34]), (14, [15, 24, 33, 37]), (16, [18, 27, 36, 40]), (18, [20, 28, 37, 41]),
             (40, [21, 28, 35, 40]), (60, [22, 29, 36, 41]), (100, [23, 30, 37, 42])
@@ -143,7 +143,7 @@ public struct MiFitStockFormulas: Sendable {
         return (isMale ? male : female).first { age < $0.0 }?.1 ?? []
     }
 
-    private var muscleScale: [Double] {
+    var muscleScale: [Double] {
         let tiers: [(Double, Double, [Double], [Double])] = [
             (170, 160, [49.4, 59.5], [36.5, 42.6]),
             (160, 150, [44.0, 52.5], [32.9, 37.6]),
@@ -152,7 +152,7 @@ public struct MiFitStockFormulas: Sendable {
         return tiers.first { height >= (isMale ? $0.0 : $0.1) }.map { isMale ? $0.2 : $0.3 } ?? []
     }
 
-    private var boneScale: [Double] {
+    var boneScale: [Double] {
         let tiers: [(Double, Double, [Double], [Double])] = [
             (75, 60, [2.0, 4.2], [1.8, 3.9]),
             (60, 45, [1.9, 4.1], [1.5, 3.8]),
@@ -161,9 +161,9 @@ public struct MiFitStockFormulas: Sendable {
         return tiers.first { weight >= (isMale ? $0.0 : $0.1) }.map { isMale ? $0.2 : $0.3 } ?? []
     }
 
-    private var waterScaleLow: Double { isMale ? 55.0 : 45.0 }
+    var waterScaleLow: Double { isMale ? 55.0 : 45.0 }
 
-    private var normalBasalMetabolism: Double {
+    var normalBasalMetabolism: Double {
         let coefficient: Double
         switch (isMale, age) {
         case (true, ..<30): coefficient = 21.6

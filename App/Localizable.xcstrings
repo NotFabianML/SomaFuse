@@ -1,6 +1,22 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Severe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Severe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Severo"
+          }
+        }
+      }
+    },
     "%@ L of water" : {
       "localizations" : {
         "es" : {
@@ -2301,16 +2317,6 @@
         }
       }
     },
-    "Unverified values come from published equations that are not validated for this foot-to-foot scale. They may differ from other apps." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los valores sin verificar provienen de ecuaciones publicadas que no están validadas para esta báscula de pie a pie. Pueden diferir de otras apps."
-          }
-        }
-      }
-    },
     "Upper" : {
       "localizations" : {
         "es" : {
@@ -2647,6 +2653,376 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "puntos"
+          }
+        }
+      }
+    },
+    "A reference weight for your height. It is not a target." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un peso de referencia para tu estatura. No es una meta."
+          }
+        }
+      }
+    },
+    "An overall score from 0 to 100 that the stock app gives your body composition." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una puntuación de 0 a 100 que la app original da a tu composición corporal."
+          }
+        }
+      }
+    },
+    "Bad" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Malo"
+          }
+        }
+      }
+    },
+    "Balanced" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equilibrado"
+          }
+        }
+      }
+    },
+    "Balanced muscular" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equilibrado musculoso"
+          }
+        }
+      }
+    },
+    "Balanced skinny" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equilibrado delgado"
+          }
+        }
+      }
+    },
+    "Better" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excelente"
+          }
+        }
+      }
+    },
+    "Fat around your organs, as a level from the stock app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grasa alrededor de tus órganos, como un nivel de la app original."
+          }
+        }
+      }
+    },
+    "Fat mass relative to your height." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa grasa en relación con tu estatura."
+          }
+        }
+      }
+    },
+    "Fat-free and fat mass indexes" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Índices de masa libre de grasa y masa grasa"
+          }
+        }
+      }
+    },
+    "Fat-free mass relative to your height." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa libre de grasa en relación con tu estatura."
+          }
+        }
+      }
+    },
+    "Good" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bueno"
+          }
+        }
+      }
+    },
+    "High" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alto"
+          }
+        }
+      }
+    },
+    "Lack of exercise" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falta de ejercicio"
+          }
+        }
+      }
+    },
+    "Low" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajo"
+          }
+        }
+      }
+    },
+    "More from research" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más de la investigación"
+          }
+        }
+      }
+    },
+    "Muscle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Músculo"
+          }
+        }
+      }
+    },
+    "Normal" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        }
+      }
+    },
+    "Obese" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obesidad"
+          }
+        }
+      }
+    },
+    "Overweight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobrepeso"
+          }
+        }
+      }
+    },
+    "Research estimate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación de investigación"
+          }
+        }
+      }
+    },
+    "Share of your weight that is protein." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porcentaje de tu peso que es proteína."
+          }
+        }
+      }
+    },
+    "Skinny" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delgado"
+          }
+        }
+      }
+    },
+    "Skinny muscular" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delgado musculoso"
+          }
+        }
+      }
+    },
+    "Stock app" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App original"
+          }
+        }
+      }
+    },
+    "Stock app compatible" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compatible con la app original"
+          }
+        }
+      }
+    },
+    "Stock app formula" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fórmula de la app original"
+          }
+        }
+      }
+    },
+    "Stock app range" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rango de la app original"
+          }
+        }
+      }
+    },
+    "The age at which a typical body would burn as much at rest as yours." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La edad a la que un cuerpo típico gastaría en reposo lo mismo que el tuyo."
+          }
+        }
+      }
+    },
+    "The stock app's description of your build, from your fat and muscle." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La descripción de tu complexión según la app original, a partir de tu grasa y músculo."
+          }
+        }
+      }
+    },
+    "The weight of the minerals in your bones." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El peso de los minerales de tus huesos."
+          }
+        }
+      }
+    },
+    "The weight of the muscle in your body." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El peso del músculo de tu cuerpo."
+          }
+        }
+      }
+    },
+    "Thick-set" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corpulento"
+          }
+        }
+      }
+    },
+    "Unverified values come from published equations that are not validated for this foot-to-foot scale. Stock app values reproduce the Mi Fit / Zepp formulas. Both may differ from other apps." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los valores sin verificar vienen de ecuaciones publicadas que no están validadas para esta báscula de pie a pie. Los valores de la app original reproducen las fórmulas de Mi Fit / Zepp. Ambos pueden diferir de otras apps."
+          }
+        }
+      }
+    },
+    "Very bad" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muy malo"
+          }
+        }
+      }
+    },
+    "Very high" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muy alto"
+          }
+        }
+      }
+    },
+    "Very low" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muy bajo"
           }
         }
       }

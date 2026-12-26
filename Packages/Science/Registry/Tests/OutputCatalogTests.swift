@@ -24,7 +24,7 @@ import SomaFuseCore
         let muscle = catalog.output(.muscleMass)
         #expect(muscle?.metric == .muscleMass)
         #expect(catalog.outputs.allSatisfy { $0.metric != .fatFreeMass })
-        #expect(catalog.status(for: .muscleMass, registry: registry) == .unavailable([.vendorDefinitionOnly, .requiresIndependentValidation]))
+        #expect(catalog.status(for: .muscleMass, registry: registry) == .stockCompatible(EquationRegistry.miFitStockMuscleMass))
     }
 
     @Test func stockOutputsMapToRegisteredStockModels() throws {

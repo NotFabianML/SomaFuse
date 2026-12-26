@@ -27,6 +27,7 @@ public enum CatalogReason: String, Hashable, Sendable {
 public enum CatalogStatus: Hashable, Sendable {
     case measured
     case estimated(ModelIdentity)
+    case stockCompatible(ModelIdentity)
     case unavailable([CatalogReason])
 }
 
@@ -93,6 +94,7 @@ public struct OutputCatalog: Sendable {
         if output.isDirectMeasurement { return .measured }
         let verified = output.models.first { registry.entry(for: $0)?.evidence == .verified }
         if let verified { return .estimated(verified) }
+        if let stock = output.models.first(where: { registry.entry(for: $0)?.evidence == .stockCompatible }) { return .stockCompatible(stock) }
         return .unavailable(output.reasons.isEmpty ? [.noCompatibleEquation] : output.reasons)
     }
 }
