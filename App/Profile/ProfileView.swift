@@ -125,7 +125,7 @@ struct ProfileView: View {
                 .accessibilityIdentifier("reminder-open-settings")
             }
         } header: {
-            Text("Reminders").foregroundStyle(.mutedText)
+            Text("Reminders").foregroundStyle(.tint)
         } footer: {
             Text("A notification that says it is time to weigh in. It never shows your readings.").foregroundStyle(.mutedText)
         }
