@@ -29,11 +29,13 @@ public struct RollingMean: Hashable, Sendable {
     public let version: Int
     public let window: TimeInterval
     public let minimumSamples: Int
+    private let days: Int
 
     public init(identifier: String, version: Int, days: Int, minimumSamples: Int = 3) {
         self.identifier = identifier
         self.version = version
-        self.window = TimeInterval(max(days, 1)) * 86_400
+        self.days = max(days, 1)
+        self.window = TimeInterval(self.days) * 86_400
         self.minimumSamples = minimumSamples
     }
 
@@ -62,13 +64,27 @@ public struct RollingMean: Hashable, Sendable {
         return (variance / Double(count)).squareRoot()
     }
 
+    func dailyWindows(_ samples: [(date: Date, value: Double)], calendar: Calendar) -> [WindowSummary] {
+        windows(samples, oncePerDate: true) { calendar.date(byAdding: .day, value: -days, to: $0) }
+    }
+
     private func windows(_ samples: [(date: Date, value: Double)]) -> [WindowSummary] {
+        windows(samples, oncePerDate: false) { $0.addingTimeInterval(-window) }
+    }
+
+    private func windows(
+        _ samples: [(date: Date, value: Double)],
+        oncePerDate: Bool,
+        start: (Date) -> Date?
+    ) -> [WindowSummary] {
         let ordered = samples.filter { $0.value.isFinite }.sorted { $0.date < $1.date }
         var lower = 0
         var upper = 0
-        return ordered.compactMap { sample in
-            let windowStart = sample.date.addingTimeInterval(-window)
-            while ordered[lower].date <= windowStart { lower += 1 }
+        return ordered.indices.compactMap { index in
+            let sample = ordered[index]
+            if oncePerDate, index > 0, ordered[index - 1].date == sample.date { return nil }
+            guard let windowStart = start(sample.date) else { return nil }
+            while lower < ordered.count, ordered[lower].date <= windowStart { lower += 1 }
             while upper < ordered.count, ordered[upper].date <= sample.date { upper += 1 }
             let values = ordered[lower..<upper].map(\.value)
             guard let standardError = Self.standardError(of: values, minimumSamples: minimumSamples) else { return nil }
