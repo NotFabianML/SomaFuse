@@ -1241,7 +1241,16 @@
         }
       }
     },
-    "Lower" : {},
+    "Lower" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inferior"
+          }
+        }
+      }
+    },
     "Male" : {
       "localizations" : {
         "es" : {
@@ -1292,7 +1301,16 @@
         }
       }
     },
-    "Model" : {},
+    "Model" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelo"
+          }
+        }
+      }
+    },
     "Model changed" : {
       "localizations" : {
         "es" : {
@@ -1773,7 +1791,16 @@
         }
       }
     },
-    "Segment" : {},
+    "Segment" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segmento"
+          }
+        }
+      }
+    },
     "Selected reading" : {
       "localizations" : {
         "es" : {
@@ -1784,7 +1811,16 @@
         }
       }
     },
-    "Series" : {},
+    "Series" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serie"
+          }
+        }
+      }
+    },
     "Sex" : {
       "localizations" : {
         "es" : {
@@ -2195,7 +2231,16 @@
         }
       }
     },
-    "Upper" : {},
+    "Upper" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Superior"
+          }
+        }
+      }
+    },
     "Used only on this iPhone to calculate estimates." : {
       "localizations" : {
         "es" : {
@@ -2376,7 +2421,16 @@
         }
       }
     },
-    "kg/m²" : {}
+    "kg/m²" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kg/m²"
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }
