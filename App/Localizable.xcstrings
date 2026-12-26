@@ -3026,6 +3026,76 @@
           }
         }
       }
+    },
+    "Measure" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medida"
+          }
+        }
+      }
+    },
+    "No estimates yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay estimaciones"
+          }
+        }
+      }
+    },
+    "Weigh in on the scale with your profile filled in to see this over time." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pésate en la báscula con tu perfil completo para ver esto con el tiempo."
+          }
+        }
+      }
+    },
+    "Differences between formulas" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diferencias entre fórmulas"
+          }
+        }
+      }
+    },
+    "Differences between formulas, not accuracy. Accuracy needs a reference measurement such as DXA." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diferencias entre fórmulas, no precisión. La precisión requiere una medición de referencia, como DXA."
+          }
+        }
+      }
+    },
+    "Differences appear once two formulas share at least 3 readings." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las diferencias aparecen cuando dos fórmulas comparten al menos 3 mediciones."
+          }
+        }
+      }
+    },
+    "%@ vs %@: %@ ± %@ %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ vs %2$@: %3$@ ± %4$@ %5$@"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
