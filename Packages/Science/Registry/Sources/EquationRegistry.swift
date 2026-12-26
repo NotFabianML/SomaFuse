@@ -267,7 +267,7 @@ extension EquationRegistry {
             model: entry.model,
             citations: entry.citations,
             outcome: .unavailable(reason),
-            estimate: estimate(entry, sessionID: sessionID, snapshot: snapshot, lineage: lineage, outcome: .unavailable(reason)),
+            estimate: estimate(entry, sessionID: sessionID, snapshot: snapshot, lineage: lineage, outcome: .unavailable(reason), assumptions: assumptions(for: entry, flags: flags)),
             bodyMassIndexInputs: nil,
             qualityFlags: reason.qualityFlags,
             assumptions: assumptions(for: entry, flags: flags)
@@ -279,7 +279,8 @@ extension EquationRegistry {
         sessionID: UUID,
         snapshot: InputSnapshot,
         lineage: [Observation],
-        outcome: EstimateOutcome
+        outcome: EstimateOutcome,
+        assumptions: [String]
     ) throws -> Estimate? {
         guard !lineage.isEmpty else { return nil }
         let inputs = try EstimateInputs(
@@ -287,6 +288,6 @@ extension EquationRegistry {
             profileRevision: snapshot.profile?.revision,
             capabilities: snapshot.capabilities
         )
-        return try Estimate(sessionID: sessionID, model: entry.model, metric: entry.metric, inputs: inputs, outcome: outcome)
+        return try Estimate(sessionID: sessionID, model: entry.model, metric: entry.metric, inputs: inputs, outcome: outcome, assumptions: assumptions)
     }
 }

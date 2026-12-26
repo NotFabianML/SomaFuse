@@ -35,9 +35,9 @@ extension HealthStore {
         try await recordLatestEstimates()
     }
 
-    func profiles(usedBy session: StoredSession?) async throws -> [ProfileRevisionID: Profile] {
+    func profiles(usedBy sessions: [StoredSession]) async throws -> [ProfileRevisionID: Profile] {
         var profiles: [ProfileRevisionID: Profile] = [:]
-        for revision in Set(session?.estimates.compactMap(\.inputs.profileRevision) ?? []) {
+        for revision in Set(sessions.flatMap(\.estimates).compactMap(\.inputs.profileRevision)) {
             profiles[revision] = try await profileRevision(revision)
         }
         return profiles

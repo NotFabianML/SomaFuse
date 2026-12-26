@@ -731,16 +731,6 @@
         }
       }
     },
-    "Impedance measured through your feet; used for the estimates above." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impedancia medida a través de tus pies; se usa para las estimaciones de arriba."
-          }
-        }
-      }
-    },
     "Enter a valid number." : {
       "localizations" : {
         "es" : {
@@ -1091,6 +1081,16 @@
         }
       }
     },
+    "Impedance measured through your feet; used for the estimates above." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedancia medida a través de tus pies; se usa para las estimaciones de arriba."
+          }
+        }
+      }
+    },
     "Impedance outside plausible range." : {
       "localizations" : {
         "es" : {
@@ -1127,6 +1127,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Campos incluidos"
+          }
+        }
+      }
+    },
+    "Inputs at the time" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos usados entonces"
           }
         }
       }
@@ -1258,6 +1268,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lectura manual"
+          }
+        }
+      }
+    },
+    "Measured" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medido"
           }
         }
       }
@@ -1453,6 +1473,16 @@
         }
       }
     },
+    "Not recorded" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No registrado"
+          }
+        }
+      }
+    },
     "Not set" : {
       "localizations" : {
         "es" : {
@@ -1479,6 +1509,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aceptar"
+          }
+        }
+      }
+    },
+    "Observations used" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Observaciones usadas"
           }
         }
       }
@@ -1689,6 +1729,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guardar pesos de la báscula en Salud de Apple"
+          }
+        }
+      }
+    },
+    "Saved estimate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación guardada"
           }
         }
       }
