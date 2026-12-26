@@ -27,7 +27,7 @@ struct ManualWeightEntryView: View {
                         .focused($weightFocused)
                         .accessibilityIdentifier("manual-weight-field")
                         .disabled(isSaving)
-                        .onChange(of: text) { message = nil }
+                        .onChange(of: text) { message = liveMessage }
                     Picker("Unit", selection: unit) {
                         ForEach(MeasurementUnit.manualWeightUnits, id: \.self) { unit in
                             Text(verbatim: unit.mass?.name(.short, locale: locale) ?? unit.rawValue)
@@ -47,6 +47,8 @@ struct ManualWeightEntryView: View {
                 Section {
                     Toggle("This reading is mine", isOn: $confirmed)
                         .disabled(isSaving)
+                } footer: {
+                    Text("Turn on to confirm this reading is yours.")
                 }
             }
             .navigationTitle("Manual reading")
@@ -69,6 +71,11 @@ struct ManualWeightEntryView: View {
             .interactiveDismissDisabled(isSaving)
             .onAppear { weightFocused = true }
         }
+    }
+
+    private var liveMessage: LocalizedStringResource? {
+        guard !text.isEmpty, case .failure(let failure) = DecimalInput.positiveValue(from: text, locale: locale) else { return nil }
+        return failure.weightMessage
     }
 
     private var canSave: Bool {

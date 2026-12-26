@@ -13,6 +13,7 @@ struct TodayView: View {
         case manualReading
         case scale
         case height
+        case profileSetup
 
         var id: Self { self }
     }
@@ -48,6 +49,8 @@ struct TodayView: View {
                     enterManually: { self.sheet = .manualReading },
                     cancel: { self.sheet = nil }
                 )
+            case .profileSetup:
+                ProfileSetupSheet(model: model) { self.sheet = nil }
             case .height:
                 HeightEntryView(
                     current: model.heightCentimeters,
@@ -74,6 +77,9 @@ struct TodayView: View {
             )
         case .ready where model.readings.isEmpty:
             ScrollView {
+                if model.showsProfileSetup, !dynamicTypeSize.isAccessibilitySize {
+                    setupCard
+                }
                 ContentUnavailableView {
                     Label("No measurements yet", systemImage: "scalemass")
                 } description: {
@@ -84,13 +90,22 @@ struct TodayView: View {
                         .accessibilityIdentifier("weigh-scale")
                     Button("Add a manual reading") { sheet = .manualReading }
                         .buttonStyle(.bordered)
-                    Button("Add height (optional)") { sheet = .height }
+                    if !model.showsProfileSetup, model.heightCentimeters == nil {
+                        Button("Add height (optional)") { sheet = .height }
+                    }
                 }
                 .frame(maxWidth: .infinity)
+                if model.showsProfileSetup, dynamicTypeSize.isAccessibilitySize {
+                    setupCard
+                }
             }
             .defaultScrollAnchor(.center, for: .alignment)
+            .settling(value: model.showsProfileSetup)
         case .ready:
             List {
+                if model.showsProfileSetup {
+                    Section { ProfileSetupCard(model: model) { sheet = .profileSetup } }
+                }
                 if let latest = model.readings.first {
                     Section {
                         ReadingRow(reading: latest, previous: model.readings.dropFirst().first, isProminent: true)
@@ -113,10 +128,19 @@ struct TodayView: View {
                 }
                 Section {} footer: { DisclaimerText() }
             }
+            .contentMargins(.bottom, 72, for: .scrollContent)
+            .settling(value: model.showsProfileSetup)
             .settling(value: ReadingsKey(count: model.readings.count, firstID: model.readings.first?.id))
             .safeAreaInset(edge: .bottom) { weighButton }
             .deletingReadings(model: model, pending: $pendingDeletion)
         }
+    }
+
+    private var setupCard: some View {
+        ProfileSetupCard(model: model) { sheet = .profileSetup }
+            .padding()
+            .background(.background.secondary, in: .rect(cornerRadius: 12))
+            .padding()
     }
 
     private var weighButton: some View {

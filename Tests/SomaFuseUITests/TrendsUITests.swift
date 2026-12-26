@@ -32,7 +32,7 @@ final class TrendsUITests: SomaFuseUITestCase {
         app.tabBars.buttons["Trends"].tap()
         app.buttons["metric-picker"].tap()
         app.buttons["Body fat"].tap()
-        XCTAssertTrue(app.descendants(matching: .any)["legend-Stock app formula"].waitForExistence(timeout: 5), "Stock legend missing")
+        XCTAssertTrue(app.descendants(matching: .any)["legend-From your scale's app"].waitForExistence(timeout: 5), "Stock legend missing")
         XCTAssertTrue(app.descendants(matching: .any)["legend-Wu"].exists, "Wu legend missing")
         let screenshot = XCTAttachment(screenshot: app.screenshot())
         screenshot.lifetime = .keepAlways
@@ -57,7 +57,7 @@ final class TrendsUITests: SomaFuseUITestCase {
         }
         picker.buttons["3M"].tap()
         let summary = app.descendants(matching: .any)["trend-summary"]
-        XCTAssertTrue(summary.label.contains("in the last 3 months"), "Summary missing change text: \(summary.label)")
+        XCTAssertTrue(summary.label.contains("since your first reading"), "Summary missing change text: \(summary.label)")
         for range in ["1M", "All"] {
             picker.buttons[range].tap()
             XCTAssertTrue(chart.waitForExistence(timeout: 5), "Chart missing for \(range)")

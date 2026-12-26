@@ -8,6 +8,7 @@ struct ScaleWeighInView: View {
 
     @Environment(\.openURL) private var openURL
     @Environment(\.displayUnit) private var displayUnit
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase = Phase.scanning
     @State private var isSaving = false
     @State private var saveFailed = false
@@ -47,12 +48,21 @@ struct ScaleWeighInView: View {
         }
     }
 
+    private var phaseAnimation: Animation {
+        reduceMotion ? .easeOut(duration: 0.2) : .snappy(duration: 0.35)
+    }
+
+    private var phaseTransition: AnyTransition {
+        reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.96))
+    }
+
     @ViewBuilder
     private var content: some View {
         if saved {
             WeighInStageView(stage: .saved)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityIdentifier("scale-saved")
+                .transition(phaseTransition)
         } else {
             phaseContent
         }
@@ -69,6 +79,7 @@ struct ScaleWeighInView: View {
                     .accessibilityIdentifier("scale-manual")
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .transition(phaseTransition)
         case .reviewing(let measurement):
             List {
                 Section {
@@ -86,10 +97,17 @@ struct ScaleWeighInView: View {
                     }
                     Text("Source: \(measurement.sourceLabel)")
                         .accessibilityIdentifier("scale-source")
-                } footer: {
-                    Text("Someone else may have stepped on this scale. Save the reading only if it is yours.")
                 }
-                Section {
+            }
+            .safeAreaInset(edge: .bottom) {
+                VStack(spacing: 12) {
+                    Text("Someone else may have stepped on this scale. Save the reading only if it is yours.")
+                        .font(.footnote)
+                        .foregroundStyle(.mutedText)
+                        .multilineTextAlignment(.center)
+                    if saveFailed {
+                        ErrorLabel(message: "The reading could not be saved. Try again.")
+                    }
                     Button {
                         Task { await submit(measurement) }
                     } label: {
@@ -106,12 +124,11 @@ struct ScaleWeighInView: View {
                         .frame(maxWidth: .infinity)
                         .disabled(isSaving || saved)
                         .accessibilityIdentifier("scale-discard")
-                } footer: {
-                    if saveFailed {
-                        ErrorLabel(message: "The reading could not be saved. Try again.")
-                    }
                 }
+                .padding()
+                .background(.bar)
             }
+            .transition(phaseTransition)
         case .failed(let failure, let message):
             List {
                 Section {
@@ -129,6 +146,7 @@ struct ScaleWeighInView: View {
                         .accessibilityIdentifier("scale-manual")
                 }
             }
+            .transition(phaseTransition)
         }
     }
 
@@ -142,10 +160,14 @@ struct ScaleWeighInView: View {
         guard !Task.isCancelled else { return }
         switch result {
         case .measured(let measurement):
-            phase = .reviewing(measurement)
+            withAnimation(phaseAnimation) {
+                phase = .reviewing(measurement)
+            }
         case .failed(let failure):
             guard let message = failure.message else { return cancel() }
-            phase = .failed(failure, message)
+            withAnimation(phaseAnimation) {
+                phase = .failed(failure, message)
+            }
         }
     }
 
@@ -156,7 +178,9 @@ struct ScaleWeighInView: View {
         defer { isSaving = false }
         do {
             try await save(measurement)
-            saved = true
+            withAnimation(phaseAnimation) {
+                saved = true
+            }
         } catch is CancellationError {
         } catch {
             saveFailed = true

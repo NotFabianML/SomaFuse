@@ -31,21 +31,20 @@ Context: HealthKit on iPhone already receives Watch-sourced samples (T013). A wa
 | [Watch context (spec 003)](specs/003-watch-context/spec.md) | Daily energy in Lab and resting heart rate in Trends | Health values stay in the app | Optional reads through existing iPhone HealthKit capability | Draft spec. Reuse samples already synced to iPhone. |
 | [watchOS companion (spec 004)](specs/004-watch-app/spec.md) | Latest weigh-in in the app. Days since weigh-in on the watch face. | Sharing defaults off. Face weight requires a separate opt-in. | Embedded watchOS target and device pairing. No Watch HealthKit. Verify Personal Team signing. | Draft spec. Verify signing and pairing before build approval. |
 
-## V2 status (0.2.0, 2026-12-26)
+## V2 status (0.3.2, 2026-12-26)
 
 - Shipped [Reminders (spec 002)](specs/002-reminders/spec.md) ([#150](https://github.com/NotFabianML/SomaFuse/issues/150), [PR #159](https://github.com/NotFabianML/SomaFuse/pull/159)).
 - Shipped [Watch context (spec 003)](specs/003-watch-context/spec.md) ([#156](https://github.com/NotFabianML/SomaFuse/issues/156), [PR #158](https://github.com/NotFabianML/SomaFuse/pull/158), [PR #160](https://github.com/NotFabianML/SomaFuse/pull/160)).
-- Shipped [watchOS glance (spec 004)](specs/004-watch-app/spec.md) ([#165](https://github.com/NotFabianML/SomaFuse/issues/165), [PR #166](https://github.com/NotFabianML/SomaFuse/pull/166)).
-- Shipped Section accents and live weigh-in feedback ([#151](https://github.com/NotFabianML/SomaFuse/issues/151), [PR #161](https://github.com/NotFabianML/SomaFuse/pull/161), [PR #163](https://github.com/NotFabianML/SomaFuse/pull/163), [PR #167](https://github.com/NotFabianML/SomaFuse/pull/167)).
-- Shipped Trends performance ([#152](https://github.com/NotFabianML/SomaFuse/issues/152), [PR #157](https://github.com/NotFabianML/SomaFuse/pull/157)).
-- Shipped CI smoke tier and split UI tests ([#153](https://github.com/NotFabianML/SomaFuse/issues/153), [PR #154](https://github.com/NotFabianML/SomaFuse/pull/154), [PR #164](https://github.com/NotFabianML/SomaFuse/pull/164)).
-- The days-since watch complication ([US2 of spec 004](specs/004-watch-app/spec.md#us2--see-days-since-the-last-weigh-in-p2)) is built on develop (#173). The opt-in to show weight on the watch face is not built. An App Group on a Personal Team needs a device check.
-- Motion polish (#174) is on develop.
-- Physical checks are pending for reminder delivery, the Health read prompt and watch delivery.
+- Shipped [watchOS glance, days-since complication and face-weight opt-in (spec 004)](specs/004-watch-app/spec.md) ([#165](https://github.com/NotFabianML/SomaFuse/issues/165), [PR #166](https://github.com/NotFabianML/SomaFuse/pull/166), [PR #173](https://github.com/NotFabianML/SomaFuse/pull/173), [PR #176](https://github.com/NotFabianML/SomaFuse/pull/176)).
+- Shipped section accents, live weigh-in feedback and weigh-in transitions ([#151](https://github.com/NotFabianML/SomaFuse/issues/151), [PR #161](https://github.com/NotFabianML/SomaFuse/pull/161), [PR #163](https://github.com/NotFabianML/SomaFuse/pull/163), [PR #167](https://github.com/NotFabianML/SomaFuse/pull/167), [PR #190](https://github.com/NotFabianML/SomaFuse/pull/190)).
+- Shipped guided profile setup on Today ([#185](https://github.com/NotFabianML/SomaFuse/issues/185), [PR #186](https://github.com/NotFabianML/SomaFuse/pull/186)).
+- Shipped Trends performance ([#152](https://github.com/NotFabianML/SomaFuse/issues/152), [PR #157](https://github.com/NotFabianML/SomaFuse/pull/157)) and motion polish ([PR #174](https://github.com/NotFabianML/SomaFuse/pull/174)).
+- Shipped CI smoke tier, split UI tests and affected-package selection ([#153](https://github.com/NotFabianML/SomaFuse/issues/153), [PR #154](https://github.com/NotFabianML/SomaFuse/pull/154), [PR #164](https://github.com/NotFabianML/SomaFuse/pull/164), [PR #171](https://github.com/NotFabianML/SomaFuse/pull/171)).
+- Fixed V2 review findings ([PR #180](https://github.com/NotFabianML/SomaFuse/pull/180), [PR #181](https://github.com/NotFabianML/SomaFuse/pull/181)). 0.3.1 does not build; 0.3.2 restores the project settings ([PR #187](https://github.com/NotFabianML/SomaFuse/pull/187)).
+- Physical checks are pending: reminder delivery, the Health read prompt, watch delivery, the complication on a face and the App Group on a Personal Team.
 
 Next steps:
 
-- Reminders spec: [feature 002](specs/002-reminders/spec.md).
-- Write a separate spec for reminders before any code. Test denial, missing permission and text that contains no values.
-- Do not start widget or watch work until #21 closes and a paid team or device test settles the entitlement questions.
-- Re-check [Apple review rule 5.1.3](https://developer.apple.com/app-store/review/guidelines/#health-and-health-research) before any surface shows health values outside the app.
+- Run the pending physical checks above on the iPhone and Apple Watch.
+- Re-check [Apple review rule 5.1.3](https://developer.apple.com/app-store/review/guidelines/#health-and-health-research) before any new surface shows health values outside the app.
+- #136 (comparison with Zepp) and #23 (paid team for iCloud preferences) stay open.
