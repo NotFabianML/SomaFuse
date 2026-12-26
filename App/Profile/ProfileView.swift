@@ -11,6 +11,7 @@ struct ProfileView: View {
     @State private var exportRequest: ExportRequest?
     @State private var confirmingErase = false
     @State private var eraseFailed = false
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         NavigationStack {
@@ -21,6 +22,7 @@ struct ProfileView: View {
                     .disabled(model.state != .ready)
                 healthSection
                     .disabled(model.state != .ready)
+                reminderSection
                 dataSection
             }
             .navigationTitle("Profile")
@@ -93,6 +95,65 @@ struct ProfileView: View {
         } header: {
             Text("Units").foregroundStyle(.mutedText)
         }
+    }
+
+    private var reminderSection: some View {
+        let reminders = model.reminders
+        return Section {
+            Toggle(
+                "Weekly weigh-in reminder",
+                isOn: Binding(get: { reminders.isEnabled }, set: { enabled in Task { await reminders.setEnabled(enabled) } })
+            )
+            .accessibilityIdentifier(reminderToggleIdentifier)
+            if reminders.isEnabled {
+                Picker("Day", selection: Binding(get: { reminders.weekday }, set: { day in Task { await reminders.setWeekday(day) } })) {
+                    ForEach(orderedWeekdays, id: \.self) { day in
+                        Text(Calendar.current.weekdaySymbols[day - 1]).tag(day)
+                    }
+                }
+                .accessibilityIdentifier("reminder-day")
+                DatePicker("Time", selection: reminderTime, displayedComponents: .hourAndMinute)
+                    .accessibilityIdentifier("reminder-time")
+            }
+            if reminders.permissionDenied {
+                ErrorLabel(message: "Notifications are off for SomaFuse. Turn them on in Settings to use reminders.")
+                    .font(.footnote)
+                Button("Open Settings") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
+                .accessibilityIdentifier("reminder-open-settings")
+            }
+        } header: {
+            Text("Reminders").foregroundStyle(.mutedText)
+        } footer: {
+            Text("A notification that says it is time to weigh in. It never shows your readings.").foregroundStyle(.mutedText)
+        }
+    }
+
+    private var reminderToggleIdentifier: String {
+        #if DEBUG
+        model.reminders.hasPendingRequest ? "reminder-toggle-pending" : "reminder-toggle-idle"
+        #else
+        "reminder-toggle"
+        #endif
+    }
+
+    private var orderedWeekdays: [Int] {
+        let first = Calendar.current.firstWeekday
+        return (0..<7).map { (first - 1 + $0) % 7 + 1 }
+    }
+
+    private var reminderTime: Binding<Date> {
+        let reminders = model.reminders
+        return Binding(
+            get: {
+                Calendar.current.date(bySettingHour: reminders.minuteOfDay / 60, minute: reminders.minuteOfDay % 60, second: 0, of: .now) ?? .now
+            },
+            set: { date in
+                let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+                Task { await reminders.setMinuteOfDay((parts.hour ?? 0) * 60 + (parts.minute ?? 0)) }
+            }
+        )
     }
 
     private var dataSection: some View {

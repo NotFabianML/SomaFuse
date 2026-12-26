@@ -22,6 +22,7 @@ final class AppModel {
     private(set) var bmiEstimates: [BMIEstimate] = []
     private(set) var compositionEstimates: [CompositionEstimate] = []
     let health = HealthConnection()
+    let reminders = ReminderModel()
 
     private let directory: URL
     private var store: HealthStore?
@@ -109,6 +110,7 @@ final class AppModel {
             throw error
         }
         health.reset()
+        await reminders.reset()
         await reopen()
     }
 
