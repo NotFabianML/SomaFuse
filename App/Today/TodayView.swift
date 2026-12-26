@@ -5,6 +5,7 @@ struct TodayView: View {
     let showTrends: () -> Void
     @State private var sheet: Sheet?
     @State private var pendingDeletion: Reading?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private static let historyLimit = 14
 
@@ -114,17 +115,35 @@ struct TodayView: View {
                 }
                 Section {} footer: { DisclaimerText() }
             }
-            .safeAreaInset(edge: .bottom) {
-                Button { sheet = .scale } label: {
-                    Text("Weigh with scale").foregroundStyle(.onBody).frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .padding(.horizontal)
-                .padding(.bottom, 8)
-                .accessibilityIdentifier("weigh-scale")
-            }
+            .safeAreaInset(edge: .bottom) { weighButton }
             .deletingReadings(model: model, pending: $pendingDeletion)
+        }
+    }
+
+    private var weighButton: some View {
+        Button { sheet = .scale } label: {
+            Label("Weigh with scale", systemImage: "scalemass")
+                .labelStyle(WeighLabelStyle(compact: dynamicTypeSize.isAccessibilitySize))
+                .foregroundStyle(.onBody)
+        }
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
+        .frame(maxWidth: .infinity, alignment: dynamicTypeSize.isAccessibilitySize ? .trailing : .center)
+        .padding(.horizontal)
+        .padding(.bottom, 8)
+        .accessibilityLabel("Weigh with scale")
+        .accessibilityIdentifier("weigh-scale")
+    }
+}
+
+private struct WeighLabelStyle: LabelStyle {
+    let compact: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        if compact {
+            configuration.icon
+        } else {
+            configuration.title.frame(maxWidth: .infinity)
         }
     }
 }
