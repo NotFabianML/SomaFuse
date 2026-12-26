@@ -19,6 +19,8 @@ This review used source inspection and the supplied Release binary check.
 
 ## Checklist
 
+T025 requires Lab to label stock-compatible values as estimates and make no medical claims.
+
 | Item | Status | Evidence | Action |
 |---|---|---|---|
 | 1.4.1 health and medical claims | met (repo) | Lab labels the outputs “Unverified research estimate.” Its footer says “Estimates are not diagnoses, and no model is ranked as more accurate.” See `App/Lab/LabView.swift`. | Gap 5 for metadata. |

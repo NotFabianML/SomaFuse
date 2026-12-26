@@ -57,6 +57,10 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
   - Lab: store state, actionable Add height, evidence badges; Profile: storage banner, auto export with warning first.
   - Lab: per-model history with Model changed and Profile changed markers (#88).
 
+- [ ] T025 Zepp parity: stock-compatible tier, research alternatives and Lab presentation [#136](https://github.com/NotFabianML/SomaFuse/issues/136)
+  - Port the MIT-licensed formulas with attribution in Notices. Test against synthetic fixtures generated from the original code. Cover missing inputs and boundary cases.
+  - Add FFMI, FMI and Cunningham BMR using Wu FFM. Show the Janssen topology assumption. Present stock and research estimates side by side in Lab with English and Spanish evidence labels. Check Dynamic Type, VoiceOver and reduced motion.
+
 ## US3
 
 - [ ] T013 [P] [US3] Read optional Apple Health context in `Packages/Devices/Health` [#13](https://github.com/NotFabianML/SomaFuse/issues/13). Requires [#3](https://github.com/NotFabianML/SomaFuse/issues/3), [#8](https://github.com/NotFabianML/SomaFuse/issues/8). Request scoped reads on demand. Handle empty, revoked, overlapping, delayed and deleted samples, time zones and source filtering. Confirm offline flow without access.
