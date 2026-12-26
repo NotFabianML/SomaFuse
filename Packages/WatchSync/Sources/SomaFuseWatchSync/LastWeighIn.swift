@@ -8,7 +8,8 @@ public enum LastWeighIn {
     static let faceUnitKey = "faceWeightUnit"
 
     public static var sharedDefaults: UserDefaults? {
-        (Bundle.main.object(forInfoDictionaryKey: appGroupInfoKey) as? String).flatMap(UserDefaults.init(suiteName:))
+        (Bundle.main.object(forInfoDictionaryKey: appGroupInfoKey) as? String)
+            .flatMap { $0.isEmpty ? nil : UserDefaults(suiteName: $0) }
     }
 
     public static func days(since date: Date, now: Date = .now, calendar: Calendar = .current) -> Int {
@@ -44,15 +45,19 @@ public enum LastWeighIn {
         return Measurement(value: kilograms, unit: UnitMass.kilograms).converted(to: unit.mass)
     }
 
-    public static func storeFaceWeight(_ summary: WatchSummary?, in defaults: UserDefaults?) {
-        guard let defaults else { return }
+    @discardableResult
+    public static func storeFaceWeight(_ summary: WatchSummary?, in defaults: UserDefaults?) -> Bool {
+        guard let defaults else { return false }
+        let storedKilograms = defaults.object(forKey: faceKilogramsKey) as? Double
+        let storedUnit = defaults.string(forKey: faceUnitKey)
         guard let summary, isFaceWeightEnabled(in: defaults) else {
             defaults.removeObject(forKey: faceKilogramsKey)
             defaults.removeObject(forKey: faceUnitKey)
-            return
+            return storedKilograms != nil || storedUnit != nil
         }
         defaults.set(summary.kilograms, forKey: faceKilogramsKey)
         defaults.set(summary.unit.rawValue, forKey: faceUnitKey)
+        return storedKilograms != summary.kilograms || storedUnit != summary.unit.rawValue
     }
 
     public static func clear(in defaults: UserDefaults?) {

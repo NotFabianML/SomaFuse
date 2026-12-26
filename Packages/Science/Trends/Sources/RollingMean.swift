@@ -33,7 +33,7 @@ public struct RollingMean: Hashable, Sendable {
     public init(identifier: String, version: Int, days: Int, minimumSamples: Int = 3) {
         self.identifier = identifier
         self.version = version
-        self.window = TimeInterval(days) * 86_400
+        self.window = TimeInterval(max(days, 1)) * 86_400
         self.minimumSamples = minimumSamples
     }
 

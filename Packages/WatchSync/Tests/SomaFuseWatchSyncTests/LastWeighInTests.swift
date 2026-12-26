@@ -46,3 +46,15 @@ import Testing
     #expect(LastWeighIn.faceWeight(in: defaults) == nil)
     #expect(!LastWeighIn.isFaceWeightEnabled(in: defaults))
 }
+
+@Test func faceWeightReportsUnitChangesWithSameKilograms() throws {
+    let suite = "LastWeighInTests.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    LastWeighIn.setFaceWeightEnabled(true, in: defaults)
+    let kilograms = WatchSummary(kilograms: 71, date: .now, previousKilograms: nil, unit: .kilogram)
+    let pounds = WatchSummary(kilograms: 71, date: .now, previousKilograms: nil, unit: .pound)
+    #expect(LastWeighIn.storeFaceWeight(kilograms, in: defaults))
+    #expect(!LastWeighIn.storeFaceWeight(kilograms, in: defaults))
+    #expect(LastWeighIn.storeFaceWeight(pounds, in: defaults))
+}
