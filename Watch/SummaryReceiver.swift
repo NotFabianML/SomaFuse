@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import SomaFuseWatchSync
 import WatchConnectivity
+import WidgetKit
 
 @Observable
 final class SummaryReceiver: NSObject {
@@ -12,13 +13,16 @@ final class SummaryReceiver: NSObject {
         case ready(WatchSummary)
     }
 
-    private(set) var state = State.empty
+    private(set) var state = State.empty {
+        didSet { shareLastWeighInDate() }
+    }
 
     override init() {
         super.init()
         #if DEBUG
         if ProcessInfo.processInfo.environment["SOMAFUSE_FAKE_WATCH_SUMMARY"] == "1" {
-            state = .ready(WatchSummary(kilograms: 71, date: .now.addingTimeInterval(-86_400), previousKilograms: 72, unit: .kilogram))
+            state = .ready(WatchSummary(kilograms: 71, date: .now.addingTimeInterval(-2 * 86_400), previousKilograms: 72, unit: .kilogram))
+            shareLastWeighInDate()
             return
         }
         #endif
@@ -28,6 +32,16 @@ final class SummaryReceiver: NSObject {
         }
         WCSession.default.delegate = self
         WCSession.default.activate()
+    }
+
+    private func shareLastWeighInDate() {
+        let date: Date? = switch state {
+        case .ready(let summary), .phoneUnavailable(let summary?): summary.date
+        default: nil
+        }
+        if LastWeighIn.store(date, in: LastWeighIn.sharedDefaults) {
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
 
     nonisolated private static func state(for dictionary: [String: Any], activated: Bool) -> State {

@@ -1,8 +1,12 @@
 # Watch app · feature 004 (V2)
 
-Status: Built in 0.2.0 (US2 deferred) · Part of [#22](https://github.com/NotFabianML/SomaFuse/issues/22) · [V2 evaluation](../../ROADMAP.md#v2-evaluation-watch-companion-and-widgets-t022) · [Privacy design](../../PRIVACY.md).
+Status: US1 built in 0.2.0, US2 days-only complication built ([#165](https://github.com/NotFabianML/SomaFuse/issues/165)) · Part of [#22](https://github.com/NotFabianML/SomaFuse/issues/22) · [V2 evaluation](../../ROADMAP.md#v2-evaluation-watch-companion-and-widgets-t022) · [Privacy design](../../PRIVACY.md).
 
 US1 (glance and phone opt-in) was built on the simulator. US3 needs no code. WatchConnectivity delivery between simulators and physical signing, installation and pairing (SC05) are unverified.
+
+US2 adds the `SomaFuseWatchWidget` WidgetKit extension embedded in the watch app. It supports circular, rectangular and inline accessory families and shows only the day count. The watch app shares the last weigh-in date, and nothing else, with the extension through the App Group `group.<watch app bundle id>`, which `Config/Watch.xcconfig` and `Config/WatchWidget.xcconfig` derive from the bundle id. Clearing the summary removes the date and reloads timelines. The separate face weight opt-in is not built yet, so the complication is always days only. App Groups on a free Personal Team still need checking on a device.
+
+Simulator delivery check, 2026-12-26, iOS 27.3 and watchOS 27.3 pair recreated with `simctl pair` and `pair_activate`: the pair reports active and connected and the iPhone `wcd` logs `isPaired: YES`, but it fails `fetchInstalledApplicationsForPairedDevice due to NSXPCConnectionInvalid` because `com.apple.appconduitd.device-connection` is missing. The embedded watch app never auto-installs. Installed directly, the watch `wcd` logs `Failed to get applicationInfo for client with communicationID org.example.SomaFuse.watchkitapp`, so no context arrives. Delivery stays open for a physical pair.
 
 The iPhone is the only source of truth. The watch displays a copy of the latest weigh-in summary.
 
