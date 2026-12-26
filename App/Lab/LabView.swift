@@ -25,7 +25,7 @@ struct LabView: View {
                     .accessibilityIdentifier("lab-mode")
                     .padding([.horizontal, .top])
                     if mode == .summary {
-                        LabSummaryView(summary: LabSummary(entries: model.lab), energy: dailyEnergy)
+                        LabSummaryView(summary: LabSummary(entries: model.lab), energy: dailyEnergy) { editingHeight = true }
                     } else {
                         technicalList
                     }

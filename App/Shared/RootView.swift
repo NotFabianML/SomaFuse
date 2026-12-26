@@ -29,7 +29,7 @@ struct RootView: View {
                 TodayView(model: model, showTrends: { selection = .trends })
             }
             Tab("Trends", systemImage: "chart.xyaxis.line", value: AppTab.trends) {
-                TrendsView(model: model)
+                TrendsView(model: model, showToday: { selection = .today })
             }
             Tab("Lab", systemImage: "flask", value: AppTab.lab) {
                 LabView(model: model)
