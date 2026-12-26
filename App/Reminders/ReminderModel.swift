@@ -94,7 +94,7 @@ final class ReminderModel {
         let task = Task { [weekday, minuteOfDay] in
             if isEnabled {
                 try? await scheduler.schedule(weekday: weekday, hour: minuteOfDay / 60, minute: minuteOfDay % 60)
-                if !isEnabled, !Task.isCancelled { await scheduler.cancel() }
+                if !isEnabled { await scheduler.cancel() }
             }
             await refreshPending()
         }

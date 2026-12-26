@@ -141,6 +141,11 @@ public struct HealthKitContextReader: Sendable {
         ) { $0.sumQuantity() }
     }
 
+    public func needsAdditionalAccess() async -> Bool {
+        guard HKHealthStore.isHealthDataAvailable(), let types = requestTypes else { return false }
+        return (try? await HKHealthStore().statusForAuthorizationRequest(toShare: [], read: types)) == .shouldRequest
+    }
+
     public func restingHeartRateDays(days: Int, now: Date = .now) async -> [DailyValue] {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: now)

@@ -40,14 +40,6 @@ final class HealthConnection {
     private var energyGeneration = 0
     private var restingHeartRateGeneration = 0
 
-    private static var readTypes: Set<HKObjectType> {
-        let identifiers: [HKQuantityTypeIdentifier] = [.activeEnergyBurned, .restingHeartRate]
-        var types: Set<HKObjectType> = [HKObjectType.workoutType()]
-        types.formUnion(identifiers.compactMap { HKObjectType.quantityType(forIdentifier: $0) })
-        types.formUnion(HKObjectType.categoryType(forIdentifier: .sleepAnalysis).map { [$0] } ?? [])
-        return types
-    }
-
     private enum Key {
         static let connected = "healthContextRequested"
         static let export = "healthWeightExportEnabled"
@@ -137,8 +129,8 @@ final class HealthConnection {
         #if DEBUG
         if FakeHealthFlags.isRequested { return }
         #endif
-        let status = try? await HKHealthStore().statusForAuthorizationRequest(toShare: [], read: Self.readTypes)
-        needsAdditionalAccess = isConnected && status == .shouldRequest
+        let needed = await reader.needsAdditionalAccess()
+        needsAdditionalAccess = isConnected && needed
     }
 
     func eraseExportQueue() async throws {
