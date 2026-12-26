@@ -1,6 +1,7 @@
 import SomaFuseCore
 import SomaFuseHealthContext
 import SomaFuseScience
+import SomaFuseTrends
 import SwiftUI
 
 enum LabMode: String, CaseIterable {
@@ -15,6 +16,7 @@ struct LabView: View {
     @State private var now = Date.now
     @State private var summary = Memo<[LabEntry], LabSummary>()
     @State private var energy = Memo<EnergyInputs, DailyEnergyEstimate?>()
+    @State private var fusion = Memo<FusionInputs, FusionMetrics>()
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("labMode") private var mode = LabMode.summary
 
@@ -41,7 +43,7 @@ struct LabView: View {
                         .accessibilityIdentifier("lab-mode")
                         .padding([.horizontal, .top])
                         if mode == .summary {
-                            LabSummaryView(summary: summary.value(for: model.lab) { LabSummary(entries: model.lab) }, energy: dailyEnergy) { editingHeight = true }
+                            LabSummaryView(summary: summary.value(for: model.lab) { LabSummary(entries: model.lab) }, energy: dailyEnergy, fusion: fusionMetrics) { editingHeight = true }
                         } else {
                             technicalList
                         }
@@ -49,7 +51,10 @@ struct LabView: View {
                 }
             }
             .navigationTitle("Lab")
-            .task { await model.health.refreshEnergy() }
+            .task {
+                await model.health.refreshEnergy()
+                await model.health.refreshFusionContext()
+            }
             .onAppear { now = .now }
             .onChange(of: scenePhase) { if scenePhase == .active { now = .now } }
             .sectionAccent(Accent.lab)
@@ -81,6 +86,21 @@ struct LabView: View {
                 calendar: .current
             )
         }
+    }
+
+    private var fusionMetrics: FusionMetrics {
+        let fatFreeMass = model.lab.first { $0.metric == .fatFreeMass && !$0.isStock && $0.result != nil }
+        let inputs = FusionInputs(
+            vo2Samples: model.health.vo2MaxSamples,
+            weighIn: model.readings.first?.capturedAt,
+            weightKilograms: fatFreeMass?.weight?.converted(to: .kilograms).value,
+            fatFreeMassKilograms: fatFreeMass?.result,
+            fatFreeMassModel: fatFreeMass?.shortName,
+            weights: model.readings.map {
+                TrendPoint(id: $0.id, date: $0.capturedAt, kilograms: $0.weight.converted(to: .kilograms).value)
+            }
+        )
+        return fusion.value(for: inputs) { FusionMetrics(inputs) }
     }
 
     private static let staleBasalAge: TimeInterval = 14 * 86_400

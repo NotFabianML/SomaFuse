@@ -6,6 +6,7 @@ import SwiftUI
 struct LabSummaryView: View {
     let summary: LabSummary
     let energy: DailyEnergyEstimate?
+    let fusion: FusionMetrics
     let addHeight: () -> Void
     @Environment(\.displayUnit) private var displayUnit
 
@@ -22,9 +23,13 @@ struct LabSummaryView: View {
                     Text("More from research").font(.title3.weight(.semibold)).padding(.top, 8).accessibilityAddTraits(.isHeader)
                     ForEach(research) { cardLink($0) }
                 }
+                if let vo2 = fusion.vo2 {
+                    VO2PerFFMCard(vo2: vo2)
+                }
                 if let energy {
                     DailyEnergyCard(energy: energy)
                 }
+                EnergyBalanceCard(result: fusion.energy)
                 if !summary.unavailable.isEmpty {
                     unavailableCard
                 }
@@ -261,10 +266,19 @@ struct LabChangeLine: View {
                 line(
                     rounded == 0 ? "equal" : (rounded > 0 ? "arrow.up.right" : "arrow.down.right"),
                     text: rounded == 0 ? Text("since last") : Text("\(signed) since last"),
-                    spoken: spokenChange(rounded, magnitude: magnitude)
+                    spoken: spokenChange(rounded, magnitude: magnitude),
+                    favorability: favorability(of: rounded)
                 )
                 .settling(value: rounded)
             }
+        }
+    }
+
+    private func favorability(of change: Double) -> Bool? {
+        switch metric.preferredDirection {
+        case .neutral: nil
+        case .up: change == 0 ? nil : change > 0
+        case .down: change == 0 ? nil : change < 0
         }
     }
 
@@ -296,16 +310,16 @@ struct LabChangeLine: View {
         return unit.map { "\(number) \($0)" } ?? number
     }
 
-    private func line(_ symbol: String, text: Text, spoken: Text) -> some View {
+    private func line(_ symbol: String, text: Text, spoken: Text, favorability: Bool? = nil) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
             Image(systemName: symbol).accessibilityHidden(true)
             text.contentTransition(.numericText())
                 .fixedSize(horizontal: false, vertical: true)
         }
         .font(.caption)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(favorability.map { $0 ? AnyShapeStyle(Color.body) : AnyShapeStyle(Color.unfavorable) } ?? AnyShapeStyle(.secondary))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(spoken)
+        .accessibilityLabel(favorability.map { spoken + Text(verbatim: ", ") + Text($0 ? "lab.change.favorable" : "lab.change.unfavorable") } ?? spoken)
     }
 }
 
@@ -374,7 +388,7 @@ private struct RangeBand: View {
     }
 }
 
-private extension View {
+extension View {
     func summaryCardStyle() -> some View {
         padding()
             .frame(maxWidth: .infinity, alignment: .leading)

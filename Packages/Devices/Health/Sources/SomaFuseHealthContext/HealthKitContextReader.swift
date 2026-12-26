@@ -179,9 +179,9 @@ public struct HealthKitContextReader: Sendable {
         let samples = await quantitySamples(
             identifier: .appleSleepingWristTemperature,
             unit: .degreeCelsius(),
-            window: HealthWindow.trailingDays(days, endingAt: now, calendar: calendar)
+            window: clamped(HealthWindow.trailingDays(days, endingAt: now, calendar: calendar), to: now)
         )
-        return samples.map { DailyValue(day: calendar.startOfDay(for: $0.date), value: $0.value) }
+        return HealthContextBuilder.latestValuePerNight(samples, deviceTimeZone: calendar.timeZone)
     }
 
     public func sleepNights(days: Int, now: Date = .now) async -> [DailyValue] {
@@ -206,6 +206,10 @@ public struct HealthKitContextReader: Sendable {
             deviceTimeZone: calendar.timeZone,
             excludedSources: excludingOwnApp([])
         ).filter { $0.day >= window.start }
+    }
+
+    private func clamped(_ window: DateInterval, to now: Date) -> DateInterval {
+        DateInterval(start: window.start, end: max(window.start, min(window.end, now)))
     }
 
     private func quantitySamples(
@@ -233,7 +237,13 @@ public struct HealthKitContextReader: Sendable {
             guard value.isFinite, sample.endDate <= window.end,
                   !excluded.contains(sample.sourceRevision.source.bundleIdentifier)
             else { return nil }
-            return QuantitySample(date: sample.endDate, value: value)
+            let identifier = sample.metadata?[HKMetadataKeyTimeZone] as? String
+            return QuantitySample(
+                date: sample.endDate,
+                value: value,
+                start: sample.startDate,
+                timeZone: identifier.flatMap(TimeZone.init(identifier:))
+            )
         }
     }
 

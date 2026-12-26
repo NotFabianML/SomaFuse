@@ -46,6 +46,11 @@ final class AppModel {
             let store = try await HealthStore.open(directory: directory)
             self.store = store
             try? store.purgeTemporaryExports()
+            #if DEBUG
+            if ProcessInfo.processInfo.environment["SOMAFUSE_SEED_WEIGHINS"] == "1" {
+                try await store.seedDailyWeighIns(count: 14, endingDaysAgo: 1)
+            }
+            #endif
             try await refresh(from: store)
             state = .ready
             await health.resumeExport()
@@ -123,9 +128,9 @@ final class AppModel {
         guard state == .ready else { return }
         await health.refreshFlags(for: readings.map { ($0.id, $0.capturedAt) })
         await health.refreshEnergy()
-        await health.refreshFusionContext()
         await health.refreshAccessNeeds()
         await health.resumeExport()
+        await health.refreshFusionContext()
     }
 
     func export(_ format: ExportFormat) async throws -> URL {

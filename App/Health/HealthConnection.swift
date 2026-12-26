@@ -218,7 +218,7 @@ final class HealthConnection {
         async let vo2 = reader.vo2MaxSamples(since: vo2Start, now: now)
         async let hrv = reader.hrvSamples(from: hrvStart, to: now)
         async let temperature = reader.wristTemperatureNights(days: Self.contextLookbackDays, now: now)
-        async let sleep = reader.sleepNights(days: Self.vo2MaxLookbackDays, now: now)
+        async let sleep = reader.sleepNights(days: Self.contextLookbackDays, now: now)
         let (vo2Result, hrvResult, temperatureResult, sleepResult) = await (vo2, hrv, temperature, sleep)
         if Task.isCancelled || generation != fusionGeneration || !isConnected { return }
         vo2MaxSamples = vo2Result

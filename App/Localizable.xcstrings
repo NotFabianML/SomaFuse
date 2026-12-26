@@ -2835,6 +2835,294 @@
         }
       }
     },
+    "fusion.vo2ffm.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VO2 max per kg of fat-free mass (estimate)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VO2 máx. por kg de masa libre de grasa (estimación)"
+          }
+        }
+      }
+    },
+    "fusion.vo2ffm.unit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mL/kg FFM/min"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mL/kg MLG/min"
+          }
+        }
+      }
+    },
+    "fusion.vo2ffm.source" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VO2 max from %@ · fat-free mass from %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VO2 máx. del %@ · masa libre de grasa de %@"
+          }
+        }
+      }
+    },
+    "fusion.vo2ffm.needsFFM" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs a fat-free mass estimate."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere una estimación de masa libre de grasa."
+          }
+        }
+      }
+    },
+    "fusion.vo2ffm.needsVO2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No VO2 max within 14 days. Nearest: %d days away."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin VO2 máx. en 14 días. La más cercana: a %d días."
+          }
+        }
+      }
+    },
+    "fusion.vo2ffm.withinPerson" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For following your own changes over time. Not compared across people."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para seguir tus propios cambios en el tiempo. No se compara entre personas."
+          }
+        }
+      }
+    },
+    "fusion.energy.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energy balance indicator"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indicador de balance energético"
+          }
+        }
+      }
+    },
+    "fusion.energy.explain" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Implied by your weight trend. Not your intake or your total daily energy."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Implícito en tu tendencia de peso. No es tu ingesta ni tu gasto energético diario total."
+          }
+        }
+      }
+    },
+    "fusion.energy.window" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d weigh-ins over %d days"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d pesajes en %d días"
+          }
+        }
+      }
+    },
+    "fusion.energy.slope" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trend %@ kg/week"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tendencia %@ kg/semana"
+          }
+        }
+      }
+    },
+    "fusion.energy.surplus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surplus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Superávit"
+          }
+        }
+      }
+    },
+    "fusion.energy.deficit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deficit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déficit"
+          }
+        }
+      }
+    },
+    "fusion.energy.needMore" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs at least 10 weigh-ins over 14 days."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere al menos 10 pesajes en 14 días."
+          }
+        }
+      }
+    },
+    "fusion.energy.needMoreWeighIns" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d more weigh-ins needed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faltan %d pesajes."
+          }
+        }
+      }
+    },
+    "fusion.energy.needMoreDays" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d more days needed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faltan %d días."
+          }
+        }
+      }
+    },
+    "fusion.estimateNote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimate for context only. Not a diagnosis."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación solo como contexto. No es un diagnóstico."
+          }
+        }
+      }
+    },
+    "lab.change.favorable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "favorable"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "favorable"
+          }
+        }
+      }
+    },
+    "lab.change.unfavorable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unfavorable"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "desfavorable"
+          }
+        }
+      }
+    },
     "watchContext.energy.title" : {
       "localizations" : {
         "en" : {
