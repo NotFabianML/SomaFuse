@@ -7,6 +7,7 @@
 - Confirm a scale weigh-in and save weight and impedance, or enter weight manually.
 - Explore Lab estimates in Summary and Technical views. Open saved readings to see the inputs and assumptions behind their estimates.
 - Track changes in Trends with a rolling average, an uncertainty band, and workout and short-sleep markers.
+- Compare body fat, muscle, body water and basal metabolism over time in Trends, one line per formula, with formula-update breaks and a summary of how far formulas differ.
 - Connect Apple Health to use workout and sleep context. Opt in separately to export confirmed scale weights.
 - Use SomaFuse in English or Spanish.
 
@@ -31,6 +32,7 @@
 ### Science
 
 - Lab shows Mi Fit and Zepp-compatible estimates alongside published research estimates when inputs allow. Stock-app ranges appear where available.
+- Stock-app formulas match the community reference exactly on 40 fixture cases and 20,000 random inputs.
 - Lab labels the evidence behind each estimate and shows validation populations and reported error where available.
 
 ### Known limits
