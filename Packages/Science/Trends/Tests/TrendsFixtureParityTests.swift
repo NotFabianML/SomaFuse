@@ -123,6 +123,25 @@ private func loadFixture() throws -> TrendsFixture {
         }
     }
 
+    @Test func pairedDifferencesKeepLastValuePerSession() throws {
+        let first = ModelSeries(name: "A", values: [
+            SessionValue(sessionID: sessionID(1), value: 99),
+            SessionValue(sessionID: sessionID(1), value: 5),
+            SessionValue(sessionID: sessionID(2), value: 8)
+        ])
+        let second = ModelSeries(name: "B", values: [
+            SessionValue(sessionID: sessionID(1), value: 99),
+            SessionValue(sessionID: sessionID(1), value: 4),
+            SessionValue(sessionID: sessionID(2), value: 5)
+        ])
+
+        #expect(pairedDifferences(series: [first, second]).isEmpty)
+        let pair = try #require(pairedDifferences(series: [first, second], minimumSessions: 2).first)
+        #expect(pair.sessionCount == 2)
+        #expect(pair.mean == 2)
+        #expect(pair.standardDeviation == Double(2).squareRoot())
+    }
+
     @Test func pairedDifferencesMatchSharedPythonFixture() throws {
         let fixture = try loadFixture()
         for comparison in fixture.comparisons {
@@ -160,6 +179,28 @@ private func loadFixture() throws -> TrendsFixture {
         for ((days, _), summary) in zip(windows, summaries) {
             #expect(summary.count == readings.count - 2)
             #expect(summary.last?.sampleCount == days)
+        }
+    }
+
+    @Test func twoYearsOfDailyReadingsAcrossFourModelsCompleteWithinBudget() {
+        let models = (0..<4).map { model in
+            (0..<730).map { day in
+                ModelEstimate(
+                    date: Date(timeIntervalSince1970: Double(day) * secondsPerDay),
+                    value: 20 + Double(model) + Double(day % 11) / 10,
+                    modelIdentifier: "model-\(model)",
+                    modelVersion: "1"
+                )
+            }
+        }
+        let clock = ContinuousClock()
+        let start = clock.now
+        let summaries = models.flatMap { estimates in windows.map { $0.mean.summarize(estimates) } }
+        let elapsed = start.duration(to: clock.now)
+
+        #expect(elapsed < .milliseconds(500), "Four models took \(elapsed)")
+        for summary in summaries {
+            #expect(summary.first?.windows.count == 728)
         }
     }
     #endif

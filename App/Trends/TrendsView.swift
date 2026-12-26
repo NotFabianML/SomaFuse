@@ -1,4 +1,5 @@
 import Charts
+import SomaFuseHealthContext
 import SomaFuseTrends
 import SwiftUI
 
@@ -58,6 +59,12 @@ private extension Color {
     })
 }
 
+struct WeightRollingInputs: Equatable {
+    let points: [TrendPoint]
+    let window: TrendWindow
+    let start: Date
+}
+
 enum TrendWindow: Int, CaseIterable, Identifiable {
     case seven = 7
     case fourteen = 14
@@ -80,6 +87,7 @@ enum TrendWindow: Int, CaseIterable, Identifiable {
 
 struct TrendsView: View {
     let model: AppModel
+    let showToday: () -> Void
     @AppStorage("trendsWindowDays") private var windowDays = TrendWindow.seven.rawValue
     @AppStorage("trendsRange") private var rangeID = TrendRange.quarter.rawValue
     @State private var metricID = TrendMetric.weight.rawValue
@@ -100,6 +108,8 @@ struct TrendsView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var now = Date.now
     @State private var showDetails = false
+    @State private var showsRestingHeartRate = false
+    @State private var weightRolling = Memo<WeightRollingInputs, [RollingPoint]>()
 
     private var flaggedReadings: [Reading] {
         model.readings.filter { model.health.workoutFlags.contains($0.id) }
@@ -120,8 +130,10 @@ struct TrendsView: View {
             content
                 .task(id: refreshKey) {
                     await model.health.refreshFlags(for: model.readings.map { ($0.id, $0.capturedAt) })
+                    await model.health.refreshRestingHeartRate()
                 }
                 .navigationTitle("Trends")
+                .sectionAccent(Accent.trends)
                 .onAppear { now = .now }
                 .onChange(of: scenePhase) { if scenePhase == .active { now = .now } }
         }
@@ -139,11 +151,15 @@ struct TrendsView: View {
                 description: Text("Local storage could not be opened. Existing readings were not changed.")
             )
         case .ready where model.readings.isEmpty:
-            ContentUnavailableView(
-                "No trend yet",
-                systemImage: "chart.xyaxis.line",
-                description: Text("Add readings to see them over time.")
-            )
+            ContentUnavailableView {
+                Label("No trend yet", systemImage: "chart.xyaxis.line")
+            } description: {
+                Text("Add readings to see them over time.")
+            } actions: {
+                Button("Go to Today", action: showToday)
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("trends-go-today")
+            }
         case .ready:
             trends
         }
@@ -158,13 +174,25 @@ struct TrendsView: View {
         }
         .pickerStyle(.segmented)
         .accessibilityIdentifier("range-picker")
-        Picker("Average window", selection: $windowDays) {
-            ForEach(TrendWindow.allCases) { option in
-                Text("\(option.rawValue) d").tag(option.rawValue)
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Average window")
+                .font(.footnote)
+                .foregroundStyle(.mutedText)
+                .accessibilityHidden(true)
+            Picker("Average window", selection: $windowDays) {
+                ForEach(TrendWindow.allCases) { option in
+                    Text("\(option.rawValue) d").tag(option.rawValue)
+                }
             }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("window-picker")
         }
-        .pickerStyle(.segmented)
-        .accessibilityIdentifier("window-picker")
+    }
+
+    private func rollingWeight(_ points: [TrendPoint], start: Date) -> [RollingPoint] {
+        weightRolling.value(for: WeightRollingInputs(points: points, window: window, start: start)) {
+            window.rolling.summarize(points).filter { $0.date >= start }
+        }
     }
 
     @ViewBuilder
@@ -185,7 +213,7 @@ struct TrendsView: View {
             rangeAndWindowPickers
             WeightChart(
                 points: rangePoints,
-                rolling: window.rolling.summarize(allPoints).filter { $0.date >= start },
+                rolling: rollingWeight(allPoints, start: start),
                 domain: domain,
                 windowDays: window.rawValue,
                 modelLabel: window.modelLabel,
@@ -199,6 +227,15 @@ struct TrendsView: View {
             ChartLegend(windowDays: window.rawValue, showsVariation: showDetails, showsWorkout: !flaggedInRange.isEmpty, showsShortSleep: !shortSleepInRange.isEmpty)
             Toggle("Show details", isOn: $showDetails)
                 .accessibilityIdentifier("details-toggle")
+            if !model.health.restingHeartRateDays.isEmpty {
+                Toggle("watchContext.restingHeartRate", isOn: $showsRestingHeartRate)
+                    .accessibilityIdentifier("resting-hr-toggle")
+                if showsRestingHeartRate {
+                    RestingHeartRateChart(days: model.health.restingHeartRateDays.filter { domain.contains($0.day) }, domain: domain)
+                        .frame(minHeight: 120)
+                        .accessibilityIdentifier("resting-hr-chart")
+                }
+            }
         } footer: {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Your weight goes up and down daily; the average line shows the real trend.").foregroundStyle(.mutedText)
@@ -258,7 +295,7 @@ struct TrendsView: View {
                         WorkoutFlagRow(reading: reading)
                     }
                 } header: {
-                    Text("Readings after a workout").foregroundStyle(.mutedText)
+                    Text("Readings after a workout").foregroundStyle(.tint)
                 } footer: {
                     Text("These readings were taken within 24 hours after a workout in Apple Health. Their values are unchanged.").foregroundStyle(.mutedText)
                 }
@@ -305,7 +342,7 @@ private struct ChartLegend: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            entry(Text("Each reading"), systemImage: "circle.fill", color: .body)
+            entry(Text("Each reading"), systemImage: "circle.fill", color: Accent.trends)
             if showsWorkout {
                 entry(Text("After a workout"), systemImage: "circle", color: .activity)
             }
@@ -429,7 +466,7 @@ private struct WeightChart: View {
                 } else if isShortSleep {
                     mark.foregroundStyle(Color.sleep).symbol(.diamond.strokeBorder(lineWidth: 2))
                 } else {
-                    mark.foregroundStyle(Color.body).symbol(.circle)
+                    mark.foregroundStyle(Accent.trends).symbol(.circle)
                 }
             }
             if let selected {
@@ -457,6 +494,51 @@ private struct WeightChart: View {
         }
         .chartYScale(domain: .automatic(includesZero: false))
         .chartYAxisLabel(unit.name(.short, locale: .current))
+    }
+}
+
+private struct RestingHeartRateChart: View {
+    let days: [DailyValue]
+    let domain: ClosedRange<Date>
+
+    private var visible: [DailyValue] {
+        days.filter { domain.contains($0.day) }.sorted { $0.day < $1.day }
+    }
+
+    private func runs() -> [[DailyValue]] {
+        let calendar = Calendar.current
+        return visible.reduce(into: [[DailyValue]]()) { runs, day in
+            if let last = runs.last?.last, calendar.dateComponents([.day], from: last.day, to: day.day).day == 1 {
+                runs[runs.count - 1].append(day)
+            } else {
+                runs.append([day])
+            }
+        }
+    }
+
+    private func spoken(_ day: DailyValue, afterGap: Bool) -> String {
+        let value = String(format: String(localized: "watchContext.restingHeartRate.value"), Int(day.value.rounded()))
+        return afterGap ? value + ", " + String(localized: "watchContext.restingHeartRate.gap") : value
+    }
+
+    var body: some View {
+        Chart {
+            ForEach(Array(runs().enumerated()), id: \.offset) { index, run in
+                ForEach(Array(run.enumerated()), id: \.offset) { position, day in
+                    LineMark(x: .value("Date", day.day), y: .value("bpm", day.value), series: .value("Run", index))
+                        .foregroundStyle(Color.primary.opacity(0.8))
+                        .lineStyle(StrokeStyle(lineWidth: 2, dash: [5, 4]))
+                    PointMark(x: .value("Date", day.day), y: .value("bpm", day.value))
+                        .symbol(.square)
+                        .foregroundStyle(Color.primary.opacity(0.8))
+                        .accessibilityLabel(Text(day.day, format: .dateTime.day().month().year()))
+                        .accessibilityValue(Text(verbatim: spoken(day, afterGap: position == 0 && index > 0)))
+                }
+            }
+        }
+        .chartXScale(domain: domain)
+        .chartYScale(domain: .automatic(includesZero: false))
+        .chartYAxisLabel("watchContext.restingHeartRate.axis")
     }
 }
 

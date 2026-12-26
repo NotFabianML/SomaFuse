@@ -44,13 +44,54 @@ private struct ModelLine: Identifiable {
     let name: String
     let color: Color
     let estimates: [CompositionEstimate]
+    let rolling: [TrendSegment]
 
     var id: String { name }
     var unit: MeasurementUnit { estimates[0].unit }
     var modelEstimates: [ModelEstimate] { estimates.map(\.modelEstimate) }
 
     func inRange(from start: Date) -> ModelLine {
-        ModelLine(name: name, color: color, estimates: estimates.filter { $0.date >= start })
+        ModelLine(name: name, color: color, estimates: estimates.filter { $0.date >= start }, rolling: rolling)
+    }
+}
+
+private struct CompositionInputs: Equatable {
+    let metric: TrendMetric
+    let estimates: [CompositionEstimate]
+    let start: Date
+    let window: TrendWindow
+    let displayUnit: DisplayUnit
+}
+
+private struct CompositionDerived {
+    let lines: [ModelLine]
+    let visible: [ModelLine]
+    let breaks: [Date]
+    let pairs: [PairedDifference]
+
+    init(_ inputs: CompositionInputs) {
+        let grouped = Dictionary(grouping: inputs.estimates.filter { $0.metric == inputs.metric.metric }, by: \.seriesName)
+        let ordered = grouped.values.sorted { ($0[0].isStock ? 0 : 1, $0[0].seriesName) < ($1[0].isStock ? 0 : 1, $1[0].seriesName) }
+        lines = ordered.enumerated().map { index, group in
+            let sorted = group.sorted { $0.date < $1.date }
+            return ModelLine(
+                name: group[0].seriesName,
+                color: .series(index),
+                estimates: sorted,
+                rolling: inputs.window.rolling.summarize(sorted.map(\.modelEstimate))
+            )
+        }
+        visible = lines.map { $0.inRange(from: inputs.start) }.filter { !$0.estimates.isEmpty }
+        breaks = lines.flatMap { ModelEstimate.breakInstants($0.modelEstimates) }.filter { $0 >= inputs.start }
+        pairs = pairedDifferences(series: visible.map { line in
+            ModelSeries(name: line.name, values: line.estimates.map {
+                SessionValue(sessionID: $0.sessionID, value: Self.displayValue($0.value, $0.unit, inputs.displayUnit))
+            })
+        })
+    }
+
+    static func displayValue(_ raw: Double, _ unit: MeasurementUnit, _ displayUnit: DisplayUnit) -> Double {
+        unit.mass.map { Measurement(value: raw, unit: $0).converted(to: displayUnit.mass).value } ?? raw
     }
 }
 
@@ -63,11 +104,11 @@ struct CompositionTrendsSections: View {
     @Binding var showDetails: Bool
     @Environment(\.displayUnit) private var displayUnit
 
-    private var lines: [ModelLine] {
-        let grouped = Dictionary(grouping: estimates.filter { $0.metric == metric.metric }, by: \.seriesName)
-        let ordered = grouped.values.sorted { ($0[0].isStock ? 0 : 1, $0[0].seriesName) < ($1[0].isStock ? 0 : 1, $1[0].seriesName) }
-        return ordered.enumerated().map { index, group in
-            ModelLine(name: group[0].seriesName, color: .series(index), estimates: group.sorted { $0.date < $1.date })
+    @State private var memo = Memo<CompositionInputs, CompositionDerived>()
+
+    private var derived: CompositionDerived {
+        memo.value(for: CompositionInputs(metric: metric, estimates: estimates, start: start, window: window, displayUnit: displayUnit)) {
+            CompositionDerived(CompositionInputs(metric: metric, estimates: estimates, start: start, window: window, displayUnit: displayUnit))
         }
     }
 
@@ -76,7 +117,7 @@ struct CompositionTrendsSections: View {
     }
 
     private func value(_ raw: Double, _ unit: MeasurementUnit) -> Double {
-        unit.mass.map { Measurement(value: raw, unit: $0).converted(to: displayUnit.mass).value } ?? raw
+        CompositionDerived.displayValue(raw, unit, displayUnit)
     }
 
     private var unitLabel: String {
@@ -86,9 +127,8 @@ struct CompositionTrendsSections: View {
     private var fractionDigits: Int { metric.metric?.fractionDigits ?? 1 }
 
     var body: some View {
-        let lines = self.lines
-        let visible = lines.map { $0.inRange(from: start) }.filter { !$0.estimates.isEmpty }
-        if visible.isEmpty {
+        let derived = self.derived
+        if derived.visible.isEmpty {
             Section {
                 ContentUnavailableView(
                     "No estimates yet",
@@ -98,25 +138,23 @@ struct CompositionTrendsSections: View {
             }
         } else {
             Section {
-                chart(lines)
+                chart(derived)
                     .frame(minHeight: 240)
                     .accessibilityIdentifier("composition-chart")
-                legend(visible)
+                legend(derived.visible)
                 Toggle("Show details", isOn: $showDetails)
                     .accessibilityIdentifier("details-toggle")
             } footer: {
                 Text("A vertical line marks where the formula was updated.").foregroundStyle(.mutedText)
             }
-            differences(visible)
+            differences(derived.pairs)
         }
     }
 
-    private func chart(_ lines: [ModelLine]) -> some View {
-        let breaks = lines.flatMap { ModelEstimate.breakInstants($0.modelEstimates) }.filter { $0 >= start }
-        return Chart {
-            ForEach(lines) { line in
-                let rolling = window.rolling.summarize(line.modelEstimates)
-                ForEach(Array(rolling.enumerated()), id: \.offset) { index, segment in
+    private func chart(_ derived: CompositionDerived) -> some View {
+        Chart {
+            ForEach(derived.lines) { line in
+                ForEach(Array(line.rolling.enumerated()), id: \.offset) { index, segment in
                     let windows = segment.windows.filter { $0.date >= start }
                     if showDetails {
                         ForEach(windows, id: \.self) { point in
@@ -128,7 +166,7 @@ struct CompositionTrendsSections: View {
                             )
                             .foregroundStyle(line.color.opacity(0.18))
                             .accessibilityLabel(Text("Uncertainty of the average"))
-                            .accessibilityValue(Text(verbatim: point.standardError.formatted(.number.precision(.fractionLength(fractionDigits)))))
+                            .accessibilityValue(Text(verbatim: value(point.standardError, line.unit).formatted(.number.precision(.fractionLength(fractionDigits)))))
                         }
                     }
                     ForEach(windows, id: \.self) { point in
@@ -139,8 +177,8 @@ struct CompositionTrendsSections: View {
                         )
                         .foregroundStyle(line.color)
                         .lineStyle(StrokeStyle(lineWidth: 3))
-                        .accessibilityLabel(Text(verbatim: "\(line.name), \(window.rawValue)-day average"))
-                        .accessibilityValue(Text(verbatim: point.mean.formatted(.number.precision(.fractionLength(fractionDigits)))))
+                        .accessibilityLabel(Text("\(line.name), \(window.rawValue)-day average"))
+                        .accessibilityValue(Text(verbatim: value(point.mean, line.unit).formatted(.number.precision(.fractionLength(fractionDigits)))))
                     }
                 }
                 ForEach(line.inRange(from: start).estimates, id: \.self) { estimate in
@@ -151,7 +189,7 @@ struct CompositionTrendsSections: View {
                         .accessibilityValue(Text(verbatim: value(estimate).formatted(.number.precision(.fractionLength(fractionDigits))) + ", " + estimate.date.formatted(.dateTime.day().month().year())))
                 }
             }
-            ForEach(breaks, id: \.self) { instant in
+            ForEach(derived.breaks, id: \.self) { instant in
                 RuleMark(x: .value("Formula updated", instant))
                     .foregroundStyle(Color.primary.opacity(0.5))
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
@@ -200,11 +238,7 @@ struct CompositionTrendsSections: View {
     }
 
     @ViewBuilder
-    private func differences(_ lines: [ModelLine]) -> some View {
-        let series = lines.map { line in
-            ModelSeries(name: line.name, values: line.inRange(from: start).estimates.map { SessionValue(sessionID: $0.sessionID, value: value($0)) })
-        }
-        let pairs = pairedDifferences(series: series)
+    private func differences(_ pairs: [PairedDifference]) -> some View {
         Section {
             ForEach(pairs, id: \.self) { pair in
                 HStack(spacing: 8) {
@@ -223,9 +257,13 @@ struct CompositionTrendsSections: View {
                 .foregroundStyle(.mutedText)
             }
         } header: {
-            Text("Differences between formulas").foregroundStyle(.mutedText)
+            Text("Differences between formulas").foregroundStyle(.tint)
         } footer: {
-            Text("Differences between formulas, not accuracy. Accuracy needs a reference measurement such as DXA.").foregroundStyle(.mutedText)
+            VStack(alignment: .leading) {
+                Text("Mean ± SD of A − B")
+                Text("Differences between formulas, not accuracy. Accuracy needs a reference measurement such as DXA.")
+            }
+            .foregroundStyle(.mutedText)
         }
     }
 }

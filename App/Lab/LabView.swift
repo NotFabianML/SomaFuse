@@ -1,4 +1,5 @@
 import SomaFuseCore
+import SomaFuseHealthContext
 import SomaFuseScience
 import SwiftUI
 
@@ -9,28 +10,43 @@ enum LabMode: String, CaseIterable {
 
 struct LabView: View {
     let model: AppModel
+    let showToday: () -> Void
     @State private var editingHeight = false
     @AppStorage("labMode") private var mode = LabMode.summary
 
     var body: some View {
         NavigationStack {
             StoreStateView(state: model.state) {
-                VStack(spacing: 0) {
-                    Picker("Lab view", selection: $mode) {
-                        Text("Summary").tag(LabMode.summary)
-                        Text("Technical").tag(LabMode.technical)
+                if model.readings.isEmpty {
+                    ContentUnavailableView {
+                        Label("No readings yet", systemImage: "scalemass")
+                    } description: {
+                        Text("Weigh in to see estimates.")
+                    } actions: {
+                        Button("Go to Today", action: showToday)
+                            .buttonStyle(.bordered)
+                            .accessibilityIdentifier("lab-go-today")
                     }
-                    .pickerStyle(.segmented)
-                    .accessibilityIdentifier("lab-mode")
-                    .padding([.horizontal, .top])
-                    if mode == .summary {
-                        LabSummaryView(summary: LabSummary(entries: model.lab))
-                    } else {
-                        technicalList
+                } else {
+                    VStack(spacing: 0) {
+                        Picker("Lab view", selection: $mode) {
+                            Text("Summary").tag(LabMode.summary)
+                            Text("Technical").tag(LabMode.technical)
+                        }
+                        .pickerStyle(.segmented)
+                        .accessibilityIdentifier("lab-mode")
+                        .padding([.horizontal, .top])
+                        if mode == .summary {
+                            LabSummaryView(summary: LabSummary(entries: model.lab), energy: dailyEnergy) { editingHeight = true }
+                        } else {
+                            technicalList
+                        }
                     }
                 }
             }
             .navigationTitle("Lab")
+            .task { await model.health.refreshEnergy() }
+            .sectionAccent(Accent.lab)
             .sheet(isPresented: $editingHeight) {
                 HeightEntryView(
                     current: model.heightCentimeters,
@@ -44,6 +60,15 @@ struct LabView: View {
         }
     }
 
+    private var dailyEnergy: DailyEnergyEstimate? {
+        DailyEnergyEstimate.make(
+            basalKilocalories: model.lab.first { $0.model == EquationRegistry.cunningham }?.result,
+            activeDays: model.health.activeEnergyDays,
+            now: .now,
+            calendar: .current
+        )
+    }
+
     private var technicalList: some View {
             List {
                 let heightPromptID = model.lab.first { $0.restrictions.contains(where: \.needsHeight) }?.id
@@ -54,13 +79,13 @@ struct LabView: View {
                             LabEntryView(entry: entry, offersHeight: entry.id == heightPromptID) { editingHeight = true }
                         }
                     } header: {
-                        Text(group.title).foregroundStyle(.mutedText)
+                        Text(group.title).foregroundStyle(.tint)
                     }
                 }
                 Section {
                     ForEach(CatalogRow.rows()) { CatalogRowView(row: $0) }
                 } header: {
-                    Text("Scale outputs").foregroundStyle(.mutedText)
+                    Text("Scale outputs").foregroundStyle(.tint)
                 } footer: {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("The outputs the scale vendor advertises and what SomaFuse can show for each.")

@@ -26,6 +26,12 @@ public enum SessionFailure: Hashable, Sendable {
     case cancelled
 }
 
+public enum SessionProgress: Hashable, Sendable {
+    case weighing(Double, MeasurementUnit)
+    case locked(Candidate)
+    case awaitingImpedance(Candidate)
+}
+
 public enum SessionOutcome: Hashable, Sendable {
     case candidate(Candidate)
     case failed(SessionFailure)

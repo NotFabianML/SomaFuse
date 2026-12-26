@@ -11,6 +11,7 @@ struct ProfileView: View {
     @State private var exportRequest: ExportRequest?
     @State private var confirmingErase = false
     @State private var eraseFailed = false
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         NavigationStack {
@@ -21,9 +22,12 @@ struct ProfileView: View {
                     .disabled(model.state != .ready)
                 healthSection
                     .disabled(model.state != .ready)
+                reminderSection
+                watchSection
                 dataSection
             }
             .navigationTitle("Profile")
+            .sectionAccent(Accent.profile)
             .sheet(isPresented: $editingHeight) {
                 HeightEntryView(
                     current: model.heightCentimeters,
@@ -60,10 +64,12 @@ struct ProfileView: View {
             Button { editingHeight = true } label: {
                 LabeledContent("Height") { heightText }
             }
+            .foregroundStyle(.primary)
             .accessibilityIdentifier("edit-height")
             Button { editingBirthDate = true } label: {
                 LabeledContent("Birth date") { birthDateText }
             }
+            .foregroundStyle(.primary)
             .accessibilityIdentifier("edit-birth-date")
             Picker("Sex", selection: sexBinding) {
                 Text("Not set").tag(BiologicalSex?.none)
@@ -72,7 +78,7 @@ struct ProfileView: View {
             }
             .accessibilityIdentifier("sex-picker")
         } header: {
-            Text("About you").foregroundStyle(.mutedText)
+            Text("About you").foregroundStyle(.tint)
         } footer: {
             if sexFailed {
                 ErrorLabel(message: "Sex could not be saved. Try again.")
@@ -90,9 +96,81 @@ struct ProfileView: View {
                 }
             }
             .accessibilityIdentifier("units-picker")
+            .onChange(of: displayUnit) { model.watch.resend() }
         } header: {
-            Text("Units").foregroundStyle(.mutedText)
+            Text("Units").foregroundStyle(.tint)
         }
+    }
+
+    private var reminderSection: some View {
+        let reminders = model.reminders
+        return Section {
+            Toggle(
+                "Weekly weigh-in reminder",
+                isOn: Binding(get: { reminders.isEnabled }, set: { enabled in Task { await reminders.setEnabled(enabled) } })
+            )
+            .accessibilityIdentifier(reminderToggleIdentifier)
+            if reminders.isEnabled {
+                Picker("Day", selection: Binding(get: { reminders.weekday }, set: { day in Task { await reminders.setWeekday(day) } })) {
+                    ForEach(orderedWeekdays, id: \.self) { day in
+                        Text(Calendar.current.weekdaySymbols[day - 1]).tag(day)
+                    }
+                }
+                .accessibilityIdentifier("reminder-day")
+                DatePicker("Time", selection: reminderTime, displayedComponents: .hourAndMinute)
+                    .accessibilityIdentifier("reminder-time")
+            }
+            if reminders.permissionDenied {
+                ErrorLabel(message: "Notifications are off for SomaFuse. Turn them on in Settings to use reminders.")
+                    .font(.footnote)
+                Button("Open Settings") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
+                .accessibilityIdentifier("reminder-open-settings")
+            }
+        } header: {
+            Text("Reminders").foregroundStyle(.tint)
+        } footer: {
+            Text("A notification that says it is time to weigh in. It never shows your readings.").foregroundStyle(.mutedText)
+        }
+    }
+
+    private var watchSection: some View {
+        let watch = model.watch
+        return Section {
+            Toggle("Show on Apple Watch", isOn: Binding(get: { watch.isEnabled }, set: { watch.setEnabled($0) }))
+                .accessibilityIdentifier("watch-share")
+        } header: {
+            Text("Apple Watch").foregroundStyle(.tint)
+        } footer: {
+            Text("Share your latest weigh-in and weight change with your Apple Watch.").foregroundStyle(.mutedText)
+        }
+    }
+
+    private var reminderToggleIdentifier: String {
+        #if DEBUG
+        model.reminders.hasPendingRequest ? "reminder-toggle-pending" : "reminder-toggle-idle"
+        #else
+        "reminder-toggle"
+        #endif
+    }
+
+    private var orderedWeekdays: [Int] {
+        let first = Calendar.current.firstWeekday
+        return (0..<7).map { (first - 1 + $0) % 7 + 1 }
+    }
+
+    private var reminderTime: Binding<Date> {
+        let reminders = model.reminders
+        return Binding(
+            get: {
+                Calendar.current.date(bySettingHour: reminders.minuteOfDay / 60, minute: reminders.minuteOfDay % 60, second: 0, of: .now) ?? .now
+            },
+            set: { date in
+                let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+                Task { await reminders.setMinuteOfDay((parts.hour ?? 0) * 60 + (parts.minute ?? 0)) }
+            }
+        )
     }
 
     private var dataSection: some View {
@@ -108,7 +186,7 @@ struct ProfileView: View {
                 .accessibilityIdentifier("erase-all")
                 .disabled(model.state == .loading)
         } header: {
-            Text("Your data").foregroundStyle(.mutedText)
+            Text("Your data").foregroundStyle(.tint)
         } footer: {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Exports are created on this iPhone and shared only where you choose.")
@@ -124,7 +202,7 @@ struct ProfileView: View {
 
     private func iconLabel(_ title: LocalizedStringResource, systemImage: String) -> some View {
         HStack {
-            Image(systemName: systemImage).accessibilityHidden(true)
+            Image(systemName: systemImage).foregroundStyle(.tint).accessibilityHidden(true)
             Text(title)
         }
     }
@@ -167,7 +245,7 @@ struct ProfileView: View {
                 ErrorLabel(message: exportProblemText(problem)).font(.footnote)
             }
         } header: {
-            Text("Apple Health").foregroundStyle(.mutedText)
+            Text("Apple Health").foregroundStyle(.tint)
         } footer: {
             Text("SomaFuse saves only the weights you confirm from your scale. Manual readings and estimates are never written. You can change access in the Health app.").foregroundStyle(.mutedText)
         }

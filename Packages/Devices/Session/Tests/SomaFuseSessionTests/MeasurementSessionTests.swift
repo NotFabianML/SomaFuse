@@ -119,6 +119,19 @@ struct MeasurementSessionTests {
     }
 
     @Test
+    func reportsLiveWeightLockAndImpedanceWait() async {
+        let scanner = FakeScanner(frames: [Frames.settling, Frames.stableKg, Frames.impedancePending, Frames.impedanceFinal])
+        let updates = Mutex<[SessionProgress]>([])
+        _ = await session(scanner).run(timeout: .seconds(5)) { update in updates.withLock { $0.append(update) } }
+        let reported = updates.withLock { $0 }
+        #expect(reported.count == 3)
+        #expect(reported.first == .weighing(62.44, .kilogram))
+        guard reported.count == 3, case .locked = reported[1], case .awaitingImpedance = reported[2] else {
+            Issue.record("unexpected progress: \(reported)"); return
+        }
+    }
+
+    @Test
     func repeatFramesAndLateImpedanceMergeIntoOneCandidate() async throws {
         let scanner = FakeScanner(frames: [
             Frames.settling, Frames.weightOnly, Frames.garbage, Frames.weightOnly,

@@ -1,9 +1,12 @@
 import SomaFuseCore
+import SomaFuseHealthContext
 import SomaFuseScience
 import SwiftUI
 
 struct LabSummaryView: View {
     let summary: LabSummary
+    let energy: DailyEnergyEstimate?
+    let addHeight: () -> Void
     @Environment(\.displayUnit) private var displayUnit
 
     var body: some View {
@@ -18,6 +21,9 @@ struct LabSummaryView: View {
                 if !research.isEmpty {
                     Text("More from research").font(.title3.weight(.semibold)).padding(.top, 8).accessibilityAddTraits(.isHeader)
                     ForEach(research) { cardLink($0) }
+                }
+                if let energy {
+                    DailyEnergyCard(energy: energy)
                 }
                 if !summary.unavailable.isEmpty {
                     unavailableCard
@@ -97,9 +103,54 @@ struct LabSummaryView: View {
                     }
                 }
                 .accessibilityElement(children: .combine)
+                if row.reason == .addHeight {
+                    Button("Add height", systemImage: "ruler", action: addHeight)
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("summary-add-height")
+                }
             }
         }
         .summaryCardStyle()
+    }
+}
+
+private struct DailyEnergyCard: View {
+    let energy: DailyEnergyEstimate
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("watchContext.energy.title").font(.subheadline.weight(.semibold)).foregroundStyle(.mutedText)
+            (Text(energy.totalKilocalories, format: .number.precision(.fractionLength(0)))
+                .font(.system(.largeTitle, design: .rounded, weight: .semibold))
+                .monospacedDigit()
+             + Text(verbatim: " kcal/day").foregroundStyle(.mutedText))
+            line("watchContext.energy.bmr", detail: "Cunningham", value: energy.basalKilocalories)
+            line("watchContext.energy.active", detail: nil, value: energy.meanActiveKilocalories)
+            Text(String(format: String(localized: "watchContext.energy.coverage"), energy.daysWithData)).font(.caption).foregroundStyle(.mutedText)
+            HStack(spacing: 4) {
+                Image(systemName: "flask").foregroundStyle(.orange)
+                Text("Research estimate")
+            }
+            .font(.caption)
+            .foregroundStyle(.mutedText)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .summaryCardStyle()
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("summary-card-dailyEnergy")
+    }
+
+    private func line(_ title: LocalizedStringKey, detail: String?, value: Double) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(title)
+                if let detail { Text(verbatim: detail).font(.caption) }
+            }
+            .foregroundStyle(.mutedText)
+            Spacer()
+            Text(value, format: .number.precision(.fractionLength(0))).monospacedDigit()
+        }
+        .font(.callout)
     }
 }
 
@@ -218,8 +269,10 @@ private struct RangeBand: View {
                 ForEach(band.range.categories.indices, id: \.self) { index in
                     VStack(spacing: 2) {
                         Image(systemName: "arrowtriangle.down.fill")
-                            .font(.system(size: 9))
+                            .font(.caption2)
+                            .imageScale(.small)
                             .opacity(index == active ? 1 : 0)
+                            .accessibilityHidden(true)
                         RoundedRectangle(cornerRadius: 3)
                             .fill(index == active ? Color.accentColor : Color.secondary.opacity(0.3))
                             .frame(height: 8)

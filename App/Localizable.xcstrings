@@ -1,6 +1,156 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Looking for your scale" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando tu báscula"
+          }
+        }
+      }
+    },
+    "Measuring body composition. Stay barefoot on the scale." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midiendo la composición corporal. Sigue sin calzado sobre la báscula."
+          }
+        }
+      }
+    },
+    "Reading saved" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura guardada"
+          }
+        }
+      }
+    },
+    "Scale found. Hold still." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Báscula encontrada. No te muevas."
+          }
+        }
+      }
+    },
+    "Apple Watch" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch"
+          }
+        }
+      }
+    },
+    "Show on Apple Watch" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar en el Apple Watch"
+          }
+        }
+      }
+    },
+    "Share your latest weigh-in and weight change with your Apple Watch." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparte tu último pesaje y el cambio de peso con tu Apple Watch."
+          }
+        }
+      }
+    },
+    "Weekly weigh-in reminder" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordatorio semanal de pesaje"
+          }
+        }
+      }
+    },
+    "Day" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Día"
+          }
+        }
+      }
+    },
+    "Time" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora"
+          }
+        }
+      }
+    },
+    "Reminders" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordatorios"
+          }
+        }
+      }
+    },
+    "A notification that says it is time to weigh in. It never shows your readings." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una notificación que avisa que es hora de pesarte. Nunca muestra tus mediciones."
+          }
+        }
+      }
+    },
+    "Notifications are off for SomaFuse. Turn them on in Settings to use reminders." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las notificaciones están desactivadas para SomaFuse. Actívalas en Ajustes para usar recordatorios."
+          }
+        }
+      }
+    },
+    "Time to weigh in" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora de pesarte"
+          }
+        }
+      }
+    },
+    "Open SomaFuse when you are ready." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre SomaFuse cuando quieras."
+          }
+        }
+      }
+    },
     "Severe" : {
       "localizations" : {
         "en" : {
@@ -13,6 +163,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Severo"
+          }
+        }
+      }
+    },
+    "%@, %lld-day average" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %lld-day average"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, promedio de %lld días"
           }
         }
       }
@@ -1047,6 +1213,16 @@
         }
       }
     },
+    "Go to Today" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ir a Hoy"
+          }
+        }
+      }
+    },
     "Health score" : {
       "localizations" : {
         "es" : {
@@ -1527,6 +1703,22 @@
         }
       }
     },
+    "No readings yet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No readings yet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay lecturas"
+          }
+        }
+      }
+    },
     "No trend yet" : {
       "localizations" : {
         "es" : {
@@ -1863,16 +2055,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datos de la báscula"
-          }
-        }
-      }
-    },
-    "See all in Trends" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver todo en Tendencias"
           }
         }
       }
@@ -2377,6 +2559,150 @@
         }
       }
     },
+    "watchContext.energy.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimated total daily energy"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gasto energético diario total estimado"
+          }
+        }
+      }
+    },
+    "watchContext.energy.bmr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimated basal metabolic rate"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasa metabólica basal estimada"
+          }
+        }
+      }
+    },
+    "watchContext.energy.active" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mean daily active energy"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promedio diario de energía activa"
+          }
+        }
+      }
+    },
+    "watchContext.energy.coverage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d of 7 days with data"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d de 7 días con datos"
+          }
+        }
+      }
+    },
+    "watchContext.restingHeartRate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resting heart rate"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frecuencia cardíaca en reposo"
+          }
+        }
+      }
+    },
+    "watchContext.restingHeartRate.axis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resting heart rate (bpm)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frecuencia cardíaca en reposo (lpm)"
+          }
+        }
+      }
+    },
+    "watchContext.restingHeartRate.value" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld bpm"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld lpm"
+          }
+        }
+      }
+    },
+    "watchContext.restingHeartRate.gap" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No data the day before"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin datos el día anterior"
+          }
+        }
+      }
+    },
+    "watchContext.purpose" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read active energy for Lab and resting heart rate for Trends."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer la energía activa para el laboratorio y la frecuencia cardíaca en reposo para las tendencias."
+          }
+        }
+      }
+    },
     "Weigh barefoot on the scale" : {
       "localizations" : {
         "es" : {
@@ -2397,12 +2723,38 @@
         }
       }
     },
+    "Weigh in to see estimates." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weigh in to see estimates."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pésate para ver estimaciones."
+          }
+        }
+      }
+    },
     "Weigh with scale" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pesar con la báscula"
+          }
+        }
+      }
+    },
+    "Weighing" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesando"
           }
         }
       }
@@ -3063,6 +3415,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diferencias entre fórmulas"
+          }
+        }
+      }
+    },
+    "Mean ± SD of A − B" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mean ± SD of A − B"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Media ± DE de A − B"
           }
         }
       }

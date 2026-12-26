@@ -2,9 +2,9 @@ import SwiftUI
 
 struct TodayView: View {
     let model: AppModel
-    let showTrends: () -> Void
     @State private var sheet: Sheet?
     @State private var pendingDeletion: Reading?
+    @State private var manualSaves = 0
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private static let historyLimit = 14
@@ -21,6 +21,7 @@ struct TodayView: View {
         NavigationStack {
             content
                 .navigationTitle("Today")
+                .sectionAccent(Accent.today)
                 .toolbar {
                     if model.state == .ready {
                         ToolbarItem(placement: .primaryAction) {
@@ -29,22 +30,21 @@ struct TodayView: View {
                     }
                 }
         }
+        .sensoryFeedback(.success, trigger: manualSaves)
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .manualReading:
                 ManualWeightEntryView(
                     save: { entry in
                         try await model.save(entry)
+                        manualSaves += 1
                         self.sheet = nil
                     },
                     cancel: { self.sheet = nil }
                 )
             case .scale:
                 ScaleWeighInView(
-                    save: { measurement in
-                        try await model.save(measurement)
-                        self.sheet = nil
-                    },
+                    save: { measurement in try await model.save(measurement) },
                     enterManually: { self.sheet = .manualReading },
                     cancel: { self.sheet = nil }
                 )
@@ -96,7 +96,7 @@ struct TodayView: View {
                         ReadingRow(reading: latest, previous: model.readings.dropFirst().first, isProminent: true)
                             .deletable { pendingDeletion = latest }
                     } header: {
-                        Text("Latest").foregroundStyle(.mutedText)
+                        Text("Latest").foregroundStyle(.tint)
                     }
                 }
                 if model.readings.count > 1 {
@@ -107,10 +107,8 @@ struct TodayView: View {
                         }
                         NavigationLink("All readings") { AllReadingsView(model: model) }
                             .accessibilityIdentifier("all-readings")
-                        Button("See all in Trends", action: showTrends)
-                            .accessibilityIdentifier("see-all-trends")
                     } header: {
-                        Text("History").foregroundStyle(.mutedText)
+                        Text("History").foregroundStyle(.tint)
                     }
                 }
                 Section {} footer: { DisclaimerText() }

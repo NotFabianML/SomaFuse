@@ -22,6 +22,8 @@ final class AppModel {
     private(set) var bmiEstimates: [BMIEstimate] = []
     private(set) var compositionEstimates: [CompositionEstimate] = []
     let health = HealthConnection()
+    let reminders = ReminderModel()
+    let watch = WatchSync()
 
     private let directory: URL
     private var store: HealthStore?
@@ -84,6 +86,7 @@ final class AppModel {
     func resumeHealth() async {
         guard state == .ready else { return }
         await health.refreshFlags(for: readings.map { ($0.id, $0.capturedAt) })
+        await health.refreshEnergy()
         await health.resumeExport()
     }
 
@@ -108,6 +111,8 @@ final class AppModel {
             throw error
         }
         health.reset()
+        await reminders.reset()
+        watch.reset()
         await reopen()
     }
 
@@ -133,6 +138,7 @@ final class AppModel {
         let sessions = try await store.recentSessions(limit: 1_000)
         let profile = try await store.activeProfile()
         readings = sessions.compactMap(Reading.init)
+        watch.update(readings)
         bmiEstimates = sessions.flatMap(BMIEstimate.estimates)
         compositionEstimates = sessions.flatMap(CompositionEstimate.estimates)
         heightCentimeters = profile?.inputs.heightCentimeters

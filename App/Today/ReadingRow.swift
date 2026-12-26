@@ -16,6 +16,14 @@ struct ReadingRow: View {
 
     private var weight: Measurement<UnitMass> { reading.weight.displayed(in: displayUnit) }
 
+    private static let capturedFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .short
+        formatter.doesRelativeDateFormatting = true
+        return formatter
+    }()
+
     private var change: Double? {
         previous.map { weight.value - $0.weight.displayed(in: displayUnit).value }
     }
@@ -66,7 +74,7 @@ struct ReadingRow: View {
                     Text(reading.origin.label)
                 }
                 Spacer(minLength: 0)
-                Text(reading.capturedAt, format: .dateTime.day().month().year().hour().minute())
+                Text(Self.capturedFormatter.string(from: reading.capturedAt))
             }
             .font(.footnote)
             .foregroundStyle(.mutedText)

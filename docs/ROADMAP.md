@@ -28,7 +28,8 @@ Context: HealthKit on iPhone already receives Watch-sourced samples (T013). A wa
 | Lock Screen widget ([WidgetKit](https://developer.apple.com/documentation/widgetkit)) | Quick check without unlocking | Shows health values on a locked device | Same as Home Screen widget | Reject for values. Revisit only a value-free "open SomaFuse" shortcut. |
 | Live Activity ([ActivityKit](https://developer.apple.com/documentation/activitykit)) | Shows a measurement session in progress | Session state and values appear on Lock Screen and Dynamic Island | Widget extension, activity support key in Info.plist. Personal Team: verify | Reject. Weigh-ins last seconds, so the surface adds little and exposes values. |
 | Reminders (local notifications) | Weekly weigh-in nudge | Lock Screen text. Risk is low if text has no values | Notification permission only. No entitlement. Works on Personal Team | Approve for spec. Opt-in, off by default, generic text only (for example "Time to weigh in"). |
-| watchOS app ([watchOS](https://developer.apple.com/documentation/watchos-apps)) | Wrist glance and quick view | Values on the wrist and in shared glances | Watch target, HealthKit on watch, device pairing. Likely needs paid team for distribution. Verify | Defer. iPhone HealthKit already gives Watch context. Revisit when a user need is shown. |
+| [Watch context (spec 003)](specs/003-watch-context/spec.md) | Daily energy in Lab and resting heart rate in Trends | Health values stay in the app | Optional reads through existing iPhone HealthKit capability | Draft spec. Reuse samples already synced to iPhone. |
+| [watchOS companion (spec 004)](specs/004-watch-app/spec.md) | Latest weigh-in in the app. Days since weigh-in on the watch face. | Sharing defaults off. Face weight requires a separate opt-in. | Embedded watchOS target and device pairing. No Watch HealthKit. Verify Personal Team signing. | Draft spec. Verify signing and pairing before build approval. |
 
 Next steps:
 
