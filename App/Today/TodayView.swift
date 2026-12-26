@@ -113,6 +113,7 @@ struct TodayView: View {
                 }
                 Section {} footer: { DisclaimerText() }
             }
+            .settling(value: model.readings.map(\.id))
             .safeAreaInset(edge: .bottom) { weighButton }
             .deletingReadings(model: model, pending: $pendingDeletion)
         }

@@ -281,6 +281,7 @@ private struct RangeBand: View {
                 }
             }
             .accessibilityHidden(true)
+            .settling(value: active)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Stock app range"))
