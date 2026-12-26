@@ -36,7 +36,15 @@ struct LabSummaryView: View {
 
     private func scaleCard(weight: Measurement<UnitMass>) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("From your scale").font(.headline)
+            Text(summary.weightIsMeasured ? "From your scale" : "Latest reading").font(.headline)
+            if !summary.weightIsMeasured {
+                HStack(spacing: 4) {
+                    Image(systemName: "hand.point.up")
+                    Text("Manual reading")
+                }
+                .font(.callout)
+                .foregroundStyle(.mutedText)
+            }
             HStack(alignment: .firstTextBaseline) {
                 Text("Weight").foregroundStyle(.mutedText)
                 Spacer()
@@ -58,7 +66,7 @@ struct LabSummaryView: View {
             }
             Text(summary.impedanceOhms == nil
                  ? "Weigh barefoot on the scale to measure it."
-                 : "Electrical resistance measured through your feet; used for the estimates above.")
+                 : "Impedance measured through your feet; used for the estimates above.")
                 .font(.callout)
                 .foregroundStyle(.mutedText)
         }
@@ -88,6 +96,7 @@ struct LabSummaryView: View {
 
 private struct SummaryCardView: View {
     let card: SummaryCard
+    @Environment(\.displayUnit) private var displayUnit
 
     var body: some View {
         let entry = card.primary
@@ -98,10 +107,10 @@ private struct SummaryCardView: View {
                 badge(for: entry)
             }
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(entry.result ?? 0, format: .number.precision(.fractionLength(entry.metric.fractionDigits)))
+                Text(shown(entry.result ?? 0, entry.metric), format: .number.precision(.fractionLength(entry.metric.fractionDigits)))
                     .font(.system(.largeTitle, design: .rounded, weight: .semibold))
                     .monospacedDigit()
-                Text(entry.metric.unit).foregroundStyle(.mutedText)
+                Text(unitLabel(entry.metric)).foregroundStyle(.mutedText)
             }
             Text(card.kind.meaning).font(.callout)
             if let alternative = card.alternative, let value = alternative.result {
@@ -110,7 +119,7 @@ private struct SummaryCardView: View {
                     if alternative.metric == .totalBodyWater {
                         Text("\(value, format: .number.precision(.fractionLength(digits))) L of water")
                     } else {
-                        Text("Another equation: \(value, format: .number.precision(.fractionLength(digits))) kg")
+                        Text("Another equation: \(shown(value, alternative.metric), format: .number.precision(.fractionLength(digits))) \(unitLabel(alternative.metric))")
                     }
                 }
                 .font(.callout)
@@ -120,6 +129,14 @@ private struct SummaryCardView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .summaryCardStyle()
         .accessibilityElement(children: .combine)
+    }
+
+    private func shown(_ value: Double, _ metric: Metric) -> Double {
+        metric.isMass ? Measurement(value: value, unit: UnitMass.kilograms).displayed(in: displayUnit).value : value
+    }
+
+    private func unitLabel(_ metric: Metric) -> String {
+        metric.isMass ? displayUnit.mass.symbol : String(localized: metric.unit)
     }
 
     @ViewBuilder
@@ -135,6 +152,15 @@ private struct SummaryCardView: View {
         }
         .font(.caption)
         .foregroundStyle(.mutedText)
+    }
+}
+
+private extension Metric {
+    var isMass: Bool {
+        switch self {
+        case .bodyMassIndex, .bodyFatPercentage, .bodyWaterPercentage, .totalBodyWater, .restingEnergy: false
+        default: true
+        }
     }
 }
 

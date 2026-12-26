@@ -361,12 +361,12 @@
         }
       }
     },
-    "Another equation: %@ kg" : {
+    "Another equation: %@ %@" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otra ecuación: %@ kg"
+            "value" : "Otra ecuación: %@ %@"
           }
         }
       }
@@ -731,16 +731,6 @@
         }
       }
     },
-    "Electrical resistance measured through your feet; used for the estimates above." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resistencia eléctrica medida a través de tus pies; se usa para las estimaciones de arriba."
-          }
-        }
-      }
-    },
     "Enter a valid number." : {
       "localizations" : {
         "es" : {
@@ -1091,6 +1081,16 @@
         }
       }
     },
+    "Impedance measured through your feet; used for the estimates above." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedancia medida a través de tus pies; se usa para las estimaciones de arriba."
+          }
+        }
+      }
+    },
     "Impedance outside plausible range." : {
       "localizations" : {
         "es" : {
@@ -1127,6 +1127,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Campos incluidos"
+          }
+        }
+      }
+    },
+    "Inputs at the time" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos usados entonces"
           }
         }
       }
@@ -1201,6 +1211,16 @@
         }
       }
     },
+    "Latest reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última lectura"
+          }
+        }
+      }
+    },
     "Local data could not be erased. Try again." : {
       "localizations" : {
         "es" : {
@@ -1221,7 +1241,16 @@
         }
       }
     },
-    "Lower" : {},
+    "Lower" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inferior"
+          }
+        }
+      }
+    },
     "Male" : {
       "localizations" : {
         "es" : {
@@ -1252,6 +1281,16 @@
         }
       }
     },
+    "Measured" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medido"
+          }
+        }
+      }
+    },
     "Measured by the scale" : {
       "localizations" : {
         "es" : {
@@ -1262,7 +1301,16 @@
         }
       }
     },
-    "Model" : {},
+    "Model" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelo"
+          }
+        }
+      }
+    },
     "Model changed" : {
       "localizations" : {
         "es" : {
@@ -1443,6 +1491,16 @@
         }
       }
     },
+    "Not recorded" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No registrado"
+          }
+        }
+      }
+    },
     "Not set" : {
       "localizations" : {
         "es" : {
@@ -1469,6 +1527,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aceptar"
+          }
+        }
+      }
+    },
+    "Observations used" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Observaciones usadas"
           }
         }
       }
@@ -1683,6 +1751,16 @@
         }
       }
     },
+    "Saved estimate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación guardada"
+          }
+        }
+      }
+    },
     "Scale" : {
       "localizations" : {
         "es" : {
@@ -1713,7 +1791,16 @@
         }
       }
     },
-    "Segment" : {},
+    "Segment" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segmento"
+          }
+        }
+      }
+    },
     "Selected reading" : {
       "localizations" : {
         "es" : {
@@ -1724,7 +1811,16 @@
         }
       }
     },
-    "Series" : {},
+    "Series" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serie"
+          }
+        }
+      }
+    },
     "Sex" : {
       "localizations" : {
         "es" : {
@@ -1875,12 +1971,32 @@
         }
       }
     },
+    "Source: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuente: %@"
+          }
+        }
+      }
+    },
     "Step onto the scale barefoot and stay there until it finishes." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Súbete a la báscula sin calzado y quédate ahí hasta que termine la medición."
+          }
+        }
+      }
+    },
+    "Studied in" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estudiada en"
           }
         }
       }
@@ -2045,12 +2161,22 @@
         }
       }
     },
-    "Typical day-to-day variation" : {
+    "Uncertainty of the average" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Variación diaria típica"
+            "value" : "Incertidumbre del promedio"
+          }
+        }
+      }
+    },
+    "Typical error" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error típico"
           }
         }
       }
@@ -2105,7 +2231,16 @@
         }
       }
     },
-    "Upper" : {},
+    "Upper" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Superior"
+          }
+        }
+      }
+    },
     "Used only on this iPhone to calculate estimates." : {
       "localizations" : {
         "es" : {
@@ -2286,7 +2421,16 @@
         }
       }
     },
-    "kg/m²" : {}
+    "kg/m²" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kg/m²"
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }

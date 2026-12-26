@@ -97,7 +97,6 @@ struct LabEntryView: View {
     let entry: LabEntry
     let offersHeight: Bool
     let addHeight: () -> Void
-    @Environment(\.displayUnit) private var displayUnit
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -151,31 +150,23 @@ struct LabEntryView: View {
         if !entry.formula.isEmpty {
             LabeledContent("Equation") { Text(verbatim: entry.formula).font(.callout.monospaced()) }
         }
+        LabeledContent("Studied in") { Text(verbatim: entry.population) }
+        if let error = entry.publishedError {
+            LabeledContent("Typical error") { Text(verbatim: error) }
+        }
         ForEach(entry.assumptions, id: \.self) { assumption in
             LabeledContent("Assumption") { Text(LocalizedStringKey(assumption)) }
         }
-        if let weight = entry.weight {
-            LabeledContent("Weight input") {
-                Text(weight.displayed(in: displayUnit), format: .reading(.abbreviated))
-            }
-        }
-        if let height = entry.heightCentimeters {
-            LabeledContent("Height input") {
-                HeightText(centimeters: height)
-            }
-        }
-        if let age = entry.ageYears {
-            LabeledContent("Age input") { Text("\(age) years") }
-        }
-        if let sex = entry.sex {
-            LabeledContent("Sex input") { Text(sex == .female ? "Female" : "Male") }
-        }
-        if let ohms = entry.impedanceOhms {
-            LabeledContent("Impedance input") { Text(ohms, format: .number.precision(.fractionLength(0))) + Text(verbatim: " Ω") }
-        }
+        InputRows(
+            weight: entry.weight,
+            heightCentimeters: entry.heightCentimeters,
+            ageYears: entry.ageYears,
+            sex: entry.sex,
+            impedanceOhms: entry.impedanceOhms
+        )
         if entry.history.count > 1 {
             DisclosureGroup("History") {
-                ForEach(entry.history, id: \.self) { HistoryRowView(row: $0, metric: entry.metric) }
+                ForEach(entry.history, id: \.self) { HistoryRowView(row: $0, entry: entry) }
             }
         }
         ForEach(entry.citations, id: \.url) { citation in
@@ -187,27 +178,70 @@ struct LabEntryView: View {
     }
 }
 
-private struct HistoryRowView: View {
-    let row: LabEntry.HistoryRow
-    let metric: Metric
+private struct InputRows: View {
+    let weight: Measurement<UnitMass>?
+    let heightCentimeters: Double?
+    let ageYears: Int?
+    let sex: BiologicalSex?
+    let impedanceOhms: Double?
+    @Environment(\.displayUnit) private var displayUnit
 
     var body: some View {
+        if let weight {
+            LabeledContent("Weight input") {
+                Text(weight.displayed(in: displayUnit), format: .reading(.abbreviated))
+            }
+        }
+        if let heightCentimeters {
+            LabeledContent("Height input") { HeightText(centimeters: heightCentimeters) }
+        }
+        if let ageYears {
+            LabeledContent("Age input") { Text("\(ageYears) years") }
+        }
+        if let sex {
+            LabeledContent("Sex input") { Text(sex == .female ? "Female" : "Male") }
+        }
+        if let impedanceOhms {
+            LabeledContent("Impedance input") { Text(impedanceOhms, format: .number.precision(.fractionLength(0))) + Text(verbatim: " Ω") }
+        }
+    }
+}
+
+private struct HistoryRowView: View {
+    let row: LabEntry.HistoryRow
+    let entry: LabEntry
+    @State private var inspecting = false
+
+    var body: some View {
+        Button { inspecting = true } label: {
+            HStack {
+                summary
+                Spacer()
+                Image(systemName: "chevron.right").foregroundStyle(.mutedText)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("history-row")
+        .sheet(isPresented: $inspecting) { HistoryDetailView(row: row, entry: entry) }
+    }
+
+    private var summary: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(row.value, format: .number.precision(.fractionLength(metric.fractionDigits)))
+                Text(row.value, format: .number.precision(.fractionLength(entry.metric.fractionDigits)))
                     .font(.headline)
                     .monospacedDigit()
-                Text(metric.unit).foregroundStyle(.mutedText)
+                Text(entry.metric.unit).foregroundStyle(.mutedText)
             }
-            if let date = row.date {
-                Text(date, format: .dateTime.year().month().day().hour().minute())
-                    .font(.callout)
-                    .foregroundStyle(.mutedText)
-            }
+            Text(row.date, format: .dateTime.year().month().day().hour().minute())
+                .font(.callout)
+                .foregroundStyle(.mutedText)
             Text(verbatim: row.version.rawValue)
                 .font(.caption.monospaced())
                 .foregroundStyle(.mutedText)
-            if let height = row.heightCentimeters {
+            if let height = row.readings.heightCentimeters {
                 LabeledContent("Height input") { HeightText(centimeters: height) }
                     .font(.callout)
             }
@@ -218,7 +252,59 @@ private struct HistoryRowView: View {
                 Label("Profile changed", systemImage: "person.crop.circle.badge.checkmark").font(.caption)
             }
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("history-row")
+    }
+}
+
+private struct HistoryDetailView: View {
+    let row: LabEntry.HistoryRow
+    let entry: LabEntry
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    LabeledContent(entry.metric.label) {
+                        HStack(spacing: 4) {
+                            Text(row.value, format: .number.precision(.fractionLength(entry.metric.fractionDigits))).monospacedDigit()
+                            Text(entry.metric.unit)
+                        }
+                    }
+                    if let measuredAt = row.measuredAt {
+                        LabeledContent("Measured") { Text(measuredAt, format: .dateTime.year().month().day().hour().minute()) }
+                    }
+                    LabeledContent("Model") {
+                        Text(verbatim: "\(entry.model.identifier.rawValue) · \(row.version.rawValue)").font(.callout.monospaced())
+                    }
+                    if let isVerified = row.isVerified {
+                        HStack(spacing: 4) {
+                            Image(systemName: isVerified ? "checkmark.seal" : "flask")
+                            Text(isVerified ? "Verified formula" : "Unverified research estimate")
+                        }
+                    }
+                }
+                Section("Inputs at the time") {
+                    InputRows(
+                        weight: row.readings.weight,
+                        heightCentimeters: row.readings.heightCentimeters,
+                        ageYears: row.readings.ageYears,
+                        sex: row.readings.sex,
+                        impedanceOhms: row.readings.impedanceOhms
+                    )
+                    LabeledContent("Observations used") { Text(row.observationCount, format: .number) }
+                    if let assumptions = row.assumptions {
+                        ForEach(assumptions, id: \.self) { assumption in
+                            LabeledContent("Assumption") { Text(LocalizedStringKey(assumption)) }
+                        }
+                    } else {
+                        LabeledContent("Assumption") { Text("Not recorded") }
+                    }
+                }
+            }
+            .navigationTitle("Saved estimate")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { Button("Done") { dismiss() } }
+        }
+        .accessibilityIdentifier("history-detail")
     }
 }

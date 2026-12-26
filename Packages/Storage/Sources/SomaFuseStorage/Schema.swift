@@ -8,7 +8,8 @@ struct Migration: Sendable {
 enum Schema {
     static let migrations: [Migration] = [
         Migration(id: "v1-local-history", run: createLocalHistory),
-        Migration(id: "v2-profile-birth-date-sex", run: addProfileBirthDateAndSex)
+        Migration(id: "v2-profile-birth-date-sex", run: addProfileBirthDateAndSex),
+        Migration(id: "v3-estimate-assumptions", run: addEstimateAssumptions)
     ]
 
     static func migrator(_ migrations: [Migration]) -> DatabaseMigrator {
@@ -24,6 +25,10 @@ enum Schema {
         ALTER TABLE profile_revision ADD COLUMN birth_date REAL;
         ALTER TABLE profile_revision ADD COLUMN sex TEXT CHECK (sex IS NULL OR sex IN ('female', 'male'));
         """)
+    }
+
+    private static func addEstimateAssumptions(_ db: Database) throws {
+        try db.execute(sql: "ALTER TABLE estimate ADD COLUMN assumptions_json TEXT")
     }
 
     private static func createLocalHistory(_ db: Database) throws {

@@ -112,7 +112,8 @@ public struct EquationRegistry: Sendable {
                 evidence: .unverified,
                 calculation: .wu2015FatFreeMass,
                 requirement: wuRequirement,
-                population: "Healthy Asian adults and adolescents, n = 554, age 16-75 y, BMI 15.8-43.1 kg/m2. Foot-to-foot 50 kHz impedance against DXA. SEE 3.17 kg, r2 0.92. Uses height in cm, weight in kg, age in years, sex and impedance in ohm. Research use only.",
+                population: "Healthy Asian adults and adolescents, n = 554, age 16-75 y, BMI 15.8-43.1 kg/m2. Foot-to-foot 50 kHz impedance against DXA. Uses height in cm, weight in kg, age in years, sex and impedance in ohm. Research use only.",
+                publishedError: "SEE 3.17 kg, r2 0.92",
                 citations: [wu]
             ),
             EquationEntry(
@@ -163,6 +164,7 @@ public struct EquationRegistry: Sendable {
                 calculation: .janssen2000SkeletalMuscle,
                 requirement: wuRequirement,
                 population: "Adults 18-86 y, whole-body (hand-to-foot) resistance against MRI, while this scale measures foot-to-foot. Skeletal muscle mass, not a vendor muscle value. Research use only.",
+                publishedError: "SEE 2.7 kg (9%), r2 0.86",
                 citations: [janssen],
                 assumptions: [
                     "impedance magnitude used as resistance",
@@ -265,7 +267,7 @@ extension EquationRegistry {
             model: entry.model,
             citations: entry.citations,
             outcome: .unavailable(reason),
-            estimate: estimate(entry, sessionID: sessionID, snapshot: snapshot, lineage: lineage, outcome: .unavailable(reason)),
+            estimate: estimate(entry, sessionID: sessionID, snapshot: snapshot, lineage: lineage, outcome: .unavailable(reason), assumptions: assumptions(for: entry, flags: flags)),
             bodyMassIndexInputs: nil,
             qualityFlags: reason.qualityFlags,
             assumptions: assumptions(for: entry, flags: flags)
@@ -277,7 +279,8 @@ extension EquationRegistry {
         sessionID: UUID,
         snapshot: InputSnapshot,
         lineage: [Observation],
-        outcome: EstimateOutcome
+        outcome: EstimateOutcome,
+        assumptions: [String]
     ) throws -> Estimate? {
         guard !lineage.isEmpty else { return nil }
         let inputs = try EstimateInputs(
@@ -285,6 +288,6 @@ extension EquationRegistry {
             profileRevision: snapshot.profile?.revision,
             capabilities: snapshot.capabilities
         )
-        return try Estimate(sessionID: sessionID, model: entry.model, metric: entry.metric, inputs: inputs, outcome: outcome)
+        return try Estimate(sessionID: sessionID, model: entry.model, metric: entry.metric, inputs: inputs, outcome: outcome, assumptions: assumptions)
     }
 }

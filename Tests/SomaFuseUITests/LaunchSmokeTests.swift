@@ -58,6 +58,11 @@ final class LaunchSmokeTests: XCTestCase {
         let rows = app.descendants(matching: .any).matching(identifier: "history-row")
         XCTAssertTrue(rows.element(boundBy: 1).waitForExistence(timeout: 5) && rows.element(boundBy: 1).label.contains("22.9"), "Earlier BMI not in history")
         XCTAssertTrue(rows.element(boundBy: 0).label.contains("Profile changed"), "Profile change not marked")
+        rows.element(boundBy: 1).tap()
+        let detail = app.descendants(matching: .any)["history-detail"]
+        XCTAssertTrue(detail.waitForExistence(timeout: 5), "History detail missing")
+        XCTAssertTrue(detail.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "175")).firstMatch.exists, "Earlier height input missing")
+        app.buttons["Done"].tap()
 
         app.tabBars.buttons["Profile"].tap()
         app.buttons["edit-birth-date"].tap()
@@ -170,6 +175,9 @@ final class LaunchSmokeTests: XCTestCase {
         app.buttons["height-save"].tap()
         XCTAssertTrue(app.buttons["edit-height"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["edit-height"].label.contains("5 ft 9 in"), "Missing imperial height: \(app.buttons["edit-height"].label)")
+        Self.openLab(app, mode: "Summary")
+        let reference = app.descendants(matching: .any)["summary-card-referenceWeight"]
+        XCTAssertTrue(reference.waitForExistence(timeout: 5) && reference.label.contains("lb"), "Mass card not in pounds")
         app.terminate()
     }
 
