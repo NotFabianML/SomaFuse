@@ -171,7 +171,7 @@ final class HealthConnection {
             return
         }
         #endif
-        let days = await reader.restingHeartRateDays()
+        let days = await reader.restingHeartRateDays(days: 400)
         if Task.isCancelled || generation != restingHeartRateGeneration || !isConnected { return }
         restingHeartRateDays = days
     }

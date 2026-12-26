@@ -219,7 +219,7 @@ struct TrendsView: View {
                 Toggle("watchContext.restingHeartRate", isOn: $showsRestingHeartRate)
                     .accessibilityIdentifier("resting-hr-toggle")
                 if showsRestingHeartRate {
-                    RestingHeartRateChart(days: model.health.restingHeartRateDays, domain: domain)
+                    RestingHeartRateChart(days: model.health.restingHeartRateDays.filter { domain.contains($0.day) }, domain: domain)
                         .frame(minHeight: 120)
                         .accessibilityIdentifier("resting-hr-chart")
                 }

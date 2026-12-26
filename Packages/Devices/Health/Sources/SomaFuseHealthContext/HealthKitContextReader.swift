@@ -137,16 +137,18 @@ public struct HealthKitContextReader: Sendable {
             identifier: .activeEnergyBurned,
             options: .cumulativeSum,
             unit: .kilocalorie(),
-            now: now
+            window: DailyEnergyEstimate.window(before: now, calendar: .current)
         ) { $0.sumQuantity() }
     }
 
-    public func restingHeartRateDays(now: Date = .now) async -> [DailyValue] {
-        await dailyValues(
+    public func restingHeartRateDays(days: Int, now: Date = .now) async -> [DailyValue] {
+        let end = Calendar.current.startOfDay(for: now).addingTimeInterval(86_400)
+        let start = Calendar.current.date(byAdding: .day, value: -days, to: end) ?? end
+        return await dailyValues(
             identifier: .restingHeartRate,
             options: .discreteAverage,
             unit: .count().unitDivided(by: .minute()),
-            now: now
+            window: DateInterval(start: start, end: end)
         ) { $0.averageQuantity() }
     }
 
@@ -154,7 +156,7 @@ public struct HealthKitContextReader: Sendable {
         identifier: HKQuantityTypeIdentifier,
         options: HKStatisticsOptions,
         unit: HKUnit,
-        now: Date,
+        window: DateInterval,
         quantity: (HKStatistics) -> HKQuantity?
     ) async -> [DailyValue] {
         guard HKHealthStore.isHealthDataAvailable(),
@@ -163,7 +165,6 @@ public struct HealthKitContextReader: Sendable {
         guard let status = try? await store.statusForAuthorizationRequest(toShare: [], read: [type]),
               status == .unnecessary
         else { return [] }
-        let window = DailyEnergyEstimate.window(before: now, calendar: .current)
         let descriptor = HKStatisticsCollectionQueryDescriptor(
             predicate: .quantitySample(
                 type: type,
