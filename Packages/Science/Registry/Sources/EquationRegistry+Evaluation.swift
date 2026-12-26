@@ -55,7 +55,7 @@ extension EquationRegistry {
             model: entry.model,
             citations: entry.citations,
             outcome: outcome,
-            estimate: try estimate(entry, sessionID: sessionID, snapshot: snapshot, lineage: weights, outcome: outcome),
+            estimate: try estimate(entry, sessionID: sessionID, snapshot: snapshot, lineage: weights, outcome: outcome, assumptions: entry.assumptions),
             bodyMassIndexInputs: resolved,
             assumptions: entry.assumptions
         )
