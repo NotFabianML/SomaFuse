@@ -79,7 +79,6 @@ public struct MeasurementSession: Sendable {
                 case .payload(let sender, let bytes):
                     guard case .success(let frame) = MiScaleFrame.decode(bytes), frame.isStabilized,
                           lockedSender == nil || lockedSender == sender else { continue }
-                    lockedSender = sender
                     if frame.isLoadRemoved {
                         guard var held = candidate else { continue }
                         held.absorb(frame)
@@ -90,6 +89,7 @@ public struct MeasurementSession: Sendable {
                     let startsImpedanceWait = frame.isImpedancePending && merged.impedanceOhms == nil
                         && (candidateChanged || !isWaitingForImpedance)
                     guard candidateChanged || startsImpedanceWait else { continue }
+                    lockedSender = sender
                     candidate = merged
                     isWaitingForImpedance = startsImpedanceWait
                     let window = isWaitingForImpedance ? impedanceWindow : settleWindow

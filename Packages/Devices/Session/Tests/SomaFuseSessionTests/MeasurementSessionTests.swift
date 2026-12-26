@@ -145,6 +145,20 @@ struct MeasurementSessionTests {
     }
 
     @Test
+    func removedFrameFromOtherSenderDoesNotLockSession() async {
+        let scanner = FakeScanner(events: [
+            .advertisement(sender: FakeScanner.otherSender, FakeScanner.bytes(Frames.removed)),
+            .advertisement(sender: FakeScanner.sender, FakeScanner.bytes(Frames.settling)),
+            .advertisement(sender: FakeScanner.sender, FakeScanner.bytes(Frames.weightOnly)),
+            .advertisement(sender: FakeScanner.sender, FakeScanner.bytes(Frames.withImpedance)),
+            .advertisement(sender: FakeScanner.sender, FakeScanner.bytes(Frames.removed))
+        ], keepOpen: false)
+        let outcome = await session(scanner).run(timeout: .seconds(5))
+        #expect(outcome == .candidate(try! candidate(impedance: 480)))
+        #expect(scanner.stopCount == 1)
+    }
+
+    @Test
     func weightOnlyCandidateFinishesAfterSettleWindow() async {
         let scanner = FakeScanner(frames: [Frames.weightOnly, Frames.weightOnly])
         let outcome = await session(scanner).run(timeout: .seconds(5))
