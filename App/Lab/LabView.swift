@@ -105,7 +105,7 @@ struct LabView: View {
                 } footer: {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("The outputs the scale vendor advertises and what SomaFuse can show for each.")
-                        Text("Unverified values come from published equations that are not validated for this foot-to-foot scale. Stock app values reproduce the Mi Fit / Zepp formulas. Both may differ from other apps.")
+                        Text("Unverified values come from published equations that are not validated for this foot-to-foot scale. Scale app values reproduce the Mi Fit / Zepp formulas. Both may differ from other apps.")
                         DisclaimerText(text: "Each estimate uses your latest reading and shows its model, version, inputs and sources. Estimates are not diagnoses, and no model is ranked as more accurate.")
                     }
                     .foregroundStyle(.mutedText)
@@ -129,14 +129,9 @@ private struct CatalogRowView: View {
             switch row.status {
             case .measured:
                 Text("Measured by the scale").foregroundStyle(.mutedText)
-            case .estimated(let model):
-                Text(verbatim: "\(model.identifier.rawValue) · \(model.version.rawValue)")
-                    .font(.callout.monospaced())
-                    .foregroundStyle(.mutedText)
-            case .stockCompatible(let model):
-                Text(verbatim: "\(model.identifier.rawValue) · \(model.version.rawValue)")
-                    .font(.callout.monospaced())
-                    .foregroundStyle(.mutedText)
+            case .estimated:
+                Text("Research estimate").foregroundStyle(.mutedText)
+            case .stockCompatible:
                 EvidenceBadge(evidence: .stockCompatible)
             case .unavailable(let reasons):
                 ForEach(reasons, id: \.self) { Text($0.explanation).font(.callout).foregroundStyle(.mutedText) }
@@ -179,6 +174,9 @@ struct LabEntryView: View {
                 }
             } else {
                 Text("Unavailable").font(.headline)
+                ForEach(entry.restrictions, id: \.self) { restriction in
+                    Text(entry.reason(for: restriction)).font(.callout).foregroundStyle(.mutedText)
+                }
             }
             Text(verbatim: "\(entry.model.identifier.rawValue) · \(entry.model.version.rawValue)")
                 .font(.caption.monospaced())
@@ -190,14 +188,6 @@ struct LabEntryView: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("lab-entry-\(entry.model.identifier.rawValue)")
-        ForEach(entry.restrictions, id: \.self) { restriction in
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Image(systemName: "info.circle")
-                Text(entry.reason(for: restriction))
-            }
-            .font(.callout)
-            .accessibilityElement(children: .combine)
-        }
         if offersHeight {
             Button("Add height", action: addHeight)
                 .accessibilityIdentifier("lab-add-height")
@@ -205,7 +195,9 @@ struct LabEntryView: View {
         if !entry.formula.isEmpty {
             LabeledContent("Equation") { Text(verbatim: entry.formula).font(.callout.monospaced()) }
         }
-        LabeledContent("Studied in") { Text(LocalizedStringKey(entry.population)) }
+        if !entry.isStock {
+            LabeledContent("Studied in") { Text(LocalizedStringKey(entry.population)) }
+        }
         if let error = entry.publishedError {
             LabeledContent("Typical error") { Text(verbatim: error) }
         }

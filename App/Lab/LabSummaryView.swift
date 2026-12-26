@@ -178,7 +178,7 @@ private struct SummaryCardView: View {
                 ForEach(card.estimates) { entry in
                     VStack(alignment: .leading, spacing: 2) {
                         layout {
-                            Text(entry.isStock ? "Stock app formula" : LocalizedStringKey(entry.shortName)).foregroundStyle(.mutedText)
+                            Text(entry.isStock ? "From your scale's app" : LocalizedStringKey(entry.shortName)).foregroundStyle(.mutedText)
                             if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                             valueText(entry, font: .title2.weight(.semibold))
                             unitText(entry)
@@ -207,7 +207,7 @@ private struct SummaryCardView: View {
         if entry.isStock {
             HStack(spacing: 4) {
                 Image(systemName: "scalemass")
-                Text("Stock app formula")
+                Text("From your scale's app")
             }
             .font(.caption)
             .foregroundStyle(.mutedText)
@@ -244,7 +244,7 @@ private struct EvidenceChip: View {
                 Text("Research estimate")
             case .stockCompatible:
                 Image(systemName: "scalemass").foregroundStyle(.mutedText)
-                Text("Stock app")
+                Text("From your scale's app")
             }
         }
         .font(.caption)
@@ -259,7 +259,7 @@ private struct RangeBand: View {
         let active = band.range.index(of: band.value)
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 4) {
-                Text("Stock app range")
+                Text("Scale app range")
                 Text(verbatim: "·")
                 Text(band.range.categories[active].label).fontWeight(.semibold)
             }
@@ -284,7 +284,7 @@ private struct RangeBand: View {
             .settling(value: active)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Stock app range"))
+        .accessibilityLabel(Text("Scale app range"))
         .accessibilityValue(Text(band.range.categories[active].label))
     }
 }

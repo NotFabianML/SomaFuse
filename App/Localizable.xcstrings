@@ -3349,16 +3349,6 @@
         }
       }
     },
-    "Stock app" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App original"
-          }
-        }
-      }
-    },
     "Stock app compatible" : {
       "localizations" : {
         "es" : {
@@ -3369,22 +3359,22 @@
         }
       }
     },
-    "Stock app formula" : {
+    "From your scale's app" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fórmula de la app original"
+            "value" : "De la app de tu báscula"
           }
         }
       }
     },
-    "Stock app range" : {
+    "Scale app range" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rango de la app original"
+            "value" : "Rango de la app de la báscula"
           }
         }
       }
@@ -3439,12 +3429,12 @@
         }
       }
     },
-    "Unverified values come from published equations that are not validated for this foot-to-foot scale. Stock app values reproduce the Mi Fit / Zepp formulas. Both may differ from other apps." : {
+    "Unverified values come from published equations that are not validated for this foot-to-foot scale. Scale app values reproduce the Mi Fit / Zepp formulas. Both may differ from other apps." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los valores sin verificar vienen de ecuaciones publicadas que no están validadas para esta báscula de pie a pie. Los valores de la app original reproducen las fórmulas de Mi Fit / Zepp. Ambos pueden diferir de otras apps."
+            "value" : "Los valores sin verificar vienen de ecuaciones publicadas que no están validadas para esta báscula de pie a pie. Los valores de la app de la báscula reproducen las fórmulas de Mi Fit / Zepp. Ambos pueden diferir de otras apps."
           }
         }
       }

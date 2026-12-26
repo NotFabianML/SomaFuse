@@ -20,12 +20,20 @@ enum TrendRange: String, CaseIterable, Identifiable {
         }
     }
 
-    func changeText(_ change: String) -> Text {
+    static let recentReadingDays = 7
+
+    static func smallest(covering earliest: Date, now: Date) -> TrendRange {
+        allCases.first { $0.start(now: now, earliest: earliest) <= earliest } ?? .all
+    }
+
+    func changeText(_ change: String, firstReading: Date, latest: Date) -> Text {
+        let age = Calendar.current.dateComponents([.day], from: firstReading, to: latest).day ?? 0
+        guard age >= Self.recentReadingDays else { return Text("\(change) since your first reading") }
         switch self {
-        case .month: Text("\(change) in the last month")
-        case .quarter: Text("\(change) in the last 3 months")
-        case .year: Text("\(change) in the last year")
-        case .all: Text("\(change) since your first reading")
+        case .month: return Text("\(change) in the last month")
+        case .quarter: return Text("\(change) in the last 3 months")
+        case .year: return Text("\(change) in the last year")
+        case .all: return Text("\(change) since your first reading")
         }
     }
 
@@ -89,7 +97,7 @@ struct TrendsView: View {
     let model: AppModel
     let showToday: () -> Void
     @AppStorage("trendsWindowDays") private var windowDays = TrendWindow.seven.rawValue
-    @AppStorage("trendsRange") private var rangeID = TrendRange.quarter.rawValue
+    @AppStorage("trendsRange") private var rangeID = ""
     @State private var metricID = TrendMetric.weight.rawValue
 
     private var metric: TrendMetric {
@@ -101,7 +109,11 @@ struct TrendsView: View {
     }
 
     private var range: TrendRange {
-        TrendRange(rawValue: rangeID) ?? .quarter
+        TrendRange(rawValue: rangeID) ?? TrendRange.smallest(covering: points.first?.date ?? now, now: now)
+    }
+
+    private var rangeSelection: Binding<String> {
+        Binding(get: { range.rawValue }, set: { rangeID = $0 })
     }
 
     @Environment(\.displayUnit) private var displayUnit
@@ -168,7 +180,7 @@ struct TrendsView: View {
 
     @ViewBuilder
     private var rangeAndWindowPickers: some View {
-        Picker("Date range", selection: $rangeID) {
+        Picker("Date range", selection: rangeSelection) {
             ForEach(TrendRange.allCases) { option in
                 Text(option.label).tag(option.rawValue)
             }
@@ -328,7 +340,7 @@ private struct TrendSummaryCard: View {
                 .monospacedDigit()
                 .contentTransition(.numericText(value: latest.kilograms))
             if points.count > 1, let first = points.first {
-                range.changeText(measurement(latest.kilograms - first.kilograms).formatted(.reading(.abbreviated, signed: true)))
+                range.changeText(measurement(latest.kilograms - first.kilograms).formatted(.reading(.abbreviated, signed: true)), firstReading: first.date, latest: latest.date)
                     .accessibilityIdentifier("trend-change")
             }
             Text("Average in this range: \(measurement(average).formatted(.reading(.abbreviated)))")
