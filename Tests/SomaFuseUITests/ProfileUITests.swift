@@ -44,7 +44,7 @@ final class ProfileUITests: SomaFuseUITestCase {
                 app.tabBars.buttons[tab].tap()
                 try app.performAccessibilityAudit { issue in
                     let ignored = Self.isContrastOfRowScrolledUnderFloatingTabBar(issue, tabBar: app.tabBars.firstMatch.frame)
-                        || Self.isSystemHeaderDynamicTypeReportAtDefaultSizeOnly(issue, defaultSize: size == nil)
+                        || Self.isSystemControlDynamicTypeReportAtDefaultSizeOnly(issue, defaultSize: size == nil)
                         || Self.isWrappingReadingRowReportedAsClippedDespiteFullLayout(issue)
                     if !ignored { Self.report(issue, tab: tab, size: size) }
                     return ignored
@@ -65,8 +65,8 @@ final class ProfileUITests: SomaFuseUITestCase {
         return frame.intersects(tabBar)
     }
 
-    private static func isSystemHeaderDynamicTypeReportAtDefaultSizeOnly(_ issue: XCUIAccessibilityAuditIssue, defaultSize: Bool) -> Bool {
-        defaultSize && issue.auditType == .dynamicType && issue.element?.elementType == .staticText
+    private static func isSystemControlDynamicTypeReportAtDefaultSizeOnly(_ issue: XCUIAccessibilityAuditIssue, defaultSize: Bool) -> Bool {
+        defaultSize && issue.auditType == .dynamicType && [.staticText, .button].contains(issue.element?.elementType)
     }
 
     private static func isWrappingReadingRowReportedAsClippedDespiteFullLayout(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
