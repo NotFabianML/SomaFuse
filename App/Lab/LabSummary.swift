@@ -158,10 +158,14 @@ extension StockBodyType {
     }
 }
 
-extension LabEntry {
+extension ModelIdentity {
     var shortName: String {
-        model.identifier.rawValue.split(separator: "-").first.map { $0.capitalized } ?? model.identifier.rawValue
+        identifier.rawValue.split(separator: "-").first.map { $0.capitalized } ?? identifier.rawValue
     }
+}
+
+extension LabEntry {
+    var shortName: String { model.shortName }
 
     var stockFormulas: MiFitStockFormulas? {
         guard let weight, let heightCentimeters, let ageYears, let sex else { return nil }

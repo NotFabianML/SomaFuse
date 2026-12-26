@@ -2,7 +2,7 @@ import Charts
 import SomaFuseTrends
 import SwiftUI
 
-private enum TrendRange: String, CaseIterable, Identifiable {
+enum TrendRange: String, CaseIterable, Identifiable {
     case month
     case quarter
     case year
@@ -58,7 +58,7 @@ private extension Color {
     })
 }
 
-private enum TrendWindow: Int, CaseIterable, Identifiable {
+enum TrendWindow: Int, CaseIterable, Identifiable {
     case seven = 7
     case fourteen = 14
     case thirty = 30
@@ -82,6 +82,11 @@ struct TrendsView: View {
     let model: AppModel
     @AppStorage("trendsWindowDays") private var windowDays = TrendWindow.seven.rawValue
     @AppStorage("trendsRange") private var rangeID = TrendRange.quarter.rawValue
+    @State private var metricID = TrendMetric.weight.rawValue
+
+    private var metric: TrendMetric {
+        TrendMetric(rawValue: metricID) ?? .weight
+    }
 
     private var window: TrendWindow {
         TrendWindow(rawValue: windowDays) ?? .seven
@@ -144,57 +149,97 @@ struct TrendsView: View {
         }
     }
 
+    @ViewBuilder
+    private var rangeAndWindowPickers: some View {
+        Picker("Date range", selection: $rangeID) {
+            ForEach(TrendRange.allCases) { option in
+                Text(option.label).tag(option.rawValue)
+            }
+        }
+        .pickerStyle(.segmented)
+        .accessibilityIdentifier("range-picker")
+        Picker("Average window", selection: $windowDays) {
+            ForEach(TrendWindow.allCases) { option in
+                Text("\(option.rawValue) d").tag(option.rawValue)
+            }
+        }
+        .pickerStyle(.segmented)
+        .accessibilityIdentifier("window-picker")
+    }
+
+    @ViewBuilder
+    private func weightSections(
+        allPoints: [TrendPoint],
+        rangePoints: [TrendPoint],
+        start: Date,
+        domain: ClosedRange<Date>,
+        flaggedInRange: [Reading],
+        shortSleepInRange: Set<UUID>
+    ) -> some View {
+        if let latest = rangePoints.last {
+            Section {
+                TrendSummaryCard(latest: latest, points: rangePoints, range: range, unit: displayUnit.mass)
+            }
+        }
+        Section {
+            rangeAndWindowPickers
+            WeightChart(
+                points: rangePoints,
+                rolling: window.rolling.summarize(allPoints).filter { $0.date >= start },
+                domain: domain,
+                windowDays: window.rawValue,
+                modelLabel: window.modelLabel,
+                unit: displayUnit.mass,
+                flagged: Set(flaggedInRange.map(\.id)),
+                shortSleep: shortSleepInRange,
+                showsVariation: showDetails
+            )
+            .frame(minHeight: 240)
+            .accessibilityIdentifier("weight-chart")
+            ChartLegend(windowDays: window.rawValue, showsVariation: showDetails, showsWorkout: !flaggedInRange.isEmpty, showsShortSleep: !shortSleepInRange.isEmpty)
+            Toggle("Show details", isOn: $showDetails)
+                .accessibilityIdentifier("details-toggle")
+        } footer: {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Your weight goes up and down daily; the average line shows the real trend.").foregroundStyle(.mutedText)
+                if showDetails {
+                    Text(verbatim: window.modelLabel).font(.footnote).foregroundStyle(.mutedText)
+                }
+                DisclaimerText()
+            }
+        }
+    }
+
     private var trends: some View {
         let allPoints = points
         let start = range.start(now: now, earliest: allPoints.first?.date ?? now)
         let flaggedInRange = flaggedReadings.filter { $0.capturedAt >= start }
         let shortSleepInRange = Set(model.readings.filter { $0.capturedAt >= start && model.health.shortSleepFlags.contains($0.id) }.map(\.id))
         let rangePoints = allPoints.filter { $0.date >= start }
+        let domain = start...max(now, start.addingTimeInterval(86_400))
         return List {
-            if let latest = rangePoints.last {
-                Section {
-                    TrendSummaryCard(latest: latest, points: rangePoints, range: range, unit: displayUnit.mass)
-                }
-            }
             Section {
-                Picker("Date range", selection: $rangeID) {
-                    ForEach(TrendRange.allCases) { option in
+                Picker("Measure", selection: $metricID) {
+                    ForEach(TrendMetric.allCases) { option in
                         Text(option.label).tag(option.rawValue)
                     }
                 }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("range-picker")
-                Picker("Average window", selection: $windowDays) {
-                    ForEach(TrendWindow.allCases) { option in
-                        Text("\(option.rawValue) d").tag(option.rawValue)
-                    }
+                .accessibilityIdentifier("metric-picker")
+            }
+            if metric == .weight {
+                weightSections(allPoints: allPoints, rangePoints: rangePoints, start: start, domain: domain, flaggedInRange: flaggedInRange, shortSleepInRange: shortSleepInRange)
+            } else {
+                Section {
+                    rangeAndWindowPickers
                 }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("window-picker")
-                WeightChart(
-                    points: rangePoints,
-                    rolling: window.rolling.summarize(allPoints).filter { $0.date >= start },
-                    domain: start...max(now, start.addingTimeInterval(86_400)),
-                    windowDays: window.rawValue,
-                    modelLabel: window.modelLabel,
-                    unit: displayUnit.mass,
-                    flagged: Set(flaggedInRange.map(\.id)),
-                    shortSleep: shortSleepInRange,
-                    showsVariation: showDetails
+                CompositionTrendsSections(
+                    metric: metric,
+                    estimates: model.compositionEstimates,
+                    start: start,
+                    domain: domain,
+                    window: window,
+                    showDetails: $showDetails
                 )
-                .frame(minHeight: 240)
-                .accessibilityIdentifier("weight-chart")
-                ChartLegend(windowDays: window.rawValue, showsVariation: showDetails, showsWorkout: !flaggedInRange.isEmpty, showsShortSleep: !shortSleepInRange.isEmpty)
-                Toggle("Show details", isOn: $showDetails)
-                    .accessibilityIdentifier("details-toggle")
-            } footer: {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Your weight goes up and down daily; the average line shows the real trend.").foregroundStyle(.mutedText)
-                    if showDetails {
-                        Text(verbatim: window.modelLabel).font(.footnote).foregroundStyle(.mutedText)
-                    }
-                    DisclaimerText()
-                }
             }
             if model.bmiEstimates.count >= 2 {
                 Section {
@@ -207,7 +252,7 @@ struct TrendsView: View {
                     .accessibilityIdentifier("bmi-disclosure")
                 }
             }
-            if !flaggedInRange.isEmpty {
+            if metric == .weight, !flaggedInRange.isEmpty {
                 Section {
                     ForEach(flaggedInRange) { reading in
                         WorkoutFlagRow(reading: reading)

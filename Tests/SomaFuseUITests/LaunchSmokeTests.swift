@@ -145,6 +145,44 @@ final class LaunchSmokeTests: XCTestCase {
     }
 
     @MainActor
+    func testTrendsComparesCompositionModels() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launchEnvironment["SOMAFUSE_FAKE_SCALE"] = "1"
+        app.launch()
+
+        app.tabBars.buttons["Profile"].tap()
+        app.buttons["edit-height"].tap()
+        let height = app.textFields["height-field"]
+        XCTAssertTrue(height.waitForExistence(timeout: 5))
+        height.tap()
+        height.typeText("175")
+        app.buttons["height-save"].tap()
+        app.buttons["edit-birth-date"].tap()
+        app.buttons["birth-date-save"].tap()
+        XCTAssertTrue(app.buttons["edit-birth-date"].waitForExistence(timeout: 5))
+        app.buttons["sex-picker"].tap()
+        app.buttons["Female"].tap()
+
+        for _ in 0..<2 {
+            app.tabBars.buttons["Today"].tap()
+            app.buttons["weigh-scale"].firstMatch.tap()
+            XCTAssertTrue(app.buttons["scale-confirm"].waitForExistence(timeout: 10), "Fake scale reading missing")
+            app.buttons["scale-confirm"].tap()
+            XCTAssertTrue(app.descendants(matching: .any)["latest-reading"].waitForExistence(timeout: 5), "No saved reading")
+        }
+
+        app.tabBars.buttons["Trends"].tap()
+        app.buttons["metric-picker"].tap()
+        app.buttons["Body fat"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["legend-Stock app formula"].waitForExistence(timeout: 5), "Stock legend missing")
+        XCTAssertTrue(app.descendants(matching: .any)["legend-Wu"].exists, "Wu legend missing")
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        app.terminate()
+    }
+
+    @MainActor
     func testSpanishReadingIsSavedOnceAndSurvivesRelaunch() {
         let app = Self.app(language: "es", locale: "es_CR")
         app.launch()
