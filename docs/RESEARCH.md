@@ -114,7 +114,7 @@ Stock app versions and regions can differ. Upstream reports a body score discrep
 
 Pin the upstream revision. Generate synthetic parity fixtures from the original code and compare the port against them. Cover formula branches, rounding and boundaries. Check missing inputs separately and show a reason when a result is unavailable. Fixture parity checks the port against the upstream formulas. Accuracy claims require independent validation. The verified tier stays unchanged.
 
-Lab’s “Stock app range” bands use vendor scales for body fat, muscle, body water, bone mass and basal metabolism. The vendor cutoffs are protein [16, 20], visceral fat [10, 15], BMI [18.5, 25, 28, 32] and body score [50, 60, 80, 90]. Metabolic age and ideal weight have no band.
+Lab’s “Scale app range” bands use vendor scales for body fat, muscle, body water, bone mass and basal metabolism. The vendor cutoffs are protein [16, 20], visceral fat [10, 15], BMI [18.5, 25, 28, 32] and body score [50, 60, 80, 90]. Metabolic age and ideal weight have no band.
 
 ## Research alternatives for T025
 
