@@ -120,14 +120,16 @@ struct AllReadingsView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        List(model.readings) { reading in
-            NavigationLink {
-                ReadingDetailView(model: model, reading: reading)
-            } label: {
-                ReadingRow(reading: reading, previous: nil, isProminent: false)
+        List {
+            ForEach(model.readings) { reading in
+                NavigationLink {
+                    ReadingDetailView(model: model, reading: reading)
+                } label: {
+                    ReadingRow(reading: reading, previous: nil, isProminent: false)
+                }
+                .accessibilityIdentifier("history-reading")
+                .deletable { try await model.delete(reading) }
             }
-            .accessibilityIdentifier("history-reading")
-            .deletable { try await model.delete(reading) }
         }
         .navigationTitle("All readings")
         .navigationBarTitleDisplayMode(.inline)
@@ -136,18 +138,18 @@ struct AllReadingsView: View {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Delete all", systemImage: "trash", role: .destructive) { confirmingDeleteAll = true }
                         .accessibilityIdentifier("readings-delete-all")
+                        .confirmationDialog("Delete all readings?", isPresented: $confirmingDeleteAll, titleVisibility: .visible) {
+                            Button("Delete all", role: .destructive) {
+                                Task {
+                                    do { try await model.deleteAllReadings(); dismiss() } catch is CancellationError {} catch { deleteAllFailed = true }
+                                }
+                            }
+                            .accessibilityIdentifier("readings-delete-all-confirm")
+                        } message: {
+                            Text("This removes every reading on this iPhone. Export first if you want a copy.")
+                        }
                 }
             }
-        }
-        .confirmationDialog("Delete all readings?", isPresented: $confirmingDeleteAll, titleVisibility: .visible) {
-            Button("Delete all", role: .destructive) {
-                Task {
-                    do { try await model.deleteAllReadings(); dismiss() } catch is CancellationError {} catch { deleteAllFailed = true }
-                }
-            }
-            .accessibilityIdentifier("readings-delete-all-confirm")
-        } message: {
-            Text("This removes every reading on this iPhone. Export first if you want a copy.")
         }
         .alert("The readings could not be deleted. Try again.", isPresented: $deleteAllFailed) {
             Button("OK", role: .cancel) {}
