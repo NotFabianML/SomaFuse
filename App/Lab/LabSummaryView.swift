@@ -269,8 +269,10 @@ private struct RangeBand: View {
                 ForEach(band.range.categories.indices, id: \.self) { index in
                     VStack(spacing: 2) {
                         Image(systemName: "arrowtriangle.down.fill")
-                            .font(.system(size: 9))
+                            .font(.caption2)
+                            .imageScale(.small)
                             .opacity(index == active ? 1 : 0)
+                            .accessibilityHidden(true)
                         RoundedRectangle(cornerRadius: 3)
                             .fill(index == active ? Color.accentColor : Color.secondary.opacity(0.3))
                             .frame(height: 8)

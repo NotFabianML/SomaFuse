@@ -29,7 +29,7 @@ On pull requests the job diffs against the base branch and tests a package when 
 
 The UI tests are split into `CaptureUITests`, `LabUITests`, `TrendsUITests` and `ProfileUITests`, which share `SomaFuseUITestCase`. Pull requests run a smoke tier of four tests: the fake-scale weigh-in, the English Lab flow, the Spanish save-and-relaunch flow and the accessibility audit. A package-only pull request runs only the first two. Manual runs and the weekly Monday run (06:00 UTC) run the full suite. Each change still runs its own new or affected UI tests locally before merge.
 
-CI runs UI tests serially. On 2026-12-26 two parallel workers were slower than one, because the second simulator clone booted about 10 minutes after the first. The full suite then passed the 25-minute job limit, which is now 45 minutes.
+CI boots the simulator while package tests run, and retries a failed UI test once (`-retry-tests-on-failure -test-iterations 2`), because a cold first launch and the accessibility audit are sometimes flaky on a fresh simulator. CI runs UI tests serially. On 2026-12-26 two parallel workers were slower than one, because the second simulator clone booted about 10 minutes after the first. The full suite then passed the 25-minute job limit, which is now 45 minutes.
 
 Baseline on 2026-12-26: about 19 minutes for a full run, with package tests at 111 seconds and the UI suite at 1000 seconds. After the V2 tests landed, the full UI suite took over 1,340 seconds.
 

@@ -52,12 +52,14 @@ struct WeighInStageView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.displayUnit) private var displayUnit
 
+    @ScaledMetric(relativeTo: .largeTitle) private var iconSize = 44.0
+
     var body: some View {
         VStack(spacing: 20) {
             ZStack {
                 if stage == .searching { RadarRings(animated: !reduceMotion) }
                 Image(systemName: stage.systemImage)
-                    .font(.system(size: 44, weight: .semibold))
+                    .font(.system(size: iconSize, weight: .semibold))
                     .foregroundStyle(.tint)
                     .symbolEffect(.variableColor.iterative, isActive: stage == .searching || isImpedance)
                     .symbolEffect(.pulse, isActive: isMeasuring)
