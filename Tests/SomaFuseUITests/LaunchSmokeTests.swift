@@ -127,7 +127,13 @@ final class LaunchSmokeTests: XCTestCase {
         XCTAssertTrue(latest.label.contains("70 kilograms"), "Missing scale value: \(latest.label)")
 
         Self.openLab(app, mode: "Summary")
-        let fatFree = app.descendants(matching: .any)["summary-card-fatFreeMass"]
+        for kind in ["bodyScore", "muscleMass", "protein", "visceralFat", "boneMass", "metabolicAge", "bodyType"] {
+            let card = Self.scrollTo(app, app.descendants(matching: .any)["summary-card-\(kind)"])
+            XCTAssertTrue(card.waitForExistence(timeout: 5), "\(kind) card missing")
+            XCTAssertTrue(card.label.contains("Stock app formula"), "\(kind) lacks stock row: \(card.label)")
+            XCTAssertFalse(card.label.contains("Not available yet"), "\(kind) unavailable: \(card.label)")
+        }
+        let fatFree = Self.scrollTo(app, app.descendants(matching: .any)["summary-card-fatFreeMass"])
         XCTAssertTrue(fatFree.waitForExistence(timeout: 5), "Fat-free mass card missing")
         XCTAssertTrue(fatFree.label.contains("Wu") && fatFree.label.contains("Matias"), "Missing equal rows: \(fatFree.label)")
 

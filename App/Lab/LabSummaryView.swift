@@ -1,4 +1,5 @@
 import SomaFuseCore
+import SomaFuseScience
 import SwiftUI
 
 struct LabSummaryView: View {
@@ -8,20 +9,15 @@ struct LabSummaryView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 12) {
-                ForEach(summary.cards) { card in
-                    NavigationLink {
-                        List {
-                            ForEach(card.detail) { LabEntryView(entry: $0, offersHeight: false) {} }
-                        }
-                        .navigationTitle(Text(card.kind.name))
-                    } label: {
-                        SummaryCardView(card: card)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("summary-card-\(card.kind.identifier)")
-                }
+                ForEach(summary.cards.filter { $0.kind == .bodyScore }) { cardLink($0) }
                 if let weight = summary.weight {
                     scaleCard(weight: weight)
+                }
+                ForEach(summary.cards.filter { $0.kind != .bodyScore && !$0.kind.isResearchOnly }) { cardLink($0) }
+                let research = summary.cards.filter(\.kind.isResearchOnly)
+                if !research.isEmpty {
+                    Text("More from research").font(.title3.weight(.semibold)).padding(.top, 8).accessibilityAddTraits(.isHeader)
+                    ForEach(research) { cardLink($0) }
                 }
                 if !summary.unavailable.isEmpty {
                     unavailableCard
@@ -32,6 +28,19 @@ struct LabSummaryView: View {
             .padding()
         }
         .background(Color(.systemGroupedBackground))
+    }
+
+    private func cardLink(_ card: SummaryCard) -> some View {
+        NavigationLink {
+            List {
+                ForEach(card.detail) { LabEntryView(entry: $0, offersHeight: false) {} }
+            }
+            .navigationTitle(Text(card.kind.name))
+        } label: {
+            SummaryCardView(card: card)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("summary-card-\(card.kind.identifier)")
     }
 
     private func scaleCard(weight: Measurement<UnitMass>) -> some View {
@@ -97,37 +106,38 @@ struct LabSummaryView: View {
 private struct SummaryCardView: View {
     let card: SummaryCard
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.displayUnit) private var displayUnit
 
     private var layout: AnyLayout {
         dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 4))
     }
-    @Environment(\.displayUnit) private var displayUnit
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            layout {
-                Text(card.kind.name).font(.subheadline.weight(.semibold)).foregroundStyle(.mutedText)
-                if !dynamicTypeSize.isAccessibilitySize { Spacer() }
-                badge
-            }
+        VStack(alignment: .leading, spacing: 8) {
+            Text(card.kind.name).font(.subheadline.weight(.semibold)).foregroundStyle(.mutedText)
             if let only = card.estimates.first, card.estimates.count == 1 {
-                layout {
-                    Text(shown(only.result ?? 0, only.metric), format: .number.precision(.fractionLength(only.metric.fractionDigits)))
-                        .font(.system(.largeTitle, design: .rounded, weight: .semibold))
-                        .monospacedDigit()
-                    Text(unitLabel(only.metric)).foregroundStyle(.mutedText)
+                VStack(alignment: .leading, spacing: 2) {
+                    layout {
+                        valueText(only, font: card.kind == .bodyScore ? .system(size: 56, weight: .semibold, design: .rounded) : .system(.largeTitle, design: .rounded, weight: .semibold))
+                        unitText(only)
+                    }
+                    rowCaption(only)
                 }
             } else {
                 ForEach(card.estimates) { entry in
-                    layout {
-                        Text(verbatim: entry.shortName).foregroundStyle(.mutedText)
-                        if !dynamicTypeSize.isAccessibilitySize { Spacer() }
-                        Text(shown(entry.result ?? 0, entry.metric), format: .number.precision(.fractionLength(entry.metric.fractionDigits)))
-                            .font(.title2.weight(.semibold))
-                            .monospacedDigit()
-                        Text(unitLabel(entry.metric)).foregroundStyle(.mutedText)
+                    VStack(alignment: .leading, spacing: 2) {
+                        layout {
+                            Text(entry.isStock ? "Stock app formula" : LocalizedStringKey(entry.shortName)).foregroundStyle(.mutedText)
+                            if !dynamicTypeSize.isAccessibilitySize { Spacer() }
+                            valueText(entry, font: .title2.weight(.semibold))
+                            unitText(entry)
+                        }
+                        EvidenceChip(entry: entry)
                     }
                 }
+            }
+            if let band = card.band {
+                RangeBand(band: band)
             }
             Text(card.kind.meaning).font(.callout)
             if let alternative = card.alternative, let value = alternative.result {
@@ -141,6 +151,39 @@ private struct SummaryCardView: View {
         .accessibilityElement(children: .combine)
     }
 
+    @ViewBuilder
+    private func rowCaption(_ entry: LabEntry) -> some View {
+        if entry.isStock {
+            HStack(spacing: 4) {
+                Image(systemName: "scalemass")
+                Text("Stock app formula")
+            }
+            .font(.caption)
+            .foregroundStyle(.mutedText)
+        } else {
+            EvidenceChip(entry: entry)
+        }
+    }
+
+    @ViewBuilder
+    private func valueText(_ entry: LabEntry, font: Font) -> some View {
+        let value = entry.result ?? 0
+        if entry.metric == .bodyType {
+            Text((StockBodyType(rawValue: Int(value.rounded())) ?? .balanced).label).font(font).monospacedDigit()
+        } else {
+            Text(shown(value, entry.metric), format: .number.precision(.fractionLength(entry.metric.fractionDigits)))
+                .font(font)
+                .monospacedDigit()
+        }
+    }
+
+    @ViewBuilder
+    private func unitText(_ entry: LabEntry) -> some View {
+        if entry.metric != .bodyType {
+            Text(unitLabel(entry.metric)).foregroundStyle(.mutedText)
+        }
+    }
+
     private func shown(_ value: Double, _ metric: Metric) -> Double {
         metric.isMass ? Measurement(value: value, unit: UnitMass.kilograms).displayed(in: displayUnit).value : value
     }
@@ -148,15 +191,23 @@ private struct SummaryCardView: View {
     private func unitLabel(_ metric: Metric) -> String {
         metric.isMass ? displayUnit.mass.symbol : String(localized: metric.unit)
     }
+}
 
-    private var badge: some View {
+private struct EvidenceChip: View {
+    let entry: LabEntry
+
+    var body: some View {
         HStack(spacing: 4) {
-            if card.estimates.allSatisfy(\.isVerified) {
+            switch entry.evidence {
+            case .verified:
                 Image(systemName: "checkmark.seal").foregroundStyle(Color.body)
                 Text("Verified")
-            } else {
+            case .unverified:
                 Image(systemName: "flask").foregroundStyle(.orange)
-                Text("Estimate")
+                Text("Research estimate")
+            case .stockCompatible:
+                Image(systemName: "scalemass").foregroundStyle(.mutedText)
+                Text("Stock app")
             }
         }
         .font(.caption)
@@ -164,11 +215,45 @@ private struct SummaryCardView: View {
     }
 }
 
+private struct RangeBand: View {
+    let band: SummaryBand
+
+    var body: some View {
+        let active = band.range.index(of: band.value)
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 4) {
+                Text("Stock app range")
+                Text(verbatim: "·")
+                Text(band.range.categories[active].label).fontWeight(.semibold)
+            }
+            .font(.caption)
+            .foregroundStyle(.mutedText)
+            HStack(spacing: 3) {
+                ForEach(band.range.categories.indices, id: \.self) { index in
+                    VStack(spacing: 2) {
+                        Image(systemName: "arrowtriangle.down.fill")
+                            .font(.system(size: 9))
+                            .opacity(index == active ? 1 : 0)
+                        RoundedRectangle(cornerRadius: 3)
+                            .fill(index == active ? Color.accentColor : Color.secondary.opacity(0.3))
+                            .frame(height: 8)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+            .accessibilityHidden(true)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Stock app range"))
+        .accessibilityValue(Text(band.range.categories[active].label))
+    }
+}
+
 private extension Metric {
     var isMass: Bool {
         switch self {
-        case .bodyMassIndex, .bodyFatPercentage, .bodyWaterPercentage, .totalBodyWater, .restingEnergy: false
-        default: true
+        case .weight, .fatFreeMass, .fatMass, .muscleMass, .skeletalMuscleMass, .referenceWeight, .boneMass, .leanBodyMass: true
+        default: false
         }
     }
 }

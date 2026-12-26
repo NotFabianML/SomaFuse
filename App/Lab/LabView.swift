@@ -1,4 +1,5 @@
 import SomaFuseCore
+import SomaFuseScience
 import SwiftUI
 
 enum LabMode: String, CaseIterable {
@@ -63,7 +64,7 @@ struct LabView: View {
                 } footer: {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("The outputs the scale vendor advertises and what SomaFuse can show for each.")
-                        Text("Unverified values come from published equations that are not validated for this foot-to-foot scale. They may differ from other apps.")
+                        Text("Unverified values come from published equations that are not validated for this foot-to-foot scale. Stock app values reproduce the Mi Fit / Zepp formulas. Both may differ from other apps.")
                         DisclaimerText(text: "Each estimate uses your latest reading and shows its model, version, inputs and sources. Estimates are not diagnoses, and no model is ranked as more accurate.")
                     }
                     .foregroundStyle(.mutedText)
@@ -85,11 +86,29 @@ private struct CatalogRowView: View {
                 Text(verbatim: "\(model.identifier.rawValue) · \(model.version.rawValue)")
                     .font(.callout.monospaced())
                     .foregroundStyle(.mutedText)
+            case .stockCompatible(let model):
+                Text(verbatim: "\(model.identifier.rawValue) · \(model.version.rawValue)")
+                    .font(.callout.monospaced())
+                    .foregroundStyle(.mutedText)
+                EvidenceBadge(evidence: .stockCompatible)
             case .unavailable(let reasons):
                 ForEach(reasons, id: \.self) { Text($0.explanation).font(.callout).foregroundStyle(.mutedText) }
             }
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+struct EvidenceBadge: View {
+    let evidence: EvidenceStatus
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Image(systemName: evidence.symbol).foregroundStyle(evidence == .unverified ? .orange : .mutedText)
+            Text(evidence.label)
+        }
+        .font(.caption)
+        .foregroundStyle(.mutedText)
     }
 }
 
@@ -114,21 +133,7 @@ struct LabEntryView: View {
             Text(verbatim: "\(entry.model.identifier.rawValue) · \(entry.model.version.rawValue)")
                 .font(.caption.monospaced())
                 .foregroundStyle(.mutedText)
-            if entry.isVerified {
-                HStack(spacing: 4) {
-                    Image(systemName: "checkmark.seal")
-                    Text("Verified formula")
-                }
-                .font(.caption)
-                .foregroundStyle(.mutedText)
-            } else {
-                HStack(spacing: 4) {
-                    Image(systemName: "flask").foregroundStyle(.orange)
-                    Text("Unverified research estimate")
-                }
-                .font(.caption)
-                .foregroundStyle(.mutedText)
-            }
+            EvidenceBadge(evidence: entry.evidence)
             if let note = entry.metric.note {
                 Text(note).font(.caption).foregroundStyle(.mutedText)
             }
@@ -276,11 +281,8 @@ private struct HistoryDetailView: View {
                     LabeledContent("Model") {
                         Text(verbatim: "\(entry.model.identifier.rawValue) · \(row.version.rawValue)").font(.callout.monospaced())
                     }
-                    if let isVerified = row.isVerified {
-                        HStack(spacing: 4) {
-                            Image(systemName: isVerified ? "checkmark.seal" : "flask")
-                            Text(isVerified ? "Verified formula" : "Unverified research estimate")
-                        }
+                    if let evidence = row.evidence {
+                        EvidenceBadge(evidence: evidence)
                     }
                 }
                 Section("Inputs at the time") {

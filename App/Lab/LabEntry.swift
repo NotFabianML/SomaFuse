@@ -6,7 +6,7 @@ import SomaFuseStorage
 struct LabEntry: Identifiable, Hashable {
     let model: ModelIdentity
     let metric: Metric
-    let isVerified: Bool
+    let evidence: EvidenceStatus
     let result: Double?
     let restrictions: [Restriction]
     let weight: Measurement<UnitMass>?
@@ -25,6 +25,8 @@ struct LabEntry: Identifiable, Hashable {
     let history: [HistoryRow]
 
     var id: ModelIdentity { model }
+    var isVerified: Bool { evidence == .verified }
+    var isStock: Bool { evidence == .stockCompatible }
 
     struct HistoryRow: Hashable {
         static let limit = 20
@@ -34,7 +36,7 @@ struct LabEntry: Identifiable, Hashable {
         let revision: ProfileRevisionID?
         let date: Date
         let measuredAt: Date?
-        let isVerified: Bool?
+        let evidence: EvidenceStatus?
         let readings: Readings
         let observationCount: Int
         let assumptions: [String]?
@@ -77,7 +79,7 @@ struct LabEntry: Identifiable, Hashable {
                         revision: estimate.inputs.profileRevision,
                         date: max(session.session.time.instant, used?.createdAt ?? .distantPast),
                         measuredAt: session.session.time.instant,
-                        isVerified: stored.map { $0.evidence == .verified },
+                        evidence: stored?.evidence,
                         readings: Readings(observations: recorded, profile: used, used: usedInputs),
                         observationCount: estimate.inputs.observationIDs.count,
                         assumptions: estimate.assumptions,
@@ -92,7 +94,7 @@ struct LabEntry: Identifiable, Hashable {
     private init(entry: EquationEntry, evaluation: EquationEvaluation, profile: Profile?, readings: Readings, latest: StoredSession?, stored: [HistoryRow]) {
         model = entry.model
         metric = entry.metric
-        isVerified = entry.evidence == .verified
+        evidence = entry.evidence
         citations = evaluation.citations.isEmpty ? entry.citations : evaluation.citations
         switch evaluation.outcome {
         case .available(let quantity):
@@ -123,7 +125,7 @@ struct LabEntry: Identifiable, Hashable {
                 revision: profile?.revision,
                 date: max(measuredAt ?? .distantPast, profile?.createdAt ?? .distantPast),
                 measuredAt: measuredAt,
-                isVerified: entry.evidence == .verified,
+                evidence: entry.evidence,
                 readings: readings,
                 observationCount: evaluation.estimate?.inputs.observationIDs.count ?? 0,
                 assumptions: evaluation.assumptions
@@ -241,33 +243,75 @@ extension Metric {
     }
 }
 
+extension EvidenceStatus {
+    var label: LocalizedStringResource {
+        switch self {
+        case .verified: "Verified formula"
+        case .unverified: "Unverified research estimate"
+        case .stockCompatible: "Stock app compatible"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .verified: "checkmark.seal"
+        case .unverified: "flask"
+        case .stockCompatible: "scalemass"
+        }
+    }
+}
+
 enum LabGroup: CaseIterable {
+    case bodyScore
     case bodyMassIndex
     case composition
+    case muscleMass
     case bodyWater
-    case skeletalMuscle
+    case proteinPercentage
     case restingEnergy
+    case visceralFat
+    case boneMass
+    case metabolicAge
     case referenceWeight
+    case bodyType
+    case skeletalMuscle
+    case massIndexes
 
     var title: LocalizedStringResource {
         switch self {
+        case .bodyScore: "Body score"
         case .bodyMassIndex: "Body mass index"
         case .composition: "Fat-free mass, fat mass and fat %"
+        case .muscleMass: "Muscle mass"
         case .bodyWater: "Body water"
-        case .skeletalMuscle: "Skeletal muscle"
+        case .proteinPercentage: "Protein"
         case .restingEnergy: "Resting energy"
+        case .visceralFat: "Visceral fat"
+        case .boneMass: "Bone mass"
+        case .metabolicAge: "Metabolic age"
         case .referenceWeight: "Reference weight"
+        case .bodyType: "Body type"
+        case .skeletalMuscle: "Skeletal muscle"
+        case .massIndexes: "Fat-free and fat mass indexes"
         }
     }
 
     func contains(_ metric: Metric) -> Bool {
         switch self {
+        case .bodyScore: metric == .bodyScore
         case .bodyMassIndex: metric == .bodyMassIndex
-        case .composition: [.fatFreeMass, .fatMass, .bodyFatPercentage].contains(metric)
+        case .composition: [.fatFreeMass, .fatMass, .bodyFatPercentage, .leanBodyMass].contains(metric)
+        case .muscleMass: metric == .muscleMass
         case .bodyWater: [.totalBodyWater, .bodyWaterPercentage].contains(metric)
-        case .skeletalMuscle: metric == .skeletalMuscleMass
+        case .proteinPercentage: metric == .proteinPercentage
         case .restingEnergy: metric == .restingEnergy
+        case .visceralFat: metric == .visceralFatLevel
+        case .boneMass: metric == .boneMass
+        case .metabolicAge: metric == .metabolicAge
         case .referenceWeight: metric == .referenceWeight
+        case .bodyType: metric == .bodyType
+        case .skeletalMuscle: metric == .skeletalMuscleMass
+        case .massIndexes: [.fatFreeMassIndex, .fatMassIndex].contains(metric)
         }
     }
 }

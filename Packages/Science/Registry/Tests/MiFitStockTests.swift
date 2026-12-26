@@ -59,3 +59,27 @@ private let unknownFrequency = try! CapabilityDescriptor(
         #expect(reason.restrictions == [.implausibleImpedance])
     }
 }
+
+@Suite struct MiFitStockRangeTests {
+    private let formulas = MiFitStockFormulas(MiFitStockInputs(weightKilograms: 70, heightCentimeters: 175, ageYears: 30, isMale: false, impedanceOhms: 500))
+
+    @Test func bodyScoreUsesStockScale() {
+        let range = StockRange.bodyScore
+        #expect(range.thresholds == [50, 60, 80, 90])
+        #expect(range.category(of: 49.9) == .veryBad)
+        #expect(range.category(of: 85) == .good)
+        #expect(range.category(of: 95) == .better)
+    }
+
+    @Test func rangesCoverStockMetricsOnly() {
+        #expect(formulas.range(for: .bodyFatPercentage)?.thresholds == [21, 28, 35, 40])
+        #expect(formulas.range(for: .bodyWaterPercentage)?.thresholds == [45])
+        #expect(formulas.range(for: .metabolicAge) == nil)
+        #expect(formulas.range(for: .bodyType) == nil)
+    }
+
+    @Test func bodyTypeHasNineClasses() {
+        #expect(StockBodyType.allCases.count == 9)
+        #expect(StockBodyType(rawValue: Int(formulas.bodyType)) != nil)
+    }
+}
