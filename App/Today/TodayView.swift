@@ -2,7 +2,6 @@ import SwiftUI
 
 struct TodayView: View {
     let model: AppModel
-    let showTrends: () -> Void
     @State private var sheet: Sheet?
     @State private var pendingDeletion: Reading?
     @State private var manualSaves = 0
@@ -108,8 +107,6 @@ struct TodayView: View {
                         }
                         NavigationLink("All readings") { AllReadingsView(model: model) }
                             .accessibilityIdentifier("all-readings")
-                        Button("See all in Trends", action: showTrends)
-                            .accessibilityIdentifier("see-all-trends")
                     } header: {
                         Text("History").foregroundStyle(.tint)
                     }

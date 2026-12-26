@@ -1673,6 +1673,22 @@
         }
       }
     },
+    "No readings yet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No readings yet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay lecturas"
+          }
+        }
+      }
+    },
     "No trend yet" : {
       "localizations" : {
         "es" : {
@@ -2009,16 +2025,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datos de la báscula"
-          }
-        }
-      }
-    },
-    "See all in Trends" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver todo en Tendencias"
           }
         }
       }
@@ -2683,6 +2689,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pésate descalzo en la báscula para medirla."
+          }
+        }
+      }
+    },
+    "Weigh in to see estimates." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weigh in to see estimates."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pésate para ver estimaciones."
           }
         }
       }
