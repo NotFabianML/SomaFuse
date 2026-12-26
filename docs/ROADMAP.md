@@ -29,7 +29,7 @@ Context: HealthKit on iPhone already receives Watch-sourced samples (T013). A wa
 | Live Activity ([ActivityKit](https://developer.apple.com/documentation/activitykit)) | Shows a measurement session in progress | Session state and values appear on Lock Screen and Dynamic Island | Widget extension, activity support key in Info.plist. Personal Team: verify | Reject. Weigh-ins last seconds, so the surface adds little and exposes values. |
 | Reminders (local notifications) | Weekly weigh-in nudge | Lock Screen text. Risk is low if text has no values | Notification permission only. No entitlement. Works on Personal Team | Approve for spec. Opt-in, off by default, generic text only (for example "Time to weigh in"). |
 | [Watch context (spec 003)](specs/003-watch-context/spec.md) | Daily energy in Lab and resting heart rate in Trends | Health values stay in the app | Optional reads through existing iPhone HealthKit capability | Draft spec. Reuse samples already synced to iPhone. |
-| [watchOS companion (spec 004)](specs/004-watch-app/spec.md) | Latest weigh-in in the app. Days since weigh-in on the watch face. | Sharing defaults off. Face weight requires a separate opt-in. | Embedded watchOS target and device pairing. No Watch HealthKit. Verify Personal Team signing. | Draft spec. Verify signing and pairing before build approval. |
+| [watchOS companion (spec 004), superseded by #204](specs/004-watch-app/spec.md) | Latest weigh-in in the app. Days since weigh-in on the watch face. | Sharing defaults off. Face weight requires a separate opt-in. | Embedded watchOS target and device pairing. No Watch HealthKit. Verify Personal Team signing. | Draft spec. Verify signing and pairing before build approval. |
 
 ## V2 status (0.4.0, 2026-12-26)
 
@@ -42,10 +42,11 @@ Context: HealthKit on iPhone already receives Watch-sourced samples (T013). A wa
 - Shipped Trends performance ([#152](https://github.com/NotFabianML/SomaFuse/issues/152), [PR #157](https://github.com/NotFabianML/SomaFuse/pull/157)) and motion polish ([PR #174](https://github.com/NotFabianML/SomaFuse/pull/174)).
 - Shipped CI smoke tier, split UI tests and affected-package selection ([#153](https://github.com/NotFabianML/SomaFuse/issues/153), [PR #154](https://github.com/NotFabianML/SomaFuse/pull/154), [PR #164](https://github.com/NotFabianML/SomaFuse/pull/164), [PR #171](https://github.com/NotFabianML/SomaFuse/pull/171)).
 - Fixed V2 review findings ([PR #180](https://github.com/NotFabianML/SomaFuse/pull/180), [PR #181](https://github.com/NotFabianML/SomaFuse/pull/181)). 0.3.1 does not build; 0.3.2 restores the project settings ([PR #187](https://github.com/NotFabianML/SomaFuse/pull/187)).
-- Physical checks are pending: reminder delivery, the Health read prompt, watch delivery, the complication on a face and the App Group on a Personal Team.
+- Removed the watch glance app, complication and face weight ([#204](https://github.com/NotFabianML/SomaFuse/issues/204)). Watch-recorded energy and resting heart rate still arrive through Apple Health.
+- Physical checks are pending: reminder delivery and the Health read prompt.
 
 Next steps:
 
-- Run the pending physical checks above on the iPhone and Apple Watch.
+- Run the pending physical checks above on the iPhone.
 - Re-check [Apple review rule 5.1.3](https://developer.apple.com/app-store/review/guidelines/#health-and-health-research) before any new surface shows health values outside the app.
 - #136 (comparison with Zepp) and #23 (paid team for iCloud preferences) stay open.
