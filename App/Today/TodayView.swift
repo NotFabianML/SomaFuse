@@ -113,7 +113,7 @@ struct TodayView: View {
                 }
                 Section {} footer: { DisclaimerText() }
             }
-            .settling(value: model.readings.map(\.id))
+            .settling(value: ReadingsKey(count: model.readings.count, firstID: model.readings.first?.id))
             .safeAreaInset(edge: .bottom) { weighButton }
             .deletingReadings(model: model, pending: $pendingDeletion)
         }
@@ -145,4 +145,9 @@ private struct WeighLabelStyle: LabelStyle {
             configuration.title.frame(maxWidth: .infinity)
         }
     }
+}
+
+private struct ReadingsKey: Equatable {
+    let count: Int
+    let firstID: UUID?
 }

@@ -573,6 +573,16 @@
         }
       }
     },
+    "Allow energy and heart rate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir energía y frecuencia cardíaca"
+          }
+        }
+      }
+    },
     "Anyone with this file can read your readings. SomaFuse cannot protect or delete copies you share." : {
       "localizations" : {
         "es" : {

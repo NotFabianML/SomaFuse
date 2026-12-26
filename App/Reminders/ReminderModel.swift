@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 
+@MainActor
 @Observable
 final class ReminderModel {
     private enum Key {
@@ -17,6 +18,7 @@ final class ReminderModel {
 
     private let scheduler: ReminderScheduler
     private let defaults: UserDefaults
+    private var scheduling: Task<Void, Never>?
 
     init(scheduler: ReminderScheduler, defaults: UserDefaults = .standard) {
         self.scheduler = scheduler
@@ -88,10 +90,16 @@ final class ReminderModel {
     }
 
     private func reschedule() async {
-        if isEnabled {
-            try? await scheduler.schedule(weekday: weekday, hour: minuteOfDay / 60, minute: minuteOfDay % 60)
+        scheduling?.cancel()
+        let task = Task { [weekday, minuteOfDay] in
+            if isEnabled {
+                try? await scheduler.schedule(weekday: weekday, hour: minuteOfDay / 60, minute: minuteOfDay % 60)
+                if !isEnabled, !Task.isCancelled { await scheduler.cancel() }
+            }
+            await refreshPending()
         }
-        await refreshPending()
+        scheduling = task
+        await task.value
     }
 
     private func persist(enabled: Bool) {

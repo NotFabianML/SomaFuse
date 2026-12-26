@@ -12,6 +12,10 @@ struct LabView: View {
     let model: AppModel
     let showToday: () -> Void
     @State private var editingHeight = false
+    @State private var now = Date.now
+    @State private var summary = Memo<[LabEntry], LabSummary>()
+    @State private var energy = Memo<EnergyInputs, DailyEnergyEstimate?>()
+    @Environment(\.scenePhase) private var scenePhase
     @AppStorage("labMode") private var mode = LabMode.summary
 
     var body: some View {
@@ -37,7 +41,7 @@ struct LabView: View {
                         .accessibilityIdentifier("lab-mode")
                         .padding([.horizontal, .top])
                         if mode == .summary {
-                            LabSummaryView(summary: LabSummary(entries: model.lab), energy: dailyEnergy) { editingHeight = true }
+                            LabSummaryView(summary: summary.value(for: model.lab) { LabSummary(entries: model.lab) }, energy: dailyEnergy) { editingHeight = true }
                         } else {
                             technicalList
                         }
@@ -46,6 +50,8 @@ struct LabView: View {
             }
             .navigationTitle("Lab")
             .task { await model.health.refreshEnergy() }
+            .onAppear { now = .now }
+            .onChange(of: scenePhase) { if scenePhase == .active { now = .now } }
             .sectionAccent(Accent.lab)
             .sheet(isPresented: $editingHeight) {
                 HeightEntryView(
@@ -61,13 +67,23 @@ struct LabView: View {
     }
 
     private var dailyEnergy: DailyEnergyEstimate? {
-        DailyEnergyEstimate.make(
+        guard let latest = model.readings.first?.capturedAt, now.timeIntervalSince(latest) <= Self.staleBasalAge else { return nil }
+        let inputs = EnergyInputs(
             basalKilocalories: model.lab.first { $0.model == EquationRegistry.cunningham }?.result,
             activeDays: model.health.activeEnergyDays,
-            now: .now,
-            calendar: .current
+            now: now
         )
+        return energy.value(for: inputs) {
+            DailyEnergyEstimate.make(
+                basalKilocalories: inputs.basalKilocalories,
+                activeDays: inputs.activeDays,
+                now: now,
+                calendar: .current
+            )
+        }
     }
+
+    private static let staleBasalAge: TimeInterval = 14 * 86_400
 
     private var technicalList: some View {
             List {
@@ -96,6 +112,12 @@ struct LabView: View {
                 }
             }
     }
+}
+
+private struct EnergyInputs: Equatable {
+    let basalKilocalories: Double?
+    let activeDays: [DailyValue]
+    let now: Date
 }
 
 private struct CatalogRowView: View {
