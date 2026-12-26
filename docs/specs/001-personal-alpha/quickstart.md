@@ -61,6 +61,8 @@ Synthetic frames only. Real device frames are not covered and wait for #5. Scale
 
 ## T007 foreground measurement session
 
+The session locks to the first scale sender that starts a candidate (#122, #123). Check that another sender cannot update the candidate.
+
 ```sh
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path Packages/Devices/Session
 cd Packages/Devices/Session
@@ -94,9 +96,13 @@ Set `DEVELOPER_DIR` to the full Xcode directory, then run `swift test --package-
 
 ## T013 Health context
 
+Trends refreshes workout flags when the app returns to the foreground. Apple Health export shows the not-authorized message when sharing is denied (#127).
+
 Set `DEVELOPER_DIR` to the full Xcode directory, then run `swift test --package-path Packages/Devices/Health`. The `HealthContextTests` suite uses synthetic samples and covers empty results, overlapping sleep, source filtering with self-import exclusion, deletion and delayed deltas, and time zone night boundaries. In `Packages/Devices/Health`, run `xcodebuild build -scheme SomaFuseHealthContext -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO` to compile the HealthKit reader. Authorization, revocation and real samples need a signed device and are not run.
 
 ## T008 manual reading
+
+Ownership shows “Source: Mi Body Composition Scale 2 XXXX” using the last four hex digits of the per-app CoreBluetooth UUID. The label is never stored.
 
 Manual check: on Today, tap the bottom Weigh with scale action and confirm it opens the scale flow. Tap the toolbar plus, enter a weight, tap Save, and confirm the change since the previous reading appears.
 
@@ -116,9 +122,13 @@ In `Research/validation`, run `python3 -m validation deidentify fixtures/paired_
 
 ## T012 Lab
 
+History rows open a detail with the stored value, model ID and version, evidence, stored inputs and assumptions (#124). Migration `v3-estimate-assumptions` stores each estimate’s assumption text locally. Older rows show “Not recorded.” Exports include optional assumptions. Lab mass estimates follow the weight display unit (#125). Issue #11 is closed.
+
 Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` checks that Lab asks for height, adds 175 cm and expects BMI 22.9, then changes height to 180 cm and expects BMI 21.6 with 22.9 kept as an earlier result.
 
 ## T015 trends
+
+The Trends band is labeled “Uncertainty of the average” and shows the standard error of the rolling mean (#125). Missing Spanish chart strings were added (#126).
 
 Workout flags use one batched Health query and are not run against real samples. Run `swift test` in `Packages/Science` for the rolling mean (sparse history, trailing window, missing days, kg/lb/jin unit switches). Both UI flows also open Trends and expect the chart.
 
@@ -139,6 +149,8 @@ Run each scenario after its linked feature ships. T002 tracks CI.
 Record build revision, OS, anonymized outcome and limitations per issue. Physical Bluetooth acceptance requires the real scale.
 
 ## T021 accessibility audit
+
+The full UI suite, including `performAccessibilityAudit()`, passed on a freshly erased simulator (#128). At the largest text size, the pinned weigh-in area covers about 30% of Today. The Trends y-axis unit touches the top tick. Reduce Transparency and VoiceOver audio could not be tested on the simulator.
 
 On 2026-12-25, the app icon and dark variant passed on iPhone 17 Pro (iOS 27.0.1), the device used for the checks above. The owner deferred VoiceOver, large text and Spanish device checks.
 
