@@ -109,4 +109,21 @@ private func query(
         )
         #expect(outside.isEmpty)
     }
+
+    @Test func shortSleepFlagsMarkOnlyNightsBelowThreshold() {
+        let sleeps = [
+            sleep(1, "2024-01-09T23:00:00Z", "2024-01-10T04:00:00Z"),
+            sleep(2, "2024-01-11T00:00:00Z", "2024-01-11T08:00:00Z")
+        ]
+        let flags = HealthContextBuilder.shortSleepFlags(
+            weighIns: [
+                (id: id(1), at: weighIn),
+                (id: id(2), at: at("2024-01-11T09:00:00Z")),
+                (id: id(3), at: at("2024-01-15T09:00:00Z"))
+            ],
+            sleeps: sleeps,
+            deviceTimeZone: utc
+        )
+        #expect(flags == [id(1)])
+    }
 }

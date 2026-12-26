@@ -140,6 +140,13 @@ struct ProfileView: View {
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("health-connected")
+            } else if health.isConnecting {
+                HStack {
+                    ProgressView().accessibilityHidden(true)
+                    Text("Connecting to Apple Health…")
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("health-connecting")
             } else {
                 Button { Task { await health.connect() } } label: {
                     iconLabel("Connect Apple Health", systemImage: "heart.text.square")
@@ -154,6 +161,7 @@ struct ProfileView: View {
                 "Save scale weights to Apple Health",
                 isOn: Binding(get: { health.exportEnabled }, set: { enabled in Task { await health.setExport(enabled) } })
             )
+            .disabled(health.isConnecting)
             .accessibilityIdentifier("health-export")
             if let problem = health.exportProblem {
                 ErrorLabel(message: exportProblemText(problem)).font(.footnote)

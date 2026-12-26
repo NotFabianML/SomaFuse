@@ -88,6 +88,8 @@ public struct HealthContext: Sendable, Equatable {
 }
 
 public enum HealthContextBuilder {
+    public static let shortSleepThreshold: TimeInterval = 6 * 3600
+
     public static func build(
         samples: [HealthSample],
         delta: HealthSampleDelta = HealthSampleDelta(),
@@ -137,6 +139,31 @@ public enum HealthContextBuilder {
                 if ends[mid] < earliest { low = mid + 1 } else { high = mid }
             }
             if low < ends.count, ends[low] <= weighIn.at { flagged.insert(weighIn.id) }
+        }
+        return flagged
+    }
+
+    public static func shortSleepFlags(
+        weighIns: [(id: UUID, at: Date)],
+        sleeps: [HealthSample],
+        deviceTimeZone: TimeZone,
+        threshold: TimeInterval = shortSleepThreshold,
+        allowedSources: Set<String>? = nil,
+        excludedSources: Set<String> = []
+    ) -> Set<UUID> {
+        let filter = HealthContextQuery(
+            weighIn: .distantPast,
+            deviceTimeZone: deviceTimeZone,
+            allowedSources: allowedSources,
+            excludedSources: excludedSources
+        )
+        let usable = sleeps.filter { $0.kind == .sleep && isUsable($0, query: filter) }
+        var flagged: Set<UUID> = []
+        for weighIn in weighIns {
+            let query = HealthContextQuery(weighIn: weighIn.at, deviceTimeZone: deviceTimeZone)
+            if case .available(let duration) = sleep(in: usable, query: query), duration < threshold {
+                flagged.insert(weighIn.id)
+            }
         }
         return flagged
     }

@@ -641,6 +641,16 @@
         }
       }
     },
+    "Connecting to Apple Health…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectando con Apple Health…"
+          }
+        }
+      }
+    },
     "Create export" : {
       "localizations" : {
         "es" : {
@@ -1877,6 +1887,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parte de tu peso que es agua."
+          }
+        }
+      }
+    },
+    "Short sleep the night before" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sueño corto la noche anterior"
           }
         }
       }

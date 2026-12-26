@@ -22,6 +22,8 @@ final class HealthConnection {
     private(set) var status: Status
     var exportProblem: ExportProblem?
     private(set) var workoutFlags: Set<UUID> = []
+    private(set) var shortSleepFlags: Set<UUID> = []
+    private(set) var isConnecting = false
     var exportEnabled: Bool {
         didSet { defaults.set(exportEnabled, forKey: Key.export) }
     }
@@ -53,6 +55,8 @@ final class HealthConnection {
     }
 
     func connect() async {
+        isConnecting = true
+        defer { isConnecting = false }
         switch await reader.requestAuthorization() {
         case nil:
             defaults.set(true, forKey: Key.connected)
@@ -120,6 +124,7 @@ final class HealthConnection {
         exportEnabled = false
         exportProblem = nil
         workoutFlags = []
+        shortSleepFlags = []
     }
 
     func refreshFlags(for readings: [(id: UUID, capturedAt: Date)]) async {
@@ -127,13 +132,15 @@ final class HealthConnection {
         let generation = flagsGeneration
         guard isConnected else {
             workoutFlags = []
+            shortSleepFlags = []
             return
         }
-        let flagged = await reader.workoutFlags(
-            weighIns: readings.map { (id: $0.id, at: $0.capturedAt) },
-            deviceTimeZone: .current
-        )
+        let weighIns = readings.map { (id: $0.id, at: $0.capturedAt) }
+        async let workouts = reader.workoutFlags(weighIns: weighIns, deviceTimeZone: .current)
+        async let shortSleep = reader.shortSleepFlags(weighIns: weighIns, deviceTimeZone: .current)
+        let (workoutResult, sleepResult) = await (workouts, shortSleep)
         if Task.isCancelled || generation != flagsGeneration || !isConnected { return }
-        workoutFlags = flagged
+        workoutFlags = workoutResult
+        shortSleepFlags = sleepResult
     }
 }
