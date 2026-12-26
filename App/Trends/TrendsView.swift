@@ -58,6 +58,12 @@ private extension Color {
     })
 }
 
+struct WeightRollingInputs: Equatable {
+    let points: [TrendPoint]
+    let window: TrendWindow
+    let start: Date
+}
+
 enum TrendWindow: Int, CaseIterable, Identifiable {
     case seven = 7
     case fourteen = 14
@@ -100,6 +106,7 @@ struct TrendsView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var now = Date.now
     @State private var showDetails = false
+    @State private var weightRolling = Memo<WeightRollingInputs, [RollingPoint]>()
 
     private var flaggedReadings: [Reading] {
         model.readings.filter { model.health.workoutFlags.contains($0.id) }
@@ -167,6 +174,12 @@ struct TrendsView: View {
         .accessibilityIdentifier("window-picker")
     }
 
+    private func rollingWeight(_ points: [TrendPoint], start: Date) -> [RollingPoint] {
+        weightRolling.value(for: WeightRollingInputs(points: points, window: window, start: start)) {
+            window.rolling.summarize(points).filter { $0.date >= start }
+        }
+    }
+
     @ViewBuilder
     private func weightSections(
         allPoints: [TrendPoint],
@@ -185,7 +198,7 @@ struct TrendsView: View {
             rangeAndWindowPickers
             WeightChart(
                 points: rangePoints,
-                rolling: window.rolling.summarize(allPoints).filter { $0.date >= start },
+                rolling: rollingWeight(allPoints, start: start),
                 domain: domain,
                 windowDays: window.rawValue,
                 modelLabel: window.modelLabel,

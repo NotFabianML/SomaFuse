@@ -181,5 +181,27 @@ private func loadFixture() throws -> TrendsFixture {
             #expect(summary.last?.sampleCount == days)
         }
     }
+
+    @Test func twoYearsOfDailyReadingsAcrossFourModelsCompleteWithinBudget() {
+        let models = (0..<4).map { model in
+            (0..<730).map { day in
+                ModelEstimate(
+                    date: Date(timeIntervalSince1970: Double(day) * secondsPerDay),
+                    value: 20 + Double(model) + Double(day % 11) / 10,
+                    modelIdentifier: "model-\(model)",
+                    modelVersion: "1"
+                )
+            }
+        }
+        let clock = ContinuousClock()
+        let start = clock.now
+        let summaries = models.flatMap { estimates in windows.map { $0.mean.summarize(estimates) } }
+        let elapsed = start.duration(to: clock.now)
+
+        #expect(elapsed < .milliseconds(500), "Four models took \(elapsed)")
+        for summary in summaries {
+            #expect(summary.first?.windows.count == 728)
+        }
+    }
     #endif
 }
