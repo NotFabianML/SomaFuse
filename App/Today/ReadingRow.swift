@@ -110,7 +110,6 @@ struct ReadingRow: View {
         }
         .padding(.vertical, isProminent ? 8 : 2)
         .accessibilityElement(children: .combine)
-        .accessibilityIdentifier(isProminent ? "latest-reading" : "history-reading")
     }
 }
 
@@ -122,8 +121,13 @@ struct AllReadingsView: View {
 
     var body: some View {
         List(model.readings) { reading in
-            ReadingRow(reading: reading, previous: nil, isProminent: false)
-                .deletable { try await model.delete(reading) }
+            NavigationLink {
+                ReadingDetailView(model: model, reading: reading)
+            } label: {
+                ReadingRow(reading: reading, previous: nil, isProminent: false)
+            }
+            .accessibilityIdentifier("history-reading")
+            .deletable { try await model.delete(reading) }
         }
         .navigationTitle("All readings")
         .navigationBarTitleDisplayMode(.inline)
