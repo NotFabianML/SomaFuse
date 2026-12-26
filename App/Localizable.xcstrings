@@ -223,6 +223,16 @@
         }
       }
     },
+    "%@ since last" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ desde la última"
+          }
+        }
+      }
+    },
     "%@ since previous reading" : {
       "localizations" : {
         "es" : {
@@ -903,6 +913,26 @@
         }
       }
     },
+    "Changed since last" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambió desde la última"
+          }
+        }
+      }
+    },
+    "Changed since previous reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambió desde la lectura anterior"
+          }
+        }
+      }
+    },
     "Connect Apple Health" : {
       "localizations" : {
         "es" : {
@@ -999,6 +1029,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        }
+      }
+    },
+    "Down %@ since previous reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajó %@ desde la lectura anterior"
           }
         }
       }
@@ -2259,6 +2299,16 @@
         }
       }
     },
+    "since last" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "desde la última"
+          }
+        }
+      }
+    },
     "Skeletal muscle" : {
       "localizations" : {
         "es" : {
@@ -2595,6 +2645,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estimación de investigación sin verificar"
+          }
+        }
+      }
+    },
+    "Up %@ since previous reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subió %@ desde la lectura anterior"
           }
         }
       }
