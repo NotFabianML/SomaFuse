@@ -7,6 +7,13 @@ final class LabUITests: SomaFuseUITestCase {
         app.launch()
         Self.expectEmptyToday(app, title: "Today", empty: "No measurements yet")
 
+        app.tabBars.buttons["Lab"].tap()
+        XCTAssertTrue(app.staticTexts["No readings yet"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Weigh in to see estimates."].exists)
+        XCTAssertFalse(app.buttons["lab-add-height"].exists)
+        app.buttons["lab-go-today"].tap()
+        XCTAssertTrue(app.tabBars.buttons["Today"].isSelected)
+
         Self.expectScaleFallback(app)
         Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "70")
         Self.relaunchAndExpectReading(app, spoken: "70 kilograms", source: "Manual entry")
