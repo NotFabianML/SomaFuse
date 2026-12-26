@@ -104,6 +104,7 @@ final class LabUITests: SomaFuseUITestCase {
         app.buttons["weigh-scale"].firstMatch.tap()
         XCTAssertTrue(app.buttons["scale-confirm"].waitForExistence(timeout: 10), "Fake scale reading missing")
         app.buttons["scale-confirm"].tap()
+        XCTAssertTrue(app.buttons["scale-cancel"].waitForNonExistence(timeout: 5), "Scale sheet stayed open")
         XCTAssertTrue(app.descendants(matching: .any)["latest-reading"].waitForExistence(timeout: 5), "No saved reading")
 
         Self.openLab(app, mode: "Summary")
