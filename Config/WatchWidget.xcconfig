@@ -1,6 +1,6 @@
 PRODUCT_BUNDLE_IDENTIFIER = org.example.SomaFuse
 #include? "Signing.local.xcconfig"
-PRODUCT_BUNDLE_IDENTIFIER = $(inherited).watchkitapp.complication
+PRODUCT_BUNDLE_IDENTIFIER = $(inherited).watchkitapp.daysince
 SOMAFUSE_APP_GROUP_YES = group.$(PRODUCT_BUNDLE_IDENTIFIER:base)
 SOMAFUSE_APP_GROUP_NO =
 SOMAFUSE_APP_GROUP = $(SOMAFUSE_APP_GROUP_$(SOMAFUSE_WATCH_APP_GROUP:default=YES))
