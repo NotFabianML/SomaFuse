@@ -39,7 +39,8 @@ Context: HealthKit on iPhone already receives Watch-sourced samples (T013). A wa
 - Shipped Section accents and live weigh-in feedback ([#151](https://github.com/NotFabianML/SomaFuse/issues/151), [PR #161](https://github.com/NotFabianML/SomaFuse/pull/161), [PR #163](https://github.com/NotFabianML/SomaFuse/pull/163), [PR #167](https://github.com/NotFabianML/SomaFuse/pull/167)).
 - Shipped Trends performance ([#152](https://github.com/NotFabianML/SomaFuse/issues/152), [PR #157](https://github.com/NotFabianML/SomaFuse/pull/157)).
 - Shipped CI smoke tier and split UI tests ([#153](https://github.com/NotFabianML/SomaFuse/issues/153), [PR #154](https://github.com/NotFabianML/SomaFuse/pull/154), [PR #164](https://github.com/NotFabianML/SomaFuse/pull/164)).
-- The watch complication ([US2 of spec 004](specs/004-watch-app/spec.md#us2--see-days-since-the-last-weigh-in-p2)) is deferred because it needs a widget extension and an App Group.
+- The days-since watch complication ([US2 of spec 004](specs/004-watch-app/spec.md#us2--see-days-since-the-last-weigh-in-p2)) is built on develop (#173). The opt-in to show weight on the watch face is not built. An App Group on a Personal Team needs a device check.
+- Motion polish (#174) is on develop.
 - Physical checks are pending for reminder delivery, the Health read prompt and watch delivery.
 
 Next steps:
