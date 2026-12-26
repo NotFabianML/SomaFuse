@@ -77,11 +77,8 @@ struct TodayView: View {
             )
         case .ready where model.readings.isEmpty:
             ScrollView {
-                if model.showsProfileSetup {
-                    ProfileSetupCard(model: model) { sheet = .profileSetup }
-                        .padding()
-                        .background(.background.secondary, in: .rect(cornerRadius: 12))
-                        .padding()
+                if model.showsProfileSetup, !dynamicTypeSize.isAccessibilitySize {
+                    setupCard
                 }
                 ContentUnavailableView {
                     Label("No measurements yet", systemImage: "scalemass")
@@ -98,6 +95,9 @@ struct TodayView: View {
                     }
                 }
                 .frame(maxWidth: .infinity)
+                if model.showsProfileSetup, dynamicTypeSize.isAccessibilitySize {
+                    setupCard
+                }
             }
             .defaultScrollAnchor(.center, for: .alignment)
             .settling(value: model.showsProfileSetup)
@@ -128,11 +128,19 @@ struct TodayView: View {
                 }
                 Section {} footer: { DisclaimerText() }
             }
+            .contentMargins(.bottom, 72, for: .scrollContent)
             .settling(value: model.showsProfileSetup)
             .settling(value: ReadingsKey(count: model.readings.count, firstID: model.readings.first?.id))
             .safeAreaInset(edge: .bottom) { weighButton }
             .deletingReadings(model: model, pending: $pendingDeletion)
         }
+    }
+
+    private var setupCard: some View {
+        ProfileSetupCard(model: model) { sheet = .profileSetup }
+            .padding()
+            .background(.background.secondary, in: .rect(cornerRadius: 12))
+            .padding()
     }
 
     private var weighButton: some View {

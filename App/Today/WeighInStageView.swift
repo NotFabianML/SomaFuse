@@ -73,10 +73,16 @@ struct WeighInStageView: View {
                 .multilineTextAlignment(.center)
             if let weight = stage.weight?.displayed(in: displayUnit) {
                 Text(weight, format: .reading(.abbreviated))
-                    .font(.largeTitle.weight(.semibold))
+                    .font(isMeasuring ? .title2 : .largeTitle.weight(.semibold))
+                    .foregroundStyle(isMeasuring ? .secondary : .primary)
                     .monospacedDigit()
                     .contentTransition(.numericText(value: weight.value))
                     .animation(reduceMotion ? nil : .snappy, value: weight.value)
+                if isMeasuring {
+                    Text("Still measuring…")
+                        .font(.caption)
+                        .foregroundStyle(.mutedText)
+                }
             } else if stage == .searching {
                 Text("Step onto the scale barefoot and stay there until it finishes.")
                     .font(.callout)
