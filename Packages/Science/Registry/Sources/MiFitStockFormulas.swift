@@ -46,11 +46,7 @@ public struct MiFitStockFormulas: Sendable {
     }
 
     public var leanBodyMassCoefficient: Double {
-        var lean = height * 9.058 / 100 * (height / 100)
-        lean += weight * 0.32 + 12.226
-        lean -= impedance * 0.0068
-        lean -= age * 0.0542
-        return lean
+        height * 9.058 / 100 * (height / 100) + (weight * 0.32 + 12.226) - impedance * 0.0068 - age * 0.0542
     }
 
     public var basalMetabolism: Double {
