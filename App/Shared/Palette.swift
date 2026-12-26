@@ -3,6 +3,7 @@ import UIKit
 
 extension Color {
     static let body = Accent.dynamic(light: 0x206D54, dark: 0x72D4AD)
+    static let unfavorable = Accent.profile
 }
 
 enum Accent {

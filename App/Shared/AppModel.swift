@@ -46,6 +46,11 @@ final class AppModel {
             let store = try await HealthStore.open(directory: directory)
             self.store = store
             try? store.purgeTemporaryExports()
+            #if DEBUG
+            if ProcessInfo.processInfo.environment["SOMAFUSE_SEED_WEIGHINS"] == "1" {
+                try await store.seedDailyWeighIns(count: 14, endingDaysAgo: 1)
+            }
+            #endif
             try await refresh(from: store)
             state = .ready
             await health.resumeExport()
