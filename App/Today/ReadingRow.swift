@@ -62,6 +62,8 @@ struct ReadingRow: View {
             Text(weight, format: .reading(.abbreviated))
                 .font(isProminent ? .largeTitle.weight(.semibold) : .title3)
                 .monospacedDigit()
+                .contentTransition(.numericText(value: weight.value))
+                .settling(value: weight.value)
                 .accessibilityLabel(Text(weight, format: .reading(.wide)))
             if isProminent, let change {
                 changeLabel(change)

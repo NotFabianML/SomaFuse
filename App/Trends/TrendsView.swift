@@ -106,6 +106,7 @@ struct TrendsView: View {
 
     @Environment(\.displayUnit) private var displayUnit
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var now = Date.now
     @State private var showDetails = false
     @State private var showsRestingHeartRate = false
@@ -233,6 +234,7 @@ struct TrendsView: View {
                 if showsRestingHeartRate {
                     RestingHeartRateChart(days: model.health.restingHeartRateDays.filter { domain.contains($0.day) }, domain: domain)
                         .frame(minHeight: 120)
+                        .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
                         .accessibilityIdentifier("resting-hr-chart")
                 }
             }
@@ -301,6 +303,9 @@ struct TrendsView: View {
                 }
             }
         }
+        .settling(value: metricID)
+        .settling(value: rangeID)
+        .settling(value: showsRestingHeartRate)
     }
 }
 
@@ -321,6 +326,7 @@ private struct TrendSummaryCard: View {
             Text(measurement(latest.kilograms), format: .reading(.abbreviated))
                 .font(.largeTitle.bold())
                 .monospacedDigit()
+                .contentTransition(.numericText(value: latest.kilograms))
             if points.count > 1, let first = points.first {
                 range.changeText(measurement(latest.kilograms - first.kilograms).formatted(.reading(.abbreviated, signed: true)))
                     .accessibilityIdentifier("trend-change")
