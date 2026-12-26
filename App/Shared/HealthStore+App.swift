@@ -56,3 +56,16 @@ extension HealthStore {
         try await append(estimates: available)
     }
 }
+
+#if DEBUG
+extension HealthStore {
+    func seedDailyWeighIns(count: Int, endingDaysAgo: Int, now: Date = .now) async throws {
+        for index in 0..<count {
+            let days = endingDaysAgo + count - 1 - index
+            guard let instant = Calendar.current.date(byAdding: .day, value: -days, to: now) else { continue }
+            let entry = ManualWeightEntry(value: 80 - Double(index) * 0.05, unit: .kilogram)
+            try await saveManual(entry, at: instant, in: .current)
+        }
+    }
+}
+#endif
