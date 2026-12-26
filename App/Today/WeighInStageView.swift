@@ -90,9 +90,8 @@ struct WeighInStageView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(stage.title))
         .accessibilityValue(stage.weight.map { Text($0.displayed(in: displayUnit), format: .reading(.wide)) } ?? Text(verbatim: ""))
-        .sensoryFeedback(.success, trigger: stage == .saved) { _, saved in saved }
         .onChange(of: stage.systemImage) {
-            AccessibilityNotification.Announcement(String(localized: stage.title)).post()
+            if stage != .saved { AccessibilityNotification.Announcement(String(localized: stage.title)).post() }
         }
     }
 
