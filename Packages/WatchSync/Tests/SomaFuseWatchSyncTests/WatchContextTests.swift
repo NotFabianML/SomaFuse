@@ -18,3 +18,12 @@ import Testing
     #expect(WatchContext(["schemaVersion": 1, "kg": 71.0]) == nil)
     #expect(WatchContext([:]) == nil)
 }
+
+@Test func newerSchemaAndInvalidPreviousWeightAreRejected() {
+    let date = Date(timeIntervalSince1970: 1_800_000_000)
+    let valid: [String: Any] = ["schemaVersion": 1, "kg": 71.0, "date": date, "unit": "kilogram"]
+    #expect(WatchContext(valid.merging(["schemaVersion": 2]) { $1 }) == nil)
+    #expect(WatchContext(valid.merging(["schemaVersion": 0]) { $1 }) == nil)
+    #expect(WatchContext(valid.merging(["previousKg": -1.0]) { $1 }) == .summary(WatchSummary(kilograms: 71, date: date, previousKilograms: nil, unit: .kilogram)))
+    #expect(WatchContext(valid.merging(["previousKg": Double.nan]) { $1 }) == .summary(WatchSummary(kilograms: 71, date: date, previousKilograms: nil, unit: .kilogram)))
+}

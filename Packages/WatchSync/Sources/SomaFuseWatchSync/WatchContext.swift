@@ -51,7 +51,7 @@ public enum WatchContext: Equatable, Sendable {
     }
 
     public init?(_ dictionary: [String: Any]) {
-        guard dictionary[Key.schema] as? Int == Self.schemaVersion else { return nil }
+        guard let schema = dictionary[Key.schema] as? Int, (1...Self.schemaVersion).contains(schema) else { return nil }
         guard dictionary.count > 1 else {
             self = .cleared
             return
@@ -61,7 +61,7 @@ public enum WatchContext: Equatable, Sendable {
               let unit = (dictionary[Key.unit] as? String).flatMap(WatchUnit.init(rawValue:)),
               kilograms.isFinite, kilograms > 0
         else { return nil }
-        let previous = dictionary[Key.previousKilograms] as? Double
+        let previous = (dictionary[Key.previousKilograms] as? Double).flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
         self = .summary(WatchSummary(kilograms: kilograms, date: date, previousKilograms: previous, unit: unit))
     }
 

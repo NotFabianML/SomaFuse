@@ -142,8 +142,10 @@ public struct HealthKitContextReader: Sendable {
     }
 
     public func restingHeartRateDays(days: Int, now: Date = .now) async -> [DailyValue] {
-        let end = Calendar.current.startOfDay(for: now).addingTimeInterval(86_400)
-        let start = Calendar.current.date(byAdding: .day, value: -days, to: end) ?? end
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: now)
+        let end = calendar.date(byAdding: .day, value: 1, to: today) ?? today
+        let start = calendar.date(byAdding: .day, value: -days, to: today) ?? today
         return await dailyValues(
             identifier: .restingHeartRate,
             options: .discreteAverage,

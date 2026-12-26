@@ -8,6 +8,7 @@ struct SomaFuseWatchApp: App {
         WindowGroup {
             GlanceView(
                 state: summary.state,
+                canShowWeightOnFace: summary.canShowWeightOnFace,
                 showsWeightOnFace: Binding(get: { summary.showsWeightOnFace }, set: summary.setShowsWeightOnFace)
             )
         }
