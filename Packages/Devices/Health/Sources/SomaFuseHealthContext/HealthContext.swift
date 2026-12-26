@@ -177,13 +177,33 @@ public enum HealthContextBuilder {
         calendar.timeZone = deviceTimeZone
         let filter = HealthContextQuery(weighIn: .distantPast, deviceTimeZone: deviceTimeZone, excludedSources: excludedSources)
         let usable = sleeps.filter { $0.kind == .sleep && isUsable($0, query: filter) }
-        let nights = Set(usable.map { nightStart(of: $0, query: filter) })
-        return nights.sorted().compactMap { night in
+        let byNight = Dictionary(grouping: usable) {
+            nightEndingDay(start: $0.start, timeZone: $0.timeZone, calendar: calendar)
+        }
+        return byNight.keys.sorted().compactMap { night in
             guard let next = calendar.date(byAdding: .day, value: 1, to: night) else { return nil }
-            let query = HealthContextQuery(weighIn: next.addingTimeInterval(-1), deviceTimeZone: deviceTimeZone)
-            guard case .available(let duration) = sleep(in: usable, query: query) else { return nil }
+            let intervals = (byNight[night] ?? [])
+                .filter { $0.start < next }
+                .map { (start: $0.start, end: min($0.end, next)) }
+                .filter { $0.end > $0.start }
+            guard let duration = mergedDuration(intervals) else { return nil }
             return DailyValue(day: night, value: duration)
         }
+    }
+
+    public static func latestValuePerNight(
+        _ samples: [QuantitySample],
+        deviceTimeZone: TimeZone
+    ) -> [DailyValue] {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = deviceTimeZone
+        var latest: [Date: QuantitySample] = [:]
+        for sample in samples {
+            let night = nightEndingDay(start: sample.start, timeZone: sample.timeZone, calendar: calendar)
+            if let previous = latest[night], previous.date >= sample.date { continue }
+            latest[night] = sample
+        }
+        return latest.sorted { $0.key < $1.key }.map { DailyValue(day: $0.key, value: $0.value.value) }
     }
 
     private static func isUsable(_ sample: HealthSample, query: HealthContextQuery) -> Bool {
@@ -201,11 +221,16 @@ public enum HealthContextBuilder {
             .filter { $0.kind == .sleep && $0.start < query.weighIn && nightStart(of: $0, query: query) == targetNight }
             .map { (start: $0.start, end: min($0.end, query.weighIn)) }
             .filter { $0.end > $0.start }
-            .sorted { $0.start < $1.start }
 
-        guard var current = intervals.first else { return .unavailable(.noData) }
+        guard let duration = mergedDuration(intervals) else { return .unavailable(.noData) }
+        return .available(duration: duration)
+    }
+
+    private static func mergedDuration(_ intervals: [(start: Date, end: Date)]) -> TimeInterval? {
+        let sorted = intervals.sorted { $0.start < $1.start }
+        guard var current = sorted.first else { return nil }
         var total: TimeInterval = 0
-        for interval in intervals.dropFirst() {
+        for interval in sorted.dropFirst() {
             if interval.start <= current.end {
                 current.end = max(current.end, interval.end)
             } else {
@@ -213,17 +238,20 @@ public enum HealthContextBuilder {
                 current = interval
             }
         }
-        total += current.end.timeIntervalSince(current.start)
-        return .available(duration: total)
+        return total + current.end.timeIntervalSince(current.start)
     }
 
     private static func nightStart(of sample: HealthSample, query: HealthContextQuery) -> Date {
         var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = sample.timeZone ?? query.deviceTimeZone
-        let day = calendar.startOfDay(for: sample.start.addingTimeInterval(12 * 3600))
-        var device = Calendar(identifier: .gregorian)
-        device.timeZone = query.deviceTimeZone
-        let parts = calendar.dateComponents([.year, .month, .day], from: day)
-        return device.date(from: parts) ?? day
+        calendar.timeZone = query.deviceTimeZone
+        return nightEndingDay(start: sample.start, timeZone: sample.timeZone, calendar: calendar)
+    }
+
+    private static func nightEndingDay(start: Date, timeZone: TimeZone?, calendar: Calendar) -> Date {
+        var sampleCalendar = calendar
+        sampleCalendar.timeZone = timeZone ?? calendar.timeZone
+        let day = sampleCalendar.startOfDay(for: start.addingTimeInterval(12 * 3600))
+        let parts = sampleCalendar.dateComponents([.year, .month, .day], from: day)
+        return calendar.date(from: parts) ?? day
     }
 }
