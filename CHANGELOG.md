@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.1
+
+### Fixed
+
+- The success haptic and the VoiceOver "Reading saved" announcement now play after a scale weigh-in. With VoiceOver on, the sheet stays open longer.
+- If you connected Apple Health before 0.2.0, Profile now offers to allow energy and heart rate.
+- Reminder changes can no longer leave a reminder scheduled while the toggle shows off.
+- Reading times follow time zone and language changes without a relaunch.
+- The daily energy card hides when your latest reading is more than 14 days old.
+- Resting heart rate days are correct on daylight-saving days.
+- The watch complication refreshes after a unit change. A replayed clear no longer resets the watch-face opt-in. A newer phone payload no longer wipes watch data.
+
 ## 0.3.0
 
 ### Added
