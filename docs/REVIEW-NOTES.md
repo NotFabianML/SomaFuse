@@ -50,6 +50,8 @@ Profile exports readings as JSON or CSV after a field preview and sharing warnin
 
 ### Non-diagnostic positioning
 
+For T025, Lab will label stock-compatible values as estimates and make no medical claims.
+
 | Guideline | How the app meets it |
 |---|---|
 | 1.4.1 Physical harm, medical apps | SomaFuse makes no diagnosis, treatment or screening claim. Lab shows citations and labels each research estimate “Unverified research estimate.” |
