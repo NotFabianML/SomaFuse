@@ -111,6 +111,15 @@ final class AppModel {
         try await refresh(from: store)
     }
 
+    func deleteAllReadings() async throws {
+        let store = try openStore()
+        for reading in readings {
+            _ = try await store.deleteSession(id: reading.id)
+            await health.queue.sessionDeleted(reading.id)
+        }
+        try await refresh(from: store)
+    }
+
     func resumeHealth() async {
         guard state == .ready else { return }
         await health.refreshFlags(for: readings.map { ($0.id, $0.capturedAt) })

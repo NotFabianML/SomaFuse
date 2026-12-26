@@ -75,6 +75,35 @@ final class CaptureUITests: SomaFuseUITestCase {
     }
 
     @MainActor
+    func testSwipeDeleteOnTodayAndDeleteAll() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launch()
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "70")
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "71")
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "72")
+
+        let history = app.descendants(matching: .any)["history-reading"].firstMatch
+        XCTAssertTrue(history.waitForExistence(timeout: 5))
+        history.swipeLeft()
+        app.buttons["Delete"].firstMatch.tap()
+        app.buttons["Delete"].firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["latest-reading"].waitForExistence(timeout: 5), "Today lost its readings")
+
+        app.buttons["all-readings"].tap()
+        let row = app.descendants(matching: .any)["history-reading"].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.swipeLeft()
+        app.buttons["Delete"].firstMatch.tap()
+        app.buttons["Delete"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["readings-delete-all"].waitForExistence(timeout: 5))
+        app.buttons["readings-delete-all"].tap()
+        let confirm = app.buttons["readings-delete-all-confirm"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        XCTAssertTrue(app.staticTexts["No measurements yet"].waitForExistence(timeout: 5), "Readings remained")
+    }
+
+    @MainActor
     func testSpanishReadingIsSavedOnceAndSurvivesRelaunch() {
         let app = Self.app(language: "es", locale: "es_CR")
         app.launch()
