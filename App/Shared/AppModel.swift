@@ -11,13 +11,22 @@ final class AppModel {
         case unavailable
     }
 
+    enum ProfileField: CaseIterable {
+        case height
+        case birthDate
+        case sex
+    }
+
     struct StoreUnavailable: Error {}
+
+    private static let setupDismissedKey = "profileSetupDismissed"
 
     private(set) var state = State.loading
     private(set) var readings: [Reading] = []
     private(set) var heightCentimeters: Double?
     private(set) var birthDate: Date?
     private(set) var sex: BiologicalSex?
+    private(set) var isProfileSetupDismissed = UserDefaults.standard.bool(forKey: AppModel.setupDismissedKey)
     private(set) var lab: [LabEntry] = []
     private(set) var bmiEstimates: [BMIEstimate] = []
     private(set) var compositionEstimates: [CompositionEstimate] = []
@@ -44,6 +53,25 @@ final class AppModel {
         } catch {
             state = .unavailable
         }
+    }
+
+    var missingProfileFields: [ProfileField] {
+        ProfileField.allCases.filter { field in
+            switch field {
+            case .height: heightCentimeters == nil
+            case .birthDate: birthDate == nil
+            case .sex: sex == nil
+            }
+        }
+    }
+
+    var showsProfileSetup: Bool {
+        state == .ready && !isProfileSetupDismissed && !missingProfileFields.isEmpty
+    }
+
+    func dismissProfileSetup() {
+        isProfileSetupDismissed = true
+        UserDefaults.standard.set(true, forKey: Self.setupDismissedKey)
     }
 
     func save(_ entry: ManualWeightEntry) async throws {
@@ -111,6 +139,8 @@ final class AppModel {
             await reopen()
             throw error
         }
+        isProfileSetupDismissed = false
+        UserDefaults.standard.removeObject(forKey: Self.setupDismissedKey)
         health.reset()
         await reminders.reset()
         watch.reset()

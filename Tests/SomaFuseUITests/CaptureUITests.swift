@@ -2,6 +2,31 @@ import XCTest
 
 final class CaptureUITests: SomaFuseUITestCase {
     @MainActor
+    func testProfileSetupCardCompletesProfile() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launch()
+
+        XCTAssertTrue(app.staticTexts["Set up your profile"].waitForExistence(timeout: 5), "Setup card missing")
+        app.buttons["profile-setup"].tap()
+        app.buttons["edit-height"].tap()
+        let height = app.textFields["height-field"]
+        XCTAssertTrue(height.waitForExistence(timeout: 5))
+        height.tap()
+        height.typeText("175")
+        app.buttons["height-save"].tap()
+        app.buttons["edit-birth-date"].tap()
+        app.buttons["birth-date-save"].tap()
+        app.buttons["sex-picker"].tap()
+        app.buttons["Female"].tap()
+        app.buttons["profile-setup-done"].tap()
+        XCTAssertTrue(app.staticTexts["Set up your profile"].waitForNonExistence(timeout: 5), "Setup card stayed")
+
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "70")
+        Self.openLab(app, mode: "Technical")
+        XCTAssertFalse(app.staticTexts["Add your height in Profile."].exists, "Lab still asks for height")
+    }
+
+    @MainActor
     func testFakeScaleWeighInShowsImpedanceEstimates() {
         let app = Self.app(language: "en", locale: "en_US")
         app.launchEnvironment["SOMAFUSE_FAKE_SCALE"] = "1"
