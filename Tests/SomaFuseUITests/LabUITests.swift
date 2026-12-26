@@ -2,6 +2,38 @@ import XCTest
 
 final class LabUITests: SomaFuseUITestCase {
     @MainActor
+    func testLabComparesWithPreviousReading() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launch()
+        app.tabBars.buttons["Profile"].tap()
+        app.buttons["edit-height"].tap()
+        let height = app.textFields["height-field"]
+        XCTAssertTrue(height.waitForExistence(timeout: 5))
+        height.tap()
+        height.typeText("175")
+        app.buttons["height-save"].tap()
+
+        app.tabBars.buttons["Today"].tap()
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "70")
+        Self.openLab(app, mode: "Summary")
+        let bmi = app.descendants(matching: .any)["summary-card-bmi"]
+        XCTAssertTrue(bmi.waitForExistence(timeout: 5))
+        XCTAssertFalse(bmi.label.contains("since previous reading"))
+
+        app.tabBars.buttons["Today"].tap()
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "71.2")
+        XCTAssertTrue(app.textFields["manual-weight-field"].waitForNonExistence(timeout: 5))
+        Self.openLab(app, mode: "Summary")
+        XCTAssertTrue(bmi.waitForExistence(timeout: 5))
+        XCTAssertTrue(bmi.label.contains("Up 0.4 kg/m² since previous reading"), bmi.label)
+        XCTAssertFalse(bmi.label.contains("favorable"), bmi.label)
+
+        Self.openLab(app, mode: "Technical")
+        let technicalBMI = Self.labEntry(app, "lab-entry-bmi")
+        XCTAssertTrue(technicalBMI.label.contains("Up 0.4 kg/m² since previous reading"), technicalBMI.label)
+    }
+
+    @MainActor
     func testEnglishReadingLabHeightAndResetFlow() {
         let app = Self.app(language: "en", locale: "en_US")
         app.launch()
@@ -120,6 +152,43 @@ final class LabUITests: SomaFuseUITestCase {
         XCTAssertTrue(card.label.contains("Estimated total daily energy"), card.label)
         XCTAssertTrue(card.label.contains("Cunningham"), card.label)
         XCTAssertTrue(card.label.contains("7 of 7 days with data"), card.label)
+        app.terminate()
+    }
+
+    @MainActor
+    func testLabShowsFusionCardsWithFakeHealth() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launchEnvironment["SOMAFUSE_FAKE_SCALE"] = "1"
+        app.launchEnvironment["SOMAFUSE_FAKE_HEALTH"] = "1"
+        app.launchEnvironment["SOMAFUSE_SEED_WEIGHINS"] = "1"
+        app.launch()
+
+        app.tabBars.buttons["Profile"].tap()
+        app.buttons["edit-height"].tap()
+        let height = app.textFields["height-field"]
+        XCTAssertTrue(height.waitForExistence(timeout: 5))
+        height.tap()
+        height.typeText("175")
+        app.buttons["height-save"].tap()
+        app.buttons["edit-birth-date"].tap()
+        app.buttons["birth-date-save"].tap()
+        XCTAssertTrue(app.buttons["edit-birth-date"].waitForExistence(timeout: 5))
+        app.buttons["sex-picker"].tap()
+        app.buttons["Female"].tap()
+
+        app.tabBars.buttons["Today"].tap()
+        app.buttons["weigh-scale"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["scale-confirm"].waitForExistence(timeout: 10), "Fake scale reading missing")
+        app.buttons["scale-confirm"].tap()
+        XCTAssertTrue(app.buttons["scale-cancel"].waitForNonExistence(timeout: 5), "Scale sheet stayed open")
+        XCTAssertTrue(app.descendants(matching: .any)["latest-reading"].waitForExistence(timeout: 5), "No saved reading")
+
+        Self.openLab(app, mode: "Summary")
+        let vo2 = Self.scrollTo(app, app.descendants(matching: .any)["summary-card-fusionVO2"])
+        XCTAssertTrue(vo2.waitForExistence(timeout: 5), "VO2 per FFM card missing")
+        let energy = Self.scrollTo(app, app.descendants(matching: .any)["summary-card-energyBalance"])
+        XCTAssertTrue(energy.waitForExistence(timeout: 5), "Energy balance card missing")
+        XCTAssertTrue(energy.label.contains("kcal/day"), energy.label)
         app.terminate()
     }
 }

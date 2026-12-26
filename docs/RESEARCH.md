@@ -139,3 +139,13 @@ Start with context flags and matched comparisons. Keep the scale baseline visibl
 ## Impedance plausibility gate
 
 Impedance-based entries refuse |Z| outside 200–1200 Ω with the restriction `implausibleImpedance` ("impedance outside plausible range"). The idea comes from MyOhm's gates. The threshold is chosen independently of MyOhm and is not taken from any published equation.
+
+## Segmental and leg lean mass from a foot-to-foot scale (checked 2026-12-26)
+
+Decision: SomaFuse shows no arm, trunk or leg mass.
+
+- A four-electrode foot-to-foot scale has one current path through both legs and the pelvis. It cannot measure arms or the trunk, or separate the left leg from the right.
+- No equation is validated for leg lean mass from foot-to-foot, single-frequency, impedance-magnitude input. [Wu 2015](https://pubmed.ncbi.nlm.nih.gov/25986468/) (foot-to-foot, n=554) predicts whole-body FFM only. [Sardinha 2020](https://pubmed.ncbi.nlm.nih.gov/32472025/) predicts leg soft tissue but was developed in athletes with a different electrode path.
+- Segmental validations use eight-electrode devices ([Jaffrin & Morel 2009](https://pubmed.ncbi.nlm.nih.gov/19656715/), [Luque 2014](https://pubmed.ncbi.nlm.nih.gov/25116219/)).
+- No source shows the Mi Body Composition Scale 2 reporting reactance or phase angle.
+- Revisit only after a DXA comparison on this scale model, or with an eight-electrode scale.

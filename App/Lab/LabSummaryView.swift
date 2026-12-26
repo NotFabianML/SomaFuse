@@ -6,6 +6,7 @@ import SwiftUI
 struct LabSummaryView: View {
     let summary: LabSummary
     let energy: DailyEnergyEstimate?
+    let fusion: FusionMetrics
     let addHeight: () -> Void
     @Environment(\.displayUnit) private var displayUnit
 
@@ -22,9 +23,13 @@ struct LabSummaryView: View {
                     Text("More from research").font(.title3.weight(.semibold)).padding(.top, 8).accessibilityAddTraits(.isHeader)
                     ForEach(research) { cardLink($0) }
                 }
+                if let vo2 = fusion.vo2 {
+                    VO2PerFFMCard(vo2: vo2)
+                }
                 if let energy {
                     DailyEnergyCard(energy: energy)
                 }
+                EnergyBalanceCard(result: fusion.energy)
                 if !summary.unavailable.isEmpty {
                     unavailableCard
                 }
@@ -50,7 +55,8 @@ struct LabSummaryView: View {
     }
 
     private func scaleCard(weight: Measurement<UnitMass>) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        let previous = summary.previousReadings
+        return VStack(alignment: .leading, spacing: 8) {
             Text(summary.weightIsMeasured ? "From your scale" : "Latest reading").font(.headline)
             if !summary.weightIsMeasured {
                 HStack(spacing: 4) {
@@ -67,6 +73,11 @@ struct LabSummaryView: View {
                     .font(.title3.weight(.semibold))
                     .monospacedDigit()
             }
+            LabChangeLine(
+                metric: .weight,
+                value: weight.converted(to: .kilograms).value,
+                previousValue: previous?.weight?.converted(to: .kilograms).value
+            )
             HStack(alignment: .firstTextBaseline) {
                 Text("Impedance").foregroundStyle(.mutedText)
                 Spacer()
@@ -79,6 +90,7 @@ struct LabSummaryView: View {
                     Text(verbatim: "—").font(.title3)
                 }
             }
+            LabChangeLine(metric: .impedanceMagnitude, value: summary.impedanceOhms, previousValue: previous?.impedanceOhms)
             Text(summary.impedanceOhms == nil
                  ? "Weigh barefoot on the scale to measure it."
                  : "Impedance measured through your feet; used for the estimates above.")
@@ -172,6 +184,7 @@ private struct SummaryCardView: View {
                         valueText(only, font: card.kind == .bodyScore ? .system(size: 56, weight: .semibold, design: .rounded) : .system(.largeTitle, design: .rounded, weight: .semibold))
                         unitText(only)
                     }
+                    LabChangeLine(only)
                     rowCaption(only)
                 }
             } else {
@@ -183,6 +196,7 @@ private struct SummaryCardView: View {
                             valueText(entry, font: .title2.weight(.semibold))
                             unitText(entry)
                         }
+                        LabChangeLine(entry)
                         EvidenceChip(entry: entry)
                     }
                 }
@@ -195,6 +209,7 @@ private struct SummaryCardView: View {
                 Text("\(value, format: .number.precision(.fractionLength(alternative.metric.fractionDigits))) L of water")
                     .font(.callout)
                     .foregroundStyle(.mutedText)
+                LabChangeLine(alternative)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -227,6 +242,90 @@ private struct SummaryCardView: View {
         if let unit = entry.metric.unitLabel(in: displayUnit) {
             Text(verbatim: unit).foregroundStyle(.mutedText)
         }
+    }
+}
+
+struct LabChangeLine: View {
+    let metric: Metric
+    let value: Double?
+    let previousValue: Double?
+    @Environment(\.displayUnit) private var displayUnit
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        if let value, let previousValue {
+            if metric == .bodyType, value != previousValue {
+                line("arrow.left.arrow.right", text: Text("Changed since last"), spoken: Text("Changed since previous reading"))
+                    .settling(value: value)
+            } else {
+                let change = metric.displayValue(value - previousValue, in: displayUnit)
+                let scale = pow(10.0, Double(digits))
+                let rounded = (change * scale).rounded(.toNearestOrEven) / scale
+                let signed = formatted(rounded, signed: true)
+                let magnitude = formatted(abs(rounded), signed: false)
+                line(
+                    rounded == 0 ? "equal" : (rounded > 0 ? "arrow.up.right" : "arrow.down.right"),
+                    text: rounded == 0 ? Text("since last") : Text("\(signed) since last"),
+                    spoken: spokenChange(rounded, magnitude: magnitude),
+                    favorability: favorability(of: rounded)
+                )
+                .settling(value: rounded)
+            }
+        }
+    }
+
+    private func favorability(of change: Double) -> Bool? {
+        switch metric.preferredDirection {
+        case .neutral: nil
+        case .up: change == 0 ? nil : change > 0
+        case .down: change == 0 ? nil : change < 0
+        }
+    }
+
+    private func spokenChange(_ change: Double, magnitude: String) -> Text {
+        if change == 0 { return Text("No change since previous reading") }
+        if change > 0 { return Text("Up \(magnitude) since previous reading") }
+        return Text("Down \(magnitude) since previous reading")
+    }
+
+    private var digits: Int {
+        switch metric {
+        case .weight: 2
+        case .impedanceMagnitude: 0
+        default: metric.fractionDigits
+        }
+    }
+
+    private func formatted(_ value: Double, signed: Bool) -> String {
+        if metric == .weight {
+            return Measurement(value: value, unit: displayUnit.mass)
+                .formatted(.reading(.abbreviated, signed: signed).locale(locale))
+        }
+        let number = value.formatted(
+            .number.precision(.fractionLength(digits))
+                .sign(strategy: signed ? .always() : .automatic)
+                .locale(locale)
+        )
+        let unit = metric == .impedanceMagnitude ? "Ω" : metric.unitLabel(in: displayUnit)
+        return unit.map { "\(number) \($0)" } ?? number
+    }
+
+    private func line(_ symbol: String, text: Text, spoken: Text, favorability: Bool? = nil) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 4) {
+            Image(systemName: symbol).accessibilityHidden(true)
+            text.contentTransition(.numericText())
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .font(.caption)
+        .foregroundStyle(favorability.map { $0 ? AnyShapeStyle(Color.body) : AnyShapeStyle(Color.unfavorable) } ?? AnyShapeStyle(.secondary))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(favorability.map { spoken + Text(verbatim: ", ") + Text($0 ? "lab.change.favorable" : "lab.change.unfavorable") } ?? spoken)
+    }
+}
+
+extension LabChangeLine {
+    init(_ entry: LabEntry) {
+        self.init(metric: entry.metric, value: entry.result, previousValue: entry.previousValue)
     }
 }
 
@@ -289,7 +388,7 @@ private struct RangeBand: View {
     }
 }
 
-private extension View {
+extension View {
     func summaryCardStyle() -> some View {
         padding()
             .frame(maxWidth: .infinity, alignment: .leading)

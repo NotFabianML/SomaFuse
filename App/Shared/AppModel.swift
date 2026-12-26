@@ -32,7 +32,6 @@ final class AppModel {
     private(set) var compositionEstimates: [CompositionEstimate] = []
     let health = HealthConnection()
     let reminders = ReminderModel()
-    let watch = WatchSync()
 
     private let directory: URL
     private var store: HealthStore?
@@ -47,6 +46,11 @@ final class AppModel {
             let store = try await HealthStore.open(directory: directory)
             self.store = store
             try? store.purgeTemporaryExports()
+            #if DEBUG
+            if ProcessInfo.processInfo.environment["SOMAFUSE_SEED_WEIGHINS"] == "1" {
+                try await store.seedDailyWeighIns(count: 14, endingDaysAgo: 1)
+            }
+            #endif
             try await refresh(from: store)
             state = .ready
             await health.resumeExport()
@@ -111,12 +115,22 @@ final class AppModel {
         try await refresh(from: store)
     }
 
+    func deleteAllReadings() async throws {
+        let store = try openStore()
+        for reading in readings {
+            _ = try await store.deleteSession(id: reading.id)
+            await health.queue.sessionDeleted(reading.id)
+        }
+        try await refresh(from: store)
+    }
+
     func resumeHealth() async {
         guard state == .ready else { return }
         await health.refreshFlags(for: readings.map { ($0.id, $0.capturedAt) })
         await health.refreshEnergy()
         await health.refreshAccessNeeds()
         await health.resumeExport()
+        await health.refreshFusionContext()
     }
 
     func export(_ format: ExportFormat) async throws -> URL {
@@ -143,7 +157,6 @@ final class AppModel {
         UserDefaults.standard.removeObject(forKey: Self.setupDismissedKey)
         health.reset()
         await reminders.reset()
-        watch.reset()
         await reopen()
     }
 
@@ -169,7 +182,6 @@ final class AppModel {
         let sessions = try await store.recentSessions(limit: 1_000)
         let profile = try await store.activeProfile()
         readings = sessions.compactMap(Reading.init)
-        watch.update(readings)
         bmiEstimates = sessions.flatMap(BMIEstimate.estimates)
         compositionEstimates = sessions.flatMap(CompositionEstimate.estimates)
         heightCentimeters = profile?.inputs.heightCentimeters

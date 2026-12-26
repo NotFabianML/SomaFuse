@@ -1,6 +1,122 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "fusion.context.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Context for this weigh-in"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contexto de este pesaje"
+          }
+        }
+      }
+    },
+    "fusion.context.sleep" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep last night"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sueño de anoche"
+          }
+        }
+      }
+    },
+    "fusion.context.hrv" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heart rate variability (SDNN)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Variabilidad de la frecuencia cardíaca (SDNN)"
+          }
+        }
+      }
+    },
+    "fusion.context.restingHR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resting heart rate"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frecuencia cardíaca en reposo"
+          }
+        }
+      }
+    },
+    "fusion.context.wristTemp" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrist temperature vs. your usual"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperatura de la muñeca vs. tu habitual"
+          }
+        }
+      }
+    },
+    "fusion.context.caveat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hydration, food, exercise and sleep change body impedance. Compare readings made under similar conditions."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La hidratación, la comida, el ejercicio y el sueño cambian la impedancia corporal. Compara pesajes hechos en condiciones similares."
+          }
+        }
+      }
+    },
+    "Connect Apple Health in Profile to see context from your Apple Watch." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta Apple Health en Perfil para ver el contexto de tu Apple Watch."
+          }
+        }
+      }
+    },
+    "Reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesaje"
+          }
+        }
+      }
+    },
     "Looking for your scale" : {
       "localizations" : {
         "es" : {
@@ -41,36 +157,6 @@
         }
       }
     },
-    "Apple Watch" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Watch"
-          }
-        }
-      }
-    },
-    "Show on Apple Watch" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar en el Apple Watch"
-          }
-        }
-      }
-    },
-    "Share your latest weigh-in and weight change with your Apple Watch." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comparte tu último pesaje y el cambio de peso con tu Apple Watch."
-          }
-        }
-      }
-    },
     "Weekly weigh-in reminder" : {
       "localizations" : {
         "es" : {
@@ -87,6 +173,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Día"
+          }
+        }
+      }
+    },
+    "This removes every reading on this iPhone. Export first if you want a copy." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto elimina todas las lecturas de este iPhone. Exporta primero si quieres una copia."
           }
         }
       }
@@ -219,6 +315,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ en el último año"
+          }
+        }
+      }
+    },
+    "%@ since last" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ desde la última"
           }
         }
       }
@@ -903,6 +1009,26 @@
         }
       }
     },
+    "Changed since last" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambió desde la última"
+          }
+        }
+      }
+    },
+    "Changed since previous reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambió desde la lectura anterior"
+          }
+        }
+      }
+    },
     "Connect Apple Health" : {
       "localizations" : {
         "es" : {
@@ -983,6 +1109,26 @@
         }
       }
     },
+    "Delete all" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar todo"
+          }
+        }
+      }
+    },
+    "Delete all readings?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar todas las lecturas?"
+          }
+        }
+      }
+    },
     "Delete this reading?" : {
       "localizations" : {
         "es" : {
@@ -999,6 +1145,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        }
+      }
+    },
+    "Down %@ since previous reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajó %@ desde la lectura anterior"
           }
         }
       }
@@ -2259,6 +2415,16 @@
         }
       }
     },
+    "since last" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "desde la última"
+          }
+        }
+      }
+    },
     "Skeletal muscle" : {
       "localizations" : {
         "es" : {
@@ -2599,6 +2765,16 @@
         }
       }
     },
+    "Up %@ since previous reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subió %@ desde la lectura anterior"
+          }
+        }
+      }
+    },
     "Upper" : {
       "localizations" : {
         "es" : {
@@ -2655,6 +2831,294 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agua corporal total de Watson dividida entre el peso por 100. Adultos de 18 años o más."
+          }
+        }
+      }
+    },
+    "fusion.vo2ffm.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VO2 max per kg of fat-free mass (estimate)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VO2 máx. por kg de masa libre de grasa (estimación)"
+          }
+        }
+      }
+    },
+    "fusion.vo2ffm.unit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mL/kg FFM/min"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mL/kg MLG/min"
+          }
+        }
+      }
+    },
+    "fusion.vo2ffm.source" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VO2 max from %@ · fat-free mass from %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VO2 máx. del %@ · masa libre de grasa de %@"
+          }
+        }
+      }
+    },
+    "fusion.vo2ffm.needsFFM" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs a fat-free mass estimate."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere una estimación de masa libre de grasa."
+          }
+        }
+      }
+    },
+    "fusion.vo2ffm.needsVO2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No VO2 max within 14 days. Nearest: %d days away."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin VO2 máx. en 14 días. La más cercana: a %d días."
+          }
+        }
+      }
+    },
+    "fusion.vo2ffm.withinPerson" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For following your own changes over time. Not compared across people."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para seguir tus propios cambios en el tiempo. No se compara entre personas."
+          }
+        }
+      }
+    },
+    "fusion.energy.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energy balance indicator"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indicador de balance energético"
+          }
+        }
+      }
+    },
+    "fusion.energy.explain" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Implied by your weight trend. Not your intake or your total daily energy."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Implícito en tu tendencia de peso. No es tu ingesta ni tu gasto energético diario total."
+          }
+        }
+      }
+    },
+    "fusion.energy.window" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d weigh-ins over %d days"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d pesajes en %d días"
+          }
+        }
+      }
+    },
+    "fusion.energy.slope" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trend %@ kg/week"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tendencia %@ kg/semana"
+          }
+        }
+      }
+    },
+    "fusion.energy.surplus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surplus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Superávit"
+          }
+        }
+      }
+    },
+    "fusion.energy.deficit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deficit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déficit"
+          }
+        }
+      }
+    },
+    "fusion.energy.needMore" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs at least 10 weigh-ins over 14 days."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere al menos 10 pesajes en 14 días."
+          }
+        }
+      }
+    },
+    "fusion.energy.needMoreWeighIns" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d more weigh-ins needed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faltan %d pesajes."
+          }
+        }
+      }
+    },
+    "fusion.energy.needMoreDays" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d more days needed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faltan %d días."
+          }
+        }
+      }
+    },
+    "fusion.estimateNote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimate for context only. Not a diagnosis."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación solo como contexto. No es un diagnóstico."
+          }
+        }
+      }
+    },
+    "lab.change.favorable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "favorable"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "favorable"
+          }
+        }
+      }
+    },
+    "lab.change.unfavorable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unfavorable"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "desfavorable"
           }
         }
       }
@@ -3385,6 +3849,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La edad a la que un cuerpo típico gastaría en reposo lo mismo que el tuyo."
+          }
+        }
+      }
+    },
+    "The readings could not be deleted. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron eliminar las lecturas. Inténtalo de nuevo."
           }
         }
       }

@@ -1,9 +1,34 @@
 import SwiftUI
 
 extension View {
-    func deletable(_ action: @escaping () -> Void) -> some View {
-        swipeActions { Button("Delete", systemImage: "trash", role: .destructive, action: action) }
-            .contextMenu { Button("Delete", systemImage: "trash", role: .destructive, action: action) }
+    func deletable(_ action: @escaping () async throws -> Void) -> some View {
+        modifier(Deletable(action: action))
+    }
+}
+
+private struct Deletable: ViewModifier {
+    let action: () async throws -> Void
+    @State private var isConfirming = false
+    @State private var failed = false
+
+    func body(content: Content) -> some View {
+        content
+            .swipeActions(allowsFullSwipe: false) {
+                Button("Delete", systemImage: "trash") { isConfirming = true }.tint(.red)
+            }
+            .contextMenu { Button("Delete", systemImage: "trash", role: .destructive) { isConfirming = true } }
+            .confirmationDialog("Delete this reading?", isPresented: $isConfirming, titleVisibility: .visible) {
+                Button("Delete", role: .destructive) {
+                    Task {
+                        do { try await action() } catch is CancellationError {} catch { failed = true }
+                    }
+                }
+            } message: {
+                Text("It is removed from this iPhone. Copies in Apple Health or exported files are not affected.")
+            }
+            .alert("The reading could not be deleted. Try again.", isPresented: $failed) {
+                Button("OK", role: .cancel) {}
+            }
     }
 }
 
@@ -85,54 +110,49 @@ struct ReadingRow: View {
         }
         .padding(.vertical, isProminent ? 8 : 2)
         .accessibilityElement(children: .combine)
-        .accessibilityIdentifier(isProminent ? "latest-reading" : "history-reading")
-    }
-}
-
-extension View {
-    func deletingReadings(model: AppModel, pending: Binding<Reading?>) -> some View {
-        modifier(ReadingDeletion(model: model, pending: pending))
-    }
-}
-
-private struct ReadingDeletion: ViewModifier {
-    let model: AppModel
-    @Binding var pending: Reading?
-    @State private var failed = false
-
-    func body(content: Content) -> some View {
-        content
-            .alert("The reading could not be deleted. Try again.", isPresented: $failed) {
-                Button("OK", role: .cancel) {}
-            }
-            .confirmationDialog(
-                "Delete this reading?",
-                isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
-                titleVisibility: .visible,
-                presenting: pending
-            ) { reading in
-                Button("Delete", role: .destructive) {
-                    Task {
-                        do { try await model.delete(reading) } catch is CancellationError {} catch { failed = true }
-                    }
-                }
-            } message: { _ in
-                Text("It is removed from this iPhone. Copies in Apple Health or exported files are not affected.")
-            }
     }
 }
 
 struct AllReadingsView: View {
     let model: AppModel
-    @State private var pendingDeletion: Reading?
+    @State private var confirmingDeleteAll = false
+    @State private var deleteAllFailed = false
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        List(model.readings) { reading in
-            ReadingRow(reading: reading, previous: nil, isProminent: false)
-                .deletable { pendingDeletion = reading }
+        List {
+            ForEach(model.readings) { reading in
+                NavigationLink {
+                    ReadingDetailView(model: model, reading: reading)
+                } label: {
+                    ReadingRow(reading: reading, previous: nil, isProminent: false)
+                }
+                .accessibilityIdentifier("history-reading")
+                .deletable { try await model.delete(reading) }
+            }
         }
         .navigationTitle("All readings")
         .navigationBarTitleDisplayMode(.inline)
-        .deletingReadings(model: model, pending: $pendingDeletion)
+        .toolbar {
+            if !model.readings.isEmpty {
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Delete all", systemImage: "trash", role: .destructive) { confirmingDeleteAll = true }
+                        .accessibilityIdentifier("readings-delete-all")
+                        .confirmationDialog("Delete all readings?", isPresented: $confirmingDeleteAll, titleVisibility: .visible) {
+                            Button("Delete all", role: .destructive) {
+                                Task {
+                                    do { try await model.deleteAllReadings(); dismiss() } catch is CancellationError {} catch { deleteAllFailed = true }
+                                }
+                            }
+                            .accessibilityIdentifier("readings-delete-all-confirm")
+                        } message: {
+                            Text("This removes every reading on this iPhone. Export first if you want a copy.")
+                        }
+                }
+            }
+        }
+        .alert("The readings could not be deleted. Try again.", isPresented: $deleteAllFailed) {
+            Button("OK", role: .cancel) {}
+        }
     }
 }

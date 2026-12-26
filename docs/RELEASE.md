@@ -14,7 +14,6 @@ Setup uses a free Xcode Personal Team. TestFlight and App Store distribution are
 
 3. Open `SomaFuse.xcodeproj`, select the shared `SomaFuse` scheme and the iPhone, then Run. The default build should open Today without Health or Bluetooth prompts. Bluetooth is requested only when you tap Weigh with scale. It is the entitlement-free foundation for the future scale workflow.
 4. Personal Team provisioning profiles expire seven days from issuance. Rebuild and install over the existing app with the same team and bundle ID. Confirm the app still opens after renewal and check container continuity once storage ships. Keep profiles and signing details local. [Apple developer account overview](https://developer.apple.com/help/account/basics/about-your-developer-account/#enable-a-personal-team-in-xcode)
-5. If a Personal Team build fails to provision the watch App Group, add `SOMAFUSE_WATCH_APP_GROUP = NO` to the ignored `Config/Signing.local.xcconfig`. The watch app and its complication then build without the App Group, and the complication shows its placeholder.
 
 ### HealthKit signing probe
 
@@ -143,3 +142,9 @@ Open gates include confirming real workout and short-sleep markers, refreshing T
 - Date: 2026-12-26. Source: develop after #194. Includes #186, #190, #191, #193 and #194.
 - UI tests: #193 and #194 each passed all 14 UI tests on the simulator before merging. The release commit was built, and the fake-scale weigh-in test passed on it.
 - Not run: physical device checks.
+
+## 0.5.0 release record
+
+- Date: 2026-12-26. Source: develop. Includes #199 to #215.
+- UI tests: CaptureUITests (6), LabUITests (4) and the accessibility audit passed on the simulator for each merged PR. Health package tests (16) and Science tests passed.
+- Device: the owner checked swipe-delete on an iPhone, with no crash. The new Health metrics have not been checked with real data.

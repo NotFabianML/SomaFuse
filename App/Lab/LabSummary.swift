@@ -223,6 +223,7 @@ struct LabSummary {
     let weight: Measurement<UnitMass>?
     let weightIsMeasured: Bool
     let impedanceOhms: Double?
+    let previousReadings: LabEntry.Readings?
 
     init(entries: [LabEntry]) {
         var cards: [SummaryCard] = []
@@ -245,5 +246,6 @@ struct LabSummary {
         weight = weighed?.weight
         weightIsMeasured = weighed?.weightIsMeasured ?? false
         impedanceOhms = entries.compactMap(\.impedanceOhms).first
+        previousReadings = entries.first?.previousReadings
     }
 }

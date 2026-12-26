@@ -27,6 +27,24 @@ final class CaptureUITests: SomaFuseUITestCase {
     }
 
     @MainActor
+    func testReadingDetailShowsWatchContext() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launchEnvironment["SOMAFUSE_FAKE_HEALTH"] = "1"
+        app.launch()
+
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "70")
+        let latest = app.descendants(matching: .any)["latest-reading"]
+        XCTAssertTrue(latest.waitForExistence(timeout: 5), "No saved reading")
+        XCTAssertTrue(app.descendants(matching: .any)["context-strip"].waitForExistence(timeout: 5), "Context strip missing")
+        latest.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["reading-detail"].waitForExistence(timeout: 5), "Detail missing")
+        for id in ["context-sleep", "context-hrv", "context-resting-hr", "context-wrist-temperature"] {
+            XCTAssertTrue(app.descendants(matching: .any)[id].waitForExistence(timeout: 5), "Missing \(id)")
+        }
+        app.terminate()
+    }
+
+    @MainActor
     func testFakeScaleWeighInShowsImpedanceEstimates() {
         let app = Self.app(language: "en", locale: "en_US")
         app.launchEnvironment["SOMAFUSE_FAKE_SCALE"] = "1"
@@ -72,6 +90,35 @@ final class CaptureUITests: SomaFuseUITestCase {
         XCTAssertTrue(wu.waitForExistence(timeout: 5))
         XCTAssertFalse(wu.label.contains("Unavailable"), "Fat-free mass unavailable: \(wu.label)")
         app.terminate()
+    }
+
+    @MainActor
+    func testSwipeDeleteOnTodayAndDeleteAll() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launch()
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "70")
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "71")
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "72")
+
+        let history = app.descendants(matching: .any)["history-reading"].firstMatch
+        XCTAssertTrue(history.waitForExistence(timeout: 5))
+        history.swipeLeft()
+        app.buttons["Delete"].firstMatch.tap()
+        app.buttons["Delete"].firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["latest-reading"].waitForExistence(timeout: 5), "Today lost its readings")
+
+        app.buttons["all-readings"].tap()
+        let row = app.descendants(matching: .any)["history-reading"].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.swipeLeft()
+        app.buttons["Delete"].firstMatch.tap()
+        app.buttons["Delete"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["readings-delete-all"].waitForExistence(timeout: 5))
+        app.buttons["readings-delete-all"].tap()
+        let confirm = app.buttons["readings-delete-all-confirm"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        XCTAssertTrue(app.staticTexts["No measurements yet"].waitForExistence(timeout: 5), "Readings remained")
     }
 
     @MainActor

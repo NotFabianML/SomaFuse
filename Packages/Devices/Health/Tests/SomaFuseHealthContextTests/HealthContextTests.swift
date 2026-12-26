@@ -126,4 +126,52 @@ private func query(
         )
         #expect(flags == [id(1)])
     }
+
+    @Test func sleepNightsAreKeyedByWakeDayAndSkipExcludedSources() {
+        let nights = HealthContextBuilder.sleepNights(
+            sleeps: [
+                sleep(1, "2024-01-09T22:00:00Z", "2024-01-10T06:00:00Z"),
+                sleep(2, "2024-01-10T22:00:00Z", "2024-01-11T04:00:00Z"),
+                sleep(3, "2024-01-10T22:00:00Z", "2024-01-11T07:00:00Z", source: "own")
+            ],
+            deviceTimeZone: utc,
+            excludedSources: ["own"]
+        )
+        #expect(nights == [
+            DailyValue(day: at("2024-01-10T00:00:00Z"), value: 8 * 3600),
+            DailyValue(day: at("2024-01-11T00:00:00Z"), value: 6 * 3600)
+        ])
+    }
+
+    @Test func sleepNightsGroupAndMergeOverlapsPerNight() {
+        let nights = HealthContextBuilder.sleepNights(
+            sleeps: [
+                sleep(1, "2024-01-10T23:00:00Z", "2024-01-11T03:00:00Z"),
+                sleep(2, "2024-01-09T22:00:00Z", "2024-01-10T02:00:00Z"),
+                sleep(3, "2024-01-11T02:00:00Z", "2024-01-11T06:00:00Z"),
+                sleep(4, "2024-01-11T07:00:00Z", "2024-01-11T08:00:00Z")
+            ],
+            deviceTimeZone: utc
+        )
+        #expect(nights == [
+            DailyValue(day: at("2024-01-10T00:00:00Z"), value: 4 * 3600),
+            DailyValue(day: at("2024-01-11T00:00:00Z"), value: 8 * 3600)
+        ])
+    }
+
+    @Test func latestSampleWinsPerNight() {
+        let values = HealthContextBuilder.latestValuePerNight(
+            [
+                QuantitySample(date: at("2024-01-11T04:00:00Z"), value: 35.1, start: at("2024-01-11T01:00:00Z")),
+                QuantitySample(date: at("2024-01-11T06:00:00Z"), value: 35.6, start: at("2024-01-11T05:00:00Z")),
+                QuantitySample(date: at("2024-01-11T03:00:00Z"), value: 34.0, start: at("2024-01-11T02:00:00Z")),
+                QuantitySample(date: at("2024-01-12T06:00:00Z"), value: 35.0, start: at("2024-01-12T05:00:00Z"))
+            ],
+            deviceTimeZone: utc
+        )
+        #expect(values == [
+            DailyValue(day: at("2024-01-11T00:00:00Z"), value: 35.6),
+            DailyValue(day: at("2024-01-12T00:00:00Z"), value: 35.0)
+        ])
+    }
 }
