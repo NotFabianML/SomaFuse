@@ -232,7 +232,7 @@ class MiFitStockParityTests(unittest.TestCase):
                 self.assertIsNone(reason)
                 self.assertEqual(set(outputs), set(case["expected"]))
                 for key, expected in case["expected"].items():
-                    self.assertAlmostEqual(outputs[key], expected, delta=1e-9, msg=key)
+                    self.assertEqual(outputs[key], expected, msg=key)
 
     def test_refuses_inputs_beyond_stock_limits(self):
         for weight, height, age in ((70, 221, 30), (9, 175, 30), (201, 175, 30), (70, 175, 100)):
