@@ -21,6 +21,8 @@ struct GlanceView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .tint(.green)
+        .containerBackground(Color.green.gradient.opacity(0.25), for: .navigation)
     }
 
     private func message(_ text: LocalizedStringResource, systemImage: String) -> some View {
@@ -35,19 +37,27 @@ private struct SummaryView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Latest weigh-in")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            Label("Latest weigh-in", systemImage: "scalemass.fill")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tint)
             Text(summary.weight, format: .weight())
-                .font(.title2.weight(.semibold))
-                .minimumScaleFactor(0.7)
+                .font(.system(.largeTitle, design: .rounded).weight(.semibold))
+                .minimumScaleFactor(0.6)
+                .lineLimit(1)
             Text(summary.date, format: .relative(presentation: .named))
                 .font(.footnote)
+                .foregroundStyle(.secondary)
             if let change = summary.change {
-                Text(change, format: .weight(signed: true))
-                    .font(.headline)
-                    .accessibilityLabel(Text("Change since last weigh-in"))
-                    .accessibilityValue(Text(change, format: .weight(signed: true)))
+                Label {
+                    Text(change, format: .weight(signed: true))
+                } icon: {
+                    Image(systemName: change.value < 0 ? "arrow.down.right" : change.value > 0 ? "arrow.up.right" : "arrow.right")
+                        .accessibilityHidden(true)
+                }
+                .font(.headline)
+                .padding(.top, 2)
+                .accessibilityLabel(Text("Change since last weigh-in"))
+                .accessibilityValue(Text(change, format: .weight(signed: true)))
             }
         }
         .accessibilityElement(children: .combine)
