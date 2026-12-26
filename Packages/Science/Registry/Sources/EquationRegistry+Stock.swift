@@ -57,11 +57,15 @@ extension EquationRegistry {
         isMale: Bool?,
         ohms: Double?
     ) throws -> EstimateOutcome {
+        let needs = Set(calculation.inputs)
+        guard let height = height ?? (needs.contains(.height) ? nil : 0) else { return try refused(.heightNotSet, restriction: .invalidHeight) }
+        guard let age = age ?? (needs.contains(.age) ? nil : 0) else { return try refused(.ageNotSet, restriction: .missingProfile) }
+        guard let isMale = isMale ?? (needs.contains(.sex) ? nil : false) else { return try refused(.sexNotSet, restriction: .missingProfile) }
         guard MiFitStockFormulas.isWithinStockLimits(weightKilograms: weight, heightCentimeters: height, ageYears: age) else {
             return try refused(.inputOutsideStockRange, restriction: .unsupportedModel)
         }
         let formulas = MiFitStockFormulas(MiFitStockInputs(
-            weightKilograms: weight ?? 0, heightCentimeters: height ?? 0, ageYears: age ?? 0, isMale: isMale ?? false, impedanceOhms: ohms ?? 0
+            weightKilograms: weight ?? 0, heightCentimeters: height, ageYears: age, isMale: isMale, impedanceOhms: ohms ?? 0
         ))
         switch calculation {
         case .miFitStockFatPercentage: return try quantity(formulas.fatPercentage, .percent)

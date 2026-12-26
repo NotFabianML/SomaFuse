@@ -34,6 +34,25 @@ private let unknownFrequency = try! CapabilityDescriptor(
         #expect(!evaluation.assumptions.contains { $0.contains("50 kHz") })
     }
 
+    @Test func stockOutcomeRefusesMissingProfileInputs() throws {
+        let cases: [(Double?, Double?, Bool?, Restriction, String)] = [
+            (nil, 30, false, .invalidHeight, "height-not-set"),
+            (175, nil, false, .missingProfile, "age-not-set"),
+            (175, 30, nil, .missingProfile, "sex-not-set")
+        ]
+        for (height, age, isMale, restriction, flag) in cases {
+            let outcome = try EquationRegistry.v1.miFitStockOutcome(
+                .miFitStockBasalMetabolism, weight: 70, height: height, age: age, isMale: isMale, ohms: nil
+            )
+            guard case .unavailable(let reason) = outcome else {
+                Issue.record("expected a refusal for \(flag)")
+                continue
+            }
+            #expect(reason.restrictions == [restriction])
+            #expect(reason.qualityFlags.map(\.rawValue) == [flag])
+        }
+    }
+
     @Test func stockRefusesInputsBeyondSourceLimits() throws {
         let limits = [
             try compositionSnapshot(height: 221),

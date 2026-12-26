@@ -116,16 +116,19 @@ struct LabEntryView: View {
     let entry: LabEntry
     let offersHeight: Bool
     let addHeight: () -> Void
+    @Environment(\.displayUnit) private var displayUnit
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(entry.metric.label).font(.subheadline).foregroundStyle(.mutedText)
             if let result = entry.result {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text(result, format: .number.precision(.fractionLength(entry.metric.fractionDigits)))
+                    entry.metric.valueText(result, in: displayUnit)
                         .font(.title.weight(.semibold))
                         .monospacedDigit()
-                    Text(entry.metric.unit).foregroundStyle(.mutedText)
+                    if let unit = entry.metric.unitLabel(in: displayUnit) {
+                        Text(verbatim: unit).foregroundStyle(.mutedText)
+                    }
                 }
             } else {
                 Text("Unavailable").font(.headline)
@@ -216,6 +219,7 @@ private struct HistoryRowView: View {
     let row: LabEntry.HistoryRow
     let entry: LabEntry
     @State private var inspecting = false
+    @Environment(\.displayUnit) private var displayUnit
 
     var body: some View {
         Button { inspecting = true } label: {
@@ -235,10 +239,12 @@ private struct HistoryRowView: View {
     private var summary: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(row.value, format: .number.precision(.fractionLength(entry.metric.fractionDigits)))
+                entry.metric.valueText(row.value, in: displayUnit)
                     .font(.headline)
                     .monospacedDigit()
-                Text(entry.metric.unit).foregroundStyle(.mutedText)
+                if let unit = entry.metric.unitLabel(in: displayUnit) {
+                    Text(verbatim: unit).foregroundStyle(.mutedText)
+                }
             }
             Text(row.date, format: .dateTime.year().month().day().hour().minute())
                 .font(.callout)
@@ -264,6 +270,7 @@ private struct HistoryDetailView: View {
     let row: LabEntry.HistoryRow
     let entry: LabEntry
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.displayUnit) private var displayUnit
 
     var body: some View {
         NavigationStack {
@@ -271,8 +278,10 @@ private struct HistoryDetailView: View {
                 Section {
                     LabeledContent(entry.metric.label) {
                         HStack(spacing: 4) {
-                            Text(row.value, format: .number.precision(.fractionLength(entry.metric.fractionDigits))).monospacedDigit()
-                            Text(entry.metric.unit)
+                            entry.metric.valueText(row.value, in: displayUnit).monospacedDigit()
+                            if let unit = entry.metric.unitLabel(in: displayUnit) {
+                                Text(verbatim: unit)
+                            }
                         }
                     }
                     if let measuredAt = row.measuredAt {
