@@ -20,6 +20,7 @@ final class AppModel {
     private(set) var sex: BiologicalSex?
     private(set) var lab: [LabEntry] = []
     private(set) var bmiEstimates: [BMIEstimate] = []
+    private(set) var compositionEstimates: [CompositionEstimate] = []
     let health = HealthConnection()
 
     private let directory: URL
@@ -118,6 +119,7 @@ final class AppModel {
         sex = nil
         lab = []
         bmiEstimates = []
+        compositionEstimates = []
         state = .loading
         await load()
     }
@@ -132,6 +134,7 @@ final class AppModel {
         let profile = try await store.activeProfile()
         readings = sessions.compactMap(Reading.init)
         bmiEstimates = sessions.flatMap(BMIEstimate.estimates)
+        compositionEstimates = sessions.flatMap(CompositionEstimate.estimates)
         heightCentimeters = profile?.inputs.heightCentimeters
         birthDate = profile?.inputs.birthDate
         sex = profile?.inputs.sex

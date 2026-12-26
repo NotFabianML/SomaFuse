@@ -44,20 +44,53 @@ private struct TrendsFixture: Decodable {
         let windows: [String: [Segment]]
     }
 
+    struct Comparison: Decodable {
+        struct Named: Decodable {
+            struct Value: Decodable {
+                let session: Int
+                let value: Double
+            }
+
+            let name: String
+            let values: [Value]
+        }
+
+        struct Expected: Decodable {
+            let first: String
+            let second: String
+            let sessionCount: Int
+            let mean: Double
+            let standardDeviation: Double
+        }
+
+        let id: String
+        let series: [Named]
+        let expected: [Expected]
+    }
+
     let synthetic: Bool
     let cases: [Series]
+    let comparisons: [Comparison]
+}
+
+private func sessionID(_ number: Int) -> UUID {
+    UUID(uuidString: "00000000-0000-0000-0000-" + String(format: "%012d", number))!
+}
+
+private func loadFixture() throws -> TrendsFixture {
+    let root = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
+        .deletingLastPathComponent()
+    let data = try Data(contentsOf: root.appendingPathComponent("Research/validation/fixtures/trends_cases.json"))
+    return try JSONDecoder().decode(TrendsFixture.self, from: data)
 }
 
 @Suite struct TrendsFixtureParityTests {
     @Test func swiftMatchesSharedPythonFixture() throws {
-        let root = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-        let data = try Data(contentsOf: root.appendingPathComponent("Research/validation/fixtures/trends_cases.json"))
-        let fixture = try JSONDecoder().decode(TrendsFixture.self, from: data)
+        let fixture = try loadFixture()
         try #require(fixture.synthetic)
         try #require(!fixture.cases.isEmpty)
 
@@ -86,6 +119,26 @@ private struct TrendsFixture: Decodable {
                         #expect(abs(point.standardError - target.standardError) <= 1e-9, "\(context)")
                     }
                 }
+            }
+        }
+    }
+
+    @Test func pairedDifferencesMatchSharedPythonFixture() throws {
+        let fixture = try loadFixture()
+        for comparison in fixture.comparisons {
+            let series = comparison.series.map { named in
+                ModelSeries(
+                    name: named.name,
+                    values: named.values.map { SessionValue(sessionID: sessionID($0.session), value: $0.value) }
+                )
+            }
+            let actual = pairedDifferences(series: series)
+            #expect(actual.count == comparison.expected.count, "\(comparison.id)")
+            for (pair, target) in zip(actual, comparison.expected) {
+                #expect([pair.first, pair.second] == [target.first, target.second], "\(comparison.id)")
+                #expect(pair.sessionCount == target.sessionCount, "\(comparison.id)")
+                #expect(abs(pair.mean - target.mean) <= 1e-9, "\(comparison.id)")
+                #expect(abs(pair.standardDeviation - target.standardDeviation) <= 1e-9, "\(comparison.id)")
             }
         }
     }
