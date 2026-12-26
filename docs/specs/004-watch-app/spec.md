@@ -1,5 +1,7 @@
 # Watch app · feature 004 (V2)
 
+> Superseded by [#204](https://github.com/NotFabianML/SomaFuse/issues/204): the watch app, complication and face weight were removed. Kept for history.
+
 Status: US1 built in 0.2.0, US2 days-only complication built ([#165](https://github.com/NotFabianML/SomaFuse/issues/165)) · Part of [#22](https://github.com/NotFabianML/SomaFuse/issues/22) · [V2 evaluation](../../ROADMAP.md#v2-evaluation-watch-companion-and-widgets-t022) · [Privacy design](../../PRIVACY.md).
 
 US1 (glance and phone opt-in) was built on the simulator. US3 needs no code. WatchConnectivity delivery between simulators and physical signing, installation and pairing (SC05) are unverified.

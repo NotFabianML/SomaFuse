@@ -32,7 +32,6 @@ final class AppModel {
     private(set) var compositionEstimates: [CompositionEstimate] = []
     let health = HealthConnection()
     let reminders = ReminderModel()
-    let watch = WatchSync()
 
     private let directory: URL
     private var store: HealthStore?
@@ -153,7 +152,6 @@ final class AppModel {
         UserDefaults.standard.removeObject(forKey: Self.setupDismissedKey)
         health.reset()
         await reminders.reset()
-        watch.reset()
         await reopen()
     }
 
@@ -179,7 +177,6 @@ final class AppModel {
         let sessions = try await store.recentSessions(limit: 1_000)
         let profile = try await store.activeProfile()
         readings = sessions.compactMap(Reading.init)
-        watch.update(readings)
         bmiEstimates = sessions.flatMap(BMIEstimate.estimates)
         compositionEstimates = sessions.flatMap(CompositionEstimate.estimates)
         heightCentimeters = profile?.inputs.heightCentimeters
