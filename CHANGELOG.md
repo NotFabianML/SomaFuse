@@ -1,0 +1,41 @@
+# Changelog
+
+## 0.1.0 personal alpha (2026-12-26)
+
+### Added
+
+- Confirm a scale weigh-in and save weight and impedance, or enter weight manually.
+- Explore Lab estimates in Summary and Technical views. Open saved readings to see the inputs and assumptions behind their estimates.
+- Track changes in Trends with a rolling average, an uncertainty band, and workout and short-sleep markers.
+- Connect Apple Health to use workout and sleep context. Opt in separately to export confirmed scale weights.
+- Use SomaFuse in English or Spanish.
+
+### Changed
+
+- Manage optional personal details, display units, Apple Health, and saved data in Profile.
+- Choose a Trends date range and scrub the chart to inspect individual readings.
+- Use a compact weigh-in button at large text sizes. Today and Trends support VoiceOver.
+
+### Fixed
+
+- Scale sessions wait for impedance after weight settles and keep readings tied to one scale.
+- Apple Health export surfaces write failures and handles retries without duplicating weights.
+- Lab values and headers wrap at accessibility text sizes. Buttons are easier to read in dark mode.
+
+### Security & privacy
+
+- Readings stay on your device. No account is required.
+- Delete individual readings, erase local data from Profile, or share a JSON or CSV export.
+- Apple Health weight export is off by default. SomaFuse checks consent before each write.
+
+### Science
+
+- Lab shows Mi Fit and Zepp-compatible estimates alongside published research estimates when inputs allow. Stock-app ranges appear where available.
+- Lab labels the evidence behind each estimate and shows validation populations and reported error where available.
+
+### Known limits
+
+- Composition accuracy needs independent validation against DXA.
+- The Kushner and Sun total body water equations are pending verification.
+- The Personal Team signing profile expires on 2027-01-01.
+- iCloud requires a paid Apple Developer team.
