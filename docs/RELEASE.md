@@ -119,3 +119,10 @@ Open gates include confirming real workout and short-sleep markers, refreshing T
 - Full UI suite: 13 of 13 tests pass on an erased iPhone 17 Pro simulator, iOS 27.3, in 10 min 49 s.
 - Release build: no `SOMAFUSE_FAKE` or `SOMAFUSE_LOG_FRAMES` strings. It bundles the watch app, GRDB and xiaomi_mi_scale notices and the privacy manifest. Size 11 MB.
 - Not run: physical device checks for reminders, the Health read prompt for active energy and resting heart rate, and the watch app on real hardware. iPhone-to-watch delivery is unverified on the simulator.
+
+## 0.3.0 release record
+
+- Date: 2026-12-26. Source: develop at 80bb8ff plus this release note.
+- Full UI suite: 13 of 13 tests pass on an erased iPhone 17 Pro simulator, iOS 27.3, in 10 minutes.
+- Release build: no `SOMAFUSE_FAKE` strings. It bundles the watch app with its `SomaFuseWatchWidget` extension. Size 11 MB.
+- Not run: physical checks for the watch, the complication, App Group provisioning, reminders and the Health read prompt.

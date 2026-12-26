@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.3.0
+
+### Added
+
+- Add a watch complication that shows days since your last weigh-in.
+- Optionally show your latest weight on the rectangular complication. This is off by default and set on the watch.
+
+### Changed
+
+- Values on Today and Trends roll smoothly to new numbers, new readings slide into History, and Trends charts animate when you switch the measure or date range. Reduce Motion turns all of these off.
+
+### Developer
+
+- `.claude/scripts/affected.sh` runs only the tests your changes touch, and shares package selection with CI.
+
+### Known limits
+
+- iPhone-to-watch delivery is unverified on the simulator.
+- On a free Personal Team, App Group provisioning for the watch needs a device check. RELEASE.md step 5 describes the fallback.
+
 ## 0.2.0
 
 ### Added
