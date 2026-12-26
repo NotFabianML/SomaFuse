@@ -69,8 +69,10 @@ struct ReadingDetailView: View {
 
     private static func temperature(_ celsius: Double) -> String {
         let usesFahrenheit = Locale.current.measurementSystem == .us
-        let value = usesFahrenheit ? celsius * 9 / 5 : celsius
-        let number = value.formatted(.number.precision(.fractionLength(1)).sign(strategy: .always()))
+        let rounded = ((usesFahrenheit ? celsius * 9 / 5 : celsius) * 10).rounded() / 10
+        let number = rounded == 0
+            ? 0.0.formatted(.number.precision(.fractionLength(1)))
+            : rounded.formatted(.number.precision(.fractionLength(1)).sign(strategy: .always()))
         return "\(number) \(usesFahrenheit ? "°F" : "°C")"
     }
 }
