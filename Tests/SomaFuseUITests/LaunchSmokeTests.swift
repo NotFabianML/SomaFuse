@@ -170,6 +170,9 @@ final class LaunchSmokeTests: XCTestCase {
         app.buttons["height-save"].tap()
         XCTAssertTrue(app.buttons["edit-height"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["edit-height"].label.contains("5 ft 9 in"), "Missing imperial height: \(app.buttons["edit-height"].label)")
+        Self.openLab(app, mode: "Summary")
+        let reference = app.descendants(matching: .any)["summary-card-referenceWeight"]
+        XCTAssertTrue(reference.waitForExistence(timeout: 5) && reference.label.contains("lb"), "Mass card not in pounds")
         app.terminate()
     }
 
