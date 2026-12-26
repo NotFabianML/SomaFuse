@@ -235,6 +235,28 @@ final class LaunchSmokeTests: XCTestCase {
     }
 
     @MainActor
+    func testTrendsShowsWorkoutAndShortSleepMarkers() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launchEnvironment["SOMAFUSE_FAKE_HEALTH"] = "1"
+        app.launch()
+        for weight in ["72.5", "73.0", "73.4"] {
+            Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: weight)
+        }
+
+        app.tabBars.buttons["Trends"].tap()
+        let legends = ["After a workout", "Short sleep the night before"].map {
+            app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", $0)).firstMatch
+        }
+        for legend in legends {
+            XCTAssertTrue(legend.waitForExistence(timeout: 5), "Missing legend \(legend)")
+        }
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        app.terminate()
+    }
+
+    @MainActor
     func testAccessibilityAudit() throws {
         for size in [nil, "UICTContentSizeCategoryAccessibilityXXXL"] {
             let app = Self.app(language: "en", locale: "en_US")
