@@ -43,13 +43,20 @@ final class ProfileUITests: SomaFuseUITestCase {
             for tab in ["Today", "Trends", "Lab", "Profile"] {
                 app.tabBars.buttons[tab].tap()
                 try app.performAccessibilityAudit { issue in
-                    Self.isContrastOfRowScrolledUnderFloatingTabBar(issue, tabBar: app.tabBars.firstMatch.frame)
+                    let ignored = Self.isContrastOfRowScrolledUnderFloatingTabBar(issue, tabBar: app.tabBars.firstMatch.frame)
                         || Self.isSystemHeaderDynamicTypeReportAtDefaultSizeOnly(issue, defaultSize: size == nil)
                         || Self.isWrappingReadingRowReportedAsClippedDespiteFullLayout(issue)
+                    if !ignored { Self.report(issue, tab: tab, size: size) }
+                    return ignored
                 }
             }
             app.terminate()
         }
+    }
+
+    private static func report(_ issue: XCUIAccessibilityAuditIssue, tab: String, size: String?) {
+        let element = issue.element
+        print("Audit issue on \(tab) at \(size ?? "default size"): \(issue.compactDescription) element=\(element?.elementType.rawValue ?? 0) label=\(element?.label ?? "") id=\(element?.identifier ?? "")")
     }
 
     private static func isContrastOfRowScrolledUnderFloatingTabBar(_ issue: XCUIAccessibilityAuditIssue, tabBar: CGRect) -> Bool {
