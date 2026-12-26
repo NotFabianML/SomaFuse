@@ -17,7 +17,7 @@ Draft for the owner. Not submitted. It describes the current `develop` build. Re
 SomaFuse has no account, network access or tracking.
 
 - **Today** shows weight and BMI. Add a manual reading or tap Weigh with scale. The Mi Body Composition Scale 2 sends readings through Bluetooth advertisements. No pairing is needed.
-- **Trends** shows weight over time and a 7-day average. Workout flags appear only after Apple Health is connected and workout data is available.
+- **Trends** shows weight over time and a configurable rolling average. Workout and short-sleep flags appear when matching Apple Health samples are available after connection.
 - **Lab** shows verified BMI and research estimates based on published equations. Lab labels each estimate “Unverified research estimate” and shows its citation. The estimates cover fat-free mass, fat mass, fat percentage, body water, skeletal muscle, resting energy and BMI 22 reference weight. These estimates are not diagnoses.
 - **Profile** lets you set units and optionally enter height, birth date and sex. Connect Apple Health here to allow workout and sleep reads. A separate opt-in lets SomaFuse write confirmed scale weights to Apple Health. Profile also offers JSON and CSV export and an option to erase all local data.
 
@@ -38,11 +38,15 @@ SomaFuse has no account, network access or tracking.
 ### Apple Health
 
 - Apple Health is optional. The app works fully without it.
-- No Health prompt appears until you tap Connect Apple Health in Profile.
-- Read access is limited to workouts and sleep. Trends uses workout data to flag readings taken after a workout.
+- Tap Connect Apple Health in Profile to request read access. The separate weight-saving toggle requests write access.
+- Read access is limited to workouts and sleep. Trends flags readings after a workout or a short night of sleep when it has matching samples.
 - Write access is limited to body weight. The toggle Save scale weights to Apple Health is off by default. Only scale readings the user confirmed are saved. Manual readings are never saved.
 - The app does not use Health data for advertising. It does not share it. It does not store it in iCloud.
-- If you deny access, the app shows a plain message and keeps working.
+- SomaFuse keeps working if you decline access. Declining write access leaves weight saving off. When read samples are unavailable, Trends omits the corresponding flags.
+
+### File export and local reset
+
+Profile exports readings as JSON or CSV after a field preview and sharing warning. Erase all local data removes stored readings, profiles, estimates, temporary exports and pending Health writes and deletes. It clears SomaFuse’s Health preferences. Weights already saved to Apple Health and copies already shared remain under the user’s control.
 
 ### Non-diagnostic positioning
 
@@ -82,8 +86,8 @@ Suggested answer: **Data Not Collected.**
 
 Reasoning:
 
-- Apple counts data as collected when it leaves the device in a way the developer or partners can access for longer than needed to serve the request. SomaFuse sends no data off the device.
-- The code has no networking, no accounts and no analytics. The only third-party package is GRDB, a local database library.
+- Apple counts data as collected when it leaves the device in a way the developer or partners can access for longer than needed to serve the request. SomaFuse does not send data to the developer or its partners.
+- The code has no networking, no accounts and no analytics. GRDB 7.12.1 is the only third-party package. It uses system SQLite and its MIT notice is included in the app bundle.
 - `App/PrivacyInfo.xcprivacy` declares no tracking, no tracking domains and no collected data types.
 - Apple Health reads stay on the device. Writes go to the user's own Health store.
 - Export is user-initiated through the share sheet. The developer never receives the file.

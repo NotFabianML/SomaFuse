@@ -21,10 +21,10 @@ SomaFuse is an iPhone app for body-weight readings from a Bluetooth scale. This 
 SomaFuse stores these items on your iPhone:
 
 - Your weight readings. A scale reading may include impedance values. It also records the time and whether the reading came from the scale or from manual entry.
-- Your height, if you add it. It is optional.
+- Your optional height, birth date and sex, and any research estimates the app saves using your readings and profile.
 - Your settings, such as whether Apple Health is connected and whether saving weights to Apple Health is on.
 
-SomaFuse keeps this data in protected app storage on your iPhone. The app excludes it from device backups. It does not store this data in iCloud. SomaFuse does not send it off your iPhone.
+SomaFuse keeps readings, profiles, estimates, temporary exports and its pending Apple Health queue in protected storage marked for exclusion from device backups. App settings use standard system backup behavior. SomaFuse does not sync health data to iCloud.
 
 ### Apple Health
 
@@ -56,7 +56,7 @@ Export is your choice. You can export your readings as JSON or CSV from Profile.
 ### Deleting your data
 
 - You can delete a single reading in Today. It is removed from your iPhone.
-- You can choose Erase all local data in Profile. This removes your readings, your profile and any pending exports from your iPhone. This cannot be undone.
+- You can choose Erase all local data in Profile. This removes your readings, profile, estimates, temporary export files, pending Apple Health operations and the app’s Apple Health preferences. This cannot be undone.
 - Erasing does not remove records that SomaFuse already saved to Apple Health. They belong to your Health data. You can remove them in the Health app.
 - Erasing does not remove files you already shared.
 - Deleting the app also removes its data from your iPhone.
@@ -92,10 +92,10 @@ SomaFuse es una app para iPhone que registra lecturas de peso de una báscula Bl
 SomaFuse guarda estos datos en tu iPhone:
 
 - Tus lecturas de peso. Una lectura de la báscula puede incluir valores de impedancia. También registra la hora y si la lectura vino de la báscula o de una entrada manual.
-- Tu estatura, si la añades. Es opcional.
+- Tu estatura, fecha de nacimiento y sexo, si los añades, y las estimaciones de investigación que la app guarde a partir de tus lecturas y tu perfil.
 - Tus ajustes, por ejemplo si Salud de Apple está conectada y si el guardado de pesos en Salud de Apple está activado.
 
-SomaFuse guarda estos datos en un almacenamiento protegido de la app, en tu iPhone. La app los excluye de las copias de seguridad del dispositivo. No los guarda en iCloud. SomaFuse no los envía fuera de tu iPhone.
+SomaFuse guarda las lecturas, los perfiles, las estimaciones, los archivos temporales de exportación y la cola de operaciones pendientes de Salud de Apple en un almacenamiento protegido marcado para excluirlo de las copias de seguridad del dispositivo. Los ajustes de la app siguen el comportamiento habitual de las copias de seguridad del sistema. SomaFuse no sincroniza datos de salud con iCloud.
 
 ### Salud de Apple
 
@@ -127,7 +127,7 @@ Exportar es decisión tuya. Puedes exportar tus lecturas en JSON o CSV desde Per
 ### Borrar tus datos
 
 - Puedes borrar una lectura en Hoy. Se elimina de tu iPhone.
-- Puedes elegir Borrar todos los datos locales en Perfil. Esto elimina tus lecturas, tu perfil y las exportaciones pendientes de tu iPhone. No se puede deshacer.
+- Puedes elegir Borrar todos los datos locales en Perfil. Esto elimina tus lecturas, tu perfil, las estimaciones, los archivos temporales de exportación, las operaciones pendientes de Salud de Apple y los ajustes de Salud de Apple de la app. No se puede deshacer.
 - Borrar no elimina los registros que SomaFuse ya guardó en Salud de Apple. Forman parte de tus datos de Salud. Puedes eliminarlos en la app Salud.
 - Borrar no elimina los archivos que ya compartiste.
 - Si eliminas la app, también se eliminan sus datos de tu iPhone.

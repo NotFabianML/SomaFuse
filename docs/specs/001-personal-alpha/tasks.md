@@ -99,7 +99,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
   - On 2026-12-25, the icon and dark variant passed on device. The owner deferred VoiceOver, large text and Spanish device checks.
   - Software compliance baseline recorded in [RELEASE.md](../../RELEASE.md#compliance-baseline): privacy manifest reason, export compliance key and open distribution items. Device audit remains.
   - Simulator accessibility audit recorded in [RELEASE.md](../../RELEASE.md#accessibility-audit-record). VoiceOver audio, Switch Control and real Dynamic Type remain device checks.
-  - Compliance review in [COMPLIANCE.md](../../COMPLIANCE.md); copy and disclaimer fixes applied in the T021 copy task. Device audit, signing and privacy policy gates stay open.
+  - Compliance review in [COMPLIANCE.md](../../COMPLIANCE.md); copy and disclaimer fixes applied in the T021 copy task. The [disclosure audit](../../RELEASE.md#disclosure-audit-2026-12-26) records the source review and remaining gates. Device audit, distribution signing and privacy policy gates stay open.
 
 ## V2
 

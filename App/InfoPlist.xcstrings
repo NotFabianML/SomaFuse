@@ -20,13 +20,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SomaFuse listens to your scale only while you weigh in. It never connects to other devices."
+            "value" : "SomaFuse uses Bluetooth to receive your scale readings during a weigh-in."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SomaFuse escucha tu báscula solo mientras te pesas. Nunca se conecta a otros dispositivos."
+            "value" : "SomaFuse usa Bluetooth para recibir las lecturas de tu báscula mientras te pesas."
           }
         }
       }
@@ -54,13 +54,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SomaFuse saves scale weights you confirm, only if you turn this on."
+            "value" : "SomaFuse writes confirmed scale weights to Apple Health only if you enable saving."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SomaFuse guarda los pesos de la báscula que confirmes, solo si activas esta opción."
+            "value" : "SomaFuse guarda en Salud de Apple los pesos de la báscula que confirmes, solo si activas el guardado."
           }
         }
       }
