@@ -27,6 +27,24 @@ final class CaptureUITests: SomaFuseUITestCase {
     }
 
     @MainActor
+    func testReadingDetailShowsWatchContext() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launchEnvironment["SOMAFUSE_FAKE_HEALTH"] = "1"
+        app.launch()
+
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "70")
+        let latest = app.descendants(matching: .any)["latest-reading"]
+        XCTAssertTrue(latest.waitForExistence(timeout: 5), "No saved reading")
+        XCTAssertTrue(app.descendants(matching: .any)["context-strip"].waitForExistence(timeout: 5), "Context strip missing")
+        latest.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["reading-detail"].waitForExistence(timeout: 5), "Detail missing")
+        for id in ["context-sleep", "context-hrv", "context-resting-hr", "context-wrist-temperature"] {
+            XCTAssertTrue(app.descendants(matching: .any)[id].waitForExistence(timeout: 5), "Missing \(id)")
+        }
+        app.terminate()
+    }
+
+    @MainActor
     func testFakeScaleWeighInShowsImpedanceEstimates() {
         let app = Self.app(language: "en", locale: "en_US")
         app.launchEnvironment["SOMAFUSE_FAKE_SCALE"] = "1"

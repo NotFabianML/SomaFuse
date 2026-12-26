@@ -107,8 +107,16 @@ struct TodayView: View {
                 }
                 if let latest = model.readings.first {
                     Section {
-                        ReadingRow(reading: latest, previous: model.readings.dropFirst().first, isProminent: true)
-                            .deletable { try await model.delete(latest) }
+                        NavigationLink {
+                            ReadingDetailView(model: model, reading: latest)
+                        } label: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                ReadingRow(reading: latest, previous: model.readings.dropFirst().first, isProminent: true)
+                                ReadingContextStrip(reading: latest, health: model.health)
+                            }
+                        }
+                        .accessibilityIdentifier("latest-reading")
+                        .deletable { try await model.delete(latest) }
                     } header: {
                         Text("Latest").foregroundStyle(.tint)
                     }
@@ -116,8 +124,13 @@ struct TodayView: View {
                 if model.readings.count > 1 {
                     Section {
                         ForEach(model.readings.dropFirst().prefix(Self.historyLimit)) { reading in
-                            ReadingRow(reading: reading, previous: nil, isProminent: false)
-                                .deletable { try await model.delete(reading) }
+                            NavigationLink {
+                                ReadingDetailView(model: model, reading: reading)
+                            } label: {
+                                ReadingRow(reading: reading, previous: nil, isProminent: false)
+                            }
+                            .accessibilityIdentifier("history-reading")
+                            .deletable { try await model.delete(reading) }
                         }
                         NavigationLink("All readings") { AllReadingsView(model: model) }
                             .accessibilityIdentifier("all-readings")
