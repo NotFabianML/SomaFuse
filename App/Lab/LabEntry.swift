@@ -262,19 +262,19 @@ extension EvidenceStatus {
 }
 
 enum LabGroup: CaseIterable {
-    case bodyScore
     case bodyMassIndex
     case composition
-    case muscleMass
     case bodyWater
-    case proteinPercentage
+    case skeletalMuscle
     case restingEnergy
+    case referenceWeight
+    case bodyScore
+    case muscleMass
+    case proteinPercentage
     case visceralFat
     case boneMass
     case metabolicAge
-    case referenceWeight
     case bodyType
-    case skeletalMuscle
     case massIndexes
 
     var title: LocalizedStringResource {
