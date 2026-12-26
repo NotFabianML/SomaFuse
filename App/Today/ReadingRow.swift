@@ -2,7 +2,7 @@ import SwiftUI
 
 extension View {
     func deletable(_ action: @escaping () -> Void) -> some View {
-        swipeActions { Button("Delete", systemImage: "trash", role: .destructive, action: action) }
+        swipeActions(allowsFullSwipe: false) { Button("Delete", systemImage: "trash", action: action).tint(.red) }
             .contextMenu { Button("Delete", systemImage: "trash", role: .destructive, action: action) }
     }
 }
@@ -125,6 +125,9 @@ private struct ReadingDeletion: ViewModifier {
 struct AllReadingsView: View {
     let model: AppModel
     @State private var pendingDeletion: Reading?
+    @State private var confirmingDeleteAll = false
+    @State private var deleteAllFailed = false
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         List(model.readings) { reading in
@@ -134,5 +137,26 @@ struct AllReadingsView: View {
         .navigationTitle("All readings")
         .navigationBarTitleDisplayMode(.inline)
         .deletingReadings(model: model, pending: $pendingDeletion)
+        .toolbar {
+            if !model.readings.isEmpty {
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Delete all", systemImage: "trash", role: .destructive) { confirmingDeleteAll = true }
+                        .accessibilityIdentifier("readings-delete-all")
+                }
+            }
+        }
+        .confirmationDialog("Delete all readings?", isPresented: $confirmingDeleteAll, titleVisibility: .visible) {
+            Button("Delete all", role: .destructive) {
+                Task {
+                    do { try await model.deleteAllReadings(); dismiss() } catch is CancellationError {} catch { deleteAllFailed = true }
+                }
+            }
+            .accessibilityIdentifier("readings-delete-all-confirm")
+        } message: {
+            Text("This removes every reading on this iPhone. Export first if you want a copy.")
+        }
+        .alert("The readings could not be deleted. Try again.", isPresented: $deleteAllFailed) {
+            Button("OK", role: .cancel) {}
+        }
     }
 }

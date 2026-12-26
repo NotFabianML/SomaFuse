@@ -91,6 +91,16 @@
         }
       }
     },
+    "This removes every reading on this iPhone. Export first if you want a copy." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto elimina todas las lecturas de este iPhone. Exporta primero si quieres una copia."
+          }
+        }
+      }
+    },
     "Time" : {
       "localizations" : {
         "es" : {
@@ -1009,6 +1019,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eliminar"
+          }
+        }
+      }
+    },
+    "Delete all" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar todo"
+          }
+        }
+      }
+    },
+    "Delete all readings?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar todas las lecturas?"
           }
         }
       }
@@ -3445,6 +3475,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La edad a la que un cuerpo típico gastaría en reposo lo mismo que el tuyo."
+          }
+        }
+      }
+    },
+    "The readings could not be deleted. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron eliminar las lecturas. Inténtalo de nuevo."
           }
         }
       }
