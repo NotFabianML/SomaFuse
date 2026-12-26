@@ -1,0 +1,293 @@
+{
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "regular_daily",
+      "samples": [
+        {"day": 0, "value": 70, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 1, "value": 71, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 2, "value": 72, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 3, "value": 73, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 4, "value": 74, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 5, "value": 75, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 6, "value": 76, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 7, "value": 77, "modelIdentifier": "synthetic", "modelVersion": "1"}
+      ],
+      "windows": {
+        "7": [
+          {
+            "startDay": 0,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "1",
+            "points": [
+              {"day": 2, "mean": 71.0, "sampleCount": 3, "standardError": 0.5773502691896257},
+              {"day": 3, "mean": 71.5, "sampleCount": 4, "standardError": 0.6454972243679028},
+              {"day": 4, "mean": 72.0, "sampleCount": 5, "standardError": 0.7071067811865476},
+              {"day": 5, "mean": 72.5, "sampleCount": 6, "standardError": 0.7637626158259734},
+              {"day": 6, "mean": 73.0, "sampleCount": 7, "standardError": 0.816496580927726},
+              {"day": 7, "mean": 74.0, "sampleCount": 7, "standardError": 0.816496580927726}
+            ]
+          }
+        ],
+        "14": [
+          {
+            "startDay": 0,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "1",
+            "points": [
+              {"day": 2, "mean": 71.0, "sampleCount": 3, "standardError": 0.5773502691896257},
+              {"day": 3, "mean": 71.5, "sampleCount": 4, "standardError": 0.6454972243679028},
+              {"day": 4, "mean": 72.0, "sampleCount": 5, "standardError": 0.7071067811865476},
+              {"day": 5, "mean": 72.5, "sampleCount": 6, "standardError": 0.7637626158259734},
+              {"day": 6, "mean": 73.0, "sampleCount": 7, "standardError": 0.816496580927726},
+              {"day": 7, "mean": 73.5, "sampleCount": 8, "standardError": 0.8660254037844386}
+            ]
+          }
+        ],
+        "30": [
+          {
+            "startDay": 0,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "1",
+            "points": [
+              {"day": 2, "mean": 71.0, "sampleCount": 3, "standardError": 0.5773502691896257},
+              {"day": 3, "mean": 71.5, "sampleCount": 4, "standardError": 0.6454972243679028},
+              {"day": 4, "mean": 72.0, "sampleCount": 5, "standardError": 0.7071067811865476},
+              {"day": 5, "mean": 72.5, "sampleCount": 6, "standardError": 0.7637626158259734},
+              {"day": 6, "mean": 73.0, "sampleCount": 7, "standardError": 0.816496580927726},
+              {"day": 7, "mean": 73.5, "sampleCount": 8, "standardError": 0.8660254037844386}
+            ]
+          }
+        ],
+        "90": [
+          {
+            "startDay": 0,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "1",
+            "points": [
+              {"day": 2, "mean": 71.0, "sampleCount": 3, "standardError": 0.5773502691896257},
+              {"day": 3, "mean": 71.5, "sampleCount": 4, "standardError": 0.6454972243679028},
+              {"day": 4, "mean": 72.0, "sampleCount": 5, "standardError": 0.7071067811865476},
+              {"day": 5, "mean": 72.5, "sampleCount": 6, "standardError": 0.7637626158259734},
+              {"day": 6, "mean": 73.0, "sampleCount": 7, "standardError": 0.816496580927726},
+              {"day": 7, "mean": 73.5, "sampleCount": 8, "standardError": 0.8660254037844386}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparse_with_gaps",
+      "samples": [
+        {"day": 90, "value": 75, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 30, "value": 74, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 14, "value": 73, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 13, "value": 72, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 7, "value": 71, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 0, "value": 70, "modelIdentifier": "synthetic", "modelVersion": "1"}
+      ],
+      "windows": {
+        "7": [
+          {
+            "startDay": 0,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "1",
+            "points": []
+          }
+        ],
+        "14": [
+          {
+            "startDay": 0,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "1",
+            "points": [
+              {"day": 13, "mean": 71.0, "sampleCount": 3, "standardError": 0.5773502691896257},
+              {"day": 14, "mean": 72.0, "sampleCount": 3, "standardError": 0.5773502691896257}
+            ]
+          }
+        ],
+        "30": [
+          {
+            "startDay": 0,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "1",
+            "points": [
+              {"day": 13, "mean": 71.0, "sampleCount": 3, "standardError": 0.5773502691896257},
+              {"day": 14, "mean": 71.5, "sampleCount": 4, "standardError": 0.6454972243679028},
+              {"day": 30, "mean": 72.5, "sampleCount": 4, "standardError": 0.6454972243679028}
+            ]
+          }
+        ],
+        "90": [
+          {
+            "startDay": 0,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "1",
+            "points": [
+              {"day": 13, "mean": 71.0, "sampleCount": 3, "standardError": 0.5773502691896257},
+              {"day": 14, "mean": 71.5, "sampleCount": 4, "standardError": 0.6454972243679028},
+              {"day": 30, "mean": 72.0, "sampleCount": 5, "standardError": 0.7071067811865476},
+              {"day": 90, "mean": 73.0, "sampleCount": 5, "standardError": 0.7071067811865476}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "model_version_change",
+      "samples": [
+        {"day": 0, "value": 70, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 1, "value": 71, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 2, "value": 72, "modelIdentifier": "synthetic", "modelVersion": "1"},
+        {"day": 3, "value": 80, "modelIdentifier": "synthetic", "modelVersion": "2"},
+        {"day": 4, "value": 81, "modelIdentifier": "synthetic", "modelVersion": "2"},
+        {"day": 5, "value": 82, "modelIdentifier": "synthetic", "modelVersion": "2"}
+      ],
+      "windows": {
+        "7": [
+          {
+            "startDay": 0,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "1",
+            "points": [
+              {"day": 2, "mean": 71.0, "sampleCount": 3, "standardError": 0.5773502691896257}
+            ]
+          },
+          {
+            "startDay": 3,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "2",
+            "points": [
+              {"day": 5, "mean": 81.0, "sampleCount": 3, "standardError": 0.5773502691896257}
+            ]
+          }
+        ],
+        "14": [
+          {
+            "startDay": 0,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "1",
+            "points": [
+              {"day": 2, "mean": 71.0, "sampleCount": 3, "standardError": 0.5773502691896257}
+            ]
+          },
+          {
+            "startDay": 3,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "2",
+            "points": [
+              {"day": 5, "mean": 81.0, "sampleCount": 3, "standardError": 0.5773502691896257}
+            ]
+          }
+        ],
+        "30": [
+          {
+            "startDay": 0,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "1",
+            "points": [
+              {"day": 2, "mean": 71.0, "sampleCount": 3, "standardError": 0.5773502691896257}
+            ]
+          },
+          {
+            "startDay": 3,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "2",
+            "points": [
+              {"day": 5, "mean": 81.0, "sampleCount": 3, "standardError": 0.5773502691896257}
+            ]
+          }
+        ],
+        "90": [
+          {
+            "startDay": 0,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "1",
+            "points": [
+              {"day": 2, "mean": 71.0, "sampleCount": 3, "standardError": 0.5773502691896257}
+            ]
+          },
+          {
+            "startDay": 3,
+            "modelIdentifier": "synthetic",
+            "modelVersion": "2",
+            "points": [
+              {"day": 5, "mean": 81.0, "sampleCount": 3, "standardError": 0.5773502691896257}
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "comparisons": [
+      {
+        "id": "two_models_and_a_sparse_third",
+        "series": [
+          {
+            "name": "Stock",
+            "values": [
+              {
+                "session": 1,
+                "value": 20.0
+              },
+              {
+                "session": 2,
+                "value": 21.0
+              },
+              {
+                "session": 3,
+                "value": 22.5
+              },
+              {
+                "session": 4,
+                "value": 23.0
+              }
+            ]
+          },
+          {
+            "name": "Wu",
+            "values": [
+              {
+                "session": 1,
+                "value": 19.6
+              },
+              {
+                "session": 2,
+                "value": 20.2
+              },
+              {
+                "session": 3,
+                "value": 22.0
+              },
+              {
+                "session": 4,
+                "value": 22.1
+              }
+            ]
+          },
+          {
+            "name": "Sparse",
+            "values": [
+              {
+                "session": 1,
+                "value": 19.0
+              },
+              {
+                "session": 2,
+                "value": 20.0
+              }
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "first": "Stock",
+            "second": "Wu",
+            "sessionCount": 4,
+            "mean": 0.6499999999999995,
+            "standardDeviation": 0.23804761428476182
+          }
+        ]
+      }
+    ]
+}

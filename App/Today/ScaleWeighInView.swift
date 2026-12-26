@@ -1,0 +1,139 @@
+import SomaFuseSession
+import SwiftUI
+
+struct ScaleWeighInView: View {
+    let save: @MainActor (ScaleMeasurement) async throws -> Void
+    let enterManually: () -> Void
+    let cancel: () -> Void
+
+    @Environment(\.openURL) private var openURL
+    @Environment(\.displayUnit) private var displayUnit
+    @State private var phase = Phase.scanning
+    @State private var isSaving = false
+    @State private var saveFailed = false
+    @State private var saved = false
+
+    private enum Phase {
+        case scanning
+        case reviewing(ScaleMeasurement)
+        case failed(SessionFailure, LocalizedStringResource)
+    }
+
+    var body: some View {
+        NavigationStack {
+            content
+                .navigationTitle("Weigh with scale")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Cancel", action: cancel)
+                            .disabled(isSaving)
+                            .accessibilityIdentifier("scale-cancel")
+                    }
+                }
+        }
+        .interactiveDismissDisabled(isSaving)
+        .task { await scan() }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch phase {
+        case .scanning:
+            VStack(spacing: 24) {
+                ProgressView("Step onto the scale barefoot and stay there until it finishes.")
+                    .accessibilityIdentifier("scale-progress")
+                Button("Enter weight manually", action: enterManually)
+                    .accessibilityIdentifier("scale-manual")
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        case .reviewing(let measurement):
+            List {
+                Section {
+                    if let weight = measurement.weight?.displayed(in: displayUnit) {
+                        Text(weight, format: .reading(.abbreviated))
+                            .font(.largeTitle.weight(.semibold))
+                            .monospacedDigit()
+                            .accessibilityLabel(Text(weight, format: .reading(.wide)))
+                            .accessibilityIdentifier("scale-value")
+                    }
+                    if measurement.impedanceOhms == nil {
+                        Text("Weight only. No body-composition data came with this reading.")
+                    } else {
+                        Text("Weight and impedance received.")
+                    }
+                    Text("Source: \(measurement.sourceLabel)")
+                        .accessibilityIdentifier("scale-source")
+                } footer: {
+                    Text("Someone else may have stepped on this scale. Save the reading only if it is yours.")
+                }
+                Section {
+                    Button {
+                        Task { await submit(measurement) }
+                    } label: {
+                        if isSaving {
+                            ProgressView().frame(maxWidth: .infinity)
+                        } else {
+                            Text("This reading is mine").foregroundStyle(.onBody).frame(maxWidth: .infinity)
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(isSaving || saved)
+                    .accessibilityIdentifier("scale-confirm")
+                    Button("Not mine", action: cancel)
+                        .frame(maxWidth: .infinity)
+                        .disabled(isSaving || saved)
+                        .accessibilityIdentifier("scale-discard")
+                } footer: {
+                    if saveFailed {
+                        ErrorLabel(message: "The reading could not be saved. Try again.")
+                    }
+                }
+            }
+        case .failed(let failure, let message):
+            List {
+                Section {
+                    ErrorLabel(message: message)
+                        .accessibilityIdentifier("scale-failure")
+                }
+                Section {
+                    if failure == .permissionDenied {
+                        Button("Open Settings") {
+                            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                        }
+                        .accessibilityIdentifier("scale-settings")
+                    }
+                    Button("Enter weight manually", action: enterManually)
+                        .accessibilityIdentifier("scale-manual")
+                }
+            }
+        }
+    }
+
+    private func scan() async {
+        guard case .scanning = phase else { return }
+        let result = await ScaleWeighIn.run()
+        guard !Task.isCancelled else { return }
+        switch result {
+        case .measured(let measurement):
+            phase = .reviewing(measurement)
+        case .failed(let failure):
+            guard let message = failure.message else { return cancel() }
+            phase = .failed(failure, message)
+        }
+    }
+
+    private func submit(_ measurement: ScaleMeasurement) async {
+        guard !isSaving, !saved else { return }
+        isSaving = true
+        saveFailed = false
+        defer { isSaving = false }
+        do {
+            try await save(measurement)
+            saved = true
+        } catch is CancellationError {
+        } catch {
+            saveFailed = true
+        }
+    }
+}

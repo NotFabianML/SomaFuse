@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "description": "Synthetic Wu 2015 fat-free mass parity cases. Units: kg, cm, years, ohm; sex F or M.",
+  "cases": [
+    {"id": "female-30", "weight_kg": 60.0, "height_cm": 160.0, "age_years": 30.0, "sex": "F", "impedance_ohm": 520.0, "expected_kg": 40.61192307692308, "unavailable_reason": null},
+    {"id": "male-45", "weight_kg": 80.0, "height_cm": 178.0, "age_years": 45.0, "sex": "M", "impedance_ohm": 480.0, "expected_kg": 57.387283333333336, "unavailable_reason": null},
+    {"id": "female-60", "weight_kg": 50.0, "height_cm": 150.0, "age_years": 60.0, "sex": "F", "impedance_ohm": 600.0, "expected_kg": 29.87, "unavailable_reason": null},
+    {"id": "male-16-lower-age-bound", "weight_kg": 60.0, "height_cm": 170.0, "age_years": 16.0, "sex": "M", "impedance_ohm": 500.0, "expected_kg": 54.0172, "unavailable_reason": null},
+    {"id": "age-75-upper-bound", "weight_kg": 60.0, "height_cm": 160.0, "age_years": 75.0, "sex": "F", "impedance_ohm": 520.0, "expected_kg": 34.49192307692308, "unavailable_reason": null},
+    {"id": "age-below-range", "weight_kg": 60.0, "height_cm": 160.0, "age_years": 15.9, "sex": "F", "impedance_ohm": 520.0, "expected_kg": null, "unavailable_reason": "age_out_of_range"},
+    {"id": "age-above-range", "weight_kg": 60.0, "height_cm": 160.0, "age_years": 75.1, "sex": "F", "impedance_ohm": 520.0, "expected_kg": null, "unavailable_reason": "age_out_of_range"},
+    {"id": "bmi-below-range", "weight_kg": 40.0, "height_cm": 160.0, "age_years": 30.0, "sex": "F", "impedance_ohm": 520.0, "expected_kg": null, "unavailable_reason": "bmi_out_of_range"},
+    {"id": "bmi-above-range", "weight_kg": 120.0, "height_cm": 160.0, "age_years": 30.0, "sex": "F", "impedance_ohm": 520.0, "expected_kg": null, "unavailable_reason": "bmi_out_of_range"},
+    {"id": "missing-sex", "weight_kg": 60.0, "height_cm": 160.0, "age_years": 30.0, "sex": null, "impedance_ohm": 520.0, "expected_kg": null, "unavailable_reason": "missing_input"},
+    {"id": "missing-impedance", "weight_kg": 60.0, "height_cm": 160.0, "age_years": 30.0, "sex": "F", "impedance_ohm": null, "expected_kg": null, "unavailable_reason": "missing_input"}
+  ]
+}

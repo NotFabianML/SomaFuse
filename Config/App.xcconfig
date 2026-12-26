@@ -1,0 +1,17 @@
+PRODUCT_BUNDLE_IDENTIFIER = org.example.SomaFuse
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_ENTITLEMENTS = App/SomaFuse.entitlements
+CURRENT_PROJECT_VERSION = 1
+INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO
+INFOPLIST_KEY_NSHealthShareUsageDescription = SomaFuse reads workouts and sleep you choose so it can show context next to your readings.
+INFOPLIST_KEY_NSHealthUpdateUsageDescription = SomaFuse writes confirmed scale weights to Apple Health only if you enable saving.
+INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = SomaFuse uses Bluetooth to receive your scale readings during a weigh-in.
+INFOPLIST_KEY_UILaunchScreen_Generation = YES
+MARKETING_VERSION = 0.1.0
+SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO
+SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO
+SWIFT_APPROACHABLE_CONCURRENCY = YES
+SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor
+SWIFT_EMIT_LOC_STRINGS = YES
+#include? "Signing.local.xcconfig"

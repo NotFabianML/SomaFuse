@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "description": "Synthetic Watson parity cases. Units: kg, cm, years; sex F or M.",
+  "cases": [
+    {"id": "female-30", "weight_kg": 60, "height_cm": 160, "age_years": 30, "sex": "F", "expected_kg": 29.803, "unavailable_reason": null},
+    {"id": "male-45", "weight_kg": 80, "height_cm": 178, "age_years": 45, "sex": "M", "expected_kg": 44.178, "unavailable_reason": null},
+    {"id": "male-18-lower-age-bound", "weight_kg": 65, "height_cm": 170, "age_years": 18, "sex": "M", "expected_kg": 40.84512, "unavailable_reason": null},
+    {"id": "age-below-range", "weight_kg": 60, "height_cm": 160, "age_years": 17.9, "sex": "F", "expected_kg": null, "unavailable_reason": "age_out_of_range"},
+    {"id": "missing-sex", "weight_kg": 60, "height_cm": 160, "age_years": 30, "sex": null, "expected_kg": null, "unavailable_reason": "missing_input"}
+  ]
+}

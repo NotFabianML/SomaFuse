@@ -1,0 +1,380 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A00000000000000000000025 /* SomaFuseCore in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000022 /* SomaFuseCore */; };
+		A00000000000000000000026 /* SomaFuseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000023 /* SomaFuseStorage */; };
+		A00000000000000000000029 /* SomaFuseScience in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000028 /* SomaFuseScience */; };
+		A0000000000000000000002B /* SomaFuseTrends in Frameworks */ = {isa = PBXBuildFile; productRef = A0000000000000000000002A /* SomaFuseTrends */; };
+		A0000000000000000000002F /* SomaFuseSession in Frameworks */ = {isa = PBXBuildFile; productRef = A0000000000000000000002E /* SomaFuseSession */; };
+		A00000000000000000000031 /* SomaFuseXiaomi in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000030 /* SomaFuseXiaomi */; };
+		A00000000000000000000036 /* SomaFuseHealthContext in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000034 /* SomaFuseHealthContext */; };
+		A00000000000000000000037 /* SomaFuseWeightExport in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000035 /* SomaFuseWeightExport */; };
+		A00000000000000000000038 /* GRDB-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000039 /* GRDB-LICENSE.txt */; };
+		A0000000000000000000003A /* xiaomi_mi_scale-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000003B /* xiaomi_mi_scale-LICENSE.txt */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A0000000000000000000000F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A00000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A00000000000000000000009;
+			remoteInfo = SomaFuse;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A00000000000000000000006 /* SomaFuse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = SomaFuse.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000007 /* SomaFuseUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = SomaFuseUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000008 /* Config/App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/App.xcconfig; sourceTree = "<group>"; };
+		A00000000000000000000010 /* Config/Project.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Project.xcconfig; sourceTree = "<group>"; };
+		A0000000000000000000001A /* Config/UITests.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/UITests.xcconfig; sourceTree = "<group>"; };
+		A00000000000000000000039 /* GRDB-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Packages/Storage/Notices/GRDB-LICENSE.txt; sourceTree = "<group>"; };
+		A0000000000000000000003B /* xiaomi_mi_scale-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Packages/Science/Registry/Notices/xiaomi_mi_scale-LICENSE.txt; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A00000000000000000000004 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000005 /* Tests/SomaFuseUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tests/SomaFuseUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A00000000000000000000024 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000025 /* SomaFuseCore in Frameworks */,
+				A00000000000000000000026 /* SomaFuseStorage in Frameworks */,
+				A00000000000000000000029 /* SomaFuseScience in Frameworks */,
+				A0000000000000000000002B /* SomaFuseTrends in Frameworks */,
+				A0000000000000000000002F /* SomaFuseSession in Frameworks */,
+				A00000000000000000000031 /* SomaFuseXiaomi in Frameworks */,
+				A00000000000000000000036 /* SomaFuseHealthContext in Frameworks */,
+				A00000000000000000000037 /* SomaFuseWeightExport in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A00000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000004 /* App */,
+				A00000000000000000000005 /* Tests/SomaFuseUITests */,
+				A00000000000000000000008 /* Config/App.xcconfig */,
+				A00000000000000000000010 /* Config/Project.xcconfig */,
+				A0000000000000000000001A /* Config/UITests.xcconfig */,
+				A00000000000000000000039 /* GRDB-LICENSE.txt */,
+				A0000000000000000000003B /* xiaomi_mi_scale-LICENSE.txt */,
+				A00000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A00000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000006 /* SomaFuse.app */,
+				A00000000000000000000007 /* SomaFuseUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A00000000000000000000009 /* SomaFuse */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000012 /* Build configuration list for PBXNativeTarget "SomaFuse" */;
+			buildPhases = (
+				A0000000000000000000000B /* Sources */,
+				A00000000000000000000024 /* Frameworks */,
+				A0000000000000000000000C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A00000000000000000000004 /* App */,
+			);
+			name = SomaFuse;
+			packageProductDependencies = (
+				A00000000000000000000022 /* SomaFuseCore */,
+				A00000000000000000000023 /* SomaFuseStorage */,
+				A00000000000000000000028 /* SomaFuseScience */,
+				A0000000000000000000002A /* SomaFuseTrends */,
+				A0000000000000000000002E /* SomaFuseSession */,
+				A00000000000000000000030 /* SomaFuseXiaomi */,
+				A00000000000000000000034 /* SomaFuseHealthContext */,
+				A00000000000000000000035 /* SomaFuseWeightExport */,
+			);
+			productName = SomaFuse;
+			productReference = A00000000000000000000006 /* SomaFuse.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A0000000000000000000000A /* SomaFuseUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000013 /* Build configuration list for PBXNativeTarget "SomaFuseUITests" */;
+			buildPhases = (
+				A0000000000000000000000D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A0000000000000000000000E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A00000000000000000000005 /* Tests/SomaFuseUITests */,
+			);
+			name = SomaFuseUITests;
+			productName = SomaFuseUITests;
+			productReference = A00000000000000000000007 /* SomaFuseUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				TargetAttributes = {
+					A0000000000000000000000A = {
+						TestTargetID = A00000000000000000000009;
+					};
+				};
+			};
+			buildConfigurationList = A00000000000000000000011 /* Build configuration list for PBXProject "SomaFuse" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				es,
+				Base,
+			);
+			mainGroup = A00000000000000000000002;
+			packageReferences = (
+				A00000000000000000000020 /* XCLocalSwiftPackageReference "Packages/Core" */,
+				A00000000000000000000021 /* XCLocalSwiftPackageReference "Packages/Storage" */,
+				A00000000000000000000027 /* XCLocalSwiftPackageReference "Packages/Science" */,
+				A0000000000000000000002C /* XCLocalSwiftPackageReference "Packages/Devices/Session" */,
+				A0000000000000000000002D /* XCLocalSwiftPackageReference "Packages/Devices/Xiaomi" */,
+				A00000000000000000000032 /* XCLocalSwiftPackageReference "Packages/Devices/Health" */,
+				A00000000000000000000033 /* XCLocalSwiftPackageReference "Packages/Devices/WeightExport" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A00000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A00000000000000000000009 /* SomaFuse */,
+				A0000000000000000000000A /* SomaFuseUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A0000000000000000000000C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000038 /* GRDB-LICENSE.txt in Resources */,
+				A0000000000000000000003A /* xiaomi_mi_scale-LICENSE.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A0000000000000000000000B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A0000000000000000000000D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A0000000000000000000000E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A00000000000000000000009 /* SomaFuse */;
+			targetProxy = A0000000000000000000000F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A00000000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A00000000000000000000010 /* Config/Project.xcconfig */;
+			buildSettings = {
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A00000000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A00000000000000000000010 /* Config/Project.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		A00000000000000000000016 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A00000000000000000000008 /* Config/App.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		A00000000000000000000017 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A00000000000000000000008 /* Config/App.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		A00000000000000000000018 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A0000000000000000000001A /* Config/UITests.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		A00000000000000000000019 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A0000000000000000000001A /* Config/UITests.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A00000000000000000000011 /* Build configuration list for PBXProject "SomaFuse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000014 /* Debug */,
+				A00000000000000000000015 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000012 /* Build configuration list for PBXNativeTarget "SomaFuse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000016 /* Debug */,
+				A00000000000000000000017 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000013 /* Build configuration list for PBXNativeTarget "SomaFuseUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000018 /* Debug */,
+				A00000000000000000000019 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A00000000000000000000020 /* XCLocalSwiftPackageReference "Packages/Core" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Core;
+		};
+		A00000000000000000000021 /* XCLocalSwiftPackageReference "Packages/Storage" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Storage;
+		};
+		A00000000000000000000027 /* XCLocalSwiftPackageReference "Packages/Science" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Science;
+		};
+		A0000000000000000000002C /* XCLocalSwiftPackageReference "Packages/Devices/Session" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Devices/Session;
+		};
+		A0000000000000000000002D /* XCLocalSwiftPackageReference "Packages/Devices/Xiaomi" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Devices/Xiaomi;
+		};
+		A00000000000000000000032 /* XCLocalSwiftPackageReference "Packages/Devices/Health" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Devices/Health;
+		};
+		A00000000000000000000033 /* XCLocalSwiftPackageReference "Packages/Devices/WeightExport" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Devices/WeightExport;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A00000000000000000000022 /* SomaFuseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A00000000000000000000020 /* XCLocalSwiftPackageReference "Packages/Core" */;
+			productName = SomaFuseCore;
+		};
+		A00000000000000000000023 /* SomaFuseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A00000000000000000000021 /* XCLocalSwiftPackageReference "Packages/Storage" */;
+			productName = SomaFuseStorage;
+		};
+		A00000000000000000000028 /* SomaFuseScience */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A00000000000000000000027 /* XCLocalSwiftPackageReference "Packages/Science" */;
+			productName = SomaFuseScience;
+		};
+		A0000000000000000000002A /* SomaFuseTrends */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A00000000000000000000027 /* XCLocalSwiftPackageReference "Packages/Science" */;
+			productName = SomaFuseTrends;
+		};
+		A0000000000000000000002E /* SomaFuseSession */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A0000000000000000000002C /* XCLocalSwiftPackageReference "Packages/Devices/Session" */;
+			productName = SomaFuseSession;
+		};
+		A00000000000000000000030 /* SomaFuseXiaomi */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A0000000000000000000002D /* XCLocalSwiftPackageReference "Packages/Devices/Xiaomi" */;
+			productName = SomaFuseXiaomi;
+		};
+		A00000000000000000000034 /* SomaFuseHealthContext */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A00000000000000000000032 /* XCLocalSwiftPackageReference "Packages/Devices/Health" */;
+			productName = SomaFuseHealthContext;
+		};
+		A00000000000000000000035 /* SomaFuseWeightExport */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A00000000000000000000033 /* XCLocalSwiftPackageReference "Packages/Devices/WeightExport" */;
+			productName = SomaFuseWeightExport;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A00000000000000000000001 /* Project object */;
+}

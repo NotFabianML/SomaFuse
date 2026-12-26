@@ -12,6 +12,8 @@ FR01. A person can start a foreground session, verify the source, confirm owners
 
 FR02. A user can inspect every [catalog entry](../../RESEARCH.md), including muscle mass, in Lab. Given weight only, eligible BMI may appear with height. Impedance-dependent estimates explain missing data. With a compatible fixture, the result identifies its formula, version, inputs and limitations. Old results survive profile edits.
 
+FR06. The 2026-12-26 owner decision requires Lab to show all 13 stock Zepp metrics for the Mi Body Composition Scale 2. With eligible inputs, show stock-app compatible estimates beside available research alternatives. Show the label and limits for each estimate and explain missing results. Keep the verified tier unchanged. Today shows only weight and BMI. Make no health claims.
+
 ### US3 · Compare wearable context (P2)
 
 FR03. A user can compare trends with authorized Watch context and choose to export measured weight. Given missing sleep and a recent workout, show the workout time and leave sleep unavailable. With export off, write nothing. With export on, retry a confirmed measurement without duplicating it.

@@ -9,4 +9,6 @@ Read [.specify/memory/constitution.md](.specify/memory/constitution.md), [the pl
 5. Run available tests from the [validation guide](docs/specs/001-personal-alpha/quickstart.md). Report skipped checks, especially physical tests. Never imply an unrun test passed.
 6. Update affected specs and issue evidence. Avoid credentials, signing teams, health logs and personal screenshots. Do not install third-party hooks or run external scripts without reviewing them.
 
-This is currently a planning repository. Do not assume a workspace, scheme or CI runner exists until setup lands.
+The `SomaFuse` scheme, local packages under `Packages/` and the `iOS CI` workflow exist. See [CI](docs/CI.md) for when hosted CI may be skipped after local verification. Physical signing, scale and HealthKit gates stay open until run on a device.
+
+Spec Kit is configured for Codex and Claude in this repository. Use the existing feature pointer for the personal alpha and follow the linked issue for the task and branch. Keep the approved spec, plan and task list when using the implementation workflow.

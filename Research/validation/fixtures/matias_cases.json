@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "description": "Synthetic Matias parity cases. Height in cm, weight and FFM in kg, age in years, resistance in ohms, sex F or M.",
+  "cases": [
+    {"id": "male-18-lower-age-bound", "height_cm": 180, "age_years": 18, "sex": "M", "resistance_ohm": 540, "weight_kg": 80, "expected_kg": 64.821, "unavailable_reason": null},
+    {"id": "female-40-upper-age-bound", "height_cm": 160, "age_years": 40, "sex": "F", "resistance_ohm": 512, "weight_kg": 60, "expected_kg": 45.589, "unavailable_reason": null},
+    {"id": "age-above-range", "height_cm": 160, "age_years": 40.1, "sex": "F", "resistance_ohm": 512, "weight_kg": 60, "expected_kg": null, "unavailable_reason": "age_out_of_range"},
+    {"id": "missing-weight", "height_cm": 160, "age_years": 25, "sex": "F", "resistance_ohm": 512, "weight_kg": null, "expected_kg": null, "unavailable_reason": "missing_input"}
+  ]
+}

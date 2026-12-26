@@ -1,0 +1,3102 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Severe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Severe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Severo"
+          }
+        }
+      }
+    },
+    "%@ L of water" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ L de agua"
+          }
+        }
+      }
+    },
+    "%@ in the last 3 months" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ en los últimos 3 meses"
+          }
+        }
+      }
+    },
+    "%@ in the last month" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ en el último mes"
+          }
+        }
+      }
+    },
+    "%@ in the last year" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ en el último año"
+          }
+        }
+      }
+    },
+    "%@ since previous reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ desde la lectura anterior"
+          }
+        }
+      }
+    },
+    "%@ since your first reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ desde tu primera lectura"
+          }
+        }
+      }
+    },
+    "%lld d" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld d"
+          }
+        }
+      }
+    },
+    "%lld years" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld años"
+          }
+        }
+      }
+    },
+    "%lld-day average" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promedio de %lld días"
+          }
+        }
+      }
+    },
+    "%lld-day average, %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promedio de %lld días, %@"
+          }
+        }
+      }
+    },
+    "1 L of body water counted as 1 kg" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 L de agua corporal contado como 1 kg"
+          }
+        }
+      }
+    },
+    "1M" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1M"
+          }
+        }
+      }
+    },
+    "1Y" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1A"
+          }
+        }
+      }
+    },
+    "3M" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3M"
+          }
+        }
+      }
+    },
+    "A population convention for BMI 22, not a target." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una convención poblacional para un IMC de 22, no una meta."
+          }
+        }
+      }
+    },
+    "A vendor comparison, not a body composition measure." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es una comparación del fabricante, no una medida de composición corporal."
+          }
+        }
+      }
+    },
+    "A vertical line marks where the formula was updated." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una línea vertical marca cuándo se actualizó la fórmula."
+          }
+        }
+      }
+    },
+    "About you" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre ti"
+          }
+        }
+      }
+    },
+    "Add a manual reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agregar lectura manual"
+          }
+        }
+      }
+    },
+    "Add a reading on Today" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade una lectura en Hoy"
+          }
+        }
+      }
+    },
+    "Add a valid height in Profile." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega una estatura válida en Perfil."
+          }
+        }
+      }
+    },
+    "Add height" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agregar estatura"
+          }
+        }
+      }
+    },
+    "Add height (optional)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agregar estatura (opcional)"
+          }
+        }
+      }
+    },
+    "Add readings to see them over time." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega lecturas para verlas a lo largo del tiempo."
+          }
+        }
+      }
+    },
+    "Add your birth date and sex in Profile" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tu fecha de nacimiento y sexo en Perfil"
+          }
+        }
+      }
+    },
+    "Add your birth date and sex in Profile." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tu fecha de nacimiento y sexo en Perfil."
+          }
+        }
+      }
+    },
+    "Add your birth date in Profile" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tu fecha de nacimiento en Perfil"
+          }
+        }
+      }
+    },
+    "Add your birth date in Profile." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tu fecha de nacimiento en Perfil."
+          }
+        }
+      }
+    },
+    "Add your height in Profile" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega tu estatura en Perfil"
+          }
+        }
+      }
+    },
+    "Add your height in Profile." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega tu estatura en Perfil."
+          }
+        }
+      }
+    },
+    "Add your sex in Profile" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tu sexo en Perfil"
+          }
+        }
+      }
+    },
+    "Add your sex in Profile." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tu sexo en Perfil."
+          }
+        }
+      }
+    },
+    "Adults 18 y and older. Litres from weight, height, age and sex, taken as 1 kg per litre. Research use only." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adultos de 18 años o más. Litros a partir de peso, estatura, edad y sexo, tomados como 1 kg por litro. Solo para investigación."
+          }
+        }
+      }
+    },
+    "Adults 18-86 y, whole-body (hand-to-foot) resistance against MRI, while this scale measures foot-to-foot. Skeletal muscle mass, not a vendor muscle value. Research use only." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adultos de 18 a 86 años, resistencia de cuerpo completo (mano a pie) frente a resonancia magnética, mientras que esta báscula mide de pie a pie. Masa muscular esquelética, no un valor de músculo del fabricante. Solo para investigación."
+          }
+        }
+      }
+    },
+    "Adults 19-78 y. Resting energy expenditure in kcal/day from weight, height, age and sex." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adultos de 19 a 78 años. Gasto energético en reposo en kcal/día a partir de peso, estatura, edad y sexo."
+          }
+        }
+      }
+    },
+    "After a workout" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Después de un entrenamiento"
+          }
+        }
+      }
+    },
+    "Age input" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edad usada"
+          }
+        }
+      }
+    },
+    "All" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo"
+          }
+        }
+      }
+    },
+    "All readings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas las lecturas"
+          }
+        }
+      }
+    },
+    "Anyone with this file can read your readings. SomaFuse cannot protect or delete copies you share." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cualquier persona con este archivo puede leer tus lecturas. SomaFuse no puede proteger ni eliminar las copias que compartas."
+          }
+        }
+      }
+    },
+    "Apple Health" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salud de Apple"
+          }
+        }
+      }
+    },
+    "Apple Health access was not granted. You can change it in the Health app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se concedió acceso a Salud de Apple. Puedes cambiarlo en la app Salud."
+          }
+        }
+      }
+    },
+    "Apple Health connected" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salud de Apple conectado"
+          }
+        }
+      }
+    },
+    "Apple Health is not available on this device." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salud de Apple no está disponible en este dispositivo."
+          }
+        }
+      }
+    },
+    "Assumption" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supuesto"
+          }
+        }
+      }
+    },
+    "Average in this range: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promedio en este periodo: %@"
+          }
+        }
+      }
+    },
+    "Average window" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventana del promedio"
+          }
+        }
+      }
+    },
+    "BMI" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IMC"
+          }
+        }
+      }
+    },
+    "BMI over time" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IMC a lo largo del tiempo"
+          }
+        }
+      }
+    },
+    "Basal metabolism" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metabolismo basal"
+          }
+        }
+      }
+    },
+    "Birth date" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fecha de nacimiento"
+          }
+        }
+      }
+    },
+    "Birth date could not be saved. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo guardar la fecha de nacimiento. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Bluetooth is off for SomaFuse. Allow it in Settings, or enter your weight manually." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth está desactivado para SomaFuse. Permítelo en Ajustes o ingresa tu peso manualmente."
+          }
+        }
+      }
+    },
+    "Bluetooth is turned off. Turn it on, or enter your weight manually." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth está apagado. Actívalo o ingresa tu peso manualmente."
+          }
+        }
+      }
+    },
+    "Body age" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edad corporal"
+          }
+        }
+      }
+    },
+    "Body fat" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grasa corporal"
+          }
+        }
+      }
+    },
+    "Body mass index" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Índice de masa corporal"
+          }
+        }
+      }
+    },
+    "Body type" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo de cuerpo"
+          }
+        }
+      }
+    },
+    "Body water" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agua corporal"
+          }
+        }
+      }
+    },
+    "Body water share of weight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agua corporal como parte del peso"
+          }
+        }
+      }
+    },
+    "Bone mass" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa ósea"
+          }
+        }
+      }
+    },
+    "CSV export" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportación CSV"
+          }
+        }
+      }
+    },
+    "Calories your body uses in a day at rest." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calorías que usa tu cuerpo en un día en reposo."
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "Connect Apple Health" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar Salud de Apple"
+          }
+        }
+      }
+    },
+    "Connected. Workouts you allow appear on Trends." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado. Los entrenamientos que permitas aparecen en Tendencias."
+          }
+        }
+      }
+    },
+    "Connecting to Apple Health…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectando con Apple Health…"
+          }
+        }
+      }
+    },
+    "Create export" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear exportación"
+          }
+        }
+      }
+    },
+    "Creating export" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creando exportación"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fecha"
+          }
+        }
+      }
+    },
+    "Date range" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rango de fechas"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar"
+          }
+        }
+      }
+    },
+    "Delete this reading?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar esta lectura?"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        }
+      }
+    },
+    "Each estimate uses your latest reading and shows its model, version, inputs and sources. Estimates are not diagnoses, and no model is ranked as more accurate." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada estimación usa tu lectura más reciente y muestra su modelo, versión, datos de entrada y fuentes. Las estimaciones no son diagnósticos y ningún modelo se considera más preciso."
+          }
+        }
+      }
+    },
+    "Each reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada lectura"
+          }
+        }
+      }
+    },
+    "Elite athletes, n = 142, age 22.9 ± 5.0 y, 50 kHz phase-sensitive impedance against a four-compartment model. Applied to ages 18-40 y. Not a default for the general population. Research use only." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atletas de élite, n = 142, edad 22,9 ± 5,0 años, impedancia sensible a la fase a 50 kHz frente a un modelo de cuatro compartimentos. Se aplica de 18 a 40 años. No es un valor por defecto para la población general. Solo para investigación."
+          }
+        }
+      }
+    },
+    "Enter a valid number." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingresa un número válido."
+          }
+        }
+      }
+    },
+    "Enter a weight." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingresa un peso."
+          }
+        }
+      }
+    },
+    "Enter weight manually" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingresar peso manualmente"
+          }
+        }
+      }
+    },
+    "Equation" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ecuación"
+          }
+        }
+      }
+    },
+    "Erase" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar"
+          }
+        }
+      }
+    },
+    "Erase all local data" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar todos los datos locales"
+          }
+        }
+      }
+    },
+    "Erase all local data?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Borrar todos los datos locales?"
+          }
+        }
+      }
+    },
+    "Erasing removes your readings and profile from this iPhone. Apple Health and files you shared are not changed." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar elimina tus lecturas y tu perfil de este iPhone. Salud de Apple y los archivos que compartiste no cambian."
+          }
+        }
+      }
+    },
+    "Estimate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación"
+          }
+        }
+      }
+    },
+    "Estimate below zero; equation not valid for these inputs." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación por debajo de cero; la ecuación no es válida con estos datos."
+          }
+        }
+      }
+    },
+    "Estimates come from published equations not validated for this scale. They may differ from other apps." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las estimaciones provienen de ecuaciones publicadas no validadas para esta báscula. Pueden diferir de otras apps."
+          }
+        }
+      }
+    },
+    "Everything in your body that is not fat." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo lo de tu cuerpo que no es grasa."
+          }
+        }
+      }
+    },
+    "Export CSV" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar CSV"
+          }
+        }
+      }
+    },
+    "Export JSON" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar JSON"
+          }
+        }
+      }
+    },
+    "Exports are created on this iPhone and shared only where you choose." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las exportaciones se crean en este iPhone y solo se comparten donde elijas."
+          }
+        }
+      }
+    },
+    "Fat mass" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa grasa"
+          }
+        }
+      }
+    },
+    "Fat mass divided by weight times 100, from Wu fat-free mass of the same reading. Inherits the Wu population and error." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa grasa dividida entre el peso por 100, a partir de la masa libre de grasa de Wu de la misma lectura. Hereda la población y el error de Wu."
+          }
+        }
+      }
+    },
+    "Fat-free mass" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa libre de grasa"
+          }
+        }
+      }
+    },
+    "Fat-free mass, fat mass and fat %" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa libre de grasa, masa grasa y % de grasa"
+          }
+        }
+      }
+    },
+    "Feet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pies"
+          }
+        }
+      }
+    },
+    "Female" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Femenino"
+          }
+        }
+      }
+    },
+    "Fitted in athletes, so it may not suit your body type" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustada en atletas, así que puede no ajustarse a tu tipo de cuerpo"
+          }
+        }
+      }
+    },
+    "For personal wellness only. Readings and estimates are not diagnoses." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo para bienestar personal. Las lecturas y estimaciones no son diagnósticos."
+          }
+        }
+      }
+    },
+    "Formula updated" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fórmula actualizada"
+          }
+        }
+      }
+    },
+    "Frequency assumed to be 50 kHz from community firmware analysis; not confirmed for this scale." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frecuencia asumida de 50 kHz según análisis comunitario del firmware; no confirmada para esta báscula."
+          }
+        }
+      }
+    },
+    "From your scale" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De tu báscula"
+          }
+        }
+      }
+    },
+    "Health score" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntuación de salud"
+          }
+        }
+      }
+    },
+    "Healthy Asian adults and adolescents, n = 554, age 16-75 y, BMI 15.8-43.1 kg/m2. Foot-to-foot 50 kHz impedance against DXA. Uses height in cm, weight in kg, age in years, sex and impedance in ohm. Research use only." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adultos y adolescentes asiáticos sanos, n = 554, de 16 a 75 años, IMC 15,8-43,1 kg/m2. Impedancia pie a pie a 50 kHz frente a DXA. Usa estatura en cm, peso en kg, edad en años, sexo e impedancia en ohmios. Solo para investigación."
+          }
+        }
+      }
+    },
+    "Height" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estatura"
+          }
+        }
+      }
+    },
+    "Height could not be saved. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo guardar la estatura. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Height input" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estatura usada"
+          }
+        }
+      }
+    },
+    "Height must be greater than zero." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La estatura debe ser mayor que cero."
+          }
+        }
+      }
+    },
+    "History" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historial"
+          }
+        }
+      }
+    },
+    "History unavailable" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historial no disponible"
+          }
+        }
+      }
+    },
+    "Ideal weight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso ideal"
+          }
+        }
+      }
+    },
+    "Impedance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedancia"
+          }
+        }
+      }
+    },
+    "Impedance input" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedancia usada"
+          }
+        }
+      }
+    },
+    "Impedance measured through your feet; used for the estimates above." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedancia medida a través de tus pies; se usa para las estimaciones de arriba."
+          }
+        }
+      }
+    },
+    "Impedance outside plausible range." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedancia fuera del rango plausible."
+          }
+        }
+      }
+    },
+    "Imported" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importada"
+          }
+        }
+      }
+    },
+    "Inches" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulgadas"
+          }
+        }
+      }
+    },
+    "Included fields" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campos incluidos"
+          }
+        }
+      }
+    },
+    "Inputs at the time" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos usados entonces"
+          }
+        }
+      }
+    },
+    "It is removed from this iPhone. Copies in Apple Health or exported files are not affected." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se elimina de este iPhone. Las copias en Salud de Apple o en archivos exportados no cambian."
+          }
+        }
+      }
+    },
+    "JSON export" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportación JSON"
+          }
+        }
+      }
+    },
+    "Jin" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jin"
+          }
+        }
+      }
+    },
+    "Kilograms" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilogramos"
+          }
+        }
+      }
+    },
+    "Lab" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laboratorio"
+          }
+        }
+      }
+    },
+    "Lab view" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vista de Lab"
+          }
+        }
+      }
+    },
+    "Latest" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más reciente"
+          }
+        }
+      }
+    },
+    "Latest reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última lectura"
+          }
+        }
+      }
+    },
+    "Local data could not be erased. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron borrar los datos locales. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Local storage could not be opened. Existing readings were not changed." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo abrir el almacenamiento local. Las lecturas existentes no se modificaron."
+          }
+        }
+      }
+    },
+    "Lower" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inferior"
+          }
+        }
+      }
+    },
+    "Male" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masculino"
+          }
+        }
+      }
+    },
+    "Manual entry" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrada manual"
+          }
+        }
+      }
+    },
+    "Manual reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura manual"
+          }
+        }
+      }
+    },
+    "Measured" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medido"
+          }
+        }
+      }
+    },
+    "Measured by the scale" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medido por la báscula"
+          }
+        }
+      }
+    },
+    "Missing inputs" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos faltantes"
+          }
+        }
+      }
+    },
+    "Model" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelo"
+          }
+        }
+      }
+    },
+    "Model changed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelo cambiado"
+          }
+        }
+      }
+    },
+    "Muscle mass" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa muscular"
+          }
+        }
+      }
+    },
+    "Needs a different electrode path than this scale uses." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere una ruta de electrodos distinta a la de esta báscula."
+          }
+        }
+      }
+    },
+    "Needs a different measurement frequency." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere una frecuencia de medición distinta."
+          }
+        }
+      }
+    },
+    "Needs a measurement the latest reading does not have." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere una medición que la lectura más reciente no tiene."
+          }
+        }
+      }
+    },
+    "Needs a scale reading with impedance." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necesita una lectura de la báscula con impedancia."
+          }
+        }
+      }
+    },
+    "Needs a scale with more electrodes" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere una báscula con más electrodos"
+          }
+        }
+      }
+    },
+    "Needs independent validation first." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primero requiere validación independiente."
+          }
+        }
+      }
+    },
+    "Needs resistance and reactance, which this scale does not report." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere resistencia y reactancia, que esta báscula no informa."
+          }
+        }
+      }
+    },
+    "No change since previous reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin cambios desde la lectura anterior"
+          }
+        }
+      }
+    },
+    "No compatible published equation for this scale." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay una ecuación publicada compatible con esta báscula."
+          }
+        }
+      }
+    },
+    "No measurements yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay mediciones"
+          }
+        }
+      }
+    },
+    "No reading arrived. Try again, or enter your weight manually." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No llegó ninguna lectura. Inténtalo de nuevo o ingresa tu peso manualmente."
+          }
+        }
+      }
+    },
+    "No trend yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay tendencia"
+          }
+        }
+      }
+    },
+    "Not available for your readings yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no disponible con tus lecturas"
+          }
+        }
+      }
+    },
+    "Not available yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no disponible"
+          }
+        }
+      }
+    },
+    "Not connected. SomaFuse works fully without Apple Health." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No conectado. SomaFuse funciona por completo sin Salud de Apple."
+          }
+        }
+      }
+    },
+    "Not mine" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No es mía"
+          }
+        }
+      }
+    },
+    "Not recorded" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No registrado"
+          }
+        }
+      }
+    },
+    "Not set" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin definir"
+          }
+        }
+      }
+    },
+    "Not validated for use in SomaFuse yet." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no está validado para usarse en SomaFuse."
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceptar"
+          }
+        }
+      }
+    },
+    "Observations used" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Observaciones usadas"
+          }
+        }
+      }
+    },
+    "Only the vendor's own definition is available." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo está disponible la definición del fabricante."
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes"
+          }
+        }
+      }
+    },
+    "Optional. Used only for BMI. Leave empty to remove it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcional. Solo se usa para el IMC. Déjala vacía para eliminarla."
+          }
+        }
+      }
+    },
+    "Optional. Used only to compute research estimates in Lab." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcional. Se usa solo para calcular estimaciones de investigación en Lab."
+          }
+        }
+      }
+    },
+    "Phase angle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ángulo de fase"
+          }
+        }
+      }
+    },
+    "Pounds" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libras"
+          }
+        }
+      }
+    },
+    "Profile" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil"
+          }
+        }
+      }
+    },
+    "Profile changed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perfil cambiado"
+          }
+        }
+      }
+    },
+    "Protein" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proteína"
+          }
+        }
+      }
+    },
+    "Published with whole-body (hand-to-foot) resistance; this scale measures foot-to-foot" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publicada con resistencia de cuerpo entero (mano a pie); esta báscula mide de pie a pie"
+          }
+        }
+      }
+    },
+    "Reactance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reactancia"
+          }
+        }
+      }
+    },
+    "Readings after a workout" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecturas tras un entrenamiento"
+          }
+        }
+      }
+    },
+    "Readings stay on this iPhone. No account is needed." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las lecturas se quedan en este iPhone. No necesitas una cuenta."
+          }
+        }
+      }
+    },
+    "Reference weight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso de referencia"
+          }
+        }
+      }
+    },
+    "Reference weight at BMI 22" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso de referencia con IMC 22"
+          }
+        }
+      }
+    },
+    "Remove birth date" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar fecha de nacimiento"
+          }
+        }
+      }
+    },
+    "Resistance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resistencia"
+          }
+        }
+      }
+    },
+    "Resting energy" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energía en reposo"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar"
+          }
+        }
+      }
+    },
+    "Save reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar lectura"
+          }
+        }
+      }
+    },
+    "Save scale weights to Apple Health" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar pesos de la báscula en Salud de Apple"
+          }
+        }
+      }
+    },
+    "Saved estimate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación guardada"
+          }
+        }
+      }
+    },
+    "Scale" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Báscula"
+          }
+        }
+      }
+    },
+    "Scale outputs" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos de la báscula"
+          }
+        }
+      }
+    },
+    "See all in Trends" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver todo en Tendencias"
+          }
+        }
+      }
+    },
+    "Segment" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segmento"
+          }
+        }
+      }
+    },
+    "Selected reading" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura seleccionada"
+          }
+        }
+      }
+    },
+    "Series" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serie"
+          }
+        }
+      }
+    },
+    "Sex" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sexo"
+          }
+        }
+      }
+    },
+    "Sex could not be saved. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo guardar el sexo. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Sex input" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sexo usado"
+          }
+        }
+      }
+    },
+    "Share export" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir exportación"
+          }
+        }
+      }
+    },
+    "Share of your weight that is fat." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parte de tu peso que es grasa."
+          }
+        }
+      }
+    },
+    "Share of your weight that is water." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parte de tu peso que es agua."
+          }
+        }
+      }
+    },
+    "Short sleep the night before" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sueño corto la noche anterior"
+          }
+        }
+      }
+    },
+    "Show details" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar detalles"
+          }
+        }
+      }
+    },
+    "Show weight in" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar peso en"
+          }
+        }
+      }
+    },
+    "Skeletal muscle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Músculo esquelético"
+          }
+        }
+      }
+    },
+    "Skeletal muscle mass" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa muscular esquelética"
+          }
+        }
+      }
+    },
+    "Skeletal muscle mass, not the scale vendor's muscle value." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa muscular esquelética, no el valor de «músculo» del fabricante de la báscula."
+          }
+        }
+      }
+    },
+    "SomaFuse could not get permission to save to Apple Health. Nothing was saved. You can change it in the Health app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SomaFuse no obtuvo permiso para guardar en Salud de Apple. No se guardó nada. Puedes cambiarlo en la app Salud."
+          }
+        }
+      }
+    },
+    "SomaFuse could not save your last weight to Apple Health. It will try again the next time you open the app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SomaFuse no pudo guardar tu último peso en Salud de Apple. Lo intentará de nuevo la próxima vez que abras la app."
+          }
+        }
+      }
+    },
+    "SomaFuse saves only the weights you confirm from your scale. Manual readings and estimates are never written. You can change access in the Health app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SomaFuse guarda solo los pesos que confirmes desde tu báscula. Nunca escribe lecturas manuales ni estimaciones. Puedes cambiar el acceso en la app Salud."
+          }
+        }
+      }
+    },
+    "Someone else may have stepped on this scale. Save the reading only if it is yours." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es posible que otra persona se haya subido a esta báscula. Guarda la lectura solo si es tuya."
+          }
+        }
+      }
+    },
+    "Source: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuente: %@"
+          }
+        }
+      }
+    },
+    "Step onto the scale barefoot and stay there until it finishes." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Súbete a la báscula sin calzado y quédate ahí hasta que termine la medición."
+          }
+        }
+      }
+    },
+    "Studied in" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estudiada en"
+          }
+        }
+      }
+    },
+    "Summary" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumen"
+          }
+        }
+      }
+    },
+    "Technical" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Técnico"
+          }
+        }
+      }
+    },
+    "The export could not be created. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo crear la exportación. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "The outputs the scale vendor advertises and what SomaFuse can show for each." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las salidas que anuncia el fabricante de la báscula y lo que SomaFuse puede mostrar de cada una."
+          }
+        }
+      }
+    },
+    "The reading could not be deleted. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo eliminar la lectura. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "The reading could not be saved. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo guardar la lectura. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "The weight of the fat in your body." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El peso de la grasa de tu cuerpo."
+          }
+        }
+      }
+    },
+    "The weight of the muscles you move." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El peso de los músculos que mueves."
+          }
+        }
+      }
+    },
+    "The weight that gives a BMI of 22 at your height. It is not a target." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El peso que da un IMC de 22 con tu estatura. No es una meta."
+          }
+        }
+      }
+    },
+    "These readings were taken within 24 hours after a workout in Apple Health. Their values are unchanged." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas lecturas se tomaron en las 24 horas posteriores a un entrenamiento en Salud de Apple. Sus valores no cambian."
+          }
+        }
+      }
+    },
+    "This cannot be undone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta acción no se puede deshacer."
+          }
+        }
+      }
+    },
+    "This device cannot use Bluetooth. Enter your weight manually." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo no puede usar Bluetooth. Ingresa tu peso manualmente."
+          }
+        }
+      }
+    },
+    "This reading is mine" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta lectura es mía"
+          }
+        }
+      }
+    },
+    "Today" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoy"
+          }
+        }
+      }
+    },
+    "Total body water" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agua corporal total"
+          }
+        }
+      }
+    },
+    "Trends" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tendencias"
+          }
+        }
+      }
+    },
+    "Typical error" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error típico"
+          }
+        }
+      }
+    },
+    "Unavailable" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No disponible"
+          }
+        }
+      }
+    },
+    "Uncertainty of the average" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incertidumbre del promedio"
+          }
+        }
+      }
+    },
+    "Unit" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidad"
+          }
+        }
+      }
+    },
+    "Units" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidades"
+          }
+        }
+      }
+    },
+    "Unverified research estimate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación de investigación sin verificar"
+          }
+        }
+      }
+    },
+    "Upper" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Superior"
+          }
+        }
+      }
+    },
+    "Used only on this iPhone to calculate estimates." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se usa solo en este iPhone para calcular estimaciones."
+          }
+        }
+      }
+    },
+    "Verified" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificado"
+          }
+        }
+      }
+    },
+    "Verified formula" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fórmula verificada"
+          }
+        }
+      }
+    },
+    "Visceral fat" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grasa visceral"
+          }
+        }
+      }
+    },
+    "Watson total body water divided by weight times 100. Adults 18 y and older." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agua corporal total de Watson dividida entre el peso por 100. Adultos de 18 años o más."
+          }
+        }
+      }
+    },
+    "Weigh barefoot on the scale" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pésate descalzo en la báscula"
+          }
+        }
+      }
+    },
+    "Weigh barefoot on the scale to measure it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pésate descalzo en la báscula para medirla."
+          }
+        }
+      }
+    },
+    "Weigh with scale" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesar con la báscula"
+          }
+        }
+      }
+    },
+    "Weight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso"
+          }
+        }
+      }
+    },
+    "Weight and impedance received." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso e impedancia recibidos."
+          }
+        }
+      }
+    },
+    "Weight at BMI 22 kg/m2 for your height. A population convention, not a target." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso con un IMC de 22 kg/m2 para tu estatura. Es una convención poblacional, no una meta."
+          }
+        }
+      }
+    },
+    "Weight in kg divided by squared height in metres from validated cm. No category, diagnosis or threshold." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso en kg dividido entre la estatura al cuadrado en metros, a partir de cm validados. Sin categoría, diagnóstico ni umbral."
+          }
+        }
+      }
+    },
+    "Weight input" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso usado"
+          }
+        }
+      }
+    },
+    "Weight minus Wu fat-free mass from the same reading. Inherits the Wu population and error." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso menos la masa libre de grasa de Wu de la misma lectura. Hereda la población y el error de Wu."
+          }
+        }
+      }
+    },
+    "Weight must be greater than zero." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El peso debe ser mayor que cero."
+          }
+        }
+      }
+    },
+    "Weight only. No body-composition data came with this reading." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo peso. Esta lectura no incluyó datos de composición corporal."
+          }
+        }
+      }
+    },
+    "Your data" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus datos"
+          }
+        }
+      }
+    },
+    "Your weight goes up and down daily; the average line shows the real trend." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu peso sube y baja a diario; la línea del promedio muestra la tendencia real."
+          }
+        }
+      }
+    },
+    "Your weight relative to your height." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu peso en relación con tu estatura."
+          }
+        }
+      }
+    },
+    "cm" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cm"
+          }
+        }
+      }
+    },
+    "impedance magnitude used as resistance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "magnitud de impedancia usada como resistencia"
+          }
+        }
+      }
+    },
+    "kcal/day" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kcal/día"
+          }
+        }
+      }
+    },
+    "kg/m²" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kg/m²"
+          }
+        }
+      }
+    },
+    "Lean body mass" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa corporal magra"
+          }
+        }
+      }
+    },
+    "Protein share of weight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proteína sobre el peso"
+          }
+        }
+      }
+    },
+    "Visceral fat level" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nivel de grasa visceral"
+          }
+        }
+      }
+    },
+    "Metabolic age" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edad metabólica"
+          }
+        }
+      }
+    },
+    "Body score" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntuación corporal"
+          }
+        }
+      }
+    },
+    "Fat-free mass index" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Índice de masa libre de grasa"
+          }
+        }
+      }
+    },
+    "Fat mass index" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Índice de masa grasa"
+          }
+        }
+      }
+    },
+    "level" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nivel"
+          }
+        }
+      }
+    },
+    "years" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "años"
+          }
+        }
+      }
+    },
+    "points" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "puntos"
+          }
+        }
+      }
+    },
+    "A reference weight for your height. It is not a target." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un peso de referencia para tu estatura. No es una meta."
+          }
+        }
+      }
+    },
+    "An overall score from 0 to 100 that the stock app gives your body composition." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una puntuación de 0 a 100 que la app original da a tu composición corporal."
+          }
+        }
+      }
+    },
+    "Bad" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Malo"
+          }
+        }
+      }
+    },
+    "Balanced" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equilibrado"
+          }
+        }
+      }
+    },
+    "Balanced muscular" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equilibrado musculoso"
+          }
+        }
+      }
+    },
+    "Balanced skinny" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equilibrado delgado"
+          }
+        }
+      }
+    },
+    "Better" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excelente"
+          }
+        }
+      }
+    },
+    "Fat around your organs, as a level from the stock app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grasa alrededor de tus órganos, como un nivel de la app original."
+          }
+        }
+      }
+    },
+    "Fat mass relative to your height." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa grasa en relación con tu estatura."
+          }
+        }
+      }
+    },
+    "Fat-free and fat mass indexes" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Índices de masa libre de grasa y masa grasa"
+          }
+        }
+      }
+    },
+    "Fat-free mass relative to your height." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa libre de grasa en relación con tu estatura."
+          }
+        }
+      }
+    },
+    "Good" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bueno"
+          }
+        }
+      }
+    },
+    "High" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alto"
+          }
+        }
+      }
+    },
+    "Lack of exercise" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falta de ejercicio"
+          }
+        }
+      }
+    },
+    "Low" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajo"
+          }
+        }
+      }
+    },
+    "More from research" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más de la investigación"
+          }
+        }
+      }
+    },
+    "Muscle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Músculo"
+          }
+        }
+      }
+    },
+    "Normal" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        }
+      }
+    },
+    "Obese" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obesidad"
+          }
+        }
+      }
+    },
+    "Overweight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobrepeso"
+          }
+        }
+      }
+    },
+    "Research estimate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación de investigación"
+          }
+        }
+      }
+    },
+    "Share of your weight that is protein." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porcentaje de tu peso que es proteína."
+          }
+        }
+      }
+    },
+    "Skinny" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delgado"
+          }
+        }
+      }
+    },
+    "Skinny muscular" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delgado musculoso"
+          }
+        }
+      }
+    },
+    "Stock app" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App original"
+          }
+        }
+      }
+    },
+    "Stock app compatible" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compatible con la app original"
+          }
+        }
+      }
+    },
+    "Stock app formula" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fórmula de la app original"
+          }
+        }
+      }
+    },
+    "Stock app range" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rango de la app original"
+          }
+        }
+      }
+    },
+    "The age at which a typical body would burn as much at rest as yours." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La edad a la que un cuerpo típico gastaría en reposo lo mismo que el tuyo."
+          }
+        }
+      }
+    },
+    "The stock app's description of your build, from your fat and muscle." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La descripción de tu complexión según la app original, a partir de tu grasa y músculo."
+          }
+        }
+      }
+    },
+    "The weight of the minerals in your bones." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El peso de los minerales de tus huesos."
+          }
+        }
+      }
+    },
+    "The weight of the muscle in your body." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El peso del músculo de tu cuerpo."
+          }
+        }
+      }
+    },
+    "Thick-set" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corpulento"
+          }
+        }
+      }
+    },
+    "Unverified values come from published equations that are not validated for this foot-to-foot scale. Stock app values reproduce the Mi Fit / Zepp formulas. Both may differ from other apps." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los valores sin verificar vienen de ecuaciones publicadas que no están validadas para esta báscula de pie a pie. Los valores de la app original reproducen las fórmulas de Mi Fit / Zepp. Ambos pueden diferir de otras apps."
+          }
+        }
+      }
+    },
+    "Very bad" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muy malo"
+          }
+        }
+      }
+    },
+    "Very high" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muy alto"
+          }
+        }
+      }
+    },
+    "Very low" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muy bajo"
+          }
+        }
+      }
+    },
+    "Measure" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medida"
+          }
+        }
+      }
+    },
+    "No estimates yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay estimaciones"
+          }
+        }
+      }
+    },
+    "Weigh in on the scale with your profile filled in to see this over time." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pésate en la báscula con tu perfil completo para ver esto con el tiempo."
+          }
+        }
+      }
+    },
+    "Differences between formulas" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diferencias entre fórmulas"
+          }
+        }
+      }
+    },
+    "Differences between formulas, not accuracy. Accuracy needs a reference measurement such as DXA." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diferencias entre fórmulas, no precisión. La precisión requiere una medición de referencia, como DXA."
+          }
+        }
+      }
+    },
+    "Differences appear once two formulas share at least 3 readings." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las diferencias aparecen cuando dos fórmulas comparten al menos 3 mediciones."
+          }
+        }
+      }
+    },
+    "%@ vs %@: %@ ± %@ %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ vs %2$@: %3$@ ± %4$@ %5$@"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

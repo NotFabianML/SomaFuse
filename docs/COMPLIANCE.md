@@ -1,0 +1,64 @@
+# App Store compliance review (T021)
+
+Reviewed against the merged Profile, Lab and Apple Health changes in [#98](https://github.com/NotFabianML/SomaFuse/pull/98), [#103](https://github.com/NotFabianML/SomaFuse/pull/103), [#108](https://github.com/NotFabianML/SomaFuse/pull/108) and [#109](https://github.com/NotFabianML/SomaFuse/pull/109). Rechecked the live [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) and [App Privacy details](https://developer.apple.com/app-store/app-privacy-details/).
+
+Status key: **met** = verified in repository files. **gap** = missing or unverifiable from the repository, action given. **device-only** = needs a physical iPhone or App Store Connect, not run here. **N/A** = feature absent, evidence given.
+
+This review used source inspection and the supplied Release binary check.
+
+## Gaps to fix (most severe first)
+
+1. **Privacy policy URL open** (5.1.1(i)). Review the [draft policy](PRIVACY-POLICY.md) against [PRIVACY.md](PRIVACY.md), publish it and link it in Profile and App Store Connect. The support URL is also open.
+2. **Paid team and distribution bundle ID open.** TestFlight and App Store distribution need a paid Apple Developer Program team. Replace `org.example.SomaFuse` for distribution. See [RELEASE.md](RELEASE.md).
+3. **App Privacy submission open.** Enter **Data Not Collected** in App Store Connect. The answer follows the [data inventory](PRIVACY.md#data-inventory) and Apple’s definition of collection. Recheck it if data flows or dependencies change.
+4. **GRDB privacy manifest: met.** Pinned GRDB 7.12.1 ships a manifest with an empty required-reason list and links system SQLite. Source review found no listed APIs in the compiled GRDB target. Generate the archive privacy report and check App Store Connect upload warnings before distribution.
+5. **Medical wording and metadata review open** (1.4.1). Lab labels unverified estimates and includes a disclaimer. Review listing copy, keywords and synthetic screenshots before submission. Keep the research label and disclaimer visible when showing estimates.
+6. **Age rating and review notes open.** The [draft review notes](REVIEW-NOTES.md) cover current Lab and Apple Health behavior, the scale requirement and the manual-entry path. Confirm the notes at submission. Complete the age-rating questionnaire.
+7. **Documentation drift: met.** `docs/PRIVACY.md` now describes the export preview, warning and share UI in `App/Profile/ExportView.swift`.
+8. **License vs distribution (low, decision needed).** `LICENSE.md:1` is PolyForm Noncommercial 1.0.0. A free personal build is consistent with it. Confirm with counsel whether distributing through the App Store (Apple's standard EULA applies to users) fits before any public release. `docs/LICENSE-REVIEW.md` is the existing review.
+
+## Checklist
+
+T025 requires Lab to label stock-compatible values as estimates and make no medical claims.
+
+| Item | Status | Evidence | Action |
+|---|---|---|---|
+| 1.4.1 health and medical claims | met (repo) | Lab labels the outputs “Unverified research estimate.” Its footer says “Estimates are not diagnoses, and no model is ranked as more accurate.” See `App/Lab/LabView.swift`. | Gap 5 for metadata. |
+| 1.4.1 methodology and accuracy | met (repo) | Lab shows fat-free mass, fat mass, fat percentage, body water, skeletal muscle, resting energy and BMI 22 reference weight from published equations. It shows inputs, assumptions and citations. Today omits these outputs. See [RESEARCH.md](RESEARCH.md). | Validation for this scale is open. Use the published methods as references and avoid accuracy claims. |
+| 2.1 completeness: no placeholder text or dead ends | gap | Placeholder bundle id `Config/App.xcconfig:1`. No placeholder strings found in `App/Localizable.xcstrings` (255 keys, all with `es`). No view-level crash testing in this review | Gap 2. Run the [quickstart](specs/001-personal-alpha/quickstart.md) on a device build before submission. |
+| 2.1 reviewer can exercise the app without the scale | met (repo) / device-only | Manual entry: `App/Today/ManualWeightEntryView.swift`; Bluetooth-unavailable text offers manual entry (Localizable: "This device cannot use Bluetooth. Enter your weight manually.") | Gap 6: document in Notes for Review. |
+| 2.5.1 public APIs only | met | Imports are Apple frameworks (HealthKit, CoreBluetooth, SwiftUI, Charts, UIKit, Foundation, Observation, Synchronization) plus GRDB and local packages. Grep for `dlopen`, `NSClassFromString`, `perform(Selector` and `PrivateFrameworks` finds nothing | Recheck after dependency changes. |
+| 2.4.5 entitlements match use | met | `App/SomaFuse.entitlements:5` sets only `com.apple.developer.healthkit`. HealthKit is used: `Packages/Devices/Health/Sources/SomaFuseHealthContext/HealthKitContextReader.swift:19`, `Packages/Devices/WeightExport/Sources/SomaFuseWeightExport/HealthKitWeightWriter.swift:68` | None. No background delivery, no clinical records, no iCloud, no Bluetooth background mode (no `UIBackgroundModes` anywhere under `App/` or `Config/`). |
+| 5.1.1(i) privacy policy | gap | No policy link in `App/` (grep for `rivacyPolic` empty). `docs/RELEASE.md:37` | Gap 1. |
+| 5.1.1 data use and consent | met (repo) / device-only | Profile requests workout and sleep read access on Connect Apple Health. The separate weight export toggle defaults off and requests write access when enabled. Bluetooth starts from a user-started weigh-in. See `App/Health/HealthConnection.swift` and [PRIVACY.md](PRIVACY.md). | Verify prompts and denial on a device. |
+| 5.1.1 minimization | met | Weight-only use needs no profile. Optional birth date and sex stay in local profile revisions and serve as equation inputs. The [inventory](PRIVACY.md#data-inventory) covers JSON and CSV. HealthKit reads are limited to workouts and sleep. Writes are limited to body mass. | None. |
+| 5.1.1 withdraw consent and app still works | met (repo) | Toggle off path `HealthConnection.swift:60-63`; "Not connected. SomaFuse works fully without Apple Health." (Localizable) | Device-check revoke in the Health app. |
+| 5.1.1(v) account deletion | N/A | No account, sign-in or network code: grep for `URLSession`, `Network`, sign-up terms in `App/` and `Packages/` returns nothing. In-app erase exists: `App/Profile/ProfileView.swift:30,55-56` | None. |
+| 5.1.2 data use and sharing | met | No networking code and no third-party SDK except GRDB (`Packages/Storage/Package.swift:12`). Only user-initiated sharing is `ShareLink` in `App/Profile/ExportView.swift:31`, with field list (`:19-21`) and warning (`:27`) | None. If an SDK or network call is added, redo this row. |
+| 5.1.2 / ATT: tracking | N/A | `NSPrivacyTracking` false, no tracking domains (`App/PrivacyInfo.xcprivacy:6-9`). No `AppTrackingTransparency` or `AdSupport` import | None. |
+| 5.1.3(i) HealthKit data use | met | Workout and sleep context stays on device. SomaFuse uses no health data for advertising, marketing or data mining. There is no third-party sharing of HealthKit read data or enrollment in human-subject research. See [PRIVACY.md](PRIVACY.md). | Describe the specific HealthKit data and purposes in the published policy. |
+| 5.1.3(ii) no health data in iCloud | met | No `iCloud`, `CloudKit` or `ubiquit` match in `App/`, `Packages/` or `Config/`; entitlements hold only HealthKit (`App/SomaFuse.entitlements:5`). Health storage excluded from backup: `Packages/Storage/Sources/SomaFuseStorage/FileSecurity.swift:42,59` | Backup exclusion on a real device restore is device-only. V2 iCloud plan (`docs/PRIVACY.md`, T023) must keep the allowlist. |
+| 5.1.3(ii) HealthKit write accuracy | met (repo) / device-only | `WeightExportPolicy.swift` permits only confirmed, measured scale weight with opt-in. `HealthKitWeightWriter.swift` writes body mass only. Manual or imported readings, impedance, profile fields and Lab estimates are excluded. | Recheck writes after #108. Verify deletes on a device. |
+| 5.1.3 HealthKit feature scope | met | Read access supports workout and sleep context. Separate, optional write access exports confirmed scale weight. The usage strings describe both purposes. | None. |
+| Purpose string: `NSHealthShareUsageDescription` | met (repo) / device-only | `Config/App.xcconfig:7`; es in `App/InfoPlist.xcstrings` (key present with `en` and `es`). Names real use (workouts and sleep for context) | Spanish prompt untested on device (`docs/RELEASE.md:32`). |
+| Purpose string: `NSHealthUpdateUsageDescription` | met (repo) / device-only | `Config/App.xcconfig:8`; es in `App/InfoPlist.xcstrings` | Write sheet untested on device. |
+| Purpose string: `NSBluetoothAlwaysUsageDescription` | met (repo) / device-only | `Config/App.xcconfig:9`; es in `App/InfoPlist.xcstrings`. Used by `Packages/Devices/Session/Sources/SomaFuseSession/CoreBluetoothScanner.swift:58` | Prompt untested on device. |
+| No unused permission strings | met | `Config/App.xcconfig:7-9` are the only `NS*UsageDescription` keys; each has a matching framework use. No clinical-record string, none needed (read types are workouts and sleep) | None. |
+| Privacy manifest present | met | `App/PrivacyInfo.xcprivacy` | SDK manifest: gap 4, met. |
+| Required-reason API: UserDefaults (`CA92.1`) | met | Declared in `App/PrivacyInfo.xcprivacy:21-26` for the app’s Health flags and SwiftUI `@AppStorage` values for display units, Trends and Lab | None. |
+| Required-reason API: file timestamp (`C617.1`) | met | Declared `App/PrivacyInfo.xcprivacy:14-19`. Use: `FileManager.attributesOfItem` in `FileSecurity.swift:64` on files inside the app container (iOS device builds only) | If other `attributesOfItem`, `creationDate` or `stat` calls are added outside the container, revisit the reason code. |
+| Required-reason API: system boot time, disk space | met | No Apple-listed boot-time or disk-space calls found in app, local package or pinned GRDB target sources. The scan deadline uses Swift `ContinuousClock` in `MeasurementSession.swift:28`. | Confirm with the Release archive and upload validation. |
+| `NSPrivacyCollectedDataTypes` empty and consistent | met | `App/PrivacyInfo.xcprivacy:10-11`. Data is read locally and never leaves the device except by user action | Gap 3 for label. |
+| App Privacy answers | gap (App Store Connect) | **Data Not Collected**. Leave **Health & Fitness** and **Sensitive Info** unselected. Profile inputs, readings and estimates are processed locally. User-directed file sharing and HealthKit writes do not send data to SomaFuse or its partners. See [Apple’s App Privacy details](https://developer.apple.com/app-store/app-privacy-details/). | Enter the answer in App Store Connect. |
+| Export compliance | met | `Config/App.xcconfig:6` `INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO`. Only system file protection and no custom crypto or networking in `App/`, `Packages/` | Re-answer if any encryption or TLS code appears. |
+| 2.1/accessibility: Dynamic Type | met (partial) | Layout switches at accessibility sizes: `App/Today/TodayView.swift:131-134`, `App/Trends/TrendsView.swift:76-79` | Device test at the largest size on every screen (RELEASE.md:43). |
+| Accessibility: VoiceOver | met (partial) / device-only | Labels and grouping: `App/Today/TodayView.swift:142,152`, `App/Today/ScaleWeighInView.swift:52`, `App/Trends/TrendsView.swift:92,118,125`, `App/Lab/LabView.swift:51,77,102`, `App/Today/ManualWeightEntryView.swift:29` | VoiceOver pass on a device (RELEASE.md:38). Not run. |
+| Accessibility: reduced motion | met | No `withAnimation` or `.animation(` calls in `App/` (grep). Charts built-in animation not reviewed | Confirm on device with Reduce Motion on. |
+| Localization en and es together | met | `knownRegions = (en, es, Base)` in `SomaFuse.xcodeproj/project.pbxproj:161`. All 255 `Localizable.xcstrings` keys carry `es`. All three usage descriptions in `InfoPlist.xcstrings` carry `en` and `es` | None. |
+| Deployment target and device family | met | `Config/Project.xcconfig`: iOS 26.0, iPhone only (`TARGETED_DEVICE_FAMILY = 1`), Mac and visionOS compatibility off (`Config/App.xcconfig:11-12`) | Screenshots needed only for iPhone sizes. |
+| Metadata, age rating, review notes | gap | [Draft review notes](REVIEW-NOTES.md) exist. Submission metadata and age rating remain open. | Gaps 5 and 6. |
+| UGC, IAP, ads, login, subscriptions, AI features | N/A | None in repository (no networking, no StoreKit, no account, no AI import) | None. |
+
+## Not run in this review
+
+No build, test or device check was run for this update. The supplied Release binary check found no `SOMAFUSE_LOG_FRAMES` string. Physical checks remain open for authorization and denial, HealthKit writes after #108 and deletes, locked-device storage, backup restore, and accessibility. Archive upload and App Privacy submission checks also remain open.

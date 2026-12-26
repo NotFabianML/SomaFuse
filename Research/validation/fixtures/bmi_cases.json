@@ -1,0 +1,55 @@
+{
+  "synthetic": true,
+  "description": "Synthetic BMI parity cases shared by Python and Swift.",
+  "cases": [
+    {
+      "id": "typical-adult",
+      "weight_kg": 70.0,
+      "height_cm": 175.0,
+      "expected_bmi": 22.857142857142858,
+      "unavailable_reason": null
+    },
+    {
+      "id": "fractional-weight",
+      "weight_kg": 70.3,
+      "height_cm": 180.0,
+      "expected_bmi": 21.697530864197528,
+      "unavailable_reason": null
+    },
+    {
+      "id": "tall",
+      "weight_kg": 95.5,
+      "height_cm": 195.0,
+      "expected_bmi": 25.115055884286654,
+      "unavailable_reason": null
+    },
+    {
+      "id": "light",
+      "weight_kg": 48.2,
+      "height_cm": 160.0,
+      "expected_bmi": 18.828124999999996,
+      "unavailable_reason": null
+    },
+    {
+      "id": "missing-weight",
+      "weight_kg": null,
+      "height_cm": 175.0,
+      "expected_bmi": null,
+      "unavailable_reason": "missing_weight"
+    },
+    {
+      "id": "zero-weight",
+      "weight_kg": 0.0,
+      "height_cm": 175.0,
+      "expected_bmi": null,
+      "unavailable_reason": "invalid_weight"
+    },
+    {
+      "id": "missing-height",
+      "weight_kg": 70.0,
+      "height_cm": null,
+      "expected_bmi": null,
+      "unavailable_reason": "missing_height"
+    }
+  ]
+}
