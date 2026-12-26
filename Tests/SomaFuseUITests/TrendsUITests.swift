@@ -70,9 +70,11 @@ final class TrendsUITests: SomaFuseUITestCase {
         XCTAssertFalse(app.descendants(matching: .any)["workout-flag"].exists)
 
         app.tabBars.buttons["Today"].tap()
-        app.buttons["see-all-trends"].tap()
-        XCTAssertTrue(app.tabBars.buttons["Trends"].isSelected, "Trends tab not selected")
-        XCTAssertTrue(chart.waitForExistence(timeout: 5))
+        let allReadings = Self.scrollTo(app, app.descendants(matching: .any)["all-readings"].firstMatch)
+        XCTAssertTrue(allReadings.exists)
+        XCTAssertFalse(app.buttons["See all in Trends"].exists)
+        allReadings.tap()
+        XCTAssertTrue(app.navigationBars["All readings"].waitForExistence(timeout: 5))
         app.terminate()
     }
 
