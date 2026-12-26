@@ -60,6 +60,11 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
 - [ ] T025 Zepp parity: stock-compatible tier, research alternatives and Lab presentation [#136](https://github.com/NotFabianML/SomaFuse/issues/136)
   - Port the MIT-licensed formulas with attribution in Notices. Test against synthetic fixtures generated from the original code. Cover missing inputs and boundary cases.
   - Add FFMI, FMI and Cunningham BMR using Wu FFM. Show the Janssen topology assumption. Present stock and research estimates side by side in Lab with English and Spanish evidence labels. Check Dynamic Type, VoiceOver and reduced motion.
+  - #138 adds 12 `mi-fit-stock-*` entries from the MIT-licensed lolouk44 formulas, plus FFMI, FMI and Cunningham BMR.
+  - #139 preserves the exact vendor floating-point operation order. All 40 vendor-generated fixture cases and 20,000 random inputs match exactly.
+  - #140 follows Zepp order in Lab Summary. The body score card comes first, followed by weight, BMI, body fat, muscle, body water, protein, basal metabolism, visceral fat, bone mass, metabolic age, ideal weight and body type. “More from research” follows with skeletal muscle, fat-free mass, fat mass, FFMI and FMI.
+  - Parity cards show the stock app formula row alongside equally presented research rows with badges. Applicable cards show a “Stock app range” band. Technical lists every entry and marks stock entries “Stock app compatible.”
+  - The full simulator UI suite passed 8/8. Owner device look pending.
 
 ## US3
 

@@ -86,7 +86,7 @@ Require passing fixtures and recorded evidence for new Lab models. Show a reason
 
 ### Zepp Life metrics observed (Mi Body Composition Scale 2, 2026-12-25)
 
-This table gives the planned T025 status. Weight and BMI also appear in Today.
+This table gives the T025 metric coverage. Weight and BMI also appear in Today.
 
 | Zepp metric | Unit | SomaFuse status | Research comparison or limit |
 | --- | --- | --- | --- |
@@ -113,6 +113,8 @@ Use this label for each stock-compatible estimate in Lab. “Reproduces the form
 Stock app versions and regions can differ. Upstream reports a body score discrepancy with Zepp Life. Check agreement with the installed app for each output. Make no health claims. [Upstream body score report](https://github.com/lolouk44/xiaomi_mi_scale/issues/53)
 
 Pin the upstream revision. Generate synthetic parity fixtures from the original code and compare the port against them. Cover formula branches, rounding and boundaries. Check missing inputs separately and show a reason when a result is unavailable. Fixture parity checks the port against the upstream formulas. Accuracy claims require independent validation. The verified tier stays unchanged.
+
+Lab’s “Stock app range” bands use vendor scales for body fat, muscle, body water, bone mass and basal metabolism. The vendor cutoffs are protein [16, 20], visceral fat [10, 15], BMI [18.5, 25, 28, 32] and body score [50, 60, 80, 90]. Metabolic age and ideal weight have no band.
 
 ## Research alternatives for T025
 
