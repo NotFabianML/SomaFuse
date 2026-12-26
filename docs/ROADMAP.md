@@ -31,6 +31,17 @@ Context: HealthKit on iPhone already receives Watch-sourced samples (T013). A wa
 | [Watch context (spec 003)](specs/003-watch-context/spec.md) | Daily energy in Lab and resting heart rate in Trends | Health values stay in the app | Optional reads through existing iPhone HealthKit capability | Draft spec. Reuse samples already synced to iPhone. |
 | [watchOS companion (spec 004)](specs/004-watch-app/spec.md) | Latest weigh-in in the app. Days since weigh-in on the watch face. | Sharing defaults off. Face weight requires a separate opt-in. | Embedded watchOS target and device pairing. No Watch HealthKit. Verify Personal Team signing. | Draft spec. Verify signing and pairing before build approval. |
 
+## V2 status (0.2.0, 2026-12-26)
+
+- Shipped [Reminders (spec 002)](specs/002-reminders/spec.md) ([#150](https://github.com/NotFabianML/SomaFuse/issues/150), [PR #159](https://github.com/NotFabianML/SomaFuse/pull/159)).
+- Shipped [Watch context (spec 003)](specs/003-watch-context/spec.md) ([#156](https://github.com/NotFabianML/SomaFuse/issues/156), [PR #158](https://github.com/NotFabianML/SomaFuse/pull/158), [PR #160](https://github.com/NotFabianML/SomaFuse/pull/160)).
+- Shipped [watchOS glance (spec 004)](specs/004-watch-app/spec.md) ([#165](https://github.com/NotFabianML/SomaFuse/issues/165), [PR #166](https://github.com/NotFabianML/SomaFuse/pull/166)).
+- Shipped Section accents and live weigh-in feedback ([#151](https://github.com/NotFabianML/SomaFuse/issues/151), [PR #161](https://github.com/NotFabianML/SomaFuse/pull/161), [PR #163](https://github.com/NotFabianML/SomaFuse/pull/163), [PR #167](https://github.com/NotFabianML/SomaFuse/pull/167)).
+- Shipped Trends performance ([#152](https://github.com/NotFabianML/SomaFuse/issues/152), [PR #157](https://github.com/NotFabianML/SomaFuse/pull/157)).
+- Shipped CI smoke tier and split UI tests ([#153](https://github.com/NotFabianML/SomaFuse/issues/153), [PR #154](https://github.com/NotFabianML/SomaFuse/pull/154), [PR #164](https://github.com/NotFabianML/SomaFuse/pull/164)).
+- The watch complication ([US2 of spec 004](specs/004-watch-app/spec.md#us2--see-days-since-the-last-weigh-in-p2)) is deferred because it needs a widget extension and an App Group.
+- Physical checks are pending for reminder delivery, the Health read prompt and watch delivery.
+
 Next steps:
 
 - Reminders spec: [feature 002](specs/002-reminders/spec.md).

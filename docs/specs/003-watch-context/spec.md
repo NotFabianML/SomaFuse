@@ -1,6 +1,6 @@
 # Watch context · feature 003 (V2)
 
-Approved for build on 2026-12-26 under the owner's V2 green light · Part of [#22](https://github.com/NotFabianML/SomaFuse/issues/22) · [V2 evaluation](../../ROADMAP.md#v2-evaluation-watch-companion-and-widgets-t022).
+Status: Built in 0.2.0 · Part of [#22](https://github.com/NotFabianML/SomaFuse/issues/22) · [V2 evaluation](../../ROADMAP.md#v2-evaluation-watch-companion-and-widgets-t022).
 
 Apple Watch samples already sync to HealthKit on iPhone. The current reader offers optional, read-only access to workouts and sleep. This feature uses the same iPhone HealthKit connection.
 
