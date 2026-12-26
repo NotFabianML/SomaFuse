@@ -64,6 +64,8 @@ DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer xcodebuild test \
 
 ## Local workflow for parallel agents
 
+Run `.claude/scripts/affected.sh` to print the package and UI test commands for branch and uncommitted changes. The base defaults to `origin/develop` and the simulator slot defaults to `1`. Override them with `BASE` and `SLOT`, and pass `--run` to execute the commands in order and stop at the first failure.
+
 - `.claude/scripts/sims.sh` clones the dedicated `SomaFuse T001` simulator into `SomaFuse W1` through `W4`, so agents run UI tests in parallel instead of queuing on one device.
 - `.claude/scripts/uitest.sh <slot> [-only-testing:...]` runs the app tests on the slot's clone. Each slot reuses one derived-data folder, and all slots share one package checkout under `.claude/worktrees/`. Set `PARALLEL=1` to run with 2 workers; the default is serial. Iterate with `-only-testing`, then run the full suite once before opening a pull request.
 - `.claude/scripts/adminmerge.sh <pr>` squash-merges a locally verified pull request, then cancels that branch's hosted runs.

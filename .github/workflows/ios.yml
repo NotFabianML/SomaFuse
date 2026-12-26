@@ -86,54 +86,12 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
         run: |
-          # Pull requests test changed packages plus their transitive local dependents.
-          # Anything else (non-docs files outside Packages/, workflow_dispatch) tests all.
-          changed=""
-          select_all=0
           if [ "$EVENT_NAME" = "pull_request" ]; then
-            changed=$(git diff --name-only "origin/$BASE_REF...HEAD")
+            git diff --name-only --no-renames -z "origin/$BASE_REF...HEAD" |
+              python3 .claude/scripts/affected_packages.py --ci > "$RUNNER_TEMP/packages.txt"
           else
-            select_all=1
+            python3 .claude/scripts/affected_packages.py --all > "$RUNNER_TEMP/packages.txt"
           fi
-          CHANGED_FILES="$changed" SELECT_ALL="$select_all" OUT="$RUNNER_TEMP/packages.txt" python3 - <<'PY'
-          import glob, os, re, sys
-          docs = re.compile(r'^(docs/|Research/|README\.md$|CONTRIBUTING\.md$|LICENSE\.md$|AGENTS\.md$|\.specify/|\.agents/|\.claude/)')
-          changed = [f for f in os.environ.get("CHANGED_FILES", "").splitlines() if f.strip()]
-          pkgs = sorted(os.path.dirname(m) for m in glob.glob("Packages/*/Package.swift") + glob.glob("Packages/*/*/Package.swift"))
-          deps = {}
-          for p in pkgs:
-              text = open(os.path.join(p, "Package.swift")).read()
-              found = re.findall(r'\.package\([^)]*?path:\s*"([^"]+)"', text)
-              deps[p] = {os.path.normpath(os.path.join(p, d)) for d in found} & set(pkgs)
-          reason = None
-          hit = set()
-          if os.environ.get("SELECT_ALL") == "1":
-              reason = "manual run"
-          for f in changed:
-              if docs.match(f):
-                  continue
-              owner = [p for p in pkgs if f.startswith(p + "/")]
-              if owner:
-                  hit.add(max(owner, key=len))
-              else:
-                  reason = reason or "non-package change: " + f
-          if reason:
-              selected = pkgs
-              print("Testing all packages (%s)" % reason)
-          else:
-              selected = set(hit)
-              grew = True
-              while grew:
-                  grew = False
-                  for p in pkgs:
-                      if p not in selected and deps[p] & selected:
-                          selected.add(p)
-                          grew = True
-              selected = sorted(selected)
-              print("Changed packages: " + (" ".join(sorted(hit)) or "none"))
-          print("Selected packages: " + (" ".join(selected) or "none"))
-          open(os.environ["OUT"], "w").write("".join(p + "\n" for p in selected))
-          PY
 
       - name: Test packages
         if: env.CODE_CHANGED == 'true'
