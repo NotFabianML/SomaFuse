@@ -1,5 +1,7 @@
+import Foundation
+
 public enum ScanEvent: Sendable {
-    case advertisement([UInt8])
+    case advertisement(sender: UUID, [UInt8])
     case stopped(SessionFailure)
 }
 

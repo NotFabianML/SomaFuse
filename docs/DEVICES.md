@@ -2,6 +2,8 @@
 
 ## Xiaomi Mi Body Composition Scale 2
 
+For simulator work, use the [Debug fake scale](specs/001-personal-alpha/quickstart.md#simulator-verification).
+
 Verify XMTZC05HM against the physical label and record firmware when available. Never use the advertised name alone for identity. Start with foreground CoreBluetooth service data for 0x181B. The following is a working decoder hypothesis from [community research](https://github.com/ipanalytics/Xiaomi-Scale-Unlocked-Reverse-Engineering) and [Mi Scale 2 implementations](https://github.com/porelli/mi-scale-2). Validate on the target before enabling.
 
 | Payload offset after service UUID | Interpretation to test |
