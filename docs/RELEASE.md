@@ -126,3 +126,9 @@ Open gates include confirming real workout and short-sleep markers, refreshing T
 - Full UI suite: 13 of 13 tests pass on an erased iPhone 17 Pro simulator, iOS 27.3, in 10 minutes.
 - Release build: no `SOMAFUSE_FAKE` strings. It bundles the watch app with its `SomaFuseWatchWidget` extension. Size 11 MB.
 - Not run: physical checks for the watch, the complication, App Group provisioning, reminders and the Health read prompt.
+
+## 0.3.1 release record
+
+- Date: 2026-12-26. Source: develop at f512385. This is a patch for the V2 review findings (#180, #181).
+- UI tests: all 13 passed on the #181 branch before #180 merged. On integrated develop, ProfileUITests and the fake-scale weigh-in passed. Package tests for Science, WatchSync and Health passed.
+- Not run: physical device checks.
