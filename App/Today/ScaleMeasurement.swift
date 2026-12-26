@@ -9,6 +9,7 @@ struct ScaleMeasurement: Hashable, Sendable {
     let impedanceOhms: Double?
     let arrivedAt: Date
     let timeZone: TimeZone
+    let sourceLabel: String
     private let sessionID: UUID
     private let observationIDs: [UUID]
 
@@ -22,6 +23,7 @@ struct ScaleMeasurement: Hashable, Sendable {
         impedanceOhms = candidate.impedanceOhms
         arrivedAt = .now
         timeZone = .current
+        sourceLabel = "Mi Body Composition Scale 2 \(candidate.sender.uuidString.suffix(4))"
         sessionID = UUID()
         observationIDs = [UUID(), UUID()]
     }
