@@ -12,6 +12,8 @@ struct ProfileSetupCard: View {
                 Button("Dismiss", systemImage: "xmark") { model.dismissProfileSetup() }
                     .labelStyle(.iconOnly)
                     .buttonStyle(.borderless)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(.rect)
                     .foregroundStyle(.mutedText)
                     .accessibilityIdentifier("profile-setup-dismiss")
             }
@@ -45,10 +47,12 @@ private extension AppModel.ProfileField {
 struct ProfileSetupSheet: View {
     let model: AppModel
     let done: () -> Void
+    @State private var editor: ProfileEditor?
 
     var body: some View {
         NavigationStack {
-            Form { AboutYouSection(model: model) }
+            Form { AboutYouSection(model: model, editing: $editor) }
+                .profileEditorSheet(model: model, editing: $editor)
                 .navigationTitle("Set up your profile")
                 .navigationBarTitleDisplayMode(.inline)
                 .sectionAccent(Accent.today)

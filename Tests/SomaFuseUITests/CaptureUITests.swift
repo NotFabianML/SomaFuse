@@ -21,6 +21,7 @@ final class CaptureUITests: SomaFuseUITestCase {
         app.buttons["profile-setup-done"].tap()
         XCTAssertTrue(app.staticTexts["Set up your profile"].waitForNonExistence(timeout: 5), "Setup card stayed")
 
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "70")
         Self.openLab(app, mode: "Technical")
         XCTAssertFalse(app.staticTexts["Add your height in Profile."].exists, "Lab still asks for height")
     }

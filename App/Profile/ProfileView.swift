@@ -5,6 +5,7 @@ import SwiftUI
 struct ProfileView: View {
     let model: AppModel
     @AppStorage(DisplayUnit.storageKey) private var displayUnit = DisplayUnit.localeDefault
+    @State private var editor: ProfileEditor?
     @State private var exportRequest: ExportRequest?
     @State private var confirmingErase = false
     @State private var eraseFailed = false
@@ -13,7 +14,7 @@ struct ProfileView: View {
     var body: some View {
         NavigationStack {
             Form {
-                AboutYouSection(model: model)
+                AboutYouSection(model: model, editing: $editor)
                     .disabled(model.state != .ready)
                 unitsSection
                     .disabled(model.state != .ready)
@@ -25,6 +26,7 @@ struct ProfileView: View {
             }
             .navigationTitle("Profile")
             .sectionAccent(Accent.profile)
+            .profileEditorSheet(model: model, editing: $editor)
             .sheet(item: $exportRequest) { request in
                 ExportView(model: model, format: request.format) { exportRequest = nil }
             }

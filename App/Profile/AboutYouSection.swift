@@ -2,20 +2,26 @@ import enum SomaFuseCore.BiologicalSex
 import SomaFuseStorage
 import SwiftUI
 
+enum ProfileEditor: Identifiable {
+    case height
+    case birthDate
+
+    var id: Self { self }
+}
+
 struct AboutYouSection: View {
     let model: AppModel
-    @State private var editingHeight = false
-    @State private var editingBirthDate = false
+    @Binding var editing: ProfileEditor?
     @State private var sexFailed = false
 
     var body: some View {
         Section {
-            Button { editingHeight = true } label: {
+            Button { editing = .height } label: {
                 LabeledContent("Height") { heightText }
             }
             .foregroundStyle(.primary)
             .accessibilityIdentifier("edit-height")
-            Button { editingBirthDate = true } label: {
+            Button { editing = .birthDate } label: {
                 LabeledContent("Birth date") { birthDateText }
             }
             .foregroundStyle(.primary)
@@ -34,26 +40,6 @@ struct AboutYouSection: View {
             } else {
                 Text("Used only on this iPhone to calculate estimates.").foregroundStyle(.mutedText)
             }
-        }
-        .sheet(isPresented: $editingHeight) {
-            HeightEntryView(
-                current: model.heightCentimeters,
-                save: { centimeters in
-                    try await model.saveHeight(centimeters)
-                    editingHeight = false
-                },
-                cancel: { editingHeight = false }
-            )
-        }
-        .sheet(isPresented: $editingBirthDate) {
-            BirthDateEntryView(
-                current: model.birthDate,
-                save: { birthDate in
-                    try await model.saveBirthDate(birthDate)
-                    editingBirthDate = false
-                },
-                cancel: { editingBirthDate = false }
-            )
         }
     }
 
@@ -89,5 +75,32 @@ struct AboutYouSection: View {
                 }
             }
         )
+    }
+}
+
+extension View {
+    func profileEditorSheet(model: AppModel, editing: Binding<ProfileEditor?>) -> some View {
+        sheet(item: editing) { editor in
+            switch editor {
+            case .height:
+                HeightEntryView(
+                    current: model.heightCentimeters,
+                    save: { centimeters in
+                        try await model.saveHeight(centimeters)
+                        editing.wrappedValue = nil
+                    },
+                    cancel: { editing.wrappedValue = nil }
+                )
+            case .birthDate:
+                BirthDateEntryView(
+                    current: model.birthDate,
+                    save: { birthDate in
+                        try await model.saveBirthDate(birthDate)
+                        editing.wrappedValue = nil
+                    },
+                    cancel: { editing.wrappedValue = nil }
+                )
+            }
+        }
     }
 }
