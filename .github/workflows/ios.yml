@@ -40,7 +40,7 @@ jobs:
           elif git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qvE '^(docs/|Research/|README\.md$|CONTRIBUTING\.md$|LICENSE\.md$|AGENTS\.md$|\.specify/|\.agents/|\.claude/)'; then
             echo "CODE_CHANGED=true" >> "$GITHUB_ENV"
             if ! git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qvE '^(Packages/|docs/|Research/|README\.md$|CONTRIBUTING\.md$|LICENSE\.md$|AGENTS\.md$|\.specify/|\.agents/|\.claude/)'; then
-              echo "UI_TESTS=-only-testing:SomaFuseUITests/LaunchSmokeTests/testFakeScaleWeighInShowsImpedanceEstimates -only-testing:SomaFuseUITests/LaunchSmokeTests/testEnglishReadingLabHeightAndResetFlow" >> "$GITHUB_ENV"
+              echo "UI_TESTS=-only-testing:SomaFuseUITests/CaptureUITests/testFakeScaleWeighInShowsImpedanceEstimates -only-testing:SomaFuseUITests/LabUITests/testEnglishReadingLabHeightAndResetFlow" >> "$GITHUB_ENV"
               echo "Package-only change. UI tests limited to the flows that render package output."
             fi
           else
@@ -169,7 +169,8 @@ jobs:
             -derivedDataPath build/DerivedData \
             -clonedSourcePackagesDirPath build/SourcePackages \
             COMPILER_INDEX_STORE_ENABLE=NO \
-            -parallel-testing-enabled NO \
+            -parallel-testing-enabled YES \
+            -parallel-testing-worker-count 2 \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY= \
