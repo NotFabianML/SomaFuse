@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+
+- Guided profile setup on Today. A card asks for height, birth date and sex in one sheet, so Lab can show estimates.
+- The weigh-in sheet cross-fades between searching, review, failure and saved. With Reduce Motion it only fades.
+
+### Changed
+
+- Manual entry explains why Save is disabled, and shows validation as you type.
+- At large text sizes, the weigh-in confirm buttons stay on screen, and the weigh action stays visible next to the setup card.
+- The live weight looks provisional until the scale settles.
+- The scale name no longer ends in part of the Bluetooth ID.
+- The Today disclaimer is no longer hidden behind the floating weigh button.
+- Lab cards no longer show internal model IDs. Unavailable cards say what is missing. "Studied in" appears only for real study populations.
+- "Stock app" wording is now "From your scale's app".
+- Trends says "since your first reading" for a short history, and picks a range that fits your data.
+- The Height and Birth date rows in Profile look tappable, like Sex.
+
 ## 0.3.2
 
 ### Fixed

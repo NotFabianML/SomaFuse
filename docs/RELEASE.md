@@ -137,3 +137,9 @@ Open gates include confirming real workout and short-sleep markers, refreshing T
 
 - Date: 2026-12-26. Fixes `Config/Project.xcconfig`, which a scripted version bump in the 0.3.1 release commit emptied. 0.3.1 does not build.
 - Verified: the app builds and the fake-scale weigh-in UI test passes on the simulator.
+
+## 0.4.0 release record
+
+- Date: 2026-12-26. Source: develop after #194. Includes #186, #190, #191, #193 and #194.
+- UI tests: #193 and #194 each passed all 14 UI tests on the simulator before merging. The release commit was built, and the fake-scale weigh-in test passed on it.
+- Not run: physical device checks.
