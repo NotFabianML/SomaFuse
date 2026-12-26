@@ -24,6 +24,7 @@ final class HealthConnection {
     private(set) var workoutFlags: Set<UUID> = []
     private(set) var shortSleepFlags: Set<UUID> = []
     private(set) var activeEnergyDays: [DailyValue] = []
+    private(set) var restingHeartRateDays: [DailyValue] = []
     private(set) var isConnecting = false
     var exportEnabled: Bool {
         didSet { defaults.set(exportEnabled, forKey: Key.export) }
@@ -36,6 +37,7 @@ final class HealthConnection {
     private var exportGeneration = 0
     private var flagsGeneration = 0
     private var energyGeneration = 0
+    private var restingHeartRateGeneration = 0
 
     private enum Key {
         static let connected = "healthContextRequested"
@@ -67,6 +69,7 @@ final class HealthConnection {
             defaults.set(true, forKey: Key.connected)
             status = .connected
             await refreshEnergy()
+            await refreshRestingHeartRate()
         case .healthDataUnavailable?:
             status = .unavailable
         case .some:
@@ -125,7 +128,9 @@ final class HealthConnection {
         exportGeneration += 1
         flagsGeneration += 1
         energyGeneration += 1
+        restingHeartRateGeneration += 1
         activeEnergyDays = []
+        restingHeartRateDays = []
         defaults.removeObject(forKey: Key.connected)
         status = .notConnected
         exportEnabled = false
@@ -151,6 +156,24 @@ final class HealthConnection {
         let days = await reader.activeEnergyDays()
         if Task.isCancelled || generation != energyGeneration || !isConnected { return }
         activeEnergyDays = days
+    }
+
+    func refreshRestingHeartRate() async {
+        restingHeartRateGeneration += 1
+        let generation = restingHeartRateGeneration
+        guard isConnected else {
+            restingHeartRateDays = []
+            return
+        }
+        #if DEBUG
+        if FakeHealthFlags.isRequested {
+            restingHeartRateDays = FakeHealthFlags.restingHeartRateDays(now: .now)
+            return
+        }
+        #endif
+        let days = await reader.restingHeartRateDays()
+        if Task.isCancelled || generation != restingHeartRateGeneration || !isConnected { return }
+        restingHeartRateDays = days
     }
 
     func refreshFlags(for readings: [(id: UUID, capturedAt: Date)]) async {
