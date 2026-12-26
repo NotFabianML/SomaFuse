@@ -102,13 +102,15 @@ public struct Estimate: Hashable, Sendable, Codable {
     public let metric: Metric
     public let inputs: EstimateInputs
     public let outcome: EstimateOutcome
+    public let assumptions: [String]?
 
     public init(
         sessionID: UUID,
         model: ModelIdentity,
         metric: Metric,
         inputs: EstimateInputs,
-        outcome: EstimateOutcome
+        outcome: EstimateOutcome,
+        assumptions: [String]? = nil
     ) throws {
         if case .available(let quantity) = outcome {
             try metric.accepts(quantity.unit)
@@ -121,9 +123,10 @@ public struct Estimate: Hashable, Sendable, Codable {
         self.metric = metric
         self.inputs = inputs
         self.outcome = outcome
+        self.assumptions = assumptions
     }
 
-    private enum CodingKeys: String, CodingKey { case sessionID, model, metric, inputs, outcome }
+    private enum CodingKeys: String, CodingKey { case sessionID, model, metric, inputs, outcome, assumptions }
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -132,7 +135,8 @@ public struct Estimate: Hashable, Sendable, Codable {
             model: container.decode(ModelIdentity.self, forKey: .model),
             metric: container.decode(Metric.self, forKey: .metric),
             inputs: container.decode(EstimateInputs.self, forKey: .inputs),
-            outcome: container.decode(EstimateOutcome.self, forKey: .outcome)
+            outcome: container.decode(EstimateOutcome.self, forKey: .outcome),
+            assumptions: container.decodeIfPresent([String].self, forKey: .assumptions)
         )
     }
 }

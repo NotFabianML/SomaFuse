@@ -134,6 +134,6 @@ final class AppModel {
         heightCentimeters = profile?.inputs.heightCentimeters
         birthDate = profile?.inputs.birthDate
         sex = profile?.inputs.sex
-        lab = LabEntry.entries(latest: sessions.first, profile: profile, profiles: try await store.profiles(usedBy: sessions.first))
+        lab = LabEntry.entries(sessions: sessions, profile: profile, profiles: try await store.profiles(usedBy: sessions))
     }
 }

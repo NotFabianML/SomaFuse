@@ -27,49 +27,68 @@ struct LabEntry: Identifiable, Hashable {
     var id: ModelIdentity { model }
 
     struct HistoryRow: Hashable {
+        static let limit = 20
+
         let value: Double
         let version: Identifier
         let revision: ProfileRevisionID?
-        let heightCentimeters: Double?
-        let date: Date?
+        let date: Date
+        let measuredAt: Date?
+        let isVerified: Bool?
+        let readings: Readings
+        let observationCount: Int
+        let assumptions: [String]?
         var modelChanged = false
         var profileChanged = false
     }
 
     static func entries(
-        latest: StoredSession?,
+        sessions: [StoredSession],
         profile: Profile?,
         profiles: [ProfileRevisionID: Profile] = [:],
         registry: EquationRegistry = .v1
     ) -> [LabEntry] {
+        let latest = sessions.first
         let observations = latest?.observations ?? []
         let snapshot = InputSnapshot(profile: profile, observations: observations)
         let sessionID = latest?.session.id ?? UUID()
         return registry.entries.compactMap { entry in
             let readings = Readings(
                 observations: registry.consumedObservations(entry, sessionID: sessionID, in: observations),
-                profile: profile
+                profile: profile,
+                used: entry.inputs
             )
             guard let evaluation = try? registry.evaluate(entry.model, sessionID: sessionID, snapshot: snapshot) else { return nil }
-            let stored = (latest?.estimates ?? []).compactMap { estimate -> HistoryRow? in
-                guard estimate.model.identifier == entry.model.identifier,
-                      estimate.model != entry.model || estimate.inputs.profileRevision != profile?.revision,
-                      case .available(let quantity) = estimate.outcome
-                else { return nil }
-                let used = estimate.inputs.profileRevision.flatMap { profiles[$0] }
-                return HistoryRow(
-                    value: quantity.value.value,
-                    version: estimate.model.version,
-                    revision: estimate.inputs.profileRevision,
-                    heightCentimeters: used?.inputs.heightCentimeters,
-                    date: used?.createdAt
-                )
+            let stored = sessions.flatMap { session in
+                session.estimates.compactMap { estimate -> HistoryRow? in
+                    guard estimate.model.identifier == entry.model.identifier,
+                          session.session.id != sessionID || estimate.model != entry.model || estimate.inputs.profileRevision != profile?.revision,
+                          case .available(let quantity) = estimate.outcome
+                    else { return nil }
+                    let used = estimate.inputs.profileRevision.flatMap { profiles[$0] }
+                    let stored = registry.entries.first { $0.model == estimate.model }
+                    return HistoryRow(
+                        value: quantity.value.value,
+                        version: estimate.model.version,
+                        revision: estimate.inputs.profileRevision,
+                        date: max(session.session.time.instant, used?.createdAt ?? .distantPast),
+                        measuredAt: session.session.time.instant,
+                        isVerified: stored.map { $0.evidence == .verified },
+                        readings: Readings(
+                            observations: registry.consumedObservations(entry, sessionID: session.session.id, in: session.observations),
+                            profile: used,
+                            used: entry.inputs
+                        ),
+                        observationCount: estimate.inputs.observationIDs.count,
+                        assumptions: estimate.assumptions
+                    )
+                }
             }
-            return LabEntry(entry: entry, evaluation: evaluation, profile: profile, readings: readings, stored: stored)
+            return LabEntry(entry: entry, evaluation: evaluation, profile: profile, readings: readings, latest: latest, stored: stored)
         }
     }
 
-    private init(entry: EquationEntry, evaluation: EquationEvaluation, profile: Profile?, readings: Readings, stored: [HistoryRow]) {
+    private init(entry: EquationEntry, evaluation: EquationEvaluation, profile: Profile?, readings: Readings, latest: StoredSession?, stored: [HistoryRow]) {
         model = entry.model
         metric = entry.metric
         isVerified = entry.evidence == .verified
@@ -90,19 +109,29 @@ struct LabEntry: Identifiable, Hashable {
         publishedError = entry.publishedError
         weightIsMeasured = readings.weightIsMeasured
         assumptions = evaluation.assumptions
-        weight = inputs.contains(.weight) ? readings.weight : nil
-        let height = inputs.contains(.height) ? readings.heightCentimeters : nil
-        heightCentimeters = height
-        ageYears = inputs.contains(.age) ? readings.ageYears : nil
-        sex = inputs.contains(.sex) ? readings.sex : nil
-        impedanceOhms = inputs.contains(.impedance) ? readings.impedanceOhms : nil
+        weight = readings.weight
+        heightCentimeters = readings.heightCentimeters
+        ageYears = readings.ageYears
+        sex = readings.sex
+        impedanceOhms = readings.impedanceOhms
+        let measuredAt = latest?.session.time.instant
         let current = result.map {
-            HistoryRow(value: $0, version: entry.model.version, revision: profile?.revision, heightCentimeters: height, date: profile?.createdAt)
+            HistoryRow(
+                value: $0,
+                version: entry.model.version,
+                revision: profile?.revision,
+                date: max(measuredAt ?? .distantPast, profile?.createdAt ?? .distantPast),
+                measuredAt: measuredAt,
+                isVerified: entry.evidence == .verified,
+                readings: readings,
+                observationCount: evaluation.estimate?.inputs.observationIDs.count ?? 0,
+                assumptions: evaluation.assumptions
+            )
         }
-        history = Self.annotated((stored + [current].compactMap { $0 }).sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) })
+        history = Self.annotated(Array(([current].compactMap { $0 } + stored).sorted { $0.date > $1.date }.prefix(HistoryRow.limit)))
     }
 
-    private struct Readings {
+    struct Readings: Hashable {
         let weight: Measurement<UnitMass>?
         let weightIsMeasured: Bool
         let heightCentimeters: Double?
@@ -110,19 +139,19 @@ struct LabEntry: Identifiable, Hashable {
         let sex: BiologicalSex?
         let impedanceOhms: Double?
 
-        init(observations: [Observation], profile: Profile?) {
+        init(observations: [Observation], profile: Profile?, used: [EquationInput]) {
             let weightReading = observations.first { $0.metric == .weight }
             weightIsMeasured = weightReading?.origin == .measured
-            if let weightReading, case .scalar(let raw) = weightReading.input, let unit = weightReading.inputUnit.mass {
+            if used.contains(.weight), let weightReading, case .scalar(let raw) = weightReading.input, let unit = weightReading.inputUnit.mass {
                 weight = Measurement(value: raw.value, unit: unit)
             } else {
                 weight = nil
             }
-            heightCentimeters = profile?.inputs.heightCentimeters
+            heightCentimeters = used.contains(.height) ? profile?.inputs.heightCentimeters : nil
             let date = observations.map(\.source.acquiredAt).max()
-            ageYears = date.flatMap { profile?.inputs.ageYears(at: $0) }
-            sex = profile?.inputs.sex
-            if case .scalar(let ohms)? = EquationRegistry.impedanceReading(in: observations)?.value {
+            ageYears = used.contains(.age) ? date.flatMap { profile?.inputs.ageYears(at: $0) } : nil
+            sex = used.contains(.sex) ? profile?.inputs.sex : nil
+            if used.contains(.impedance), case .scalar(let ohms)? = EquationRegistry.impedanceReading(in: observations)?.value {
                 impedanceOhms = ohms.value
             } else {
                 impedanceOhms = nil

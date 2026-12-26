@@ -15,7 +15,8 @@
 | Observation.source | Provider, local source key, acquisition time and optional provider sample ID. Deduplicate within source. |
 | Estimate.model | Required immutable model identifier and version. |
 | Estimate.inputs | Observation references, profile revision and relevant capability snapshot. |
+| Estimate.assumptions | Optional list of the model assumptions in force when the estimate was saved (schema v3). Absent on older rows and shown as not recorded. Never recomputed. |
 | Estimate.result | Optional finite scalar with unit. Unique per model and input revision. |
 | Estimate.reason | Required if result unavailable. Include restrictions and optional quality flags. |
 
-One session owns many observations. Each estimate references its dependencies. Deleting inputs invalidates dependent results. HealthKit export state is keyed by session and source revision. Raw observations remain unchanged by recalculation.
+One session owns many observations. Each estimate references its dependencies. Deleting inputs invalidates dependent results. HealthKit export state is keyed by session and source revision. Raw observations remain unchanged by recalculation. A saved estimate stays inspectable after newer weigh-ins: its value, model version, profile revision (height, birth date, sex), observation references and assumptions are read from storage, never recomputed with newer inputs.

@@ -192,14 +192,15 @@ enum Records {
             sql: """
             INSERT INTO estimate (
                 session_id, model_identifier, model_version, metric, profile_revision_id, capabilities_json, lineage_key,
-                result_value, result_unit, unavailable_restrictions, unavailable_quality_flags
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                result_value, result_unit, unavailable_restrictions, unavailable_quality_flags, assumptions_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             arguments: args(
                 sessionKey, estimate.model.identifier.rawValue, estimate.model.version.rawValue, estimate.metric.rawValue,
                 estimate.inputs.profileRevision?.rawValue.uuidString,
                 try estimate.inputs.capabilities.map { try encoded($0) },
-                lineage, value, unit, restrictions, flags
+                lineage, value, unit, restrictions, flags,
+                try estimate.assumptions.map { try encoded($0) }
             )
         )
         let estimateID = db.lastInsertedRowID
@@ -323,12 +324,14 @@ enum Records {
                     qualityFlags: Set(try flags.map { try Identifier($0) })
                 ))
             }
+            let assumptions: String? = try required("assumptions_json")
             return try Estimate(
                 sessionID: try uuid(try required("session_id")),
                 model: ModelIdentity(identifier: Identifier(try required("model_identifier")), version: Identifier(try required("model_version"))),
                 metric: metric,
                 inputs: inputs,
-                outcome: outcome
+                outcome: outcome,
+                assumptions: try assumptions.map { try decoded([String].self, from: $0) }
             )
         }
     }
