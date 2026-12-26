@@ -35,9 +35,13 @@ struct ScaleWeighInView: View {
         }
         .interactiveDismissDisabled(isSaving || saved)
         .task { await scan() }
+        .sensoryFeedback(.success, trigger: saved) { _, saved in saved }
+        .onChange(of: saved) {
+            if saved { AccessibilityNotification.Announcement(String(localized: "Reading saved")).post() }
+        }
         .task(id: saved) {
             guard saved else { return }
-            try? await Task.sleep(for: .seconds(1.2))
+            try? await Task.sleep(for: .seconds(UIAccessibility.isVoiceOverRunning ? 2.5 : 1.2))
             guard !Task.isCancelled else { return }
             cancel()
         }

@@ -128,3 +128,9 @@ private func estimate(_ dayOffset: Double, _ value: Double, version: String) -> 
     let standardError = try #require(RollingMean.standardError(of: [1, 2, 3], minimumSamples: 3))
     #expect(abs(standardError - 1 / 3.0.squareRoot()) < 1e-12)
 }
+
+@Test func nonPositiveDaysClampToOneDayWithoutCrashing() {
+    let mean = RollingMean(identifier: "rolling-mean-0d", version: 1, days: 0, minimumSamples: 2)
+    #expect(mean.window == day)
+    #expect(mean.summarize([point(0, 70), point(0.5, 72), point(2, 80)]).map(\.kilograms) == [71])
+}

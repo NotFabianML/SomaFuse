@@ -218,6 +218,12 @@ struct ProfileView: View {
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("health-connected")
+                if health.needsAdditionalAccess {
+                    Button { Task { await health.connect() } } label: {
+                        iconLabel("Allow energy and heart rate", systemImage: "heart.text.square")
+                    }
+                    .accessibilityIdentifier("health-allow-more")
+                }
             } else if health.isConnecting {
                 HStack {
                     ProgressView().accessibilityHidden(true)

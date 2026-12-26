@@ -26,6 +26,7 @@ final class HealthConnection {
     private(set) var activeEnergyDays: [DailyValue] = []
     private(set) var restingHeartRateDays: [DailyValue] = []
     private(set) var isConnecting = false
+    private(set) var needsAdditionalAccess = false
     var exportEnabled: Bool {
         didSet { defaults.set(exportEnabled, forKey: Key.export) }
     }
@@ -68,6 +69,7 @@ final class HealthConnection {
         case nil:
             defaults.set(true, forKey: Key.connected)
             status = .connected
+            needsAdditionalAccess = false
             await refreshEnergy()
             await refreshRestingHeartRate()
         case .healthDataUnavailable?:
@@ -119,6 +121,18 @@ final class HealthConnection {
         if exportProblem == .writeFailed, await queue.pendingIdentifiers.isEmpty { exportProblem = nil }
     }
 
+    func refreshAccessNeeds() async {
+        guard isConnected, HKHealthStore.isHealthDataAvailable() else {
+            needsAdditionalAccess = false
+            return
+        }
+        #if DEBUG
+        if FakeHealthFlags.isRequested { return }
+        #endif
+        let needed = await reader.needsAdditionalAccess()
+        needsAdditionalAccess = isConnected && needed
+    }
+
     func eraseExportQueue() async throws {
         exportGeneration += 1
         try await queue.clear()
@@ -136,12 +150,12 @@ final class HealthConnection {
         exportEnabled = false
         defaults.removeObject(forKey: Key.export)
         exportProblem = nil
+        needsAdditionalAccess = false
         workoutFlags = []
         shortSleepFlags = []
     }
 
     func refreshEnergy() async {
-        energyGeneration += 1
         let generation = energyGeneration
         guard isConnected else {
             activeEnergyDays = []
@@ -159,7 +173,6 @@ final class HealthConnection {
     }
 
     func refreshRestingHeartRate() async {
-        restingHeartRateGeneration += 1
         let generation = restingHeartRateGeneration
         guard isConnected else {
             restingHeartRateDays = []
@@ -177,7 +190,6 @@ final class HealthConnection {
     }
 
     func refreshFlags(for readings: [(id: UUID, capturedAt: Date)]) async {
-        flagsGeneration += 1
         let generation = flagsGeneration
         guard isConnected else {
             workoutFlags = []
