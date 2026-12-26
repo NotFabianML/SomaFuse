@@ -1,6 +1,9 @@
 PRODUCT_BUNDLE_IDENTIFIER = org.example.SomaFuse
 #include? "Signing.local.xcconfig"
 PRODUCT_BUNDLE_IDENTIFIER = $(inherited).watchkitapp
+SOMAFUSE_APP_GROUP = group.$(PRODUCT_BUNDLE_IDENTIFIER)
+CODE_SIGN_ENTITLEMENTS = Config/WatchAppGroup.entitlements
+INFOPLIST_FILE = Config/Watch-Info.plist
 INFOPLIST_KEY_WKCompanionAppBundleIdentifier = $(PRODUCT_BUNDLE_IDENTIFIER:base)
 INFOPLIST_KEY_WKApplication = YES
 INFOPLIST_KEY_CFBundleDisplayName = SomaFuse

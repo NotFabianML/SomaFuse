@@ -1,0 +1,79 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld days since last weigh-in" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day since last weigh-in"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days since last weigh-in"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld día desde el último pesaje"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld días desde el último pesaje"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Days since last weigh-in" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Días desde el último pesaje"
+          }
+        }
+      }
+    },
+    "No shared weigh-ins" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay pesajes compartidos"
+          }
+        }
+      }
+    },
+    "Shows how many days have passed since your last weigh-in, without any weight." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra cuántos días han pasado desde tu último pesaje, sin mostrar el peso."
+          }
+        }
+      }
+    },
+    "SomaFuse" : {
+      "shouldTranslate" : false
+    }
+  },
+  "version" : "1.0"
+}
