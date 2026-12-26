@@ -150,7 +150,7 @@ struct LabEntryView: View {
         if !entry.formula.isEmpty {
             LabeledContent("Equation") { Text(verbatim: entry.formula).font(.callout.monospaced()) }
         }
-        LabeledContent("Studied in") { Text(verbatim: entry.population) }
+        LabeledContent("Studied in") { Text(LocalizedStringKey(entry.population)) }
         if let error = entry.publishedError {
             LabeledContent("Typical error") { Text(verbatim: error) }
         }
@@ -291,6 +291,9 @@ private struct HistoryDetailView: View {
                         sex: row.readings.sex,
                         impedanceOhms: row.readings.impedanceOhms
                     )
+                    if !row.hasRecordedInputs {
+                        LabeledContent("Missing inputs") { Text("Not recorded") }
+                    }
                     LabeledContent("Observations used") { Text(row.observationCount, format: .number) }
                     if let assumptions = row.assumptions {
                         ForEach(assumptions, id: \.self) { assumption in

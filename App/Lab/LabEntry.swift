@@ -38,6 +38,7 @@ struct LabEntry: Identifiable, Hashable {
         let readings: Readings
         let observationCount: Int
         let assumptions: [String]?
+        var hasRecordedInputs = true
         var modelChanged = false
         var profileChanged = false
     }
@@ -67,6 +68,9 @@ struct LabEntry: Identifiable, Hashable {
                     else { return nil }
                     let used = estimate.inputs.profileRevision.flatMap { profiles[$0] }
                     let stored = registry.entries.first { $0.model == estimate.model }
+                    let recorded = session.observations.filter { estimate.inputs.observationIDs.contains($0.id) }
+                    let usedInputs = (stored ?? entry).inputs
+                    let needsProfile = !Set(usedInputs).isDisjoint(with: [.height, .age, .sex])
                     return HistoryRow(
                         value: quantity.value.value,
                         version: estimate.model.version,
@@ -74,13 +78,10 @@ struct LabEntry: Identifiable, Hashable {
                         date: max(session.session.time.instant, used?.createdAt ?? .distantPast),
                         measuredAt: session.session.time.instant,
                         isVerified: stored.map { $0.evidence == .verified },
-                        readings: Readings(
-                            observations: registry.consumedObservations(entry, sessionID: session.session.id, in: session.observations),
-                            profile: used,
-                            used: entry.inputs
-                        ),
+                        readings: Readings(observations: recorded, profile: used, used: usedInputs),
                         observationCount: estimate.inputs.observationIDs.count,
-                        assumptions: estimate.assumptions
+                        assumptions: estimate.assumptions,
+                        hasRecordedInputs: recorded.count == estimate.inputs.observationIDs.count && (!needsProfile || used != nil)
                     )
                 }
             }

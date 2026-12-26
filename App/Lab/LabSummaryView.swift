@@ -99,31 +99,36 @@ private struct SummaryCardView: View {
     @Environment(\.displayUnit) private var displayUnit
 
     var body: some View {
-        let entry = card.primary
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline) {
                 Text(card.kind.name).font(.subheadline.weight(.semibold)).foregroundStyle(.mutedText)
                 Spacer()
-                badge(for: entry)
+                badge
             }
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(shown(entry.result ?? 0, entry.metric), format: .number.precision(.fractionLength(entry.metric.fractionDigits)))
-                    .font(.system(.largeTitle, design: .rounded, weight: .semibold))
-                    .monospacedDigit()
-                Text(unitLabel(entry.metric)).foregroundStyle(.mutedText)
+            if let only = card.estimates.first, card.estimates.count == 1 {
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text(shown(only.result ?? 0, only.metric), format: .number.precision(.fractionLength(only.metric.fractionDigits)))
+                        .font(.system(.largeTitle, design: .rounded, weight: .semibold))
+                        .monospacedDigit()
+                    Text(unitLabel(only.metric)).foregroundStyle(.mutedText)
+                }
+            } else {
+                ForEach(card.estimates) { entry in
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text(verbatim: entry.shortName).foregroundStyle(.mutedText)
+                        Spacer()
+                        Text(shown(entry.result ?? 0, entry.metric), format: .number.precision(.fractionLength(entry.metric.fractionDigits)))
+                            .font(.title2.weight(.semibold))
+                            .monospacedDigit()
+                        Text(unitLabel(entry.metric)).foregroundStyle(.mutedText)
+                    }
+                }
             }
             Text(card.kind.meaning).font(.callout)
             if let alternative = card.alternative, let value = alternative.result {
-                let digits = alternative.metric.fractionDigits
-                Group {
-                    if alternative.metric == .totalBodyWater {
-                        Text("\(value, format: .number.precision(.fractionLength(digits))) L of water")
-                    } else {
-                        Text("Another equation: \(shown(value, alternative.metric), format: .number.precision(.fractionLength(digits))) \(unitLabel(alternative.metric))")
-                    }
-                }
-                .font(.callout)
-                .foregroundStyle(.mutedText)
+                Text("\(value, format: .number.precision(.fractionLength(alternative.metric.fractionDigits))) L of water")
+                    .font(.callout)
+                    .foregroundStyle(.mutedText)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -139,10 +144,9 @@ private struct SummaryCardView: View {
         metric.isMass ? displayUnit.mass.symbol : String(localized: metric.unit)
     }
 
-    @ViewBuilder
-    private func badge(for entry: LabEntry) -> some View {
+    private var badge: some View {
         HStack(spacing: 4) {
-            if entry.isVerified {
+            if card.estimates.allSatisfy(\.isVerified) {
                 Image(systemName: "checkmark.seal").foregroundStyle(Color.body)
                 Text("Verified")
             } else {
