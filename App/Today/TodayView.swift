@@ -93,7 +93,9 @@ struct TodayView: View {
                         .accessibilityIdentifier("weigh-scale")
                     Button("Add a manual reading") { sheet = .manualReading }
                         .buttonStyle(.bordered)
-                    Button("Add height (optional)") { sheet = .height }
+                    if !model.showsProfileSetup, model.heightCentimeters == nil {
+                        Button("Add height (optional)") { sheet = .height }
+                    }
                 }
                 .frame(maxWidth: .infinity)
             }
