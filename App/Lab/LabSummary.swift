@@ -83,6 +83,10 @@ enum UnavailableReason: Int, Comparable {
 }
 
 extension LabEntry {
+    var shortName: String {
+        model.identifier.rawValue.split(separator: "-").first.map { $0.capitalized } ?? model.identifier.rawValue
+    }
+
     var summaryReason: UnavailableReason? {
         restrictions.map { restriction in
             switch restriction {
@@ -100,7 +104,7 @@ extension LabEntry {
 
 struct SummaryCard: Identifiable {
     let kind: SummaryKind
-    let primary: LabEntry
+    let estimates: [LabEntry]
     let alternative: LabEntry?
     let detail: [LabEntry]
 
@@ -128,9 +132,10 @@ struct LabSummary {
             let matching = entries.filter { kind.metrics.contains($0.metric) }
             let available = matching.filter { $0.result != nil }
             let candidates = available.filter { $0.metric == kind.primaryMetric }
-            if let primary = candidates.first(where: { $0.model == EquationRegistry.wu }) ?? candidates.first {
-                let alternative = candidates.first { $0.id != primary.id } ?? available.first { $0.metric != kind.primaryMetric }
-                cards.append(SummaryCard(kind: kind, primary: primary, alternative: alternative, detail: available))
+            if !candidates.isEmpty {
+                let estimates = candidates.sorted { $0.model.identifier.rawValue < $1.model.identifier.rawValue }
+                let alternative = available.first { $0.metric != kind.primaryMetric }
+                cards.append(SummaryCard(kind: kind, estimates: estimates, alternative: alternative, detail: available))
             } else if let reason = matching.compactMap(\.summaryReason).min() {
                 reasons[reason, default: []].append(kind)
             }

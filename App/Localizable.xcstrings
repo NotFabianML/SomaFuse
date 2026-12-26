@@ -321,6 +321,36 @@
         }
       }
     },
+    "Adults 18 y and older. Litres from weight, height, age and sex, taken as 1 kg per litre. Research use only." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adultos de 18 años o más. Litros a partir de peso, estatura, edad y sexo, tomados como 1 kg por litro. Solo para investigación."
+          }
+        }
+      }
+    },
+    "Adults 18-86 y, whole-body (hand-to-foot) resistance against MRI, while this scale measures foot-to-foot. Skeletal muscle mass, not a vendor muscle value. Research use only." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adultos de 18 a 86 años, resistencia de cuerpo completo (mano a pie) frente a resonancia magnética, mientras que esta báscula mide de pie a pie. Masa muscular esquelética, no un valor de músculo del fabricante. Solo para investigación."
+          }
+        }
+      }
+    },
+    "Adults 19-78 y. Resting energy expenditure in kcal/day from weight, height, age and sex." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adultos de 19 a 78 años. Gasto energético en reposo en kcal/día a partir de peso, estatura, edad y sexo."
+          }
+        }
+      }
+    },
     "After a workout" : {
       "localizations" : {
         "es" : {
@@ -357,16 +387,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todas las lecturas"
-          }
-        }
-      }
-    },
-    "Another equation: %@ %@" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otra ecuación: %@ %@"
           }
         }
       }
@@ -741,6 +761,16 @@
         }
       }
     },
+    "Elite athletes, n = 142, age 22.9 ± 5.0 y, 50 kHz phase-sensitive impedance against a four-compartment model. Applied to ages 18-40 y. Not a default for the general population. Research use only." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atletas de élite, n = 142, edad 22,9 ± 5,0 años, impedancia sensible a la fase a 50 kHz frente a un modelo de cuatro compartimentos. Se aplica de 18 a 40 años. No es un valor por defecto para la población general. Solo para investigación."
+          }
+        }
+      }
+    },
     "Enter a valid number." : {
       "localizations" : {
         "es" : {
@@ -901,6 +931,16 @@
         }
       }
     },
+    "Fat mass divided by weight times 100, from Wu fat-free mass of the same reading. Inherits the Wu population and error." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa grasa dividida entre el peso por 100, a partir de la masa libre de grasa de Wu de la misma lectura. Hereda la población y el error de Wu."
+          }
+        }
+      }
+    },
     "Fat-free mass" : {
       "localizations" : {
         "es" : {
@@ -997,6 +1037,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puntuación de salud"
+          }
+        }
+      }
+    },
+    "Healthy Asian adults and adolescents, n = 554, age 16-75 y, BMI 15.8-43.1 kg/m2. Foot-to-foot 50 kHz impedance against DXA. Uses height in cm, weight in kg, age in years, sex and impedance in ohm. Research use only." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adultos y adolescentes asiáticos sanos, n = 554, de 16 a 75 años, IMC 15,8-43,1 kg/m2. Impedancia pie a pie a 50 kHz frente a DXA. Usa estatura en cm, peso en kg, edad en años, sexo e impedancia en ohmios. Solo para investigación."
           }
         }
       }
@@ -1307,6 +1357,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Medido por la báscula"
+          }
+        }
+      }
+    },
+    "Missing inputs" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos faltantes"
           }
         }
       }
@@ -2181,16 +2241,6 @@
         }
       }
     },
-    "Uncertainty of the average" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Incertidumbre del promedio"
-          }
-        }
-      }
-    },
     "Typical error" : {
       "localizations" : {
         "es" : {
@@ -2207,6 +2257,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No disponible"
+          }
+        }
+      }
+    },
+    "Uncertainty of the average" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incertidumbre del promedio"
           }
         }
       }
@@ -2301,6 +2361,16 @@
         }
       }
     },
+    "Watson total body water divided by weight times 100. Adults 18 y and older." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agua corporal total de Watson dividida entre el peso por 100. Adultos de 18 años o más."
+          }
+        }
+      }
+    },
     "Weigh barefoot on the scale" : {
       "localizations" : {
         "es" : {
@@ -2351,12 +2421,42 @@
         }
       }
     },
+    "Weight at BMI 22 kg/m2 for your height. A population convention, not a target." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso con un IMC de 22 kg/m2 para tu estatura. Es una convención poblacional, no una meta."
+          }
+        }
+      }
+    },
+    "Weight in kg divided by squared height in metres from validated cm. No category, diagnosis or threshold." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso en kg dividido entre la estatura al cuadrado en metros, a partir de cm validados. Sin categoría, diagnóstico ni umbral."
+          }
+        }
+      }
+    },
     "Weight input" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Peso usado"
+          }
+        }
+      }
+    },
+    "Weight minus Wu fat-free mass from the same reading. Inherits the Wu population and error." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso menos la masa libre de grasa de Wu de la misma lectura. Hereda la población y el error de Wu."
           }
         }
       }
