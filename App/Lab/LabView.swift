@@ -1,4 +1,5 @@
 import SomaFuseCore
+import SomaFuseHealthContext
 import SomaFuseScience
 import SwiftUI
 
@@ -24,13 +25,14 @@ struct LabView: View {
                     .accessibilityIdentifier("lab-mode")
                     .padding([.horizontal, .top])
                     if mode == .summary {
-                        LabSummaryView(summary: LabSummary(entries: model.lab))
+                        LabSummaryView(summary: LabSummary(entries: model.lab), energy: dailyEnergy)
                     } else {
                         technicalList
                     }
                 }
             }
             .navigationTitle("Lab")
+            .task { await model.health.refreshEnergy() }
             .sheet(isPresented: $editingHeight) {
                 HeightEntryView(
                     current: model.heightCentimeters,
@@ -42,6 +44,15 @@ struct LabView: View {
                 )
             }
         }
+    }
+
+    private var dailyEnergy: DailyEnergyEstimate? {
+        DailyEnergyEstimate.make(
+            basalKilocalories: model.lab.first { $0.model == EquationRegistry.cunningham }?.result,
+            activeDays: model.health.activeEnergyDays,
+            now: .now,
+            calendar: .current
+        )
     }
 
     private var technicalList: some View {

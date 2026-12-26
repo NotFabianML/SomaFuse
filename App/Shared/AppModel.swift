@@ -84,6 +84,7 @@ final class AppModel {
     func resumeHealth() async {
         guard state == .ready else { return }
         await health.refreshFlags(for: readings.map { ($0.id, $0.capturedAt) })
+        await health.refreshEnergy()
         await health.resumeExport()
     }
 

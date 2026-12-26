@@ -2393,6 +2393,118 @@
         }
       }
     },
+    "watchContext.energy.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimated total daily energy"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gasto energético diario total estimado"
+          }
+        }
+      }
+    },
+    "watchContext.energy.bmr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimated basal metabolic rate"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasa metabólica basal estimada"
+          }
+        }
+      }
+    },
+    "watchContext.energy.active" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mean daily active energy"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promedio diario de energía activa"
+          }
+        }
+      }
+    },
+    "watchContext.energy.coverage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d of 7 days with data"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%d de 7 días con datos"
+          }
+        }
+      }
+    },
+    "watchContext.restingHeartRate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resting heart rate"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frecuencia cardíaca en reposo"
+          }
+        }
+      }
+    },
+    "watchContext.restingHeartRate.axis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resting heart rate (bpm)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frecuencia cardíaca en reposo (lpm)"
+          }
+        }
+      }
+    },
+    "watchContext.purpose" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read active energy for Lab and resting heart rate for Trends."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer la energía activa para el laboratorio y la frecuencia cardíaca en reposo para las tendencias."
+          }
+        }
+      }
+    },
     "Weigh barefoot on the scale" : {
       "localizations" : {
         "es" : {
