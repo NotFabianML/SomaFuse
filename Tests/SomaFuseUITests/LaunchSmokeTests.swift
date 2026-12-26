@@ -136,6 +136,7 @@ final class LaunchSmokeTests: XCTestCase {
         let fatFree = Self.scrollTo(app, app.descendants(matching: .any)["summary-card-fatFreeMass"])
         XCTAssertTrue(fatFree.waitForExistence(timeout: 5), "Fat-free mass card missing")
         XCTAssertTrue(fatFree.label.contains("Wu") && fatFree.label.contains("Matias"), "Missing equal rows: \(fatFree.label)")
+        XCTAssertFalse(fatFree.label.contains("Stock app formula"), "Stock lean body mass appeared in Summary: \(fatFree.label)")
 
         Self.openLab(app, mode: "Technical")
         let wu = Self.labEntry(app, "lab-entry-wu-2015-ffm")
@@ -187,8 +188,11 @@ final class LaunchSmokeTests: XCTestCase {
         XCTAssertTrue(app.buttons["edit-height"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["edit-height"].label.contains("5 ft 9 in"), "Missing imperial height: \(app.buttons["edit-height"].label)")
         Self.openLab(app, mode: "Summary")
-        let reference = app.descendants(matching: .any)["summary-card-referenceWeight"]
+        let reference = Self.scrollTo(app, app.descendants(matching: .any)["summary-card-referenceWeight"])
         XCTAssertTrue(reference.waitForExistence(timeout: 5) && reference.label.contains("lb"), "Mass card not in pounds")
+        reference.tap()
+        let detail = Self.labEntry(app, "lab-entry-bmi-22-reference-weight")
+        XCTAssertTrue(detail.waitForExistence(timeout: 5) && detail.label.contains("lb"), "Mass detail not in pounds")
         app.terminate()
     }
 
