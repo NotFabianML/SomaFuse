@@ -111,3 +111,10 @@ Open gates include confirming real workout and short-sleep markers, refreshing T
 - [ ] Before distribution, verify program membership, license compatibility, support and privacy URLs, App Privacy answers, screenshots with synthetic data, hardware review instructions and demo access. Resolve or document each finding. No approval guarantee.
 
 [Apple account guide](https://developer.apple.com/help/account/basics/about-your-developer-account/) · [Provisioning capabilities](https://developer.apple.com/help/account/reference/supported-capabilities-ios/) · [HealthKit setup](https://developer.apple.com/documentation/Xcode/configuring-healthkit-access)
+
+## 0.2.0 release record
+
+- Date: 2026-12-26. Source: develop at 5c2b421 plus this release note.
+- Full UI suite: 13 of 13 tests pass on an erased iPhone 17 Pro simulator, iOS 27.3, in 10 min 49 s.
+- Release build: no `SOMAFUSE_FAKE` or `SOMAFUSE_LOG_FRAMES` strings. It bundles the watch app, GRDB and xiaomi_mi_scale notices and the privacy manifest. Size 11 MB.
+- Not run: physical device checks for reminders, the Health read prompt for active energy and resting heart rate, and the watch app on real hardware. iPhone-to-watch delivery is unverified on the simulator.

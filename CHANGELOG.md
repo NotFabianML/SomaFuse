@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.2.0
+
+### Added
+
+- Set an optional weekly weigh-in reminder.
+- See estimated total daily energy in Lab.
+- Overlay resting heart rate in Trends with Apple Health data.
+- Share your latest confirmed weigh-in and weight change with the Apple Watch app from Profile.
+
+### Changed
+
+- Find your way with distinct section colors and see live feedback during scale weigh-ins.
+- Open all readings from one link on Today, and see next steps when Lab or Trends is empty.
+- See the rolling average window directly in Trends.
+- Load and switch date ranges faster in Trends.
+
+### Fixed
+
+- Trends VoiceOver reads values in your chosen display unit.
+- Trends labels standard deviation and removes duplicate formula comparisons.
+
+### Developer
+
+- Pull requests run a smoke tier. The full UI suite runs weekly.
+- UI tests are split into focused test classes.
+
+### Known limits
+
+- iPhone-to-watch delivery is unverified on the simulator.
+- The watch complication is deferred.
+- Physical device checks are pending for reminders, the Health read prompt and the watch.
+
 ## 0.1.0 personal alpha (2026-12-26)
 
 ### Added
