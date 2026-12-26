@@ -27,3 +27,22 @@ import Testing
     #expect(LastWeighIn.date(in: defaults) == nil)
     #expect(!LastWeighIn.store(nil, in: defaults))
 }
+
+@Test func faceWeightExistsOnlyWhileOptedInAndClearResetsIt() throws {
+    let suite = "LastWeighInTests.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    let summary = WatchSummary(kilograms: 71, date: .now, previousKilograms: nil, unit: .pound)
+    LastWeighIn.storeFaceWeight(summary, in: defaults)
+    #expect(LastWeighIn.faceWeight(in: defaults) == nil)
+    LastWeighIn.setFaceWeightEnabled(true, in: defaults)
+    LastWeighIn.storeFaceWeight(summary, in: defaults)
+    #expect(try #require(LastWeighIn.faceWeight(in: defaults)).unit == .pounds)
+    LastWeighIn.setFaceWeightEnabled(false, in: defaults)
+    #expect(defaults.object(forKey: LastWeighIn.faceKilogramsKey) == nil)
+    LastWeighIn.setFaceWeightEnabled(true, in: defaults)
+    LastWeighIn.storeFaceWeight(summary, in: defaults)
+    LastWeighIn.clear(in: defaults)
+    #expect(LastWeighIn.faceWeight(in: defaults) == nil)
+    #expect(!LastWeighIn.isFaceWeightEnabled(in: defaults))
+}
