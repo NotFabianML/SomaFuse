@@ -10,9 +10,19 @@ extension HealthConnection {
         )
         guard canWrite() else { return }
         switch outcome {
-        case .pending: exportProblem = .writeFailed
+        case .pending: await markPending(canWrite: canWrite)
         case .written, .alreadyWritten: exportProblem = nil
         case .rejected: break
+        }
+    }
+
+    private func markPending(canWrite: @MainActor @Sendable () -> Bool) async {
+        let authorized = await writer.isSharingAuthorized
+        guard canWrite() else { return }
+        if !authorized {
+            exportProblem = .notAuthorized
+        } else if exportProblem == nil {
+            exportProblem = .writeFailed
         }
     }
 }
