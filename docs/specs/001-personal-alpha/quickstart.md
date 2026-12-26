@@ -12,6 +12,14 @@ xcodebuild test -project SomaFuse.xcodeproj -scheme SomaFuse \
 
 Set `SIMULATOR_UDID` to an available identifier from the first command. The smoke test launches Today in English and Spanish using simulator signing. For physical launch, renewal and the separate HealthKit signing probe, use the [personal build steps](../../RELEASE.md#personal-iphone-build).
 
+## Simulator verification
+
+Set `SOMAFUSE_FAKE_SCALE=1` in the Xcode scheme’s Run environment for a Debug build. Start a scale weigh-in in Today and confirm it. The fake scale replays a synthetic Mi Scale weigh-in (70 kg, 500 ohms) through the real `MeasurementSession`.
+
+`testFakeScaleWeighInShowsImpedanceEstimates` covers saving the weigh-in and showing impedance estimates in Lab. A simulator check with Health export enabled recorded a SomaFuse weight in Health > Metabolic Health > Weight.
+
+The replay uses no Bluetooth. It cannot verify the physical scale’s measurement frequency or electrodes.
+
 ## T013 to T015 Apple Health wiring
 
 ```sh
