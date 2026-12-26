@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import SomaFuseWatchSync
 import WatchConnectivity
+import WidgetKit
 
 @Observable
 final class SummaryReceiver: NSObject {
@@ -12,13 +13,24 @@ final class SummaryReceiver: NSObject {
         case ready(WatchSummary)
     }
 
-    private(set) var state = State.empty
+    private(set) var state = State.empty {
+        didSet { shareLastWeighIn() }
+    }
+
+    private(set) var showsWeightOnFace = LastWeighIn.isFaceWeightEnabled(in: LastWeighIn.sharedDefaults)
+
+    func setShowsWeightOnFace(_ enabled: Bool) {
+        showsWeightOnFace = enabled
+        LastWeighIn.setFaceWeightEnabled(enabled, in: LastWeighIn.sharedDefaults)
+        shareLastWeighIn()
+    }
 
     override init() {
         super.init()
         #if DEBUG
         if ProcessInfo.processInfo.environment["SOMAFUSE_FAKE_WATCH_SUMMARY"] == "1" {
-            state = .ready(WatchSummary(kilograms: 71, date: .now.addingTimeInterval(-86_400), previousKilograms: 72, unit: .kilogram))
+            state = .ready(WatchSummary(kilograms: 71, date: .now.addingTimeInterval(-2 * 86_400), previousKilograms: 72, unit: .kilogram))
+            shareLastWeighIn()
             return
         }
         #endif
@@ -28,6 +40,27 @@ final class SummaryReceiver: NSObject {
         }
         WCSession.default.delegate = self
         WCSession.default.activate()
+    }
+
+    private func shareLastWeighIn() {
+        let summary: WatchSummary? = switch state {
+        case .ready(let summary), .phoneUnavailable(let summary?): summary
+        default: nil
+        }
+        let defaults = LastWeighIn.sharedDefaults
+        let before = LastWeighIn.faceWeight(in: defaults)
+        LastWeighIn.storeFaceWeight(summary, in: defaults)
+        let dateChanged = LastWeighIn.store(summary?.date, in: defaults)
+        if dateChanged || before != LastWeighIn.faceWeight(in: defaults) {
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+    }
+
+    private func resetIfCleared(_ cleared: Bool) {
+        guard cleared else { return }
+        showsWeightOnFace = false
+        LastWeighIn.clear(in: LastWeighIn.sharedDefaults)
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     nonisolated private static func state(for dictionary: [String: Any], activated: Bool) -> State {
@@ -45,11 +78,19 @@ final class SummaryReceiver: NSObject {
 extension SummaryReceiver: WCSessionDelegate {
     nonisolated func session(_ session: WCSession, activationDidCompleteWith state: WCSessionActivationState, error: Error?) {
         let next = Self.state(for: session.receivedApplicationContext, activated: state == .activated)
-        Task { @MainActor in self.state = next }
+        let cleared = WatchContext(session.receivedApplicationContext) == .cleared
+        Task { @MainActor in
+            self.state = next
+            resetIfCleared(cleared)
+        }
     }
 
     nonisolated func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
         let next = Self.state(for: applicationContext, activated: true)
-        Task { @MainActor in state = next }
+        let cleared = WatchContext(applicationContext) == .cleared
+        Task { @MainActor in
+            state = next
+            resetIfCleared(cleared)
+        }
     }
 }

@@ -14,6 +14,7 @@ Setup uses a free Xcode Personal Team. TestFlight and App Store distribution are
 
 3. Open `SomaFuse.xcodeproj`, select the shared `SomaFuse` scheme and the iPhone, then Run. The default build should open Today without Health or Bluetooth prompts. Bluetooth is requested only when you tap Weigh with scale. It is the entitlement-free foundation for the future scale workflow.
 4. Personal Team provisioning profiles expire seven days from issuance. Rebuild and install over the existing app with the same team and bundle ID. Confirm the app still opens after renewal and check container continuity once storage ships. Keep profiles and signing details local. [Apple developer account overview](https://developer.apple.com/help/account/basics/about-your-developer-account/#enable-a-personal-team-in-xcode)
+5. If a Personal Team build fails to provision the watch App Group, add `SOMAFUSE_WATCH_APP_GROUP = NO` to the ignored `Config/Signing.local.xcconfig`. The watch app and its complication then build without the App Group, and the complication shows its placeholder.
 
 ### HealthKit signing probe
 
@@ -118,3 +119,10 @@ Open gates include confirming real workout and short-sleep markers, refreshing T
 - Full UI suite: 13 of 13 tests pass on an erased iPhone 17 Pro simulator, iOS 27.3, in 10 min 49 s.
 - Release build: no `SOMAFUSE_FAKE` or `SOMAFUSE_LOG_FRAMES` strings. It bundles the watch app, GRDB and xiaomi_mi_scale notices and the privacy manifest. Size 11 MB.
 - Not run: physical device checks for reminders, the Health read prompt for active energy and resting heart rate, and the watch app on real hardware. iPhone-to-watch delivery is unverified on the simulator.
+
+## 0.3.0 release record
+
+- Date: 2026-12-26. Source: develop at 80bb8ff plus this release note.
+- Full UI suite: 13 of 13 tests pass on an erased iPhone 17 Pro simulator, iOS 27.3, in 10 minutes.
+- Release build: no `SOMAFUSE_FAKE` strings. It bundles the watch app with its `SomaFuseWatchWidget` extension. Size 11 MB.
+- Not run: physical checks for the watch, the complication, App Group provisioning, reminders and the Health read prompt.

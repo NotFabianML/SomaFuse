@@ -1,8 +1,12 @@
 # Watch app · feature 004 (V2)
 
-Approved for build on 2026-12-26 under the owner's V2 green light · Part of [#22](https://github.com/NotFabianML/SomaFuse/issues/22) · [V2 evaluation](../../ROADMAP.md#v2-evaluation-watch-companion-and-widgets-t022) · [Privacy design](../../PRIVACY.md).
+Status: US1 built in 0.2.0, US2 days-only complication built ([#165](https://github.com/NotFabianML/SomaFuse/issues/165)) · Part of [#22](https://github.com/NotFabianML/SomaFuse/issues/22) · [V2 evaluation](../../ROADMAP.md#v2-evaluation-watch-companion-and-widgets-t022) · [Privacy design](../../PRIVACY.md).
 
-Status: US1 built on the simulator (glance and phone opt-in). US2 complication deferred. US3 needs no code. WatchConnectivity delivery between simulators and physical signing, installation and pairing (SC05) are unverified.
+US1 (glance and phone opt-in) was built on the simulator. US3 needs no code. WatchConnectivity delivery between simulators and physical signing, installation and pairing (SC05) are unverified.
+
+US2 adds the `SomaFuseWatchWidget` WidgetKit extension embedded in the watch app. It supports circular, rectangular and inline accessory families. Circular and inline show only the day count. The rectangular family also shows the latest weight in the display unit only while the face opt-in is on. The watch app shares the last weigh-in date with the extension, plus the weight and unit while the face opt-in is on, through the App Group `group.<watch app bundle id>`, which `Config/Watch.xcconfig` and `Config/WatchWidget.xcconfig` derive from the bundle id. Clearing the summary removes the date and reloads timelines. The "Show weight on watch face" toggle lives in the watch app, defaults off and is stored in the App Group. Turning it off removes the shared weight, and a clear context removes the weight and resets the opt-in. App Groups on a free Personal Team still need checking on a device.
+
+Simulator delivery check, 2026-12-26, iOS 27.3 and watchOS 27.3 pair recreated with `simctl pair` and `pair_activate`: the pair reports active and connected and the iPhone `wcd` logs `isPaired: YES`, but it fails `fetchInstalledApplicationsForPairedDevice due to NSXPCConnectionInvalid` because `com.apple.appconduitd.device-connection` is missing. The embedded watch app never auto-installs. Installed directly, the watch `wcd` logs `Failed to get applicationInfo for client with communicationID org.example.SomaFuse.watchkitapp`, so no context arrives. Delivery stays open for a physical pair.
 
 The iPhone is the only source of truth. The watch displays a copy of the latest weigh-in summary.
 
