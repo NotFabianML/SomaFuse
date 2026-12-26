@@ -5,6 +5,7 @@ struct TodayView: View {
     let showTrends: () -> Void
     @State private var sheet: Sheet?
     @State private var pendingDeletion: Reading?
+    @State private var manualSaves = 0
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private static let historyLimit = 14
@@ -30,12 +31,14 @@ struct TodayView: View {
                     }
                 }
         }
+        .sensoryFeedback(.success, trigger: manualSaves)
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .manualReading:
                 ManualWeightEntryView(
                     save: { entry in
                         try await model.save(entry)
+                        manualSaves += 1
                         self.sheet = nil
                     },
                     cancel: { self.sheet = nil }

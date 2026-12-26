@@ -63,10 +63,12 @@ struct ProfileView: View {
             Button { editingHeight = true } label: {
                 LabeledContent("Height") { heightText }
             }
+            .foregroundStyle(.primary)
             .accessibilityIdentifier("edit-height")
             Button { editingBirthDate = true } label: {
                 LabeledContent("Birth date") { birthDateText }
             }
+            .foregroundStyle(.primary)
             .accessibilityIdentifier("edit-birth-date")
             Picker("Sex", selection: sexBinding) {
                 Text("Not set").tag(BiologicalSex?.none)

@@ -6,6 +6,7 @@ import SwiftUI
 struct LabSummaryView: View {
     let summary: LabSummary
     let energy: DailyEnergyEstimate?
+    let addHeight: () -> Void
     @Environment(\.displayUnit) private var displayUnit
 
     var body: some View {
@@ -102,6 +103,11 @@ struct LabSummaryView: View {
                     }
                 }
                 .accessibilityElement(children: .combine)
+                if row.reason == .addHeight {
+                    Button("Add height", systemImage: "ruler", action: addHeight)
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("summary-add-height")
+                }
             }
         }
         .summaryCardStyle()

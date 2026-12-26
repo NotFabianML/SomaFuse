@@ -87,6 +87,7 @@ enum TrendWindow: Int, CaseIterable, Identifiable {
 
 struct TrendsView: View {
     let model: AppModel
+    let showToday: () -> Void
     @AppStorage("trendsWindowDays") private var windowDays = TrendWindow.seven.rawValue
     @AppStorage("trendsRange") private var rangeID = TrendRange.quarter.rawValue
     @State private var metricID = TrendMetric.weight.rawValue
@@ -150,11 +151,15 @@ struct TrendsView: View {
                 description: Text("Local storage could not be opened. Existing readings were not changed.")
             )
         case .ready where model.readings.isEmpty:
-            ContentUnavailableView(
-                "No trend yet",
-                systemImage: "chart.xyaxis.line",
-                description: Text("Add readings to see them over time.")
-            )
+            ContentUnavailableView {
+                Label("No trend yet", systemImage: "chart.xyaxis.line")
+            } description: {
+                Text("Add readings to see them over time.")
+            } actions: {
+                Button("Go to Today", action: showToday)
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("trends-go-today")
+            }
         case .ready:
             trends
         }
@@ -169,13 +174,19 @@ struct TrendsView: View {
         }
         .pickerStyle(.segmented)
         .accessibilityIdentifier("range-picker")
-        Picker("Average window", selection: $windowDays) {
-            ForEach(TrendWindow.allCases) { option in
-                Text("\(option.rawValue) d").tag(option.rawValue)
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Average window")
+                .font(.footnote)
+                .foregroundStyle(.mutedText)
+                .accessibilityHidden(true)
+            Picker("Average window", selection: $windowDays) {
+                ForEach(TrendWindow.allCases) { option in
+                    Text("\(option.rawValue) d").tag(option.rawValue)
+                }
             }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("window-picker")
         }
-        .pickerStyle(.segmented)
-        .accessibilityIdentifier("window-picker")
     }
 
     private func rollingWeight(_ points: [TrendPoint], start: Date) -> [RollingPoint] {
