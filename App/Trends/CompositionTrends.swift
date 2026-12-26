@@ -128,7 +128,7 @@ struct CompositionTrendsSections: View {
                             )
                             .foregroundStyle(line.color.opacity(0.18))
                             .accessibilityLabel(Text("Uncertainty of the average"))
-                            .accessibilityValue(Text(verbatim: point.standardError.formatted(.number.precision(.fractionLength(fractionDigits)))))
+                            .accessibilityValue(Text(verbatim: value(point.standardError, line.unit).formatted(.number.precision(.fractionLength(fractionDigits)))))
                         }
                     }
                     ForEach(windows, id: \.self) { point in
@@ -139,8 +139,8 @@ struct CompositionTrendsSections: View {
                         )
                         .foregroundStyle(line.color)
                         .lineStyle(StrokeStyle(lineWidth: 3))
-                        .accessibilityLabel(Text(verbatim: "\(line.name), \(window.rawValue)-day average"))
-                        .accessibilityValue(Text(verbatim: point.mean.formatted(.number.precision(.fractionLength(fractionDigits)))))
+                        .accessibilityLabel(Text("\(line.name), \(window.rawValue)-day average"))
+                        .accessibilityValue(Text(verbatim: value(point.mean, line.unit).formatted(.number.precision(.fractionLength(fractionDigits)))))
                     }
                 }
                 ForEach(line.inRange(from: start).estimates, id: \.self) { estimate in
@@ -225,7 +225,11 @@ struct CompositionTrendsSections: View {
         } header: {
             Text("Differences between formulas").foregroundStyle(.mutedText)
         } footer: {
-            Text("Differences between formulas, not accuracy. Accuracy needs a reference measurement such as DXA.").foregroundStyle(.mutedText)
+            VStack(alignment: .leading) {
+                Text("Mean ± SD of A − B")
+                Text("Differences between formulas, not accuracy. Accuracy needs a reference measurement such as DXA.")
+            }
+            .foregroundStyle(.mutedText)
         }
     }
 }
