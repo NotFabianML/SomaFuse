@@ -10,5 +10,7 @@ extension Color {
 }
 
 extension ShapeStyle where Self == Color {
+    static var onBody: Color { Color(UIColor { $0.userInterfaceStyle == .dark ? .black : .white }) }
+
     static var mutedText: Color { Color.primary.opacity(0.7) }
 }

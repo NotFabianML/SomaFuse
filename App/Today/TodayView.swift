@@ -78,7 +78,7 @@ struct TodayView: View {
                 } description: {
                     Text("Readings stay on this iPhone. No account is needed.")
                 } actions: {
-                    Button("Weigh with scale") { sheet = .scale }
+                    Button { sheet = .scale } label: { Text("Weigh with scale").foregroundStyle(.onBody) }
                         .buttonStyle(.borderedProminent)
                         .accessibilityIdentifier("weigh-scale")
                     Button("Add a manual reading") { sheet = .manualReading }
@@ -116,7 +116,7 @@ struct TodayView: View {
             }
             .safeAreaInset(edge: .bottom) {
                 Button { sheet = .scale } label: {
-                    Text("Weigh with scale").frame(maxWidth: .infinity)
+                    Text("Weigh with scale").foregroundStyle(.onBody).frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)

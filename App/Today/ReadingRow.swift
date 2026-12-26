@@ -29,14 +29,19 @@ struct ReadingRow: View {
     private func changeLabel(_ change: Double) -> some View {
         let rounded = (change * 100).rounded() / 100
         if rounded == 0 {
-            Label("No change since previous reading", systemImage: "equal")
+            changeRow(systemImage: "equal") { Text("No change since previous reading") }
         } else {
-            Label {
+            changeRow(systemImage: rounded > 0 ? "arrow.up.right" : "arrow.down.right") {
                 Text("\(signed(.abbreviated, rounded)) since previous reading")
-            } icon: {
-                Image(systemName: rounded > 0 ? "arrow.up.right" : "arrow.down.right")
             }
             .accessibilityLabel(Text("\(signed(.wide, rounded)) since previous reading"))
+        }
+    }
+
+    private func changeRow(systemImage: String, @ViewBuilder text: () -> some View) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Image(systemName: systemImage).accessibilityHidden(true)
+            text().fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -56,7 +61,10 @@ struct ReadingRow: View {
                     .accessibilityIdentifier("reading-change")
             }
             detailLayout {
-                Label { Text(reading.origin.label) } icon: { Image(systemName: reading.origin.systemImage) }
+                HStack(spacing: 6) {
+                    Image(systemName: reading.origin.systemImage).accessibilityHidden(true)
+                    Text(reading.origin.label)
+                }
                 Spacer(minLength: 0)
                 Text(reading.capturedAt, format: .dateTime.day().month().year().hour().minute())
             }

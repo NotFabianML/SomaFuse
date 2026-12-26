@@ -96,17 +96,22 @@ struct LabSummaryView: View {
 
 private struct SummaryCardView: View {
     let card: SummaryCard
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var layout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 4))
+    }
     @Environment(\.displayUnit) private var displayUnit
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline) {
+            layout {
                 Text(card.kind.name).font(.subheadline.weight(.semibold)).foregroundStyle(.mutedText)
-                Spacer()
+                if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                 badge
             }
             if let only = card.estimates.first, card.estimates.count == 1 {
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                layout {
                     Text(shown(only.result ?? 0, only.metric), format: .number.precision(.fractionLength(only.metric.fractionDigits)))
                         .font(.system(.largeTitle, design: .rounded, weight: .semibold))
                         .monospacedDigit()
@@ -114,9 +119,9 @@ private struct SummaryCardView: View {
                 }
             } else {
                 ForEach(card.estimates) { entry in
-                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    layout {
                         Text(verbatim: entry.shortName).foregroundStyle(.mutedText)
-                        Spacer()
+                        if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                         Text(shown(entry.result ?? 0, entry.metric), format: .number.precision(.fractionLength(entry.metric.fractionDigits)))
                             .font(.title2.weight(.semibold))
                             .monospacedDigit()

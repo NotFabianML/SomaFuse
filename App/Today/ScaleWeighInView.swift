@@ -74,7 +74,7 @@ struct ScaleWeighInView: View {
                         if isSaving {
                             ProgressView().frame(maxWidth: .infinity)
                         } else {
-                            Text("This reading is mine").frame(maxWidth: .infinity)
+                            Text("This reading is mine").foregroundStyle(.onBody).frame(maxWidth: .infinity)
                         }
                     }
                     .buttonStyle(.borderedProminent)
