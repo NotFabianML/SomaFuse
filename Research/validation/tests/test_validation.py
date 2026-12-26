@@ -4,13 +4,14 @@ from pathlib import Path
 
 from validation.bmi import body_mass_index
 from validation.deidentify import deidentify
-from validation.derived_composition import watson_body_water_percentage, wu_fat_outputs
+from validation.derived_composition import watson_body_water_percentage, wu_fat_outputs, wu_index_outputs
 from validation.holdout import temporal_split
 from validation.mifflin import mifflin_st_jeor_resting_energy
 from validation.bmi_reference_weight import bmi_reference_weight
 from validation.watson import watson_total_body_water
 from validation.janssen import janssen_skeletal_muscle
 from validation.matias import matias_fat_free_mass
+from validation.mi_fit_stock import INPUT_OUTSIDE_RANGE, MISSING_INPUT, mi_fit_stock
 from validation.metrics import paired_metrics, repeatability
 from validation.trends import summarize
 from validation.wu import wu_fat_free_mass
@@ -211,6 +212,32 @@ class DerivedCompositionParityTests(unittest.TestCase):
                 water_percent, reason = watson_body_water_percentage(*inputs)
                 self.assertIsNone(reason)
                 self.assertAlmostEqual(water_percent, case["expected_water_percent"], delta=1e-9)
+                indices = wu_index_outputs(*inputs, case["impedance_ohm"])
+                for actual, key in zip(indices, ("expected_ffmi", "expected_fmi", "expected_cunningham_kcal")):
+                    if case[key] is None:
+                        self.assertIsNone(actual, key)
+                    else:
+                        self.assertAlmostEqual(actual, case[key], delta=1e-9, msg=key)
+
+
+class MiFitStockParityTests(unittest.TestCase):
+    def test_reference_matches_original_stock_code_fixture(self):
+        fixture = json.loads((FIXTURES / "mi_fit_stock_cases.json").read_text(encoding="utf-8"))
+        self.assertTrue(fixture["synthetic"])
+        for case in fixture["cases"]:
+            with self.subTest(case=case["id"]):
+                outputs, reason = mi_fit_stock(
+                    case["weight_kg"], case["height_cm"], case["age_years"], case["sex"], case["impedance_ohm"]
+                )
+                self.assertIsNone(reason)
+                self.assertEqual(set(outputs), set(case["expected"]))
+                for key, expected in case["expected"].items():
+                    self.assertAlmostEqual(outputs[key], expected, delta=1e-9, msg=key)
+
+    def test_refuses_inputs_beyond_stock_limits(self):
+        for weight, height, age in ((70, 221, 30), (9, 175, 30), (201, 175, 30), (70, 175, 100)):
+            self.assertEqual(mi_fit_stock(weight, height, age, "M", 500), (None, INPUT_OUTSIDE_RANGE))
+        self.assertEqual(mi_fit_stock(70, 175, 30, "M", None), (None, MISSING_INPUT))
 
 
 class TrendsParityTests(unittest.TestCase):

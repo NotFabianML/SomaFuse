@@ -25,6 +25,9 @@ public struct EquationRegistry: Sendable {
     public static let janssen = model("janssen-2000-smm", "unverified")
     public static let mifflin = model("mifflin-st-jeor-1990", "unverified")
     public static let referenceWeight = model("bmi-22-reference-weight", "unverified")
+    public static let wuFatFreeMassIndex = model("wu-2015-ffmi", "unverified")
+    public static let wuFatMassIndex = model("wu-2015-fmi", "unverified")
+    public static let cunningham = model("cunningham-1980-bmr", "unverified")
 
     public static let v1: EquationRegistry = {
         let cdc = Citation(title: "CDC · About BMI", url: link("https://www.cdc.gov/bmi/about/index.html"))
@@ -39,6 +42,8 @@ public struct EquationRegistry: Sendable {
         let watson = Citation(title: "Watson et al. · total body water volumes for adult males and females, Am J Clin Nutr 33:27", url: link("https://doi.org/10.1093/ajcn/33.1.27"))
         let janssen = Citation(title: "Janssen et al. · skeletal muscle mass by bioelectrical impedance, J Appl Physiol 89:465", url: link("https://doi.org/10.1152/jappl.2000.89.2.465"))
         let mifflin = Citation(title: "Mifflin et al. · predictive equation for resting energy expenditure, Am J Clin Nutr 51:241", url: link("https://doi.org/10.1093/ajcn/51.2.241"))
+        let vanItallie = Citation(title: "VanItallie et al. · height-normalized indices of the body's fat-free mass and fat mass, Am J Clin Nutr 52(6):953-959", url: link("https://doi.org/10.1093/ajcn/52.6.953"))
+        let cunningham = Citation(title: "Cunningham · a reanalysis of the factors influencing basal metabolic rate in normal adults, Am J Clin Nutr 33(11):2372-2374", url: link("https://doi.org/10.1093/ajcn/33.11.2372"))
         let litreAssumption = "1 L of body water counted as 1 kg"
         let wuRequirement = SignalRequirement(
             electrodePath: .footToFoot,
@@ -168,7 +173,7 @@ public struct EquationRegistry: Sendable {
                 citations: [janssen],
                 assumptions: [
                     "impedance magnitude used as resistance",
-                    "Published with whole-body (hand-to-foot) resistance; this scale measures foot-to-foot"
+                    "Hand-to-foot equation applied to foot-to-foot impedance; expect a systematic difference."
                 ]
             ),
             EquationEntry(
@@ -181,6 +186,37 @@ public struct EquationRegistry: Sendable {
                 citations: [mifflin]
             ),
             EquationEntry(
+                model: Self.wuFatFreeMassIndex,
+                metric: .fatFreeMassIndex,
+                evidence: .unverified,
+                calculation: .wu2015FatFreeMassIndex,
+                requirement: wuRequirement,
+                population: "Wu fat-free mass divided by squared height in metres. Inherits the Wu population and error.",
+                citations: [vanItallie, wu],
+                source: Self.wu
+            ),
+            EquationEntry(
+                model: Self.wuFatMassIndex,
+                metric: .fatMassIndex,
+                evidence: .unverified,
+                calculation: .wu2015FatMassIndex,
+                requirement: wuRequirement,
+                population: "Weight minus Wu fat-free mass, divided by squared height in metres. Inherits the Wu population and error.",
+                citations: [vanItallie, wu],
+                source: Self.wu
+            ),
+            EquationEntry(
+                model: Self.cunningham,
+                metric: .restingEnergy,
+                evidence: .unverified,
+                calculation: .cunningham1980RestingEnergy,
+                requirement: wuRequirement,
+                population: "Reanalysis of 223 adults from Harris and Benedict's 1919 metabolism studies.",
+                citations: [cunningham, wu],
+                source: Self.wu,
+                assumptions: ["Lean body mass taken from the Wu 2015 fat-free mass estimate."]
+            ),
+            EquationEntry(
                 model: Self.referenceWeight,
                 metric: .referenceWeight,
                 evidence: .unverified,
@@ -189,19 +225,19 @@ public struct EquationRegistry: Sendable {
                 population: "Weight at BMI 22 kg/m2 for your height. A population convention, not a target.",
                 citations: [cdc]
             )
-        ]
+        ] + stockEntries
         guard let registry = try? EquationRegistry(entries: entries) else { preconditionFailure("duplicate registry model") }
         return registry
     }()
 
-    private static func model(_ identifier: String, _ version: String) -> ModelIdentity {
+    static func model(_ identifier: String, _ version: String) -> ModelIdentity {
         guard let id = try? Identifier(identifier), let ver = try? Identifier(version) else {
             preconditionFailure("blank registry identifier")
         }
         return ModelIdentity(identifier: id, version: ver)
     }
 
-    private static func link(_ text: String) -> URL {
+    static func link(_ text: String) -> URL {
         guard let url = URL(string: text) else { preconditionFailure("invalid registry citation") }
         return url
     }
@@ -247,6 +283,7 @@ enum QualityFlag: String {
     case ageOutOfRange = "age-outside-published-range"
     case bodyMassIndexOutOfRange = "body-mass-index-outside-published-range"
     case impedanceOutsidePlausibleRange = "impedance-outside-plausible-range"
+    case inputOutsideStockRange = "input-outside-stock-app-range"
 }
 
 extension EquationRegistry {

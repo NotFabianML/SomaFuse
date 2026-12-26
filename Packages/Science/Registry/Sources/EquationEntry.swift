@@ -14,6 +14,7 @@ public struct Citation: Hashable, Sendable {
 public enum EvidenceStatus: String, Hashable, Sendable {
     case verified
     case unverified
+    case stockCompatible
 }
 
 public enum Calculation: String, Hashable, Sendable {
@@ -27,12 +28,33 @@ public enum Calculation: String, Hashable, Sendable {
     case janssen2000SkeletalMuscle
     case mifflinStJeor1990RestingEnergy
     case bodyMassIndex22ReferenceWeight
+    case wu2015FatFreeMassIndex
+    case wu2015FatMassIndex
+    case cunningham1980RestingEnergy
+    case miFitStockFatPercentage
+    case miFitStockWaterPercentage
+    case miFitStockBoneMass
+    case miFitStockMuscleMass
+    case miFitStockProteinPercentage
+    case miFitStockVisceralFat
+    case miFitStockBasalMetabolism
+    case miFitStockMetabolicAge
+    case miFitStockIdealWeight
+    case miFitStockLeanBodyMass
+    case miFitStockBodyType
+    case miFitStockBodyScore
     case notImplemented
 
     var inputs: [EquationInput] {
         switch self {
         case .bodyMassIndex: [.weight, .height]
-        case .wu2015FatFreeMass, .matias2021FatFreeMass, .wu2015FatMass, .wu2015FatPercentage: [.weight, .height, .age, .sex, .impedance]
+        case .wu2015FatFreeMass, .matias2021FatFreeMass, .wu2015FatMass, .wu2015FatPercentage, .wu2015FatFreeMassIndex, .wu2015FatMassIndex,
+             .cunningham1980RestingEnergy, .miFitStockFatPercentage, .miFitStockWaterPercentage, .miFitStockBoneMass, .miFitStockMuscleMass,
+             .miFitStockProteinPercentage, .miFitStockVisceralFat, .miFitStockMetabolicAge, .miFitStockLeanBodyMass, .miFitStockBodyType,
+             .miFitStockBodyScore:
+            [.weight, .height, .age, .sex, .impedance]
+        case .miFitStockBasalMetabolism: [.weight, .height, .age, .sex]
+        case .miFitStockIdealWeight: [.height, .sex]
         case .watson1980TotalBodyWater, .watson1980BodyWaterPercentage, .mifflinStJeor1990RestingEnergy: [.weight, .height, .age, .sex]
         case .janssen2000SkeletalMuscle: [.height, .age, .sex, .impedance]
         case .bodyMassIndex22ReferenceWeight: [.height]
@@ -52,6 +74,21 @@ public enum Calculation: String, Hashable, Sendable {
         case .janssen2000SkeletalMuscle: "SMM = 0.401 H² / R + 3.825 S − 0.071 A + 5.102"
         case .mifflinStJeor1990RestingEnergy: "10 W + 6.25 H − 5 A + 5 (M) or − 161 (F)"
         case .bodyMassIndex22ReferenceWeight: "22 × H²"
+        case .wu2015FatFreeMassIndex: "FFM / H²"
+        case .wu2015FatMassIndex: "FM / H², FM = W − FFM"
+        case .cunningham1980RestingEnergy: "BMR = 500 + 22 × LBM (kg)"
+        case .miFitStockFatPercentage: "Fat % = (1 − (LBM − c) k / W) × 100"
+        case .miFitStockWaterPercentage: "TBW % = 0.7 (100 − fat %) × k"
+        case .miFitStockBoneMass: "Bone = −(b − 0.05158 LBM) ± 0.1"
+        case .miFitStockMuscleMass: "Muscle = W − fat % W − bone"
+        case .miFitStockProteinPercentage: "Protein % = muscle / W × 100 − water %"
+        case .miFitStockVisceralFat: "Sex-specific weight, height and age polynomial"
+        case .miFitStockBasalMetabolism: "Sex-specific linear in W, H, A"
+        case .miFitStockMetabolicAge: "Sex-specific linear in H, W, A, Z"
+        case .miFitStockIdealWeight: "M: 0.7 (H − 80) · F: 0.6 (H − 70)"
+        case .miFitStockLeanBodyMass: "LBM = 0.09058 H² / 100 + 0.32 W + 12.226 − 0.0068 Z − 0.0542 A"
+        case .miFitStockBodyType: "3 × fat tier + muscle tier + 1, nine classes"
+        case .miFitStockBodyScore: "100 − sum of eight deductions"
         case .notImplemented: ""
         }
     }

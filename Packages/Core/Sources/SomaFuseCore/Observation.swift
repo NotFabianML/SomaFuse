@@ -16,15 +16,27 @@ public enum Metric: String, Hashable, Sendable, Codable {
     case resistance
     case reactance
     case phaseAngle
+    case boneMass
+    case leanBodyMass
+    case proteinPercentage
+    case visceralFatLevel
+    case metabolicAge
+    case bodyType
+    case bodyScore
+    case fatFreeMassIndex
+    case fatMassIndex
 
     public var dimension: MeasurementDimension {
         switch self {
-        case .weight, .fatFreeMass, .fatMass, .totalBodyWater, .muscleMass, .skeletalMuscleMass, .referenceWeight: .mass
-        case .bodyMassIndex: .bodyMassIndex
-        case .bodyFatPercentage, .bodyWaterPercentage: .ratio
+        case .weight, .fatFreeMass, .fatMass, .totalBodyWater, .muscleMass, .skeletalMuscleMass, .referenceWeight, .boneMass, .leanBodyMass: .mass
+        case .bodyMassIndex, .fatFreeMassIndex, .fatMassIndex: .bodyMassIndex
+        case .bodyFatPercentage, .bodyWaterPercentage, .proteinPercentage: .ratio
         case .restingEnergy: .energyRate
         case .impedanceMagnitude, .resistance, .reactance: .resistance
         case .phaseAngle: .angle
+        case .visceralFatLevel, .bodyType: .level
+        case .metabolicAge: .age
+        case .bodyScore: .score
         }
     }
 
@@ -36,6 +48,9 @@ public enum Metric: String, Hashable, Sendable, Codable {
         case .resistance: .ohm
         case .angle: .degree
         case .energyRate: .kilocaloriePerDay
+        case .level: .level
+        case .age: .year
+        case .score: .point
         }
     }
 

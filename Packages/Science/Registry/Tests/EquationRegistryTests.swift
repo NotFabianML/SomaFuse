@@ -265,7 +265,7 @@ private func flags(_ evaluation: EquationEvaluation) throws -> Set<Identifier> {
 
     @Test func everyUnverifiedEntryCitesRepositoryEvidence() throws {
         let unverified = EquationRegistry.v1.entries.filter { $0.evidence == .unverified }
-        #expect(unverified.count == 12)
+        #expect(unverified.count == 15)
         for entry in unverified {
             #expect(!entry.citations.isEmpty)
             #expect(!entry.population.isEmpty)

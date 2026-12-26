@@ -14,6 +14,9 @@ private struct DerivedCompositionCase: Decodable {
     let expectedFatPercent: Double?
     let fatUnavailableReason: String?
     let expectedWaterPercent: Double
+    let expectedFfmi: Double?
+    let expectedFmi: Double?
+    let expectedCunninghamKcal: Double?
 }
 
 private struct DerivedCompositionFixture: Decodable {
@@ -51,6 +54,9 @@ private struct DerivedCompositionFixture: Decodable {
                 (EquationRegistry.wuFatMass, fixtureCase.expectedFatMassKg, .kilogram),
                 (EquationRegistry.wuFatPercentage, fixtureCase.expectedFatPercent, .percent),
                 (EquationRegistry.watsonPercentage, fixtureCase.expectedWaterPercent, .percent),
+                (EquationRegistry.wuFatFreeMassIndex, fixtureCase.expectedFfmi, .kilogramPerSquareMeter),
+                (EquationRegistry.wuFatMassIndex, fixtureCase.expectedFmi, .kilogramPerSquareMeter),
+                (EquationRegistry.cunningham, fixtureCase.expectedCunninghamKcal, .kilocaloriePerDay),
             ]
             for (model, expected, unit) in outputs {
                 let context = "\(fixtureCase.id) / \(model.identifier.rawValue)"

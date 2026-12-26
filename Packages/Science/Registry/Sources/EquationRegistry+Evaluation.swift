@@ -127,11 +127,11 @@ extension EquationRegistry {
     }
 
     private static func canAssumeFrequency(_ entry: EquationEntry) -> Bool {
-        entry.evidence == .unverified && entry.requirement.frequencyHertz != nil
+        entry.evidence == .stockCompatible || (entry.evidence == .unverified && entry.requirement.frequencyHertz != nil)
     }
 
     func assumptions(for entry: EquationEntry, flags: Set<QualityFlag>) -> [String] {
-        guard flags.contains(.frequenciesUnknown), Self.canAssumeFrequency(entry) else {
+        guard flags.contains(.frequenciesUnknown), entry.requirement.frequencyHertz != nil, Self.canAssumeFrequency(entry) else {
             return entry.assumptions
         }
         return entry.assumptions + ["Frequency assumed to be 50 kHz from community firmware analysis; not confirmed for this scale."]

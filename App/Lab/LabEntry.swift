@@ -189,6 +189,15 @@ extension Metric {
         case .resistance: "Resistance"
         case .reactance: "Reactance"
         case .phaseAngle: "Phase angle"
+        case .boneMass: "Bone mass"
+        case .leanBodyMass: "Lean body mass"
+        case .proteinPercentage: "Protein share of weight"
+        case .visceralFatLevel: "Visceral fat level"
+        case .metabolicAge: "Metabolic age"
+        case .bodyType: "Body type"
+        case .bodyScore: "Body score"
+        case .fatFreeMassIndex: "Fat-free mass index"
+        case .fatMassIndex: "Fat mass index"
         }
     }
 }
@@ -210,8 +219,11 @@ extension Restriction {
 extension Metric {
     var unit: LocalizedStringResource {
         switch self {
-        case .bodyMassIndex: "kg/m²"
-        case .bodyFatPercentage, .bodyWaterPercentage: "%"
+        case .bodyMassIndex, .fatFreeMassIndex, .fatMassIndex: "kg/m²"
+        case .bodyFatPercentage, .bodyWaterPercentage, .proteinPercentage: "%"
+        case .visceralFatLevel, .bodyType: "level"
+        case .metabolicAge: "years"
+        case .bodyScore: "points"
         case .totalBodyWater: "L"
         case .restingEnergy: "kcal/day"
         default: "kg"

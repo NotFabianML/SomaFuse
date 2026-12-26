@@ -98,15 +98,19 @@ extension EquationRegistry {
     ) throws -> EstimateOutcome {
         let isMale = sex.map { $0 == .male }
         switch calculation {
-        case .wu2015FatFreeMass, .wu2015FatMass, .wu2015FatPercentage:
+        case .wu2015FatFreeMass, .wu2015FatMass, .wu2015FatPercentage, .wu2015FatFreeMassIndex, .wu2015FatMassIndex, .cunningham1980RestingEnergy:
             let outcome = try WuFatFreeMass.evaluate(
                 WuFatFreeMassInputs(weightKilograms: weight, heightCentimeters: height, ageYears: age, sex: sex, impedanceOhms: ohms)
             )
-            guard case .available(let fatFree) = outcome, let weight else { return outcome }
+            guard case .available(let fatFree) = outcome, let weight, let height else { return outcome }
             let fatMass = weight - fatFree.value.value
+            let squaredMeters = height * height / 10_000
             switch calculation {
             case .wu2015FatMass: return try quantity(fatMass, .kilogram)
             case .wu2015FatPercentage: return try quantity(fatMass / weight * 100, .percent)
+            case .wu2015FatFreeMassIndex: return try quantity(fatFree.value.value / squaredMeters, .kilogramPerSquareMeter)
+            case .wu2015FatMassIndex: return try quantity(fatMass / squaredMeters, .kilogramPerSquareMeter)
+            case .cunningham1980RestingEnergy: return try quantity(500 + 22 * fatFree.value.value, .kilocaloriePerDay)
             default: return outcome
             }
         case .matias2021FatFreeMass:
@@ -152,12 +156,14 @@ extension EquationRegistry {
             } catch {
                 return try refusal(age: false, height: error == .invalidHeight)
             }
+        case .miFitStockFatPercentage, .miFitStockWaterPercentage, .miFitStockBoneMass, .miFitStockMuscleMass, .miFitStockProteinPercentage, .miFitStockVisceralFat, .miFitStockBasalMetabolism, .miFitStockMetabolicAge, .miFitStockIdealWeight, .miFitStockLeanBodyMass, .miFitStockBodyType, .miFitStockBodyScore:
+            return try miFitStockOutcome(calculation, weight: weight, height: height, age: age, isMale: isMale, ohms: ohms)
         case .bodyMassIndex, .notImplemented:
             return try refusal(age: false, height: false)
         }
     }
 
-    private func quantity(_ value: Double, _ unit: MeasurementUnit) throws -> EstimateOutcome {
+    func quantity(_ value: Double, _ unit: MeasurementUnit) throws -> EstimateOutcome {
         guard value.isFinite, value >= 0 else {
             return try refused(value.isFinite ? .negativeResult : .nonFiniteResult, restriction: .unsupportedModel)
         }
@@ -170,7 +176,7 @@ extension EquationRegistry {
         return try refused(.nonFiniteResult, restriction: .unsupportedModel)
     }
 
-    private func refused(_ flag: QualityFlag, restriction: Restriction) throws -> EstimateOutcome {
+    func refused(_ flag: QualityFlag, restriction: Restriction) throws -> EstimateOutcome {
         .unavailable(try UnavailableReason(restrictions: [restriction], qualityFlags: [Self.flag(flag)]))
     }
 }
