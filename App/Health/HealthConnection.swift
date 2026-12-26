@@ -43,6 +43,9 @@ final class HealthConnection {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         status = defaults.bool(forKey: Key.connected) ? .connected : .notConnected
+        #if DEBUG
+        if FakeHealthFlags.isRequested { status = .connected }
+        #endif
         exportEnabled = defaults.bool(forKey: Key.export)
         queue = WeightExportQueue(writer: writer, persistence: WeightExportFileStore.standard)
     }
@@ -135,6 +138,12 @@ final class HealthConnection {
             shortSleepFlags = []
             return
         }
+        #if DEBUG
+        if FakeHealthFlags.isRequested {
+            (workoutFlags, shortSleepFlags) = FakeHealthFlags.flags(for: readings)
+            return
+        }
+        #endif
         let weighIns = readings.map { (id: $0.id, at: $0.capturedAt) }
         async let workouts = reader.workoutFlags(weighIns: weighIns, deviceTimeZone: .current)
         async let shortSleep = reader.shortSleepFlags(weighIns: weighIns, deviceTimeZone: .current)
