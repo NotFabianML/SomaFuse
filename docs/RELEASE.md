@@ -49,6 +49,8 @@ Full item-by-item review with evidence and open gaps: [COMPLIANCE.md](COMPLIANCE
 - Fixed: secondary text, section headers and footers used the system secondary color and failed or nearly failed contrast. They now use `.mutedText` (primary at 70% opacity). The default blue tint failed contrast on links and Profile buttons. `RootView` now tints with the `Color.body` green, which has light and dark variants.
 - Filtered in the test, each by a named predicate: contrast of rows scrolled under the floating tab bar (the glass overlay, not the row); Dynamic Type reports on system section headers, footers and the Health toggle label at the default size only, which the XXXL pass does not repeat; text clipped reports for the wrapping Today reading row, where XXXL screenshots show full layout.
 - Device only: VoiceOver audio and rotor order, Switch Control, real Dynamic Type and Reduce Transparency on an iPhone, Spanish audit pass.
+- #128 fixed layout at the largest text size and improved prominent button contrast in dark mode. The full UI suite, including `performAccessibilityAudit()`, passed on a freshly erased simulator (#128).
+- At the largest text size, the pinned weigh-in area covers about 30% of Today. The Trends y-axis unit touches the top tick. Reduce Transparency and VoiceOver audio could not be tested on the simulator.
 
 ## Device profiling record
 
