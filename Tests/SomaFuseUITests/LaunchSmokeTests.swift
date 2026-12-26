@@ -126,7 +126,7 @@ final class LaunchSmokeTests: XCTestCase {
         XCTAssertTrue(latest.waitForExistence(timeout: 5), "No saved reading")
         XCTAssertTrue(latest.label.contains("70 kilograms"), "Missing scale value: \(latest.label)")
 
-        app.tabBars.buttons["Lab"].tap()
+        Self.openLab(app, mode: "Summary")
         let fatFree = app.descendants(matching: .any)["summary-card-fatFreeMass"]
         XCTAssertTrue(fatFree.waitForExistence(timeout: 5), "Fat-free mass card missing")
         XCTAssertTrue(fatFree.label.contains("Wu") && fatFree.label.contains("Matias"), "Missing equal rows: \(fatFree.label)")
