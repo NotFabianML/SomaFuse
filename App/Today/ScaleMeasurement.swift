@@ -23,7 +23,7 @@ struct ScaleMeasurement: Hashable, Sendable {
         impedanceOhms = candidate.impedanceOhms
         arrivedAt = .now
         timeZone = .current
-        sourceLabel = "Mi Body Composition Scale 2 \(candidate.sender.uuidString.suffix(4))"
+        sourceLabel = "Mi Body Composition Scale 2"
         sessionID = UUID()
         observationIDs = [UUID(), UUID()]
     }

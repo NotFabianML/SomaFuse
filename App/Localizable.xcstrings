@@ -2479,6 +2479,26 @@
         }
       }
     },
+    "Still measuring…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midiendo…"
+          }
+        }
+      }
+    },
+    "Turn on to confirm this reading is yours." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actívalo para confirmar que esta lectura es tuya."
+          }
+        }
+      }
+    },
     "This reading is mine" : {
       "localizations" : {
         "es" : {

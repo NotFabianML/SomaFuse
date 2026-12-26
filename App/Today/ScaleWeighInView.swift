@@ -97,10 +97,17 @@ struct ScaleWeighInView: View {
                     }
                     Text("Source: \(measurement.sourceLabel)")
                         .accessibilityIdentifier("scale-source")
-                } footer: {
-                    Text("Someone else may have stepped on this scale. Save the reading only if it is yours.")
                 }
-                Section {
+            }
+            .safeAreaInset(edge: .bottom) {
+                VStack(spacing: 12) {
+                    Text("Someone else may have stepped on this scale. Save the reading only if it is yours.")
+                        .font(.footnote)
+                        .foregroundStyle(.mutedText)
+                        .multilineTextAlignment(.center)
+                    if saveFailed {
+                        ErrorLabel(message: "The reading could not be saved. Try again.")
+                    }
                     Button {
                         Task { await submit(measurement) }
                     } label: {
@@ -117,11 +124,9 @@ struct ScaleWeighInView: View {
                         .frame(maxWidth: .infinity)
                         .disabled(isSaving || saved)
                         .accessibilityIdentifier("scale-discard")
-                } footer: {
-                    if saveFailed {
-                        ErrorLabel(message: "The reading could not be saved. Try again.")
-                    }
                 }
+                .padding()
+                .background(.bar)
             }
             .transition(phaseTransition)
         case .failed(let failure, let message):
