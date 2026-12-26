@@ -17,6 +17,22 @@
         }
       }
     },
+    "%@, %lld-day average" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %lld-day average"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, promedio de %lld días"
+          }
+        }
+      }
+    },
     "%@ L of water" : {
       "localizations" : {
         "es" : {
@@ -3063,6 +3079,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diferencias entre fórmulas"
+          }
+        }
+      }
+    },
+    "Mean ± SD of A − B" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mean ± SD of A − B"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Media ± DE de A − B"
           }
         }
       }

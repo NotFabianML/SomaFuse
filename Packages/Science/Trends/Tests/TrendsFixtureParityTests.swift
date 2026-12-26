@@ -123,6 +123,25 @@ private func loadFixture() throws -> TrendsFixture {
         }
     }
 
+    @Test func pairedDifferencesKeepLastValuePerSession() throws {
+        let first = ModelSeries(name: "A", values: [
+            SessionValue(sessionID: sessionID(1), value: 99),
+            SessionValue(sessionID: sessionID(1), value: 5),
+            SessionValue(sessionID: sessionID(2), value: 8)
+        ])
+        let second = ModelSeries(name: "B", values: [
+            SessionValue(sessionID: sessionID(1), value: 99),
+            SessionValue(sessionID: sessionID(1), value: 4),
+            SessionValue(sessionID: sessionID(2), value: 5)
+        ])
+
+        #expect(pairedDifferences(series: [first, second]).isEmpty)
+        let pair = try #require(pairedDifferences(series: [first, second], minimumSessions: 2).first)
+        #expect(pair.sessionCount == 2)
+        #expect(pair.mean == 2)
+        #expect(pair.standardDeviation == Double(2).squareRoot())
+    }
+
     @Test func pairedDifferencesMatchSharedPythonFixture() throws {
         let fixture = try loadFixture()
         for comparison in fixture.comparisons {
