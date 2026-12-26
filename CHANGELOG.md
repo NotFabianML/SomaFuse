@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.5.0
+
+### Added
+
+- Scale + watch metrics (spec 005), read from Apple Health with no watch app:
+  - VO2 max per kg of fat-free mass, for following your own changes over time.
+  - An energy balance indicator from your weight trend. It needs 10 weigh-ins over 14 days.
+  - Weigh-in context: the previous night's sleep, HRV, resting heart rate and wrist temperature change.
+- Reading detail: tap a reading on Today or All readings to see its context.
+- Lab cards show the change since the previous reading. The color follows whether the change is favorable for that metric (green or orange), and weight and BMI stay neutral.
+- Delete all on the All readings screen, with a confirmation.
+
+### Changed
+
+- Removed the watch glance app, the days-since complication and the face weight. Apple Watch data still comes in through Apple Health.
+- Delete confirmations point at the reading you swiped, and Delete all opens from its button, on Today and on All readings.
+- Apple Health asks for VO2 max, HRV, wrist temperature and sleep.
+
+### Fixed
+
+- Swiping a reading on Today no longer crashes the app.
+
 ## 0.4.0
 
 ### Added

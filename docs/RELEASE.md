@@ -142,3 +142,9 @@ Open gates include confirming real workout and short-sleep markers, refreshing T
 - Date: 2026-12-26. Source: develop after #194. Includes #186, #190, #191, #193 and #194.
 - UI tests: #193 and #194 each passed all 14 UI tests on the simulator before merging. The release commit was built, and the fake-scale weigh-in test passed on it.
 - Not run: physical device checks.
+
+## 0.5.0 release record
+
+- Date: 2026-12-26. Source: develop. Includes #199 to #215.
+- UI tests: CaptureUITests (6), LabUITests (4) and the accessibility audit passed on the simulator for each merged PR. Health package tests (16) and Science tests passed.
+- Device: the owner checked swipe-delete on an iPhone, with no crash. The new Health metrics have not been checked with real data.
