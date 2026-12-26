@@ -10,24 +10,37 @@ enum LabMode: String, CaseIterable {
 
 struct LabView: View {
     let model: AppModel
+    let showToday: () -> Void
     @State private var editingHeight = false
     @AppStorage("labMode") private var mode = LabMode.summary
 
     var body: some View {
         NavigationStack {
             StoreStateView(state: model.state) {
-                VStack(spacing: 0) {
-                    Picker("Lab view", selection: $mode) {
-                        Text("Summary").tag(LabMode.summary)
-                        Text("Technical").tag(LabMode.technical)
+                if model.readings.isEmpty {
+                    ContentUnavailableView {
+                        Label("No readings yet", systemImage: "scalemass")
+                    } description: {
+                        Text("Weigh in to see estimates.")
+                    } actions: {
+                        Button("Go to Today", action: showToday)
+                            .buttonStyle(.bordered)
+                            .accessibilityIdentifier("lab-go-today")
                     }
-                    .pickerStyle(.segmented)
-                    .accessibilityIdentifier("lab-mode")
-                    .padding([.horizontal, .top])
-                    if mode == .summary {
-                        LabSummaryView(summary: LabSummary(entries: model.lab), energy: dailyEnergy) { editingHeight = true }
-                    } else {
-                        technicalList
+                } else {
+                    VStack(spacing: 0) {
+                        Picker("Lab view", selection: $mode) {
+                            Text("Summary").tag(LabMode.summary)
+                            Text("Technical").tag(LabMode.technical)
+                        }
+                        .pickerStyle(.segmented)
+                        .accessibilityIdentifier("lab-mode")
+                        .padding([.horizontal, .top])
+                        if mode == .summary {
+                            LabSummaryView(summary: LabSummary(entries: model.lab), energy: dailyEnergy) { editingHeight = true }
+                        } else {
+                            technicalList
+                        }
                     }
                 }
             }
