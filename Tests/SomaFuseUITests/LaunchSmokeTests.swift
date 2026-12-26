@@ -81,14 +81,14 @@ final class LaunchSmokeTests: XCTestCase {
         }
         app.tabBars.buttons["Profile"].tap()
 
-        app.buttons["Export JSON"].tap()
+        Self.scrollTo(app, app.buttons["Export JSON"]).tap()
         XCTAssertTrue(app.buttons["export-create"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["Share export"].exists, "Export created before the user asked")
         app.buttons["export-create"].tap()
         XCTAssertTrue(app.buttons["Share export"].waitForExistence(timeout: 5))
         app.buttons["Done"].tap()
 
-        app.buttons["erase-all"].tap()
+        Self.scrollTo(app, app.buttons["erase-all"]).tap()
         app.buttons["Erase"].firstMatch.tap()
         app.tabBars.buttons["Today"].tap()
         XCTAssertTrue(app.staticTexts["No measurements yet"].waitForExistence(timeout: 5))
@@ -371,12 +371,29 @@ final class LaunchSmokeTests: XCTestCase {
         idle.switches.firstMatch.tap()
         XCTAssertTrue(app.switches["reminder-toggle-pending"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["reminder-day"].exists)
-        app.buttons["erase-all"].tap()
+        Self.scrollTo(app, app.buttons["erase-all"]).tap()
         app.buttons["Erase"].firstMatch.tap()
         let cleared = app.switches["reminder-toggle-idle"]
         XCTAssertTrue(cleared.waitForExistence(timeout: 5))
         XCTAssertEqual(cleared.value as? String, "0")
         XCTAssertFalse(app.descendants(matching: .any)["reminder-day"].exists)
+        app.terminate()
+    }
+
+    @MainActor
+    func testWatchSharingDefaultsOffAndEraseTurnsItOff() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launch()
+        app.tabBars.buttons["Profile"].tap()
+        let toggle = Self.scrollTo(app, app.switches["watch-share"])
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        XCTAssertEqual(toggle.value as? String, "0")
+        toggle.switches.firstMatch.tap()
+        XCTAssertEqual(toggle.value as? String, "1")
+        Self.scrollTo(app, app.buttons["erase-all"]).tap()
+        app.buttons["Erase"].firstMatch.tap()
+        let off = expectation(for: NSPredicate(format: "value == '0'"), evaluatedWith: app.switches["watch-share"])
+        wait(for: [off], timeout: 5)
         app.terminate()
     }
 

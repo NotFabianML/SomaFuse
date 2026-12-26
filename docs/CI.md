@@ -67,3 +67,7 @@ DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer xcodebuild test \
 - `.claude/agents/somafuse-worker.md` holds the standing rules for implementation agents. Agents leave the shared status docs (`tasks.md`, `quickstart.md`, `RELEASE.md`, `PRIVACY.md`) to one batched docs update per merge round, which avoids repeated merge conflicts.
 - `.claude/scripts/xcstrings-merge.py` resolves `App/Localizable.xcstrings` conflicts during a merge with a key-level three-way merge. Run it from the conflicted worktree, then build and run the UI suite before committing.
 - `.claude/scripts/board.sh "<Status>" <issues...>` moves items on the SomaFuse Roadmap board (Todo, In Progress, Done). Run it when work starts and after each merge.
+
+## Watch
+
+The `SomaFuse` app target embeds the `SomaFuseWatch` app and builds it for the matching watchOS SDK. The test action and UI tests need no watch simulator or pairing. The build needs the watchOS SDK shipped with Xcode. If the hosted image lacks the watchOS platform, the app build fails before tests run.

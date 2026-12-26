@@ -23,6 +23,7 @@ struct ProfileView: View {
                 healthSection
                     .disabled(model.state != .ready)
                 reminderSection
+                watchSection
                 dataSection
             }
             .navigationTitle("Profile")
@@ -95,6 +96,7 @@ struct ProfileView: View {
                 }
             }
             .accessibilityIdentifier("units-picker")
+            .onChange(of: displayUnit) { model.watch.resend() }
         } header: {
             Text("Units").foregroundStyle(.tint)
         }
@@ -130,6 +132,18 @@ struct ProfileView: View {
             Text("Reminders").foregroundStyle(.tint)
         } footer: {
             Text("A notification that says it is time to weigh in. It never shows your readings.").foregroundStyle(.mutedText)
+        }
+    }
+
+    private var watchSection: some View {
+        let watch = model.watch
+        return Section {
+            Toggle("Show on Apple Watch", isOn: Binding(get: { watch.isEnabled }, set: { watch.setEnabled($0) }))
+                .accessibilityIdentifier("watch-share")
+        } header: {
+            Text("Apple Watch").foregroundStyle(.tint)
+        } footer: {
+            Text("Share your latest weigh-in and weight change with your Apple Watch.").foregroundStyle(.mutedText)
         }
     }
 

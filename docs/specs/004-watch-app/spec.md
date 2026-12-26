@@ -2,6 +2,8 @@
 
 Approved for build on 2026-12-26 under the owner's V2 green light · Part of [#22](https://github.com/NotFabianML/SomaFuse/issues/22) · [V2 evaluation](../../ROADMAP.md#v2-evaluation-watch-companion-and-widgets-t022) · [Privacy design](../../PRIVACY.md).
 
+Status: US1 built on the simulator (glance and phone opt-in). US2 complication deferred. US3 needs no code. WatchConnectivity delivery between simulators and physical signing, installation and pairing (SC05) are unverified.
+
 The iPhone is the only source of truth. The watch displays a copy of the latest weigh-in summary.
 
 ## User stories and independent acceptance tests

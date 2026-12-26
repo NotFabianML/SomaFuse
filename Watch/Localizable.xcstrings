@@ -1,0 +1,56 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Latest weigh-in" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último pesaje"
+          }
+        }
+      }
+    },
+    "Change since last weigh-in" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambio desde el pesaje anterior"
+          }
+        }
+      }
+    },
+    "No shared weigh-ins" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay pesajes compartidos"
+          }
+        }
+      }
+    },
+    "Weigh-in unavailable" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesaje no disponible"
+          }
+        }
+      }
+    },
+    "iPhone unavailable" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone no disponible"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
