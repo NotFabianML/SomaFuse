@@ -31,7 +31,7 @@ struct CompositionEstimate: Hashable {
     }
 
     var seriesName: String {
-        isStock ? String(localized: "Stock app formula") : model.shortName
+        isStock ? String(localized: "From your scale's app") : model.shortName
     }
 
     var modelEstimate: ModelEstimate {

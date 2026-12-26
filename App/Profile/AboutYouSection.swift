@@ -17,12 +17,12 @@ struct AboutYouSection: View {
     var body: some View {
         Section {
             Button { editing = .height } label: {
-                LabeledContent("Height") { heightText }
+                LabeledContent("Height") { disclosure { heightText } }
             }
             .foregroundStyle(.primary)
             .accessibilityIdentifier("edit-height")
             Button { editing = .birthDate } label: {
-                LabeledContent("Birth date") { birthDateText }
+                LabeledContent("Birth date") { disclosure { birthDateText } }
             }
             .foregroundStyle(.primary)
             .accessibilityIdentifier("edit-birth-date")
@@ -40,6 +40,16 @@ struct AboutYouSection: View {
             } else {
                 Text("Used only on this iPhone to calculate estimates.").foregroundStyle(.mutedText)
             }
+        }
+    }
+
+    private func disclosure(@ViewBuilder _ value: () -> some View) -> some View {
+        HStack(spacing: 4) {
+            value().foregroundStyle(.tint)
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.mutedText)
+                .accessibilityHidden(true)
         }
     }
 
