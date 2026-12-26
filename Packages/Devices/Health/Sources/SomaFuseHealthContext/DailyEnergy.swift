@@ -10,6 +10,25 @@ public struct DailyValue: Equatable, Sendable {
     }
 }
 
+public struct QuantitySample: Equatable, Sendable {
+    public let date: Date
+    public let value: Double
+
+    public init(date: Date, value: Double) {
+        self.date = date
+        self.value = value
+    }
+}
+
+public enum HealthWindow {
+    public static func trailingDays(_ days: Int, endingAt now: Date, calendar: Calendar) -> DateInterval {
+        let today = calendar.startOfDay(for: now)
+        let end = calendar.date(byAdding: .day, value: 1, to: today) ?? today
+        let start = calendar.date(byAdding: .day, value: -days, to: today) ?? today
+        return DateInterval(start: start, end: end)
+    }
+}
+
 public struct DailyEnergyEstimate: Equatable, Sendable {
     public static let version = "daily-energy-1"
     public static let windowDays = 7

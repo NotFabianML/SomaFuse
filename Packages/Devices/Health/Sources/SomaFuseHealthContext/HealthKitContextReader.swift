@@ -20,9 +20,12 @@ public struct HealthKitContextReader: Sendable {
     private var requestTypes: Set<HKObjectType>? {
         guard var types = readTypes,
               let energy = HKObjectType.quantityType(forIdentifier: .activeEnergyBurned),
-              let heartRate = HKObjectType.quantityType(forIdentifier: .restingHeartRate)
+              let heartRate = HKObjectType.quantityType(forIdentifier: .restingHeartRate),
+              let vo2Max = HKObjectType.quantityType(forIdentifier: .vo2Max),
+              let hrv = HKObjectType.quantityType(forIdentifier: .heartRateVariabilitySDNN),
+              let wristTemperature = HKObjectType.quantityType(forIdentifier: .appleSleepingWristTemperature)
         else { return nil }
-        types.formUnion([energy, heartRate])
+        types.formUnion([energy, heartRate, vo2Max, hrv, wristTemperature])
         return types
     }
 
@@ -147,16 +150,73 @@ public struct HealthKitContextReader: Sendable {
     }
 
     public func restingHeartRateDays(days: Int, now: Date = .now) async -> [DailyValue] {
-        let calendar = Calendar.current
-        let today = calendar.startOfDay(for: now)
-        let end = calendar.date(byAdding: .day, value: 1, to: today) ?? today
-        let start = calendar.date(byAdding: .day, value: -days, to: today) ?? today
-        return await dailyValues(
+        await dailyValues(
             identifier: .restingHeartRate,
             options: .discreteAverage,
             unit: .count().unitDivided(by: .minute()),
-            window: DateInterval(start: start, end: end)
+            window: HealthWindow.trailingDays(days, endingAt: now, calendar: .current)
         ) { $0.averageQuantity() }
+    }
+
+    public func vo2MaxSamples(since start: Date, now: Date = .now) async -> [QuantitySample] {
+        await quantitySamples(
+            identifier: .vo2Max,
+            unit: HKUnit(from: "mL/(kg*min)"),
+            window: DateInterval(start: start, end: max(start, now))
+        )
+    }
+
+    public func hrvSamples(from start: Date, to end: Date) async -> [QuantitySample] {
+        await quantitySamples(
+            identifier: .heartRateVariabilitySDNN,
+            unit: .secondUnit(with: .milli),
+            window: DateInterval(start: start, end: max(start, end))
+        )
+    }
+
+    public func wristTemperatureNights(days: Int, now: Date = .now) async -> [DailyValue] {
+        let calendar = Calendar.current
+        let samples = await quantitySamples(
+            identifier: .appleSleepingWristTemperature,
+            unit: .degreeCelsius(),
+            window: HealthWindow.trailingDays(days, endingAt: now, calendar: calendar)
+        )
+        return samples.map { DailyValue(day: calendar.startOfDay(for: $0.date), value: $0.value) }
+    }
+
+    public func sleepDuration(endingBefore weighIn: Date, deviceTimeZone: TimeZone = .current) async -> TimeInterval? {
+        let context = await context(for: HealthContextQuery(weighIn: weighIn, deviceTimeZone: deviceTimeZone))
+        guard case .available(let duration) = context.sleep else { return nil }
+        return duration
+    }
+
+    private func quantitySamples(
+        identifier: HKQuantityTypeIdentifier,
+        unit: HKUnit,
+        window: DateInterval
+    ) async -> [QuantitySample] {
+        guard HKHealthStore.isHealthDataAvailable(),
+              let type = HKObjectType.quantityType(forIdentifier: identifier) else { return [] }
+        let store = HKHealthStore()
+        guard let status = try? await store.statusForAuthorizationRequest(toShare: [], read: [type]),
+              status == .unnecessary
+        else { return [] }
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(
+                type: type,
+                predicate: HKQuery.predicateForSamples(withStart: window.start, end: window.end)
+            )],
+            sortDescriptors: [SortDescriptor(\.endDate)]
+        )
+        guard let samples = try? await descriptor.result(for: store) else { return [] }
+        let excluded = excludingOwnApp([])
+        return samples.compactMap { sample in
+            let value = sample.quantity.doubleValue(for: unit)
+            guard value.isFinite, sample.endDate <= window.end,
+                  !excluded.contains(sample.sourceRevision.source.bundleIdentifier)
+            else { return nil }
+            return QuantitySample(date: sample.endDate, value: value)
+        }
     }
 
     private func dailyValues(

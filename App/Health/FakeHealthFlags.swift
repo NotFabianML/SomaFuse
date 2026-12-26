@@ -23,5 +23,30 @@ enum FakeHealthFlags {
             offset == 3 ? nil : DailyValue(day: day.day, value: 58 + Double(offset))
         }
     }
+
+    static let lastNightSleep: TimeInterval = 7 * 3600
+
+    static func vo2MaxSamples(now: Date) -> [QuantitySample] {
+        recentDays(60, now: now).enumerated().compactMap { offset, day in
+            offset % 7 == 0 ? QuantitySample(date: day, value: 42 + Double(offset % 3)) : nil
+        }
+    }
+
+    static func hrvSamples(now: Date) -> [QuantitySample] {
+        recentDays(60, now: now).enumerated().compactMap { offset, day in
+            offset % 9 == 4 ? nil : QuantitySample(date: day, value: 35 + Double((offset * 7) % 36))
+        }
+    }
+
+    static func wristTemperatureNights(now: Date) -> [DailyValue] {
+        recentDays(60, now: now).enumerated().compactMap { offset, day in
+            offset % 11 == 5 ? nil : DailyValue(day: day, value: 36.1 + Double(offset % 7 - 3) * 0.1)
+        }
+    }
+
+    private static func recentDays(_ count: Int, now: Date) -> [Date] {
+        let window = HealthWindow.trailingDays(count - 1, endingAt: now, calendar: .current)
+        return (0..<count).compactMap { Calendar.current.date(byAdding: .day, value: $0, to: window.start) }
+    }
 }
 #endif

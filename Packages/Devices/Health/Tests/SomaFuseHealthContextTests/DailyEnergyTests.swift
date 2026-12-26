@@ -44,4 +44,13 @@ import Testing
         #expect(DailyEnergyEstimate.make(basalKilocalories: 1500, activeDays: [], now: now, calendar: calendar) == nil)
         #expect(DailyEnergyEstimate.make(basalKilocalories: nil, activeDays: days([100]), now: now, calendar: calendar) == nil)
     }
+
+    @Test func trailingWindowKeepsLocalMidnightsAcrossDaylightSaving() {
+        var local = Calendar(identifier: .gregorian)
+        local.timeZone = TimeZone(identifier: "America/New_York")!
+        let afterSpringForward = ISO8601DateFormatter().date(from: "2024-03-12T16:00:00Z")!
+        let window = HealthWindow.trailingDays(7, endingAt: afterSpringForward, calendar: local)
+        #expect(window.start == ISO8601DateFormatter().date(from: "2024-03-05T05:00:00Z"))
+        #expect(window.end == ISO8601DateFormatter().date(from: "2024-03-13T04:00:00Z"))
+    }
 }
