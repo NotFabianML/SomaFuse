@@ -27,6 +27,10 @@ Every `run` step uses `bash -eo pipefail`; any failing command fails the job.
 
 On pull requests the job diffs against the base branch and tests a package when its directory changed or when any package it depends on changed, transitively. The graph is read from the `.package(path:)` entries of each `Package.swift`, so it is never hard-coded. Any change outside `Packages/` that is not documentation-only (workflow, `App/`, `Tests/`, project file, `Config/`), or a file under `Packages/` that belongs to no package, tests every package, as does `workflow_dispatch`. Selected packages run as background `swift test` jobs capped at `sysctl -n hw.ncpu`, with one log each; the step prints PASS or FAIL per package, dumps the log of each failure and fails if any failed. The UI smoke test still runs whenever code changed.
 
+UI tests run in full unless every non-documentation change is under `Packages/`. A package-only pull request runs only the two UI flows that render package output, the fake-scale weigh-in and the English Lab flow. Manual runs always run the full suite.
+
+Baseline on 2026-12-26: about 19 minutes for a full run. Package tests took 111 seconds and the UI suite 1000 seconds.
+
 ## Negative proof
 
 Verified (T002 acceptance):

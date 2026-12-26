@@ -39,6 +39,10 @@ jobs:
             echo "CODE_CHANGED=true" >> "$GITHUB_ENV"
           elif git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qvE '^(docs/|Research/|README\.md$|CONTRIBUTING\.md$|LICENSE\.md$|AGENTS\.md$|\.specify/|\.agents/|\.claude/)'; then
             echo "CODE_CHANGED=true" >> "$GITHUB_ENV"
+            if ! git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qvE '^(Packages/|docs/|Research/|README\.md$|CONTRIBUTING\.md$|LICENSE\.md$|AGENTS\.md$|\.specify/|\.agents/|\.claude/)'; then
+              echo "UI_TESTS=-only-testing:SomaFuseUITests/LaunchSmokeTests/testFakeScaleWeighInShowsImpedanceEstimates -only-testing:SomaFuseUITests/LaunchSmokeTests/testEnglishReadingLabHeightAndResetFlow" >> "$GITHUB_ENV"
+              echo "Package-only change. UI tests limited to the flows that render package output."
+            fi
           else
             echo "CODE_CHANGED=false" >> "$GITHUB_ENV"
             echo "Documentation-only change. Skipping build and tests."
@@ -168,4 +172,5 @@ jobs:
             -parallel-testing-enabled NO \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=
+            CODE_SIGN_IDENTITY= \
+            ${UI_TESTS:-}
