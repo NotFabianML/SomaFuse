@@ -37,13 +37,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SomaFuse reads workouts and sleep you choose so it can show context next to your readings."
+            "value" : "SomaFuse reads workouts, sleep, active energy and resting heart rate you choose so it can show context next to your readings."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SomaFuse lee los entrenamientos y el sueño que elijas para mostrar contexto junto a tus lecturas."
+            "value" : "SomaFuse lee los entrenamientos, el sueño, la energía activa y la frecuencia cardíaca en reposo que elijas para mostrar contexto junto a tus lecturas."
           }
         }
       }

@@ -23,6 +23,7 @@ final class HealthConnection {
     var exportProblem: ExportProblem?
     private(set) var workoutFlags: Set<UUID> = []
     private(set) var shortSleepFlags: Set<UUID> = []
+    private(set) var activeEnergyDays: [DailyValue] = []
     private(set) var isConnecting = false
     var exportEnabled: Bool {
         didSet { defaults.set(exportEnabled, forKey: Key.export) }
@@ -34,6 +35,7 @@ final class HealthConnection {
     private let defaults: UserDefaults
     private var exportGeneration = 0
     private var flagsGeneration = 0
+    private var energyGeneration = 0
 
     private enum Key {
         static let connected = "healthContextRequested"
@@ -64,6 +66,7 @@ final class HealthConnection {
         case nil:
             defaults.set(true, forKey: Key.connected)
             status = .connected
+            await refreshEnergy()
         case .healthDataUnavailable?:
             status = .unavailable
         case .some:
@@ -121,6 +124,8 @@ final class HealthConnection {
     func reset() {
         exportGeneration += 1
         flagsGeneration += 1
+        energyGeneration += 1
+        activeEnergyDays = []
         defaults.removeObject(forKey: Key.connected)
         status = .notConnected
         exportEnabled = false
@@ -128,6 +133,24 @@ final class HealthConnection {
         exportProblem = nil
         workoutFlags = []
         shortSleepFlags = []
+    }
+
+    func refreshEnergy() async {
+        energyGeneration += 1
+        let generation = energyGeneration
+        guard isConnected else {
+            activeEnergyDays = []
+            return
+        }
+        #if DEBUG
+        if FakeHealthFlags.isRequested {
+            activeEnergyDays = FakeHealthFlags.activeEnergyDays(now: .now)
+            return
+        }
+        #endif
+        let days = await reader.activeEnergyDays()
+        if Task.isCancelled || generation != energyGeneration || !isConnected { return }
+        activeEnergyDays = days
     }
 
     func refreshFlags(for readings: [(id: UUID, capturedAt: Date)]) async {

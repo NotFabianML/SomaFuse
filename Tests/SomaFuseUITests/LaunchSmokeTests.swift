@@ -146,6 +146,41 @@ final class LaunchSmokeTests: XCTestCase {
     }
 
     @MainActor
+    func testLabShowsDailyEnergyWithFakeHealth() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launchEnvironment["SOMAFUSE_FAKE_SCALE"] = "1"
+        app.launchEnvironment["SOMAFUSE_FAKE_HEALTH"] = "1"
+        app.launch()
+
+        app.tabBars.buttons["Profile"].tap()
+        app.buttons["edit-height"].tap()
+        let height = app.textFields["height-field"]
+        XCTAssertTrue(height.waitForExistence(timeout: 5))
+        height.tap()
+        height.typeText("175")
+        app.buttons["height-save"].tap()
+        app.buttons["edit-birth-date"].tap()
+        app.buttons["birth-date-save"].tap()
+        XCTAssertTrue(app.buttons["edit-birth-date"].waitForExistence(timeout: 5))
+        app.buttons["sex-picker"].tap()
+        app.buttons["Female"].tap()
+
+        app.tabBars.buttons["Today"].tap()
+        app.buttons["weigh-scale"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["scale-confirm"].waitForExistence(timeout: 10), "Fake scale reading missing")
+        app.buttons["scale-confirm"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["latest-reading"].waitForExistence(timeout: 5), "No saved reading")
+
+        Self.openLab(app, mode: "Summary")
+        let card = Self.scrollTo(app, app.descendants(matching: .any)["summary-card-dailyEnergy"])
+        XCTAssertTrue(card.waitForExistence(timeout: 5), "Daily energy card missing")
+        XCTAssertTrue(card.label.contains("Estimated total daily energy"), card.label)
+        XCTAssertTrue(card.label.contains("Cunningham"), card.label)
+        XCTAssertTrue(card.label.contains("7 of 7 days with data"), card.label)
+        app.terminate()
+    }
+
+    @MainActor
     func testTrendsComparesCompositionModels() {
         let app = Self.app(language: "en", locale: "en_US")
         app.launchEnvironment["SOMAFUSE_FAKE_SCALE"] = "1"

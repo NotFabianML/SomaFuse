@@ -1,9 +1,11 @@
 import SomaFuseCore
+import SomaFuseHealthContext
 import SomaFuseScience
 import SwiftUI
 
 struct LabSummaryView: View {
     let summary: LabSummary
+    let energy: DailyEnergyEstimate?
     @Environment(\.displayUnit) private var displayUnit
 
     var body: some View {
@@ -18,6 +20,9 @@ struct LabSummaryView: View {
                 if !research.isEmpty {
                     Text("More from research").font(.title3.weight(.semibold)).padding(.top, 8).accessibilityAddTraits(.isHeader)
                     ForEach(research) { cardLink($0) }
+                }
+                if let energy {
+                    DailyEnergyCard(energy: energy)
                 }
                 if !summary.unavailable.isEmpty {
                     unavailableCard
@@ -100,6 +105,46 @@ struct LabSummaryView: View {
             }
         }
         .summaryCardStyle()
+    }
+}
+
+private struct DailyEnergyCard: View {
+    let energy: DailyEnergyEstimate
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("watchContext.energy.title").font(.subheadline.weight(.semibold)).foregroundStyle(.mutedText)
+            (Text(energy.totalKilocalories, format: .number.precision(.fractionLength(0)))
+                .font(.system(.largeTitle, design: .rounded, weight: .semibold))
+                .monospacedDigit()
+             + Text(verbatim: " kcal/day").foregroundStyle(.mutedText))
+            line("watchContext.energy.bmr", detail: "Cunningham", value: energy.basalKilocalories)
+            line("watchContext.energy.active", detail: nil, value: energy.meanActiveKilocalories)
+            Text(String(format: String(localized: "watchContext.energy.coverage"), energy.daysWithData)).font(.caption).foregroundStyle(.mutedText)
+            HStack(spacing: 4) {
+                Image(systemName: "flask").foregroundStyle(.orange)
+                Text("Research estimate")
+            }
+            .font(.caption)
+            .foregroundStyle(.mutedText)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .summaryCardStyle()
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("summary-card-dailyEnergy")
+    }
+
+    private func line(_ title: LocalizedStringKey, detail: String?, value: Double) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(title)
+                if let detail { Text(verbatim: detail).font(.caption) }
+            }
+            .foregroundStyle(.mutedText)
+            Spacer()
+            Text(value, format: .number.precision(.fractionLength(0))).monospacedDigit()
+        }
+        .font(.callout)
     }
 }
 

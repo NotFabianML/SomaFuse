@@ -17,9 +17,18 @@ public struct HealthKitContextReader: Sendable {
         return [HKObjectType.workoutType(), sleepType]
     }
 
+    private var requestTypes: Set<HKObjectType>? {
+        guard var types = readTypes,
+              let energy = HKObjectType.quantityType(forIdentifier: .activeEnergyBurned),
+              let heartRate = HKObjectType.quantityType(forIdentifier: .restingHeartRate)
+        else { return nil }
+        types.formUnion([energy, heartRate])
+        return types
+    }
+
     public func requestAuthorization() async -> HealthUnavailableReason? {
         guard HKHealthStore.isHealthDataAvailable() else { return .healthDataUnavailable }
-        guard let types = readTypes else { return .healthDataUnavailable }
+        guard let types = requestTypes else { return .healthDataUnavailable }
         do {
             try await HKHealthStore().requestAuthorization(toShare: [], read: types)
             return nil
@@ -121,6 +130,53 @@ public struct HealthKitContextReader: Sendable {
             deviceTimeZone: deviceTimeZone,
             excludedSources: excludingOwnApp([])
         )
+    }
+
+    public func activeEnergyDays(now: Date = .now) async -> [DailyValue] {
+        await dailyValues(
+            identifier: .activeEnergyBurned,
+            options: .cumulativeSum,
+            unit: .kilocalorie(),
+            now: now
+        ) { $0.sumQuantity() }
+    }
+
+    public func restingHeartRateDays(now: Date = .now) async -> [DailyValue] {
+        await dailyValues(
+            identifier: .restingHeartRate,
+            options: .discreteAverage,
+            unit: .count().unitDivided(by: .minute()),
+            now: now
+        ) { $0.averageQuantity() }
+    }
+
+    private func dailyValues(
+        identifier: HKQuantityTypeIdentifier,
+        options: HKStatisticsOptions,
+        unit: HKUnit,
+        now: Date,
+        quantity: (HKStatistics) -> HKQuantity?
+    ) async -> [DailyValue] {
+        guard HKHealthStore.isHealthDataAvailable(),
+              let type = HKObjectType.quantityType(forIdentifier: identifier) else { return [] }
+        let store = HKHealthStore()
+        guard let status = try? await store.statusForAuthorizationRequest(toShare: [], read: [type]),
+              status == .unnecessary
+        else { return [] }
+        let window = DailyEnergyEstimate.window(before: now, calendar: .current)
+        let descriptor = HKStatisticsCollectionQueryDescriptor(
+            predicate: .quantitySample(
+                type: type,
+                predicate: HKQuery.predicateForSamples(withStart: window.start, end: window.end)
+            ),
+            options: options,
+            anchorDate: window.start,
+            intervalComponents: DateComponents(day: 1)
+        )
+        guard let collection = try? await descriptor.result(for: store) else { return [] }
+        return collection.statistics().compactMap { statistics in
+            quantity(statistics).map { DailyValue(day: statistics.startDate, value: $0.doubleValue(for: unit)) }
+        }
     }
 
     private func fetch(type: HKSampleType, predicate: NSPredicate, store: HKHealthStore) async throws -> [HKSample] {
