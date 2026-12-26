@@ -115,6 +115,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
 - [x] T022 [P] Evaluate an optional watch companion and widgets in `docs/ROADMAP.md` [#22](https://github.com/NotFabianML/SomaFuse/issues/22). Requires [#21](https://github.com/NotFabianML/SomaFuse/issues/21). Assess user benefit, entitlements and lock-screen privacy for widgets, Live Activities, reminders and watchOS. Specify each approved feature separately.
   - Evaluation drafted in ROADMAP.md; awaits #21 before any spec.
 - [ ] T023 [P] Assess iCloud for non-health preferences in `docs/PRIVACY.md` [#23](https://github.com/NotFabianML/SomaFuse/issues/23). Requires [#21](https://github.com/NotFabianML/SomaFuse/issues/21). Recheck Apple requirements and paid-team capabilities. Test an explicit allowlist of appearance preferences only. Exclude all health data and derived metadata.
+  - The assessment in PRIVACY.md maps every current `@AppStorage` key to the allowlist (2026-12-26). The two-device allowlist test is blocked on a paid team.
   - Assessment drafted in PRIVACY.md; awaits #21 and a paid team.
 - [x] T024 [P] Extend longitudinal analysis and model comparisons in `Packages/Science/Trends` [#24](https://github.com/NotFabianML/SomaFuse/issues/24). Requires [#21](https://github.com/NotFabianML/SomaFuse/issues/21). Benchmark longer windows and additional compatible published equations with uncertainty and model-change segmentation. Require reference evidence for claims.
   - A synthetic Trends benchmark checks Python parity (#119).

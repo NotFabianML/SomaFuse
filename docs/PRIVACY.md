@@ -48,6 +48,16 @@ Status: assessment only. No iCloud entitlement, capability or code exists. Recom
 
 Language is not on the list. The system already syncs locale per device.
 
+Current `@AppStorage` keys, checked 2026-12-26:
+
+| Key | Decision |
+|---|---|
+| `displayUnit` | Allowed. The display unit enum above. |
+| `labMode` | Allowed. Summary or Technical view only. |
+| `trendsRange` | Allowed. Date-range preset only. |
+| `trendsWindowDays` | Excluded. It changes the rolling-average calculation. |
+| `healthContextRequested`, `healthWeightExportEnabled` | Excluded. Consent and permission state stay local. |
+
 Unit preference is not health data. It becomes sensitive only if stored with a value, date or profile. The rule is therefore: store the enum alone, never beside a measurement.
 
 ### Excluded
