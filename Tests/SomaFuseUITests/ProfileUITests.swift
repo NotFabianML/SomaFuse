@@ -24,7 +24,7 @@ final class ProfileUITests: SomaFuseUITestCase {
         idle.switches.firstMatch.tap()
         XCTAssertTrue(app.switches["reminder-toggle-pending"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["reminder-day"].exists)
-        app.buttons["erase-all"].tap()
+        Self.scrollTo(app, app.buttons["erase-all"]).tap()
         app.buttons["Erase"].firstMatch.tap()
         let cleared = app.switches["reminder-toggle-idle"]
         XCTAssertTrue(cleared.waitForExistence(timeout: 5))
@@ -52,6 +52,23 @@ final class ProfileUITests: SomaFuseUITestCase {
             }
             app.terminate()
         }
+    }
+
+    @MainActor
+    func testWatchSharingDefaultsOffAndEraseTurnsItOff() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launch()
+        app.tabBars.buttons["Profile"].tap()
+        let toggle = Self.scrollTo(app, app.switches["watch-share"])
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        XCTAssertEqual(toggle.value as? String, "0")
+        toggle.switches.firstMatch.tap()
+        XCTAssertEqual(toggle.value as? String, "1")
+        Self.scrollTo(app, app.buttons["erase-all"]).tap()
+        app.buttons["Erase"].firstMatch.tap()
+        let off = expectation(for: NSPredicate(format: "value == '0'"), evaluatedWith: app.switches["watch-share"])
+        wait(for: [off], timeout: 5)
+        app.terminate()
     }
 
     private static func report(_ issue: XCUIAccessibilityAuditIssue, tab: String, size: String?) {

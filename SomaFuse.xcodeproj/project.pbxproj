@@ -17,6 +17,9 @@
 		A00000000000000000000037 /* SomaFuseWeightExport in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000035 /* SomaFuseWeightExport */; };
 		A00000000000000000000038 /* GRDB-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000039 /* GRDB-LICENSE.txt */; };
 		A0000000000000000000003A /* xiaomi_mi_scale-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000003B /* xiaomi_mi_scale-LICENSE.txt */; };
+		A0000000000000000000004D /* SomaFuseWatchSync in Frameworks */ = {isa = PBXBuildFile; productRef = A0000000000000000000004B /* SomaFuseWatchSync */; };
+		A0000000000000000000004E /* SomaFuseWatchSync in Frameworks */ = {isa = PBXBuildFile; productRef = A0000000000000000000004C /* SomaFuseWatchSync */; };
+		A0000000000000000000004F /* SomaFuseWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A00000000000000000000040 /* SomaFuseWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -27,7 +30,28 @@
 			remoteGlobalIDString = A00000000000000000000009;
 			remoteInfo = SomaFuse;
 		};
+		A00000000000000000000051 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A00000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A00000000000000000000043;
+			remoteInfo = SomaFuseWatch;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A00000000000000000000050 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				A0000000000000000000004F /* SomaFuseWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A00000000000000000000006 /* SomaFuse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = SomaFuse.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -37,6 +61,8 @@
 		A0000000000000000000001A /* Config/UITests.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/UITests.xcconfig; sourceTree = "<group>"; };
 		A00000000000000000000039 /* GRDB-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Packages/Storage/Notices/GRDB-LICENSE.txt; sourceTree = "<group>"; };
 		A0000000000000000000003B /* xiaomi_mi_scale-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Packages/Science/Registry/Notices/xiaomi_mi_scale-LICENSE.txt; sourceTree = "<group>"; };
+		A00000000000000000000040 /* SomaFuseWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = SomaFuseWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000041 /* Config/Watch.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Watch.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -48,6 +74,11 @@
 		A00000000000000000000005 /* Tests/SomaFuseUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Tests/SomaFuseUITests;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000042 /* Watch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Watch;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -65,6 +96,15 @@
 				A00000000000000000000031 /* SomaFuseXiaomi in Frameworks */,
 				A00000000000000000000036 /* SomaFuseHealthContext in Frameworks */,
 				A00000000000000000000037 /* SomaFuseWeightExport in Frameworks */,
+				A0000000000000000000004E /* SomaFuseWatchSync in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000048 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0000000000000000000004D /* SomaFuseWatchSync in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -76,9 +116,11 @@
 			children = (
 				A00000000000000000000004 /* App */,
 				A00000000000000000000005 /* Tests/SomaFuseUITests */,
+				A00000000000000000000042 /* Watch */,
 				A00000000000000000000008 /* Config/App.xcconfig */,
 				A00000000000000000000010 /* Config/Project.xcconfig */,
 				A0000000000000000000001A /* Config/UITests.xcconfig */,
+				A00000000000000000000041 /* Config/Watch.xcconfig */,
 				A00000000000000000000039 /* GRDB-LICENSE.txt */,
 				A0000000000000000000003B /* xiaomi_mi_scale-LICENSE.txt */,
 				A00000000000000000000003 /* Products */,
@@ -90,6 +132,7 @@
 			children = (
 				A00000000000000000000006 /* SomaFuse.app */,
 				A00000000000000000000007 /* SomaFuseUITests.xctest */,
+				A00000000000000000000040 /* SomaFuseWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -104,10 +147,12 @@
 				A0000000000000000000000B /* Sources */,
 				A00000000000000000000024 /* Frameworks */,
 				A0000000000000000000000C /* Resources */,
+				A00000000000000000000050 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A00000000000000000000052 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A00000000000000000000004 /* App */,
@@ -122,6 +167,7 @@
 				A00000000000000000000030 /* SomaFuseXiaomi */,
 				A00000000000000000000034 /* SomaFuseHealthContext */,
 				A00000000000000000000035 /* SomaFuseWeightExport */,
+				A0000000000000000000004C /* SomaFuseWatchSync */,
 			);
 			productName = SomaFuse;
 			productReference = A00000000000000000000006 /* SomaFuse.app */;
@@ -145,6 +191,29 @@
 			productName = SomaFuseUITests;
 			productReference = A00000000000000000000007 /* SomaFuseUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A00000000000000000000043 /* SomaFuseWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000044 /* Build configuration list for PBXNativeTarget "SomaFuseWatch" */;
+			buildPhases = (
+				A00000000000000000000047 /* Sources */,
+				A00000000000000000000048 /* Frameworks */,
+				A00000000000000000000049 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A00000000000000000000042 /* Watch */,
+			);
+			name = SomaFuseWatch;
+			packageProductDependencies = (
+				A0000000000000000000004B /* SomaFuseWatchSync */,
+			);
+			productName = SomaFuseWatch;
+			productReference = A00000000000000000000040 /* SomaFuseWatch.app */;
+			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
@@ -175,6 +244,7 @@
 				A0000000000000000000002D /* XCLocalSwiftPackageReference "Packages/Devices/Xiaomi" */,
 				A00000000000000000000032 /* XCLocalSwiftPackageReference "Packages/Devices/Health" */,
 				A00000000000000000000033 /* XCLocalSwiftPackageReference "Packages/Devices/WeightExport" */,
+				A0000000000000000000004A /* XCLocalSwiftPackageReference "Packages/WatchSync" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A00000000000000000000003 /* Products */;
@@ -183,6 +253,7 @@
 			targets = (
 				A00000000000000000000009 /* SomaFuse */,
 				A0000000000000000000000A /* SomaFuseUITests */,
+				A00000000000000000000043 /* SomaFuseWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -194,6 +265,13 @@
 			files = (
 				A00000000000000000000038 /* GRDB-LICENSE.txt in Resources */,
 				A0000000000000000000003A /* xiaomi_mi_scale-LICENSE.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000049 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -214,6 +292,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A00000000000000000000047 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -221,6 +306,11 @@
 			isa = PBXTargetDependency;
 			target = A00000000000000000000009 /* SomaFuse */;
 			targetProxy = A0000000000000000000000F /* PBXContainerItemProxy */;
+		};
+		A00000000000000000000052 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A00000000000000000000043 /* SomaFuseWatch */;
+			targetProxy = A00000000000000000000051 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -270,6 +360,20 @@
 			};
 			name = Release;
 		};
+		A00000000000000000000045 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A00000000000000000000041 /* Config/Watch.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		A00000000000000000000046 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A00000000000000000000041 /* Config/Watch.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -296,6 +400,15 @@
 			buildConfigurations = (
 				A00000000000000000000018 /* Debug */,
 				A00000000000000000000019 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000044 /* Build configuration list for PBXNativeTarget "SomaFuseWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000045 /* Debug */,
+				A00000000000000000000046 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -330,6 +443,10 @@
 		A00000000000000000000033 /* XCLocalSwiftPackageReference "Packages/Devices/WeightExport" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/Devices/WeightExport;
+		};
+		A0000000000000000000004A /* XCLocalSwiftPackageReference "Packages/WatchSync" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/WatchSync;
 		};
 /* End XCLocalSwiftPackageReference section */
 
@@ -373,6 +490,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = A00000000000000000000033 /* XCLocalSwiftPackageReference "Packages/Devices/WeightExport" */;
 			productName = SomaFuseWeightExport;
+		};
+		A0000000000000000000004B /* SomaFuseWatchSync */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A0000000000000000000004A /* XCLocalSwiftPackageReference "Packages/WatchSync" */;
+			productName = SomaFuseWatchSync;
+		};
+		A0000000000000000000004C /* SomaFuseWatchSync */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A0000000000000000000004A /* XCLocalSwiftPackageReference "Packages/WatchSync" */;
+			productName = SomaFuseWatchSync;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

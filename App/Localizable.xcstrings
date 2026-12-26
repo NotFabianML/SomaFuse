@@ -41,6 +41,36 @@
         }
       }
     },
+    "Apple Watch" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch"
+          }
+        }
+      }
+    },
+    "Show on Apple Watch" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar en el Apple Watch"
+          }
+        }
+      }
+    },
+    "Share your latest weigh-in and weight change with your Apple Watch." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparte tu último pesaje y el cambio de peso con tu Apple Watch."
+          }
+        }
+      }
+    },
     "Weekly weigh-in reminder" : {
       "localizations" : {
         "es" : {
