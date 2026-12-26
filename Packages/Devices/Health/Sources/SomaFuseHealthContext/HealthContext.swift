@@ -168,6 +168,24 @@ public enum HealthContextBuilder {
         return flagged
     }
 
+    public static func sleepNights(
+        sleeps: [HealthSample],
+        deviceTimeZone: TimeZone,
+        excludedSources: Set<String> = []
+    ) -> [DailyValue] {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = deviceTimeZone
+        let filter = HealthContextQuery(weighIn: .distantPast, deviceTimeZone: deviceTimeZone, excludedSources: excludedSources)
+        let usable = sleeps.filter { $0.kind == .sleep && isUsable($0, query: filter) }
+        let nights = Set(usable.map { nightStart(of: $0, query: filter) })
+        return nights.sorted().compactMap { night in
+            guard let next = calendar.date(byAdding: .day, value: 1, to: night) else { return nil }
+            let query = HealthContextQuery(weighIn: next.addingTimeInterval(-1), deviceTimeZone: deviceTimeZone)
+            guard case .available(let duration) = sleep(in: usable, query: query) else { return nil }
+            return DailyValue(day: night, value: duration)
+        }
+    }
+
     private static func isUsable(_ sample: HealthSample, query: HealthContextQuery) -> Bool {
         sample.end >= sample.start
             && !query.excludedSources.contains(sample.sourceBundleIdentifier)

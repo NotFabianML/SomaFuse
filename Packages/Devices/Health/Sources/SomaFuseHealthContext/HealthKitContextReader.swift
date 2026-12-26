@@ -184,10 +184,28 @@ public struct HealthKitContextReader: Sendable {
         return samples.map { DailyValue(day: calendar.startOfDay(for: $0.date), value: $0.value) }
     }
 
-    public func sleepDuration(endingBefore weighIn: Date, deviceTimeZone: TimeZone = .current) async -> TimeInterval? {
-        let context = await context(for: HealthContextQuery(weighIn: weighIn, deviceTimeZone: deviceTimeZone))
-        guard case .available(let duration) = context.sleep else { return nil }
-        return duration
+    public func sleepNights(days: Int, now: Date = .now) async -> [DailyValue] {
+        let calendar = Calendar.current
+        let window = HealthWindow.trailingDays(days, endingAt: now, calendar: calendar)
+        guard HKHealthStore.isHealthDataAvailable(), let types = readTypes,
+              let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) else { return [] }
+        let store = HKHealthStore()
+        guard let status = try? await store.statusForAuthorizationRequest(toShare: [], read: types),
+              status == .unnecessary
+        else { return [] }
+        let start = calendar.date(byAdding: .day, value: -1, to: window.start) ?? window.start
+        let range = HKQuery.predicateForSamples(withStart: start, end: min(window.end, now), options: [])
+        guard let fetched = try? await fetch(type: sleepType, predicate: range, store: store) else { return [] }
+        let asleep = HKCategoryValueSleepAnalysis.allAsleepValues.map(\.rawValue)
+        let sleeps = fetched.compactMap { sample -> HealthSample? in
+            guard let category = sample as? HKCategorySample, asleep.contains(category.value) else { return nil }
+            return map(sample, kind: .sleep)
+        }
+        return HealthContextBuilder.sleepNights(
+            sleeps: sleeps,
+            deviceTimeZone: calendar.timeZone,
+            excludedSources: excludingOwnApp([])
+        ).filter { $0.day >= window.start }
     }
 
     private func quantitySamples(

@@ -24,7 +24,11 @@ enum FakeHealthFlags {
         }
     }
 
-    static let lastNightSleep: TimeInterval = 7 * 3600
+    static func sleepNights(now: Date) -> [DailyValue] {
+        recentDays(60, now: now).enumerated().compactMap { offset, day in
+            offset % 13 == 6 ? nil : DailyValue(day: day, value: (6 + Double((offset * 5) % 9) / 4) * 3600)
+        }
+    }
 
     static func vo2MaxSamples(now: Date) -> [QuantitySample] {
         recentDays(60, now: now).enumerated().compactMap { offset, day in

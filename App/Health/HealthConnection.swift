@@ -28,7 +28,7 @@ final class HealthConnection {
     private(set) var vo2MaxSamples: [QuantitySample] = []
     private(set) var hrvSamples: [QuantitySample] = []
     private(set) var wristTemperatureNights: [DailyValue] = []
-    private(set) var lastNightSleep: TimeInterval?
+    private(set) var sleepNights: [DailyValue] = []
     private(set) var isConnecting = false
     private(set) var needsAdditionalAccess = false
     var exportEnabled: Bool {
@@ -208,7 +208,7 @@ final class HealthConnection {
             vo2MaxSamples = FakeHealthFlags.vo2MaxSamples(now: now)
             hrvSamples = FakeHealthFlags.hrvSamples(now: now)
             wristTemperatureNights = FakeHealthFlags.wristTemperatureNights(now: now)
-            lastNightSleep = FakeHealthFlags.lastNightSleep
+            sleepNights = FakeHealthFlags.sleepNights(now: now)
             return
         }
         #endif
@@ -218,13 +218,13 @@ final class HealthConnection {
         async let vo2 = reader.vo2MaxSamples(since: vo2Start, now: now)
         async let hrv = reader.hrvSamples(from: hrvStart, to: now)
         async let temperature = reader.wristTemperatureNights(days: Self.contextLookbackDays, now: now)
-        async let sleep = reader.sleepDuration(endingBefore: now)
+        async let sleep = reader.sleepNights(days: Self.vo2MaxLookbackDays, now: now)
         let (vo2Result, hrvResult, temperatureResult, sleepResult) = await (vo2, hrv, temperature, sleep)
         if Task.isCancelled || generation != fusionGeneration || !isConnected { return }
         vo2MaxSamples = vo2Result
         hrvSamples = hrvResult
         wristTemperatureNights = temperatureResult
-        lastNightSleep = sleepResult
+        sleepNights = sleepResult
     }
 
     private static let vo2MaxLookbackDays = 400
@@ -234,7 +234,7 @@ final class HealthConnection {
         vo2MaxSamples = []
         hrvSamples = []
         wristTemperatureNights = []
-        lastNightSleep = nil
+        sleepNights = []
     }
 
     func refreshFlags(for readings: [(id: UUID, capturedAt: Date)]) async {
