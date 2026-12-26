@@ -6,8 +6,8 @@ import SomaFuseCore
     private let catalog = OutputCatalog.v1
     private let registry = EquationRegistry.v1
 
-    @Test func listsThirteenUniqueOutputsAtVersionOne() {
-        #expect(catalog.version == "1")
+    @Test func listsThirteenUniqueOutputsAtVersionTwo() {
+        #expect(catalog.version == "2")
         #expect(catalog.outputs.count == 13)
         #expect(Set(catalog.outputs.map(\.id)) == Set(CatalogOutputID.allCases))
     }
@@ -24,7 +24,16 @@ import SomaFuseCore
         let muscle = catalog.output(.muscleMass)
         #expect(muscle?.metric == .muscleMass)
         #expect(catalog.outputs.allSatisfy { $0.metric != .fatFreeMass })
-        #expect(catalog.status(for: .muscleMass, registry: registry) == .unavailable([.vendorDefinitionOnly, .noCompatibleEquation, .requiresIndependentValidation]))
+        #expect(catalog.status(for: .muscleMass, registry: registry) == .unavailable([.vendorDefinitionOnly, .requiresIndependentValidation]))
+    }
+
+    @Test func stockOutputsMapToRegisteredStockModels() throws {
+        for output in catalog.outputs where !output.isDirectMeasurement && output.id != .bodyMassIndex {
+            let model = try #require(output.models.first, "\(output.id)")
+            let entry = try #require(registry.entry(for: model), "\(output.id)")
+            #expect(entry.evidence == .stockCompatible, "\(output.id)")
+            #expect(entry.metric == output.metric, "\(output.id)")
+        }
     }
 
     @Test func bodyMassIndexUsesVerifiedModelAndWeightIsMeasured() throws {

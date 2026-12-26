@@ -87,7 +87,7 @@ private func magnitude() throws -> Observation {
         #expect(entry.metric == .fatFreeMass)
         #expect(entry.requirement == SignalRequirement(electrodePath: .footToFoot, frequencyHertz: 50_000, minimumFrequencyCount: 1, components: [.magnitude]))
         #expect(entry.citations.map(\.url.absoluteString) == ["https://doi.org/10.1186/s12937-015-0041-0"])
-        #expect(OutputCatalog.v1.status(for: .muscleMass, registry: EquationRegistry.v1) == .unavailable([.vendorDefinitionOnly, .noCompatibleEquation, .requiresIndependentValidation]))
+        #expect(OutputCatalog.v1.status(for: .muscleMass, registry: EquationRegistry.v1) == .unavailable([.vendorDefinitionOnly, .requiresIndependentValidation]))
     }
 
     @Test func verifiedEntryWithUnknownFrequencyIsRefused() throws {

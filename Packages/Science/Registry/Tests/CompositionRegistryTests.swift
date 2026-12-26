@@ -98,6 +98,7 @@ private let profileModels = impedanceModels + [EquationRegistry.watson, Equation
     @Test func janssenRecordsItsResistanceAssumption() throws {
         let entry = try #require(EquationRegistry.v1.entry(for: EquationRegistry.janssen))
         #expect(entry.assumptions.contains("impedance magnitude used as resistance"))
+        #expect(entry.assumptions.contains("Hand-to-foot equation applied to foot-to-foot impedance; expect a systematic difference."))
     }
 
     @Test func missingProfileInputsAreRefused() throws {

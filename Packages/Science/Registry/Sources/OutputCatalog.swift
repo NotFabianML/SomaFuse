@@ -64,21 +64,25 @@ public struct OutputCatalog: Sendable {
         self.outputs = outputs
     }
 
-    public static let v1 = OutputCatalog(version: "1", outputs: [
+    public static let v1 = OutputCatalog(version: "2", outputs: [
         CatalogOutput(id: .weight, unit: .kilogram, metric: .weight, isDirectMeasurement: true),
         CatalogOutput(id: .bodyMassIndex, unit: .kilogramPerSquareMeter, metric: .bodyMassIndex, models: [EquationRegistry.bodyMassIndex], reasons: [.noCompatibleEquation]),
-        CatalogOutput(id: .bodyFatPercentage, unit: .percent, metric: .bodyFatPercentage, reasons: [.noCompatibleEquation, .requiresResistanceAndReactance, .requiresIndependentValidation]),
-        CatalogOutput(id: .muscleMass, unit: .kilogram, metric: .muscleMass, reasons: [.vendorDefinitionOnly, .noCompatibleEquation, .requiresIndependentValidation]),
-        CatalogOutput(id: .bodyWater, reasons: [.noCompatibleEquation, .requiresResistanceAndReactance, .requiresIndependentValidation]),
-        CatalogOutput(id: .proteinPercentage, unit: .percent, reasons: [.vendorDefinitionOnly, .noCompatibleEquation]),
-        CatalogOutput(id: .visceralFat, reasons: [.vendorDefinitionOnly, .requiresIndependentValidation]),
-        CatalogOutput(id: .basalMetabolism, reasons: [.noCompatibleEquation, .requiresIndependentValidation]),
-        CatalogOutput(id: .boneMass, unit: .kilogram, reasons: [.vendorDefinitionOnly, .noCompatibleEquation]),
-        CatalogOutput(id: .bodyAge, reasons: [.vendorDefinitionOnly, .notACompositionMeasure]),
-        CatalogOutput(id: .idealWeight, unit: .kilogram, reasons: [.vendorDefinitionOnly, .notACompositionMeasure]),
-        CatalogOutput(id: .bodyType, reasons: [.vendorDefinitionOnly, .notACompositionMeasure]),
-        CatalogOutput(id: .healthScore, reasons: [.vendorDefinitionOnly, .notACompositionMeasure])
+        stock(.bodyFatPercentage, .percent, .bodyFatPercentage, EquationRegistry.miFitStockFatPercentage),
+        stock(.muscleMass, .kilogram, .muscleMass, EquationRegistry.miFitStockMuscleMass),
+        stock(.bodyWater, .percent, .bodyWaterPercentage, EquationRegistry.miFitStockWaterPercentage),
+        stock(.proteinPercentage, .percent, .proteinPercentage, EquationRegistry.miFitStockProteinPercentage),
+        stock(.visceralFat, .level, .visceralFatLevel, EquationRegistry.miFitStockVisceralFat),
+        stock(.basalMetabolism, .kilocaloriePerDay, .restingEnergy, EquationRegistry.miFitStockBasalMetabolism),
+        stock(.boneMass, .kilogram, .boneMass, EquationRegistry.miFitStockBoneMass),
+        stock(.bodyAge, .year, .metabolicAge, EquationRegistry.miFitStockMetabolicAge),
+        stock(.idealWeight, .kilogram, .referenceWeight, EquationRegistry.miFitStockIdealWeight),
+        stock(.bodyType, .level, .bodyType, EquationRegistry.miFitStockBodyType),
+        stock(.healthScore, .point, .bodyScore, EquationRegistry.miFitStockBodyScore)
     ])
+
+    private static func stock(_ id: CatalogOutputID, _ unit: MeasurementUnit, _ metric: Metric, _ model: ModelIdentity) -> CatalogOutput {
+        CatalogOutput(id: id, unit: unit, metric: metric, models: [model], reasons: [.vendorDefinitionOnly, .requiresIndependentValidation])
+    }
 
     public func output(_ id: CatalogOutputID) -> CatalogOutput? {
         outputs.first { $0.id == id }

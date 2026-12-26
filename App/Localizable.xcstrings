@@ -2550,6 +2550,106 @@
           }
         }
       }
+    },
+    "Lean body mass" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa corporal magra"
+          }
+        }
+      }
+    },
+    "Protein share of weight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proteína sobre el peso"
+          }
+        }
+      }
+    },
+    "Visceral fat level" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nivel de grasa visceral"
+          }
+        }
+      }
+    },
+    "Metabolic age" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edad metabólica"
+          }
+        }
+      }
+    },
+    "Body score" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntuación corporal"
+          }
+        }
+      }
+    },
+    "Fat-free mass index" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Índice de masa libre de grasa"
+          }
+        }
+      }
+    },
+    "Fat mass index" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Índice de masa grasa"
+          }
+        }
+      }
+    },
+    "level" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nivel"
+          }
+        }
+      }
+    },
+    "years" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "años"
+          }
+        }
+      }
+    },
+    "points" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "puntos"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
