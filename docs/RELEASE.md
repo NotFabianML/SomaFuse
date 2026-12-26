@@ -91,6 +91,16 @@ Source review for [issue #21](https://github.com/NotFabianML/SomaFuse/issues/21)
 
 **Validation.** Checked the catalog and generated plist settings, manifest and project syntax, pinned license bytes, and reset ordering. SwiftPM’s sandbox blocked the host suites and CoreSimulator was unavailable. The escalation requests failed. A fresh build, simulator suite, archive and physical checks remain open. [Apple required-reason API list](https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitype)
 
+## 0.1.0 release record
+
+Released 2026-12-26 as a personal alpha.
+
+- Simulator UI suite passed 8 of 8 checks. [Validation guide](specs/001-personal-alpha/quickstart.md)
+- The 2026-12-26 device log confirms Lab Summary, Technical and history detail, Apple Health connection and weight export, largest text size on Today, and VoiceOver on Today and Trends. [Device log](specs/001-personal-alpha/tasks.md#device-check-2026-12-26)
+- The 2026-12-26 release check also reports successful Apple Health revocation and backup restore, with no leaks detected in Instruments. The earlier device log still lists these checks as open.
+
+Open gates include confirming real workout and short-sleep markers, refreshing Trends after Health samples are deleted, testing bilingual permission prompts and denial, and checking file protection on a locked device. Independent DXA validation and verification of the Kushner and Sun total body water equations are pending. Personal Team signing expires on 2027-01-01. A paid team is required for iCloud. Release archive and distribution checks remain open. [Compliance checklist](COMPLIANCE.md)
+
 ## For every release candidate
 
 - [ ] Verify clean build and tests, iOS 26 minimum, current supported SDK and a physical iPhone. Target test configuration is iPhone 17 Pro on iOS 27.0.1.
