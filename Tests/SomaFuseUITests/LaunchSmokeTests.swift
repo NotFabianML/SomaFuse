@@ -122,6 +122,8 @@ final class LaunchSmokeTests: XCTestCase {
         app.buttons["weigh-scale"].firstMatch.tap()
         XCTAssertTrue(app.buttons["scale-confirm"].waitForExistence(timeout: 10), "Fake scale reading missing")
         app.buttons["scale-confirm"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["scale-saved"].waitForExistence(timeout: 5), "Saved state missing")
+        XCTAssertTrue(app.buttons["scale-cancel"].waitForNonExistence(timeout: 5), "Scale sheet stayed open")
         let latest = app.descendants(matching: .any)["latest-reading"]
         XCTAssertTrue(latest.waitForExistence(timeout: 5), "No saved reading")
         XCTAssertTrue(latest.label.contains("70 kilograms"), "Missing scale value: \(latest.label)")

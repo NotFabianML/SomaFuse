@@ -12,6 +12,7 @@ struct ScaleWeighInView: View {
     @State private var isSaving = false
     @State private var saveFailed = false
     @State private var saved = false
+    @State private var stage = WeighInStage.searching
 
     private enum Phase {
         case scanning
@@ -32,16 +33,33 @@ struct ScaleWeighInView: View {
                     }
                 }
         }
-        .interactiveDismissDisabled(isSaving)
+        .interactiveDismissDisabled(isSaving || saved)
         .task { await scan() }
+        .task(id: saved) {
+            guard saved else { return }
+            try? await Task.sleep(for: .seconds(1.2))
+            guard !Task.isCancelled else { return }
+            cancel()
+        }
     }
 
     @ViewBuilder
     private var content: some View {
+        if saved {
+            WeighInStageView(stage: .saved)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .accessibilityIdentifier("scale-saved")
+        } else {
+            phaseContent
+        }
+    }
+
+    @ViewBuilder
+    private var phaseContent: some View {
         switch phase {
         case .scanning:
             VStack(spacing: 24) {
-                ProgressView("Step onto the scale barefoot and stay there until it finishes.")
+                WeighInStageView(stage: stage)
                     .accessibilityIdentifier("scale-progress")
                 Button("Enter weight manually", action: enterManually)
                     .accessibilityIdentifier("scale-manual")
@@ -112,7 +130,11 @@ struct ScaleWeighInView: View {
 
     private func scan() async {
         guard case .scanning = phase else { return }
-        let result = await ScaleWeighIn.run()
+        let (updates, sink) = AsyncStream<SessionProgress>.makeStream()
+        let listener = Task { for await update in updates { stage = WeighInStage(update) } }
+        let result = await ScaleWeighIn.run { sink.yield($0) }
+        sink.finish()
+        await listener.value
         guard !Task.isCancelled else { return }
         switch result {
         case .measured(let measurement):

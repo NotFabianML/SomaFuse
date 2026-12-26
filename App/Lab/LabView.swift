@@ -33,6 +33,7 @@ struct LabView: View {
             }
             .navigationTitle("Lab")
             .task { await model.health.refreshEnergy() }
+            .sectionAccent(Accent.lab)
             .sheet(isPresented: $editingHeight) {
                 HeightEntryView(
                     current: model.heightCentimeters,
@@ -65,13 +66,13 @@ struct LabView: View {
                             LabEntryView(entry: entry, offersHeight: entry.id == heightPromptID) { editingHeight = true }
                         }
                     } header: {
-                        Text(group.title).foregroundStyle(.mutedText)
+                        Text(group.title).foregroundStyle(.tint)
                     }
                 }
                 Section {
                     ForEach(CatalogRow.rows()) { CatalogRowView(row: $0) }
                 } header: {
-                    Text("Scale outputs").foregroundStyle(.mutedText)
+                    Text("Scale outputs").foregroundStyle(.tint)
                 } footer: {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("The outputs the scale vendor advertises and what SomaFuse can show for each.")

@@ -51,8 +51,8 @@ enum ScaleResult {
 }
 
 enum ScaleWeighIn {
-    static func run(timeout: Duration = .seconds(60)) async -> ScaleResult {
-        switch await session().run(timeout: timeout) {
+    static func run(timeout: Duration = .seconds(60), progress: @escaping @Sendable (SessionProgress) -> Void) async -> ScaleResult {
+        switch await session().run(timeout: timeout, progress: progress) {
         case .candidate(let candidate): .measured(ScaleMeasurement(candidate))
         case .failed(let failure): .failed(failure)
         }
@@ -62,7 +62,7 @@ enum ScaleWeighIn {
 private func session() -> MeasurementSession {
     #if DEBUG
     if FakeScaleScanner.isRequested {
-        return MeasurementSession(scanner: FakeScaleScanner(), settleWindow: .milliseconds(100), impedanceWindow: .milliseconds(200))
+        return MeasurementSession(scanner: FakeScaleScanner(), settleWindow: .seconds(1), impedanceWindow: .seconds(3))
     }
     #endif
     return MeasurementSession(scanner: CoreBluetoothScanner())

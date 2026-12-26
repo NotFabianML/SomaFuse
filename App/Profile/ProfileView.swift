@@ -26,6 +26,7 @@ struct ProfileView: View {
                 dataSection
             }
             .navigationTitle("Profile")
+            .sectionAccent(Accent.profile)
             .sheet(isPresented: $editingHeight) {
                 HeightEntryView(
                     current: model.heightCentimeters,
@@ -74,7 +75,7 @@ struct ProfileView: View {
             }
             .accessibilityIdentifier("sex-picker")
         } header: {
-            Text("About you").foregroundStyle(.mutedText)
+            Text("About you").foregroundStyle(.tint)
         } footer: {
             if sexFailed {
                 ErrorLabel(message: "Sex could not be saved. Try again.")
@@ -93,7 +94,7 @@ struct ProfileView: View {
             }
             .accessibilityIdentifier("units-picker")
         } header: {
-            Text("Units").foregroundStyle(.mutedText)
+            Text("Units").foregroundStyle(.tint)
         }
     }
 
@@ -124,7 +125,7 @@ struct ProfileView: View {
                 .accessibilityIdentifier("reminder-open-settings")
             }
         } header: {
-            Text("Reminders").foregroundStyle(.mutedText)
+            Text("Reminders").foregroundStyle(.tint)
         } footer: {
             Text("A notification that says it is time to weigh in. It never shows your readings.").foregroundStyle(.mutedText)
         }
@@ -169,7 +170,7 @@ struct ProfileView: View {
                 .accessibilityIdentifier("erase-all")
                 .disabled(model.state == .loading)
         } header: {
-            Text("Your data").foregroundStyle(.mutedText)
+            Text("Your data").foregroundStyle(.tint)
         } footer: {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Exports are created on this iPhone and shared only where you choose.")
@@ -185,7 +186,7 @@ struct ProfileView: View {
 
     private func iconLabel(_ title: LocalizedStringResource, systemImage: String) -> some View {
         HStack {
-            Image(systemName: systemImage).accessibilityHidden(true)
+            Image(systemName: systemImage).foregroundStyle(.tint).accessibilityHidden(true)
             Text(title)
         }
     }
@@ -228,7 +229,7 @@ struct ProfileView: View {
                 ErrorLabel(message: exportProblemText(problem)).font(.footnote)
             }
         } header: {
-            Text("Apple Health").foregroundStyle(.mutedText)
+            Text("Apple Health").foregroundStyle(.tint)
         } footer: {
             Text("SomaFuse saves only the weights you confirm from your scale. Manual readings and estimates are never written. You can change access in the Health app.").foregroundStyle(.mutedText)
         }
