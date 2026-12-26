@@ -119,9 +119,9 @@ final class HealthConnection {
         exportGeneration += 1
         flagsGeneration += 1
         defaults.removeObject(forKey: Key.connected)
-        defaults.removeObject(forKey: Key.export)
         status = .notConnected
         exportEnabled = false
+        defaults.removeObject(forKey: Key.export)
         exportProblem = nil
         workoutFlags = []
         shortSleepFlags = []
