@@ -82,6 +82,7 @@ final class AppModel {
 
     func resumeHealth() async {
         guard state == .ready else { return }
+        await health.refreshFlags(for: readings.map { ($0.id, $0.capturedAt) })
         await health.resumeExport()
     }
 
@@ -134,6 +135,6 @@ final class AppModel {
         heightCentimeters = profile?.inputs.heightCentimeters
         birthDate = profile?.inputs.birthDate
         sex = profile?.inputs.sex
-        lab = LabEntry.entries(latest: sessions.first, profile: profile, profiles: try await store.profiles(usedBy: sessions.first))
+        lab = LabEntry.entries(sessions: sessions, profile: profile, profiles: try await store.profiles(usedBy: sessions))
     }
 }

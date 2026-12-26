@@ -62,6 +62,8 @@ struct ScaleWeighInView: View {
                     } else {
                         Text("Weight and impedance received.")
                     }
+                    Text("Source: \(measurement.sourceLabel)")
+                        .accessibilityIdentifier("scale-source")
                 } footer: {
                     Text("Someone else may have stepped on this scale. Save the reading only if it is yours.")
                 }

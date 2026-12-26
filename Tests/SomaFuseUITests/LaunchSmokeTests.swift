@@ -58,6 +58,11 @@ final class LaunchSmokeTests: XCTestCase {
         let rows = app.descendants(matching: .any).matching(identifier: "history-row")
         XCTAssertTrue(rows.element(boundBy: 1).waitForExistence(timeout: 5) && rows.element(boundBy: 1).label.contains("22.9"), "Earlier BMI not in history")
         XCTAssertTrue(rows.element(boundBy: 0).label.contains("Profile changed"), "Profile change not marked")
+        rows.element(boundBy: 1).tap()
+        let detail = app.descendants(matching: .any)["history-detail"]
+        XCTAssertTrue(detail.waitForExistence(timeout: 5), "History detail missing")
+        XCTAssertTrue(detail.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "175")).firstMatch.exists, "Earlier height input missing")
+        app.buttons["Done"].tap()
 
         app.tabBars.buttons["Profile"].tap()
         app.buttons["edit-birth-date"].tap()
@@ -91,6 +96,40 @@ final class LaunchSmokeTests: XCTestCase {
         app.launch()
         Self.expectEmptyToday(app, title: "Today", empty: "No measurements yet")
         XCTAssertFalse(app.descendants(matching: .any)["latest-reading"].exists)
+        app.terminate()
+    }
+
+    @MainActor
+    func testFakeScaleWeighInShowsImpedanceEstimates() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launchEnvironment["SOMAFUSE_FAKE_SCALE"] = "1"
+        app.launch()
+
+        app.tabBars.buttons["Profile"].tap()
+        app.buttons["edit-height"].tap()
+        let height = app.textFields["height-field"]
+        XCTAssertTrue(height.waitForExistence(timeout: 5))
+        height.tap()
+        height.typeText("175")
+        app.buttons["height-save"].tap()
+        app.buttons["edit-birth-date"].tap()
+        app.buttons["birth-date-save"].tap()
+        XCTAssertTrue(app.buttons["edit-birth-date"].waitForExistence(timeout: 5))
+        app.buttons["sex-picker"].tap()
+        app.buttons["Female"].tap()
+
+        app.tabBars.buttons["Today"].tap()
+        app.buttons["weigh-scale"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["scale-confirm"].waitForExistence(timeout: 10), "Fake scale reading missing")
+        app.buttons["scale-confirm"].tap()
+        let latest = app.descendants(matching: .any)["latest-reading"]
+        XCTAssertTrue(latest.waitForExistence(timeout: 5), "No saved reading")
+        XCTAssertTrue(latest.label.contains("70 kilograms"), "Missing scale value: \(latest.label)")
+
+        Self.openLab(app, mode: "Technical")
+        let wu = Self.labEntry(app, "lab-entry-wu-2015-ffm")
+        XCTAssertTrue(wu.waitForExistence(timeout: 5))
+        XCTAssertFalse(wu.label.contains("Unavailable"), "Fat-free mass unavailable: \(wu.label)")
         app.terminate()
     }
 
@@ -136,6 +175,9 @@ final class LaunchSmokeTests: XCTestCase {
         app.buttons["height-save"].tap()
         XCTAssertTrue(app.buttons["edit-height"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["edit-height"].label.contains("5 ft 9 in"), "Missing imperial height: \(app.buttons["edit-height"].label)")
+        Self.openLab(app, mode: "Summary")
+        let reference = app.descendants(matching: .any)["summary-card-referenceWeight"]
+        XCTAssertTrue(reference.waitForExistence(timeout: 5) && reference.label.contains("lb"), "Mass card not in pounds")
         app.terminate()
     }
 
@@ -166,6 +208,9 @@ final class LaunchSmokeTests: XCTestCase {
         for range in ["1M", "3M", "1Y", "All"] {
             XCTAssertTrue(picker.buttons[range].exists, "Missing range \(range)")
         }
+        picker.buttons["3M"].tap()
+        let summary = app.descendants(matching: .any)["trend-summary"]
+        XCTAssertTrue(summary.label.contains("in the last 3 months"), "Summary missing change text: \(summary.label)")
         for range in ["1M", "All"] {
             picker.buttons[range].tap()
             XCTAssertTrue(chart.waitForExistence(timeout: 5), "Chart missing for \(range)")

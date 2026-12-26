@@ -9,6 +9,7 @@ struct ScaleMeasurement: Hashable, Sendable {
     let impedanceOhms: Double?
     let arrivedAt: Date
     let timeZone: TimeZone
+    let sourceLabel: String
     private let sessionID: UUID
     private let observationIDs: [UUID]
 
@@ -22,6 +23,7 @@ struct ScaleMeasurement: Hashable, Sendable {
         impedanceOhms = candidate.impedanceOhms
         arrivedAt = .now
         timeZone = .current
+        sourceLabel = "Mi Body Composition Scale 2 \(candidate.sender.uuidString.suffix(4))"
         sessionID = UUID()
         observationIDs = [UUID(), UUID()]
     }
@@ -50,11 +52,20 @@ enum ScaleResult {
 
 enum ScaleWeighIn {
     static func run(timeout: Duration = .seconds(60)) async -> ScaleResult {
-        switch await MeasurementSession(scanner: CoreBluetoothScanner()).run(timeout: timeout) {
+        switch await session().run(timeout: timeout) {
         case .candidate(let candidate): .measured(ScaleMeasurement(candidate))
         case .failed(let failure): .failed(failure)
         }
     }
+}
+
+private func session() -> MeasurementSession {
+    #if DEBUG
+    if FakeScaleScanner.isRequested {
+        return MeasurementSession(scanner: FakeScaleScanner(), settleWindow: .milliseconds(100), impedanceWindow: .milliseconds(200))
+    }
+    #endif
+    return MeasurementSession(scanner: CoreBluetoothScanner())
 }
 
 extension SessionFailure {

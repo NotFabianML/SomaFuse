@@ -19,6 +19,15 @@ private enum TrendRange: String, CaseIterable, Identifiable {
         }
     }
 
+    func changeText(_ change: String) -> Text {
+        switch self {
+        case .month: Text("\(change) in the last month")
+        case .quarter: Text("\(change) in the last 3 months")
+        case .year: Text("\(change) in the last year")
+        case .all: Text("\(change) since your first reading")
+        }
+    }
+
     private var days: Int? {
         switch self {
         case .month: 30
@@ -77,6 +86,7 @@ struct TrendsView: View {
     @Environment(\.displayUnit) private var displayUnit
     @Environment(\.scenePhase) private var scenePhase
     @State private var now = Date.now
+    @State private var showDetails = false
 
     private var flaggedReadings: [Reading] {
         model.readings.filter { model.health.workoutFlags.contains($0.id) }
@@ -130,7 +140,13 @@ struct TrendsView: View {
         let allPoints = points
         let start = range.start(now: now, earliest: allPoints.first?.date ?? now)
         let flaggedInRange = flaggedReadings.filter { $0.capturedAt >= start }
+        let rangePoints = allPoints.filter { $0.date >= start }
         return List {
+            if let latest = rangePoints.last {
+                Section {
+                    TrendSummaryCard(latest: latest, points: rangePoints, range: range, unit: displayUnit.mass)
+                }
+            }
             Section {
                 Picker("Date range", selection: $rangeID) {
                     ForEach(TrendRange.allCases) { option in
@@ -147,33 +163,38 @@ struct TrendsView: View {
                 .pickerStyle(.segmented)
                 .accessibilityIdentifier("window-picker")
                 WeightChart(
-                    points: allPoints.filter { $0.date >= start },
+                    points: rangePoints,
                     rolling: window.rolling.summarize(allPoints).filter { $0.date >= start },
                     domain: start...max(now, start.addingTimeInterval(86_400)),
                     windowDays: window.rawValue,
                     modelLabel: window.modelLabel,
                     unit: displayUnit.mass,
-                    flagged: Set(flaggedInRange.map(\.id))
+                    flagged: Set(flaggedInRange.map(\.id)),
+                    showsVariation: showDetails
                 )
                 .frame(minHeight: 240)
                 .accessibilityIdentifier("weight-chart")
-                ChartLegend()
+                ChartLegend(windowDays: window.rawValue, showsVariation: showDetails, showsWorkout: !flaggedInRange.isEmpty)
+                Toggle("Show details", isOn: $showDetails)
+                    .accessibilityIdentifier("details-toggle")
             } footer: {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("The dashed line is the average of the last \(window.rawValue) days, shown from 3 readings. The shaded band is one standard error.").foregroundStyle(.mutedText)
-                    Text(verbatim: window.modelLabel).font(.footnote).foregroundStyle(.mutedText)
+                    Text("Your weight goes up and down daily; the average line shows the real trend.").foregroundStyle(.mutedText)
+                    if showDetails {
+                        Text(verbatim: window.modelLabel).font(.footnote).foregroundStyle(.mutedText)
+                    }
                     DisclaimerText()
                 }
             }
             if model.bmiEstimates.count >= 2 {
                 Section {
-                    BMIChart(estimates: model.bmiEstimates)
-                        .frame(minHeight: 200)
-                        .accessibilityIdentifier("bmi-chart")
-                } header: {
-                    Text("Body mass index").foregroundStyle(.mutedText)
-                } footer: {
-                    Text("Each model version is drawn as its own line. A vertical line marks where the model changed.").foregroundStyle(.mutedText)
+                    DisclosureGroup("BMI over time") {
+                        BMIChart(estimates: model.bmiEstimates)
+                            .frame(minHeight: 200)
+                            .accessibilityIdentifier("bmi-chart")
+                        Text("A vertical line marks where the formula was updated.").font(.footnote).foregroundStyle(.mutedText)
+                    }
+                    .accessibilityIdentifier("bmi-disclosure")
                 }
             }
             if !flaggedInRange.isEmpty {
@@ -191,20 +212,59 @@ struct TrendsView: View {
     }
 }
 
+private struct TrendSummaryCard: View {
+    let latest: TrendPoint
+    let points: [TrendPoint]
+    let range: TrendRange
+    let unit: UnitMass
+
+    private func measurement(_ kilograms: Double) -> Measurement<UnitMass> {
+        Measurement(value: kilograms, unit: UnitMass.kilograms).converted(to: unit)
+    }
+
+    var body: some View {
+        let average = points.map(\.kilograms).reduce(0, +) / Double(points.count)
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Latest").font(.footnote).foregroundStyle(.mutedText)
+            Text(measurement(latest.kilograms), format: .reading(.abbreviated))
+                .font(.largeTitle.bold())
+                .monospacedDigit()
+            if points.count > 1, let first = points.first {
+                range.changeText(measurement(latest.kilograms - first.kilograms).formatted(.reading(.abbreviated, signed: true)))
+                    .accessibilityIdentifier("trend-change")
+            }
+            Text("Average in this range: \(measurement(average).formatted(.reading(.abbreviated)))")
+                .font(.footnote)
+                .foregroundStyle(.mutedText)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("trend-summary")
+    }
+}
+
 private struct ChartLegend: View {
+    let windowDays: Int
+    let showsVariation: Bool
+    let showsWorkout: Bool
+
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            entry("Reading", systemImage: "circle.fill", color: .body)
-            entry("Workout earlier", systemImage: "circle", color: .activity)
-            entry("Average", systemImage: "ellipsis", color: .primary)
+            entry(Text("Each reading"), systemImage: "circle.fill", color: .body)
+            if showsWorkout {
+                entry(Text("After a workout"), systemImage: "circle", color: .activity)
+            }
+            entry(Text("\(windowDays)-day average"), systemImage: "minus", color: .primary)
+            if showsVariation {
+                entry(Text("Uncertainty of the average"), systemImage: "square.fill", color: .primary.opacity(0.12))
+            }
         }
         .font(.footnote)
     }
 
-    private func entry(_ title: LocalizedStringKey, systemImage: String, color: Color) -> some View {
+    private func entry(_ title: Text, systemImage: String, color: Color) -> some View {
         HStack(spacing: 8) {
             Image(systemName: systemImage).foregroundStyle(color)
-            Text(title).foregroundStyle(.mutedText)
+            title.foregroundStyle(.mutedText)
         }
         .accessibilityElement(children: .combine)
     }
@@ -229,7 +289,10 @@ private struct WorkoutFlagRow: View {
             Text(reading.capturedAt, format: .dateTime.day().month().year().hour().minute())
             Spacer(minLength: 8)
             Text(reading.weight.displayed(in: displayUnit), format: .reading(.abbreviated)).monospacedDigit()
-            Label("Workout earlier", systemImage: "figure.run")
+            HStack(spacing: 4) {
+                Image(systemName: "figure.run")
+                Text("After a workout")
+            }
                 .font(.footnote)
                 .foregroundStyle(.mutedText)
                 .padding(.leading, 8)
@@ -247,6 +310,7 @@ private struct WeightChart: View {
     let modelLabel: String
     let unit: UnitMass
     let flagged: Set<UUID>
+    let showsVariation: Bool
     @State private var selectedDate: Date?
 
     private var axisValues: AxisMarkValues {
@@ -268,26 +332,24 @@ private struct WeightChart: View {
 
     var body: some View {
         Chart {
-            ForEach(points) { point in
-                LineMark(x: .value("Date", point.date), y: .value("Weight", value(point.kilograms)), series: .value("Series", "Raw"))
-                    .foregroundStyle(Color.body.opacity(0.5))
-                    .lineStyle(StrokeStyle(lineWidth: 1))
-                    .accessibilityHidden(true)
-            }
-            ForEach(rolling, id: \.self) { point in
-                AreaMark(
-                    x: .value("Date", point.date),
-                    yStart: .value("Lower", value(point.kilograms - point.standardError)),
-                    yEnd: .value("Upper", value(point.kilograms + point.standardError))
-                )
-                .foregroundStyle(Color.primary.opacity(0.12))
-                .accessibilityLabel(Text("Standard error band"))
-                .accessibilityValue(spoken(point.standardError))
+            if showsVariation {
+                ForEach(rolling, id: \.self) { point in
+                    AreaMark(
+                        x: .value("Date", point.date),
+                        yStart: .value("Lower", value(point.kilograms - point.standardError)),
+                        yEnd: .value("Upper", value(point.kilograms + point.standardError))
+                    )
+                    .interpolationMethod(.catmullRom)
+                    .foregroundStyle(Color.primary.opacity(0.12))
+                    .accessibilityLabel(Text("Uncertainty of the average"))
+                    .accessibilityValue(spoken(point.standardError))
+                }
             }
             ForEach(rolling, id: \.self) { point in
                 LineMark(x: .value("Date", point.date), y: .value("Average", value(point.kilograms)), series: .value("Series", "Average"))
-                    .foregroundStyle(Color.primary.opacity(0.7))
-                    .lineStyle(StrokeStyle(lineWidth: 2, dash: [5, 4]))
+                    .interpolationMethod(.catmullRom)
+                    .foregroundStyle(Color.primary.opacity(0.8))
+                    .lineStyle(StrokeStyle(lineWidth: 3))
                     .accessibilityLabel(Text("\(windowDays)-day average, \(modelLabel)"))
                     .accessibilityValue(spoken(point.kilograms))
             }
@@ -296,7 +358,7 @@ private struct WeightChart: View {
                 let mark = PointMark(x: .value("Date", point.date), y: .value("Weight", value(point.kilograms)))
                     .symbolSize(60)
                     .accessibilityLabel(Text(point.date, format: .dateTime.day().month().year()))
-                    .accessibilityValue(Text(verbatim: isFlagged ? spoken(point.kilograms) + ", " + String(localized: "Workout earlier") : spoken(point.kilograms)))
+                    .accessibilityValue(Text(verbatim: isFlagged ? spoken(point.kilograms) + ", " + String(localized: "After a workout") : spoken(point.kilograms)))
                 if isFlagged {
                     mark.foregroundStyle(Color.activity).symbol(.circle.strokeBorder(lineWidth: 2))
                 } else {
@@ -308,8 +370,8 @@ private struct WeightChart: View {
                     .foregroundStyle(Color.primary.opacity(0.4))
                     .annotation(position: .top, overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
                         VStack(alignment: .leading) {
-                            Text(Measurement(value: value(selected.kilograms), unit: unit), format: .reading(.abbreviated)).monospacedDigit()
                             Text(selected.date, format: .dateTime.day().month().year()).foregroundStyle(.mutedText)
+                            Text(Measurement(value: value(selected.kilograms), unit: unit), format: .reading(.abbreviated)).monospacedDigit()
                         }
                         .font(.footnote)
                         .accessibilityHidden(true)
@@ -357,13 +419,13 @@ private struct BMIChart: View {
                 }
             }
             ForEach(ModelEstimate.breakInstants(modelEstimates), id: \.self) { instant in
-                RuleMark(x: .value("Model changed", instant))
+                RuleMark(x: .value("Formula updated", instant))
                     .foregroundStyle(Color.primary.opacity(0.5))
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
                     .annotation(position: .top, alignment: .leading, overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
-                        Text("Model changed").font(.caption2).foregroundStyle(.mutedText)
+                        Text("Formula updated").font(.caption2).foregroundStyle(.mutedText)
                     }
-                    .accessibilityLabel(Text("Model changed"))
+                    .accessibilityLabel(Text("Formula updated"))
                     .accessibilityValue(Text(instant, format: .dateTime.day().month().year()))
             }
         }

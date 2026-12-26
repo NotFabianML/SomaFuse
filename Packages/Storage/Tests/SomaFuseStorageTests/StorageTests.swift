@@ -61,14 +61,16 @@ private func estimate(
     observations: [Int],
     profile: ProfileRevisionID? = nil,
     version: String = "1",
-    value: Double = 68.3
+    value: Double = 68.3,
+    assumptions: [String]? = nil
 ) throws -> Estimate {
     try Estimate(
         sessionID: id(sessionNumber),
         model: ModelIdentity(identifier: ident("synthetic-bmi"), version: ident(version)),
         metric: .bodyMassIndex,
         inputs: EstimateInputs(observationIDs: observations.map(id), profileRevision: profile, capabilities: capabilities()),
-        outcome: .available(Quantity(value: Scalar(value), unit: .kilogramPerSquareMeter))
+        outcome: .available(Quantity(value: Scalar(value), unit: .kilogramPerSquareMeter)),
+        assumptions: assumptions
     )
 }
 
@@ -113,7 +115,7 @@ private struct MarkerFailingSecurity: FileSecurity {
         defer { cleanup(directory) }
         let store = try await HealthStore.open(directory: directory)
         let applied = try await store.read { try String.fetchAll($0, sql: "SELECT identifier FROM grdb_migrations ORDER BY identifier") }
-        #expect(applied == ["v1-local-history", "v2-profile-birth-date-sex"])
+        #expect(applied == ["v1-local-history", "v2-profile-birth-date-sex", "v3-estimate-assumptions"])
         let enforced = try await store.read { try Int.fetchOne($0, sql: "PRAGMA foreign_keys") }
         #expect(enforced == 1)
         let secureDelete = try await store.read { try Int.fetchOne($0, sql: "PRAGMA secure_delete") }
@@ -154,7 +156,7 @@ private struct MarkerFailingSecurity: FileSecurity {
         let stored = try await second.session(id: id(1))
         #expect(stored?.observations.count == 1)
         let applied = try await second.read { try String.fetchAll($0, sql: "SELECT identifier FROM grdb_migrations ORDER BY identifier") }
-        #expect(applied == ["v1-local-history", "v2-profile-birth-date-sex", "v3-test-addition"])
+        #expect(applied == ["v1-local-history", "v2-profile-birth-date-sex", "v3-estimate-assumptions", "v3-test-addition"])
         try second.close()
     }
 
@@ -272,6 +274,21 @@ private struct MarkerFailingSecurity: FileSecurity {
         let loaded = try await store.session(id: id(1))
         #expect(loaded?.observations == [weight])
         #expect(loaded?.estimates == [result])
+        try store.close()
+    }
+
+    @Test func estimateAssumptionsRoundTripAndLegacyRowsReadAsNotRecorded() async throws {
+        let directory = tempDirectory()
+        defer { cleanup(directory) }
+        let store = try await HealthStore.open(directory: directory)
+        let recorded = try estimate(session: 1, observations: [1], assumptions: ["Assumed input"])
+        let legacy = try estimate(session: 2, observations: [2])
+        _ = try await store.saveConfirmed(session(1), observations: [observation(1, session: 1)], estimates: [recorded])
+        _ = try await store.saveConfirmed(session(2), observations: [observation(2, session: 2)], estimates: [legacy])
+        try await store.write { try $0.execute(sql: "DROP TRIGGER estimate_immutable") }
+        try await store.write { try $0.execute(sql: "UPDATE estimate SET assumptions_json = NULL WHERE session_id = ?", arguments: [id(2).uuidString]) }
+        #expect(try await store.session(id: id(1))?.estimates.first?.assumptions == ["Assumed input"])
+        #expect(try await store.session(id: id(2))?.estimates.first?.assumptions == nil)
         try store.close()
     }
 
@@ -465,7 +482,7 @@ private struct MarkerFailingSecurity: FileSecurity {
         let again = try await HealthStore.open(directory: directory)
         let applied = try await again.read { try String.fetchAll($0, sql: "SELECT identifier FROM grdb_migrations ORDER BY identifier") }
         let tables = try await again.read { try String.fetchAll($0, sql: "SELECT name FROM sqlite_master WHERE name = 'late_addition'") }
-        #expect(applied == ["v1-local-history", "v2-profile-birth-date-sex"])
+        #expect(applied == ["v1-local-history", "v2-profile-birth-date-sex", "v3-estimate-assumptions"])
         #expect(tables.isEmpty)
         #expect(try await again.session(id: id(1)) != nil)
         try again.close()
