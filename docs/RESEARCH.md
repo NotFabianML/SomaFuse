@@ -114,6 +114,12 @@ Values were viewed locally and are not recorded. This table lists metric definit
 | Ideal weight | kg | Reference weight. | Lab, unverified. BMI 22 reference weight (Lemmens 2005), a population convention, not a target. | Lemmens 2005 BMI 22 convention. |
 | Body score and body type | score and category | Composite of body metrics. | Not supported. | Proprietary composite. |
 
+## Short sleep context (Trends)
+
+`HealthContextBuilder.shortSleepFlags` marks a weigh-in when the total asleep time of the night before it is below 6 hours (`shortSleepThreshold`). The night window and merging rules are those of `HealthContext.sleep`: asleep samples whose start falls in the night ending on the weigh-in's calendar day, clipped at the weigh-in, overlaps merged so none is counted twice, own-app samples excluded. A weigh-in with no sleep data is never flagged.
+
+Evidence: the AASM and Sleep Research Society consensus recommends 7 or more hours of sleep per night for adults ([Watson et al. 2015](https://doi.org/10.5665/sleep.4716), Sleep 38(6):843–844). The 6 hour line is a display threshold below that recommendation, chosen only so the Trends chart can show which readings followed a short night. It is not a diagnosis and makes no health claim. Readings are never modified, and the app never asks for sleep access beyond the Apple Health connection the user already granted.
+
 ## Fusion
 
 Start with context flags and matched comparisons. Keep the scale baseline visible. Use the [validation protocol](VALIDATION.md) to evaluate calibration and any deterministic context rule. No learning algorithms. A closer match to Zepp establishes agreement only.

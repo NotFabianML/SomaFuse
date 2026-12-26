@@ -97,6 +97,32 @@ public struct HealthKitContextReader: Sendable {
         )
     }
 
+    public func shortSleepFlags(
+        weighIns: [(id: UUID, at: Date)],
+        deviceTimeZone: TimeZone
+    ) async -> Set<UUID> {
+        guard let earliest = weighIns.map(\.at).min(), let latest = weighIns.map(\.at).max() else { return [] }
+        guard HKHealthStore.isHealthDataAvailable(), let types = readTypes,
+              let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) else { return [] }
+        let store = HKHealthStore()
+        guard let status = try? await store.statusForAuthorizationRequest(toShare: [], read: types),
+              status == .unnecessary
+        else { return [] }
+        let range = HKQuery.predicateForSamples(withStart: earliest.addingTimeInterval(-lookback), end: latest, options: [])
+        guard let fetched = try? await fetch(type: sleepType, predicate: range, store: store) else { return [] }
+        let asleep = HKCategoryValueSleepAnalysis.allAsleepValues.map(\.rawValue)
+        let sleeps = fetched.compactMap { sample -> HealthSample? in
+            guard let category = sample as? HKCategorySample, asleep.contains(category.value) else { return nil }
+            return map(sample, kind: .sleep)
+        }
+        return HealthContextBuilder.shortSleepFlags(
+            weighIns: weighIns,
+            sleeps: sleeps,
+            deviceTimeZone: deviceTimeZone,
+            excludedSources: excludingOwnApp([])
+        )
+    }
+
     private func fetch(type: HKSampleType, predicate: NSPredicate, store: HKHealthStore) async throws -> [HKSample] {
         try await withCheckedThrowingContinuation { continuation in
             let anchored = HKAnchoredObjectQuery(type: type, predicate: predicate, anchor: nil, limit: HKObjectQueryNoLimit) {

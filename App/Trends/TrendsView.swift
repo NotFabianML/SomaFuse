@@ -50,6 +50,14 @@ private extension Color {
     })
 }
 
+private extension Color {
+    static let sleep = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0xB4 / 255, green: 0xAA / 255, blue: 0xFF / 255, alpha: 1)
+            : UIColor(red: 0x4A / 255, green: 0x3C / 255, blue: 0xA8 / 255, alpha: 1)
+    })
+}
+
 private enum TrendWindow: Int, CaseIterable, Identifiable {
     case seven = 7
     case fourteen = 14
@@ -140,6 +148,7 @@ struct TrendsView: View {
         let allPoints = points
         let start = range.start(now: now, earliest: allPoints.first?.date ?? now)
         let flaggedInRange = flaggedReadings.filter { $0.capturedAt >= start }
+        let shortSleepInRange = Set(model.readings.filter { $0.capturedAt >= start && model.health.shortSleepFlags.contains($0.id) }.map(\.id))
         let rangePoints = allPoints.filter { $0.date >= start }
         return List {
             if let latest = rangePoints.last {
@@ -170,11 +179,12 @@ struct TrendsView: View {
                     modelLabel: window.modelLabel,
                     unit: displayUnit.mass,
                     flagged: Set(flaggedInRange.map(\.id)),
+                    shortSleep: shortSleepInRange,
                     showsVariation: showDetails
                 )
                 .frame(minHeight: 240)
                 .accessibilityIdentifier("weight-chart")
-                ChartLegend(windowDays: window.rawValue, showsVariation: showDetails, showsWorkout: !flaggedInRange.isEmpty)
+                ChartLegend(windowDays: window.rawValue, showsVariation: showDetails, showsWorkout: !flaggedInRange.isEmpty, showsShortSleep: !shortSleepInRange.isEmpty)
                 Toggle("Show details", isOn: $showDetails)
                     .accessibilityIdentifier("details-toggle")
             } footer: {
@@ -246,12 +256,16 @@ private struct ChartLegend: View {
     let windowDays: Int
     let showsVariation: Bool
     let showsWorkout: Bool
+    let showsShortSleep: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             entry(Text("Each reading"), systemImage: "circle.fill", color: .body)
             if showsWorkout {
                 entry(Text("After a workout"), systemImage: "circle", color: .activity)
+            }
+            if showsShortSleep {
+                entry(Text("Short sleep the night before"), systemImage: "diamond", color: .sleep)
             }
             entry(Text("\(windowDays)-day average"), systemImage: "minus", color: .primary)
             if showsVariation {
@@ -310,6 +324,7 @@ private struct WeightChart: View {
     let modelLabel: String
     let unit: UnitMass
     let flagged: Set<UUID>
+    let shortSleep: Set<UUID>
     let showsVariation: Bool
     @State private var selectedDate: Date?
 
@@ -355,12 +370,19 @@ private struct WeightChart: View {
             }
             ForEach(points) { point in
                 let isFlagged = flagged.contains(point.id)
+                let isShortSleep = shortSleep.contains(point.id)
+                let notes = [
+                    isFlagged ? String(localized: "After a workout") : nil,
+                    isShortSleep ? String(localized: "Short sleep the night before") : nil
+                ].compactMap { $0 }
                 let mark = PointMark(x: .value("Date", point.date), y: .value("Weight", value(point.kilograms)))
                     .symbolSize(60)
                     .accessibilityLabel(Text(point.date, format: .dateTime.day().month().year()))
-                    .accessibilityValue(Text(verbatim: isFlagged ? spoken(point.kilograms) + ", " + String(localized: "After a workout") : spoken(point.kilograms)))
+                    .accessibilityValue(Text(verbatim: ([spoken(point.kilograms)] + notes).joined(separator: ", ")))
                 if isFlagged {
                     mark.foregroundStyle(Color.activity).symbol(.circle.strokeBorder(lineWidth: 2))
+                } else if isShortSleep {
+                    mark.foregroundStyle(Color.sleep).symbol(.diamond.strokeBorder(lineWidth: 2))
                 } else {
                     mark.foregroundStyle(Color.body).symbol(.circle)
                 }
