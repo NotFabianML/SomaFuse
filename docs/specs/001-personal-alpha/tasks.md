@@ -50,6 +50,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
   - History details show the stored value, model ID and version, evidence, stored inputs and assumptions (#124). Migration `v3-estimate-assumptions` stores assumption text locally. Older rows show “Not recorded.” Exports include optional assumptions.
   - Lab mass estimates follow the weight display unit (#125). Issue #11 is closed.
   - Lab Summary uses plain-language cards, including From your scale and Not available yet. Technical shows equations and inputs (#114).
+  - Lab Summary and Technical compare available values with the immediately preceding reading. Estimates use the same model version and active profile for both readings. [#200](https://github.com/NotFabianML/SomaFuse/issues/200)
   - Profile groups About you, Units, Apple Health and Your data (#115).
   - The Debug fake scale UI test checks that a synthetic weigh-in produces impedance estimates in Lab (#117).
   - Lab prompts for birth date and sex together (#105). The Spanish UI test covers both Profile fields and Lab’s unverified estimates (#107).

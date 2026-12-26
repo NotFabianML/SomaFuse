@@ -8,6 +8,8 @@ struct LabEntry: Identifiable, Hashable {
     let metric: Metric
     let evidence: EvidenceStatus
     let result: Double?
+    let previousValue: Double?
+    let previousReadings: Readings?
     let restrictions: [Restriction]
     let weight: Measurement<UnitMass>?
     let heightCentimeters: Double?
@@ -55,6 +57,11 @@ struct LabEntry: Identifiable, Hashable {
         let observations = latest?.observations ?? []
         let snapshot = InputSnapshot(profile: profile, observations: observations)
         let sessionID = latest?.session.id ?? UUID()
+        let previous = sessions.dropFirst().first
+        let previousSnapshot = previous.map { InputSnapshot(profile: profile, observations: $0.observations) }
+        let previousReadings = previous.map {
+            Readings(observations: $0.observations, profile: nil, used: [.weight, .impedance])
+        }
         return registry.entries.compactMap { entry in
             let readings = Readings(
                 observations: registry.consumedObservations(entry, sessionID: sessionID, in: observations),
@@ -62,6 +69,15 @@ struct LabEntry: Identifiable, Hashable {
                 used: entry.inputs
             )
             guard let evaluation = try? registry.evaluate(entry.model, sessionID: sessionID, snapshot: snapshot) else { return nil }
+            let previousValue: Double?
+            if case .available = evaluation.outcome,
+               let previous, let previousSnapshot,
+               let comparison = try? registry.evaluate(entry.model, sessionID: previous.session.id, snapshot: previousSnapshot),
+               case .available(let quantity) = comparison.outcome {
+                previousValue = quantity.value.value
+            } else {
+                previousValue = nil
+            }
             let stored = sessions.flatMap { session in
                 session.estimates.compactMap { estimate -> HistoryRow? in
                     guard estimate.model.identifier == entry.model.identifier,
@@ -87,14 +103,16 @@ struct LabEntry: Identifiable, Hashable {
                     )
                 }
             }
-            return LabEntry(entry: entry, evaluation: evaluation, profile: profile, readings: readings, latest: latest, stored: stored)
+            return LabEntry(entry: entry, evaluation: evaluation, previousValue: previousValue, previousReadings: previousReadings, profile: profile, readings: readings, latest: latest, stored: stored)
         }
     }
 
-    private init(entry: EquationEntry, evaluation: EquationEvaluation, profile: Profile?, readings: Readings, latest: StoredSession?, stored: [HistoryRow]) {
+    private init(entry: EquationEntry, evaluation: EquationEvaluation, previousValue: Double?, previousReadings: Readings?, profile: Profile?, readings: Readings, latest: StoredSession?, stored: [HistoryRow]) {
         model = entry.model
         metric = entry.metric
         evidence = entry.evidence
+        self.previousValue = previousValue
+        self.previousReadings = previousReadings
         citations = evaluation.citations.isEmpty ? entry.citations : evaluation.citations
         switch evaluation.outcome {
         case .available(let quantity):

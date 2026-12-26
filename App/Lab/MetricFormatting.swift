@@ -8,8 +8,11 @@ extension Metric {
             let bodyType = Int(exactly: value.rounded()).flatMap(StockBodyType.init(rawValue:)) ?? .balanced
             return Text(bodyType.label)
         }
-        let shown = isMass ? Measurement(value: value, unit: UnitMass.kilograms).displayed(in: displayUnit).value : value
-        return Text(shown, format: .number.precision(.fractionLength(fractionDigits)))
+        return Text(displayValue(value, in: displayUnit), format: .number.precision(.fractionLength(fractionDigits)))
+    }
+
+    func displayValue(_ value: Double, in displayUnit: DisplayUnit) -> Double {
+        isMass ? Measurement(value: value, unit: UnitMass.kilograms).displayed(in: displayUnit).value : value
     }
 
     func unitLabel(in displayUnit: DisplayUnit) -> String? {

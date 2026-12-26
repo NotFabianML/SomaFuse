@@ -172,6 +172,7 @@ struct LabEntryView: View {
                         Text(verbatim: unit).foregroundStyle(.mutedText)
                     }
                 }
+                LabChangeLine(entry)
             } else {
                 Text("Unavailable").font(.headline)
                 ForEach(entry.restrictions, id: \.self) { restriction in

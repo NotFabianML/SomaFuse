@@ -2,6 +2,37 @@ import XCTest
 
 final class LabUITests: SomaFuseUITestCase {
     @MainActor
+    func testLabComparesWithPreviousReading() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launch()
+        app.tabBars.buttons["Profile"].tap()
+        app.buttons["edit-height"].tap()
+        let height = app.textFields["height-field"]
+        XCTAssertTrue(height.waitForExistence(timeout: 5))
+        height.tap()
+        height.typeText("175")
+        app.buttons["height-save"].tap()
+
+        app.tabBars.buttons["Today"].tap()
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "70")
+        Self.openLab(app, mode: "Summary")
+        let bmi = app.descendants(matching: .any)["summary-card-bmi"]
+        XCTAssertTrue(bmi.waitForExistence(timeout: 5))
+        XCTAssertFalse(bmi.label.contains("since previous reading"))
+
+        app.tabBars.buttons["Today"].tap()
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "71.2")
+        XCTAssertTrue(app.textFields["manual-weight-field"].waitForNonExistence(timeout: 5))
+        Self.openLab(app, mode: "Summary")
+        XCTAssertTrue(bmi.waitForExistence(timeout: 5))
+        XCTAssertTrue(bmi.label.contains("Up 0.4 kg/m² since previous reading"), bmi.label)
+
+        Self.openLab(app, mode: "Technical")
+        let technicalBMI = Self.labEntry(app, "lab-entry-bmi")
+        XCTAssertTrue(technicalBMI.label.contains("Up 0.4 kg/m² since previous reading"), technicalBMI.label)
+    }
+
+    @MainActor
     func testEnglishReadingLabHeightAndResetFlow() {
         let app = Self.app(language: "en", locale: "en_US")
         app.launch()
