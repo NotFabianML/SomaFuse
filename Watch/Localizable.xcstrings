@@ -50,6 +50,16 @@
           }
         }
       }
+    },
+    "Show weight on watch face" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar el peso en la esfera"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

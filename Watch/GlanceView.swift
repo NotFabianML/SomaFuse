@@ -3,6 +3,7 @@ import SwiftUI
 
 struct GlanceView: View {
     let state: SummaryReceiver.State
+    @Binding var showsWeightOnFace: Bool
 
     var body: some View {
         ScrollView {
@@ -18,6 +19,9 @@ struct GlanceView: View {
                 case .ready(let summary):
                     SummaryView(summary: summary)
                 }
+                Toggle("Show weight on watch face", isOn: $showsWeightOnFace)
+                    .font(.footnote)
+                    .padding(.top, 8)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }

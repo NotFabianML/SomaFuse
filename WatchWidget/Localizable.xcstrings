@@ -61,18 +61,28 @@
         }
       }
     },
-    "Shows how many days have passed since your last weigh-in, without any weight." : {
+    "Shows how many days have passed since your last weigh-in, and your weight only if you turn it on in the watch app." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muestra cuántos días han pasado desde tu último pesaje, sin mostrar el peso."
+            "value" : "Muestra cuántos días han pasado desde tu último pesaje, y tu peso solo si lo activas en la app del Apple Watch."
           }
         }
       }
     },
     "SomaFuse" : {
       "shouldTranslate" : false
+    },
+    "Latest weight %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último peso %@"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
