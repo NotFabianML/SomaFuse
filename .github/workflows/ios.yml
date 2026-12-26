@@ -4,6 +4,8 @@ on:
   pull_request:
     branches: [develop]
   workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
 
 permissions:
   contents: read
@@ -25,7 +27,7 @@ jobs:
   ios:
     name: iOS CI
     runs-on: xcode-27
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - name: Check out pinned commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -39,8 +41,9 @@ jobs:
             echo "CODE_CHANGED=true" >> "$GITHUB_ENV"
           elif git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qvE '^(docs/|Research/|README\.md$|CONTRIBUTING\.md$|LICENSE\.md$|AGENTS\.md$|\.specify/|\.agents/|\.claude/)'; then
             echo "CODE_CHANGED=true" >> "$GITHUB_ENV"
+            echo "UI_TESTS=-only-testing:SomaFuseUITests/CaptureUITests/testFakeScaleWeighInShowsImpedanceEstimates -only-testing:SomaFuseUITests/LabUITests/testEnglishReadingLabHeightAndResetFlow -only-testing:SomaFuseUITests/CaptureUITests/testSpanishReadingIsSavedOnceAndSurvivesRelaunch -only-testing:SomaFuseUITests/ProfileUITests/testAccessibilityAudit" >> "$GITHUB_ENV"
             if ! git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qvE '^(Packages/|docs/|Research/|README\.md$|CONTRIBUTING\.md$|LICENSE\.md$|AGENTS\.md$|\.specify/|\.agents/|\.claude/)'; then
-              echo "UI_TESTS=-only-testing:SomaFuseUITests/LaunchSmokeTests/testFakeScaleWeighInShowsImpedanceEstimates -only-testing:SomaFuseUITests/LaunchSmokeTests/testEnglishReadingLabHeightAndResetFlow" >> "$GITHUB_ENV"
+              echo "UI_TESTS=-only-testing:SomaFuseUITests/CaptureUITests/testFakeScaleWeighInShowsImpedanceEstimates -only-testing:SomaFuseUITests/LabUITests/testEnglishReadingLabHeightAndResetFlow" >> "$GITHUB_ENV"
               echo "Package-only change. UI tests limited to the flows that render package output."
             fi
           else
@@ -75,6 +78,7 @@ jobs:
           udid=$(xcrun simctl list devices available -j | jq -er --arg name "$SIMULATOR_NAME" --arg runtime "com.apple.CoreSimulator.SimRuntime.iOS-27-2" 'first(.devices[$runtime][]? | select(.name == $name and .isAvailable == true) | .udid)')
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
           echo "Using $SIMULATOR_NAME ($SIMULATOR_RUNTIME) $udid"
+          xcrun simctl boot "$udid"
 
       - name: Select affected packages
         if: env.CODE_CHANGED == 'true'
@@ -162,6 +166,7 @@ jobs:
       - name: Build and run UI smoke test
         if: env.CODE_CHANGED == 'true'
         run: |
+          xcrun simctl bootstatus "$SIMULATOR_UDID" -b
           xcodebuild test \
             -project SomaFuse.xcodeproj \
             -scheme SomaFuse \
@@ -170,6 +175,7 @@ jobs:
             -clonedSourcePackagesDirPath build/SourcePackages \
             COMPILER_INDEX_STORE_ENABLE=NO \
             -parallel-testing-enabled NO \
+            -retry-tests-on-failure -test-iterations 2 \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY= \

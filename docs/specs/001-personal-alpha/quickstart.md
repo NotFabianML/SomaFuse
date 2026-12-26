@@ -114,7 +114,7 @@ Ownership shows “Source: Mi Body Composition Scale 2 XXXX” using the last fo
 
 Manual check: on Today, tap the bottom Weigh with scale action and confirm it opens the scale flow. Tap the toolbar plus, enter a weight, tap Save, and confirm the change since the previous reading appears.
 
-Run the T001 command. `testEnglishReadingLabHeightAndResetFlow` and `testSpanishReadingIsSavedOnceAndSurvivesRelaunch` enter a synthetic weight, confirms ownership, saves, relaunches and checks one reading with value, unit and source. `testEnglishReadingLabHeightAndResetFlow` also taps `weigh-scale` first. The simulator has no usable Bluetooth, so it expects the `scale-failure` message and checks that `scale-manual` opens manual entry. On 2026-12-25, a barefoot scale weigh-in saved weight and impedance. T008 is closed. Debug builds read `SOMAFUSE_STORE_NAME` so each UI test uses its own empty store. Release builds always use the default store.
+Run the T001 command. `LabUITests/testEnglishReadingLabHeightAndResetFlow` and `CaptureUITests/testSpanishReadingIsSavedOnceAndSurvivesRelaunch` enter a synthetic weight, confirms ownership, saves, relaunches and checks one reading with value, unit and source. `testEnglishReadingLabHeightAndResetFlow` also taps `weigh-scale` first. The simulator has no usable Bluetooth, so it expects the `scale-failure` message and checks that `scale-manual` opens manual entry. On 2026-12-25, a barefoot scale weigh-in saved weight and impedance. T008 is closed. Debug builds read `SOMAFUSE_STORE_NAME` so each UI test uses its own empty store. Release builds always use the default store.
 
 ## T020 exports
 

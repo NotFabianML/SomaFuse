@@ -11,8 +11,10 @@ if [ -z "$udid" ]; then
   exit 1
 fi
 cd "$root"
+parallel=(-parallel-testing-enabled NO)
+[ "${PARALLEL:-0}" = 1 ] && parallel=(-parallel-testing-enabled YES -parallel-testing-worker-count 2)
 exec xcodebuild test -project SomaFuse.xcodeproj -scheme SomaFuse \
-  -destination "platform=iOS Simulator,id=$udid" -parallel-testing-enabled NO \
+  -destination "platform=iOS Simulator,id=$udid" "${parallel[@]}" \
   -derivedDataPath "$common/.claude/worktrees/derived-w$slot" \
   -clonedSourcePackagesDirPath "$common/.claude/worktrees/source-packages" \
   CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO "$@"
