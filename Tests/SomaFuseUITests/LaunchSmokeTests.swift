@@ -340,6 +340,26 @@ final class LaunchSmokeTests: XCTestCase {
     }
 
     @MainActor
+    func testReminderOptInSchedulesAndEraseClears() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launchEnvironment["SOMAFUSE_FAKE_REMINDERS"] = "1"
+        app.launch()
+        app.tabBars.buttons["Profile"].tap()
+        let idle = Self.scrollTo(app, app.switches["reminder-toggle-idle"])
+        XCTAssertTrue(idle.waitForExistence(timeout: 5))
+        idle.switches.firstMatch.tap()
+        XCTAssertTrue(app.switches["reminder-toggle-pending"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["reminder-day"].exists)
+        app.buttons["erase-all"].tap()
+        app.buttons["Erase"].firstMatch.tap()
+        let cleared = app.switches["reminder-toggle-idle"]
+        XCTAssertTrue(cleared.waitForExistence(timeout: 5))
+        XCTAssertEqual(cleared.value as? String, "0")
+        XCTAssertFalse(app.descendants(matching: .any)["reminder-day"].exists)
+        app.terminate()
+    }
+
+    @MainActor
     func testAccessibilityAudit() throws {
         for size in [nil, "UICTContentSizeCategoryAccessibilityXXXL"] {
             let app = Self.app(language: "en", locale: "en_US")
