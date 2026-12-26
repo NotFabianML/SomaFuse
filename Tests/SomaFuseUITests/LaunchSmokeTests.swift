@@ -320,6 +320,25 @@ final class LaunchSmokeTests: XCTestCase {
     }
 
     @MainActor
+    func testTrendsRestingHeartRateOverlay() {
+        let app = Self.app(language: "en", locale: "en_US")
+        app.launchEnvironment["SOMAFUSE_FAKE_HEALTH"] = "1"
+        app.launch()
+        Self.saveReading(app, add: "Add a manual reading", owner: "This reading is mine", typed: "72.5")
+
+        app.tabBars.buttons["Trends"].tap()
+        let toggle = Self.scrollTo(app, app.switches["resting-hr-toggle"])
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5), "Toggle missing")
+        let chart = app.descendants(matching: .any)["resting-hr-chart"]
+        XCTAssertFalse(chart.exists, "Overlay on by default")
+        toggle.switches.firstMatch.tap()
+        XCTAssertTrue(Self.scrollTo(app, chart).waitForExistence(timeout: 5), "Overlay missing")
+        toggle.switches.firstMatch.tap()
+        XCTAssertFalse(chart.waitForExistence(timeout: 1), "Overlay still shown")
+        app.terminate()
+    }
+
+    @MainActor
     func testTrendsShowsWorkoutAndShortSleepMarkers() {
         let app = Self.app(language: "en", locale: "en_US")
         app.launchEnvironment["SOMAFUSE_FAKE_HEALTH"] = "1"

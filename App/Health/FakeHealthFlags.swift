@@ -17,5 +17,11 @@ enum FakeHealthFlags {
                 .map { DailyValue(day: $0, value: Double(offset + 1) * 100) }
         }
     }
+
+    static func restingHeartRateDays(now: Date) -> [DailyValue] {
+        activeEnergyDays(now: now).enumerated().compactMap { offset, day in
+            offset == 3 ? nil : DailyValue(day: day.day, value: 58 + Double(offset))
+        }
+    }
 }
 #endif

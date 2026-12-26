@@ -2609,6 +2609,38 @@
         }
       }
     },
+    "watchContext.restingHeartRate.value" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld bpm"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld lpm"
+          }
+        }
+      }
+    },
+    "watchContext.restingHeartRate.gap" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No data the day before"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin datos el día anterior"
+          }
+        }
+      }
+    },
     "watchContext.purpose" : {
       "localizations" : {
         "en" : {
