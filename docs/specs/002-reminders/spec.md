@@ -1,6 +1,6 @@
 # Weigh-in reminders · feature 002 (V2)
 
-Draft · Part of [#22](https://github.com/NotFabianML/SomaFuse/issues/22) · Approved for spec by the [V2 evaluation](../../ROADMAP.md#v2-evaluation-watch-companion-and-widgets-t022). Build waits for [#21](https://github.com/NotFabianML/SomaFuse/issues/21). Does not change [feature 001](../001-personal-alpha/spec.md).
+Implemented, device delivery unverified · Part of [#22](https://github.com/NotFabianML/SomaFuse/issues/22) · Approved for spec by the [V2 evaluation](../../ROADMAP.md#v2-evaluation-watch-companion-and-widgets-t022). Built in [#150](https://github.com/NotFabianML/SomaFuse/issues/150). Does not change [feature 001](../001-personal-alpha/spec.md).
 
 ## User stories and independent acceptance tests
 
