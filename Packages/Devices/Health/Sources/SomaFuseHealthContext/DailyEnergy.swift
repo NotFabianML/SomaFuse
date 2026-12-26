@@ -13,10 +13,14 @@ public struct DailyValue: Equatable, Sendable {
 public struct QuantitySample: Equatable, Sendable {
     public let date: Date
     public let value: Double
+    public let start: Date
+    public let timeZone: TimeZone?
 
-    public init(date: Date, value: Double) {
+    public init(date: Date, value: Double, start: Date? = nil, timeZone: TimeZone? = nil) {
         self.date = date
         self.value = value
+        self.start = start ?? date
+        self.timeZone = timeZone
     }
 }
 

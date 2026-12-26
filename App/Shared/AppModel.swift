@@ -123,9 +123,9 @@ final class AppModel {
         guard state == .ready else { return }
         await health.refreshFlags(for: readings.map { ($0.id, $0.capturedAt) })
         await health.refreshEnergy()
-        await health.refreshFusionContext()
         await health.refreshAccessNeeds()
         await health.resumeExport()
+        await health.refreshFusionContext()
     }
 
     func export(_ format: ExportFormat) async throws -> URL {
