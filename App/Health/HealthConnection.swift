@@ -25,6 +25,10 @@ final class HealthConnection {
     private(set) var shortSleepFlags: Set<UUID> = []
     private(set) var activeEnergyDays: [DailyValue] = []
     private(set) var restingHeartRateDays: [DailyValue] = []
+    private(set) var vo2MaxSamples: [QuantitySample] = []
+    private(set) var hrvSamples: [QuantitySample] = []
+    private(set) var wristTemperatureNights: [DailyValue] = []
+    private(set) var sleepNights: [DailyValue] = []
     private(set) var isConnecting = false
     private(set) var needsAdditionalAccess = false
     var exportEnabled: Bool {
@@ -39,6 +43,7 @@ final class HealthConnection {
     private var flagsGeneration = 0
     private var energyGeneration = 0
     private var restingHeartRateGeneration = 0
+    private var fusionGeneration = 0
 
     private enum Key {
         static let connected = "healthContextRequested"
@@ -72,6 +77,7 @@ final class HealthConnection {
             needsAdditionalAccess = false
             await refreshEnergy()
             await refreshRestingHeartRate()
+            await refreshFusionContext()
         case .healthDataUnavailable?:
             status = .unavailable
         case .some:
@@ -143,8 +149,10 @@ final class HealthConnection {
         flagsGeneration += 1
         energyGeneration += 1
         restingHeartRateGeneration += 1
+        fusionGeneration += 1
         activeEnergyDays = []
         restingHeartRateDays = []
+        clearFusionContext()
         defaults.removeObject(forKey: Key.connected)
         status = .notConnected
         exportEnabled = false
@@ -187,6 +195,46 @@ final class HealthConnection {
         let days = await reader.restingHeartRateDays(days: 400)
         if Task.isCancelled || generation != restingHeartRateGeneration || !isConnected { return }
         restingHeartRateDays = days
+    }
+
+    func refreshFusionContext(now: Date = .now) async {
+        let generation = fusionGeneration
+        guard isConnected else {
+            clearFusionContext()
+            return
+        }
+        #if DEBUG
+        if FakeHealthFlags.isRequested {
+            vo2MaxSamples = FakeHealthFlags.vo2MaxSamples(now: now)
+            hrvSamples = FakeHealthFlags.hrvSamples(now: now)
+            wristTemperatureNights = FakeHealthFlags.wristTemperatureNights(now: now)
+            sleepNights = FakeHealthFlags.sleepNights(now: now)
+            return
+        }
+        #endif
+        let calendar = Calendar.current
+        let vo2Start = calendar.date(byAdding: .day, value: -Self.vo2MaxLookbackDays, to: calendar.startOfDay(for: now)) ?? now
+        let hrvStart = calendar.date(byAdding: .day, value: -Self.contextLookbackDays, to: calendar.startOfDay(for: now)) ?? now
+        async let vo2 = reader.vo2MaxSamples(since: vo2Start, now: now)
+        async let hrv = reader.hrvSamples(from: hrvStart, to: now)
+        async let temperature = reader.wristTemperatureNights(days: Self.contextLookbackDays, now: now)
+        async let sleep = reader.sleepNights(days: Self.vo2MaxLookbackDays, now: now)
+        let (vo2Result, hrvResult, temperatureResult, sleepResult) = await (vo2, hrv, temperature, sleep)
+        if Task.isCancelled || generation != fusionGeneration || !isConnected { return }
+        vo2MaxSamples = vo2Result
+        hrvSamples = hrvResult
+        wristTemperatureNights = temperatureResult
+        sleepNights = sleepResult
+    }
+
+    private static let vo2MaxLookbackDays = 400
+    private static let contextLookbackDays = 60
+
+    private func clearFusionContext() {
+        vo2MaxSamples = []
+        hrvSamples = []
+        wristTemperatureNights = []
+        sleepNights = []
     }
 
     func refreshFlags(for readings: [(id: UUID, capturedAt: Date)]) async {

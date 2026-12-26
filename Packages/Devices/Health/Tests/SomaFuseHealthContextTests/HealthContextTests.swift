@@ -126,4 +126,20 @@ private func query(
         )
         #expect(flags == [id(1)])
     }
+
+    @Test func sleepNightsAreKeyedByWakeDayAndSkipExcludedSources() {
+        let nights = HealthContextBuilder.sleepNights(
+            sleeps: [
+                sleep(1, "2024-01-09T22:00:00Z", "2024-01-10T06:00:00Z"),
+                sleep(2, "2024-01-10T22:00:00Z", "2024-01-11T04:00:00Z"),
+                sleep(3, "2024-01-10T22:00:00Z", "2024-01-11T07:00:00Z", source: "own")
+            ],
+            deviceTimeZone: utc,
+            excludedSources: ["own"]
+        )
+        #expect(nights == [
+            DailyValue(day: at("2024-01-10T00:00:00Z"), value: 8 * 3600),
+            DailyValue(day: at("2024-01-11T00:00:00Z"), value: 6 * 3600)
+        ])
+    }
 }
