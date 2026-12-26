@@ -7,6 +7,7 @@ public enum StockCategory: String, Hashable, Sendable {
     case normal
     case high
     case veryHigh
+    case severe
     case veryBad
     case bad
     case good
@@ -31,7 +32,7 @@ public struct StockRange: Hashable, Sendable {
         categories[index(of: value)]
     }
 
-    public static let bodyMassIndex = StockRange(thresholds: [18.5, 25, 30], categories: [.low, .normal, .high, .veryHigh])
+    public static let bodyMassIndex = StockRange(thresholds: [18.5, 25, 28, 32], categories: [.low, .normal, .high, .veryHigh, .severe])
     public static let bodyScore = StockRange(thresholds: [50, 60, 80, 90], categories: [.veryBad, .bad, .normal, .good, .better])
     static let visceralFat = StockRange(thresholds: [10, 15], categories: [.normal, .high, .veryHigh])
     static let protein = StockRange(thresholds: [16, 20], categories: [.low, .normal, .high])

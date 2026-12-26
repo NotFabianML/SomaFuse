@@ -133,6 +133,7 @@ extension StockCategory {
         case .normal: "Normal"
         case .high: "High"
         case .veryHigh: "Very high"
+        case .severe: "Severe"
         case .veryBad: "Very bad"
         case .bad: "Bad"
         case .good: "Good"
