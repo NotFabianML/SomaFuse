@@ -64,9 +64,13 @@ public struct RollingMean: Hashable, Sendable {
 
     private func windows(_ samples: [(date: Date, value: Double)]) -> [WindowSummary] {
         let ordered = samples.filter { $0.value.isFinite }.sorted { $0.date < $1.date }
+        var lower = 0
+        var upper = 0
         return ordered.compactMap { sample in
             let windowStart = sample.date.addingTimeInterval(-window)
-            let values = ordered.filter { $0.date > windowStart && $0.date <= sample.date }.map(\.value)
+            while ordered[lower].date <= windowStart { lower += 1 }
+            while upper < ordered.count, ordered[upper].date <= sample.date { upper += 1 }
+            let values = ordered[lower..<upper].map(\.value)
             guard let standardError = Self.standardError(of: values, minimumSamples: minimumSamples) else { return nil }
             return WindowSummary(
                 date: sample.date,
