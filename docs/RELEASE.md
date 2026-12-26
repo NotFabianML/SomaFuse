@@ -132,3 +132,8 @@ Open gates include confirming real workout and short-sleep markers, refreshing T
 - Date: 2026-12-26. Source: develop at f512385. This is a patch for the V2 review findings (#180, #181).
 - UI tests: all 13 passed on the #181 branch before #180 merged. On integrated develop, ProfileUITests and the fake-scale weigh-in passed. Package tests for Science, WatchSync and Health passed.
 - Not run: physical device checks.
+
+## 0.3.2 release record
+
+- Date: 2026-12-26. Fixes `Config/Project.xcconfig`, which a scripted version bump in the 0.3.1 release commit emptied. 0.3.1 does not build.
+- Verified: the app builds and the fake-scale weigh-in UI test passes on the simulator.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+### Fixed
+
+- Restore the project build settings that the 0.3.1 release commit emptied by mistake. 0.3.1 does not build; use 0.3.2.
+
 ## 0.3.1
 
 ### Fixed
