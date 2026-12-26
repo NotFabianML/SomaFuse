@@ -96,17 +96,22 @@ struct LabSummaryView: View {
 
 private struct SummaryCardView: View {
     let card: SummaryCard
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var layout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 4))
+    }
     @Environment(\.displayUnit) private var displayUnit
 
     var body: some View {
         let entry = card.primary
         VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline) {
+            layout {
                 Text(card.kind.name).font(.subheadline.weight(.semibold)).foregroundStyle(.mutedText)
-                Spacer()
+                if !dynamicTypeSize.isAccessibilitySize { Spacer() }
                 badge(for: entry)
             }
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
+            layout {
                 Text(shown(entry.result ?? 0, entry.metric), format: .number.precision(.fractionLength(entry.metric.fractionDigits)))
                     .font(.system(.largeTitle, design: .rounded, weight: .semibold))
                     .monospacedDigit()
