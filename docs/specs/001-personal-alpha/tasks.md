@@ -46,7 +46,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
   - Wu 2015 FFM entry, calculator and Python parity added; evaluable in Lab as unverified since #103. Age and sex are in the profile (#98); T005 confirmed |Z| on the device; T009 mapping is recorded.
   - Output catalog v1 documents all 13 outputs with typed reasons, shown in Lab in English and Spanish The catalog still counts only verified models as available.
   - Lab shows unverified composition estimates (Wu FFM, fat mass and %, Watson water, Janssen skeletal muscle, Mifflin resting energy, BMI 22 reference weight) with equation, inputs and citation; Today unchanged (#98, #103).
-- [ ] T012 [US2] Expose Lab comparisons and raw inputs in `App/Lab` [#12](https://github.com/NotFabianML/SomaFuse/issues/12). Requires [#8](https://github.com/NotFabianML/SomaFuse/issues/8), [#11](https://github.com/NotFabianML/SomaFuse/issues/11). Render provenance, assumptions, citations, model changes and missing reasons in both languages. Show side-by-side eligible estimates with no inferred truth ranking.
+- [x] T012 [US2] Expose Lab comparisons and raw inputs in `App/Lab` [#12](https://github.com/NotFabianML/SomaFuse/issues/12). Requires [#8](https://github.com/NotFabianML/SomaFuse/issues/8), [#11](https://github.com/NotFabianML/SomaFuse/issues/11). Render provenance, assumptions, citations, model changes and missing reasons in both languages. Show side-by-side eligible estimates with no inferred truth ranking.
   - History details show the stored value, model ID and version, evidence, stored inputs and assumptions (#124). Migration `v3-estimate-assumptions` stores assumption text locally. Older rows show “Not recorded.” Exports include optional assumptions.
   - Lab mass estimates follow the weight display unit (#125). Issue #11 is closed.
   - Lab Summary uses plain-language cards, including From your scale and Not available yet. Technical shows equations and inputs (#114).
@@ -63,7 +63,7 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
   - Trends refreshes workout flags on foreground. Apple Health export shows the not-authorized message when sharing is denied (#127).
   - Context logic and reader implemented. App wiring: Profile has Apple Health with `health-connect`, which requests scoped read access through `HealthKitContextReader.requestAuthorization()`; Trends context reads never prompt. HealthKit entitlement and EN/ES usage strings added; denial or unavailability shows a message and the app keeps working. On-device authorization waits for #1
   - Workout flags are queried in one batched HealthKit range query; Health reads and revocation are untested on a device.
-- [ ] T014 [US3] Offer measured weight writes to HealthKit in `Packages/Devices/WeightExport` [#14](https://github.com/NotFabianML/SomaFuse/issues/14). Requires [#13](https://github.com/NotFabianML/SomaFuse/issues/13). Default off. Verify opt-in, retries, deletion semantics and prevention of self-import. Reject manual, estimated or unconfirmed results.
+- [x] T014 [US3] Offer measured weight writes to HealthKit in `Packages/Devices/WeightExport` [#14](https://github.com/NotFabianML/SomaFuse/issues/14). Requires [#13](https://github.com/NotFabianML/SomaFuse/issues/13). Default off. Verify opt-in, retries, deletion semantics and prevention of self-import. Reject manual, estimated or unconfirmed results.
   - Simulator verification showed a SomaFuse weight in Health > Metabolic Health > Weight (#117).
   - Export rechecks consent for each write. Erase invalidates saves in progress (#118).
   - Export proceeds if duplicate lookup fails. Profile shows a write-failure message (#108). The 2026-12-25 device run wrote nothing before #108. Recheck pending.
@@ -111,3 +111,12 @@ GitHub Issues track current status. This checklist captures the initial plan. Pa
   - A synthetic Trends benchmark checks Python parity (#119).
   - Window variants, SE and model-break segmentation in Packages/Science/Trends; published-equation comparisons wait for #21 and T011.
   - The shared synthetic Trends fixture checks 7-, 14-, 30- and 90-day rolling means and standard errors within 1e-9 kg, with exact sample counts and model breaks. Run `python3 -m unittest discover -s tests -t .` from `Research/validation` and `swift test --package-path Packages/Science` from the repo root. Run `swift test -c release --package-path Packages/Science` to benchmark all four windows on 1,826 daily readings against a 0.5-second host budget.
+
+## Device check 2026-12-26
+
+- Lab Summary and Technical are understandable. The owner rated them much friendlier than before. History detail opens.
+- Apple Health connect shows Connecting, then Connected.
+- With export on, a weigh-in writes a SomaFuse weight sample that appears in the Health app.
+- At the largest text size, Today shows the compact weigh-in button and no clipped text.
+- VoiceOver reads Today and Trends.
+- Still open: a real workout or short-sleep marker in Trends was not confirmed. Health read revocation and deleted-sample refresh are untested on device. Leaks cannot be measured (Instruments fails on this device). File protection and backup are unchecked.
