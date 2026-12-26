@@ -13,7 +13,7 @@ from validation.janssen import janssen_skeletal_muscle
 from validation.matias import matias_fat_free_mass
 from validation.mi_fit_stock import INPUT_OUTSIDE_RANGE, MISSING_INPUT, mi_fit_stock
 from validation.metrics import paired_metrics, repeatability
-from validation.trends import summarize
+from validation.trends import paired_differences, summarize
 from validation.wu import wu_fat_free_mass
 from validation.pairing import REFERENCE_OUTSIDE_WINDOW, load_fixture
 from validation.report import INCONCLUSIVE_INSUFFICIENT_REFERENCE, build_report, evaluate_partition
@@ -259,6 +259,16 @@ class TrendsParityTests(unittest.TestCase):
                             self.assertEqual(point["sampleCount"], target["sampleCount"])
                             for key in ("mean", "standardError"):
                                 self.assertAlmostEqual(point[key], target[key], delta=1e-9)
+
+    def test_paired_differences_match_shared_fixture(self):
+        fixture = json.loads((FIXTURES / "trends_cases.json").read_text(encoding="utf-8"))
+        for case in fixture["comparisons"]:
+            actual = paired_differences(case["series"])
+            self.assertEqual(len(actual), len(case["expected"]), msg=case["id"])
+            for pair, target in zip(actual, case["expected"]):
+                self.assertEqual((pair["first"], pair["second"], pair["sessionCount"]), (target["first"], target["second"], target["sessionCount"]))
+                for key in ("mean", "standardDeviation"):
+                    self.assertAlmostEqual(pair[key], target[key], delta=1e-9)
 
 
 if __name__ == "__main__":

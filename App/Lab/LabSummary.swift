@@ -21,13 +21,6 @@ enum SummaryKind: CaseIterable {
     case fatFreeMassIndex
     case fatMassIndex
 
-    var isResearchOnly: Bool {
-        switch self {
-        case .skeletalMuscle, .fatFreeMass, .fatMass, .fatFreeMassIndex, .fatMassIndex: true
-        default: false
-        }
-    }
-
     var primaryMetrics: [Metric] {
         switch self {
         case .bodyScore: [.bodyScore]
@@ -43,7 +36,7 @@ enum SummaryKind: CaseIterable {
         case .referenceWeight: [.referenceWeight]
         case .bodyType: [.bodyType]
         case .skeletalMuscle: [.skeletalMuscleMass]
-        case .fatFreeMass: [.fatFreeMass, .leanBodyMass]
+        case .fatFreeMass: [.fatFreeMass]
         case .fatMass: [.fatMass]
         case .fatFreeMassIndex: [.fatFreeMassIndex]
         case .fatMassIndex: [.fatMassIndex]
@@ -158,10 +151,14 @@ extension StockBodyType {
     }
 }
 
-extension LabEntry {
+extension ModelIdentity {
     var shortName: String {
-        model.identifier.rawValue.split(separator: "-").first.map { $0.capitalized } ?? model.identifier.rawValue
+        identifier.rawValue.split(separator: "-").first.map { $0.capitalized } ?? identifier.rawValue
     }
+}
+
+extension LabEntry {
+    var shortName: String { model.shortName }
 
     var stockFormulas: MiFitStockFormulas? {
         guard let weight, let heightCentimeters, let ageYears, let sex else { return nil }
@@ -203,6 +200,8 @@ struct SummaryCard: Identifiable {
     var id: SummaryKind { kind }
 
     var stock: LabEntry? { estimates.first(where: \.isStock) }
+
+    var isResearchOnly: Bool { stock == nil }
 
     var band: SummaryBand? {
         if kind == .bmi, let value = estimates.first?.result { return SummaryBand(range: .bodyMassIndex, value: value) }

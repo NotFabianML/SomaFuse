@@ -218,5 +218,76 @@
         ]
       }
     }
-  ]
+  ],
+  "comparisons": [
+      {
+        "id": "two_models_and_a_sparse_third",
+        "series": [
+          {
+            "name": "Stock",
+            "values": [
+              {
+                "session": 1,
+                "value": 20.0
+              },
+              {
+                "session": 2,
+                "value": 21.0
+              },
+              {
+                "session": 3,
+                "value": 22.5
+              },
+              {
+                "session": 4,
+                "value": 23.0
+              }
+            ]
+          },
+          {
+            "name": "Wu",
+            "values": [
+              {
+                "session": 1,
+                "value": 19.6
+              },
+              {
+                "session": 2,
+                "value": 20.2
+              },
+              {
+                "session": 3,
+                "value": 22.0
+              },
+              {
+                "session": 4,
+                "value": 22.1
+              }
+            ]
+          },
+          {
+            "name": "Sparse",
+            "values": [
+              {
+                "session": 1,
+                "value": 19.0
+              },
+              {
+                "session": 2,
+                "value": 20.0
+              }
+            ]
+          }
+        ],
+        "expected": [
+          {
+            "first": "Stock",
+            "second": "Wu",
+            "sessionCount": 4,
+            "mean": 0.6499999999999995,
+            "standardDeviation": 0.23804761428476182
+          }
+        ]
+      }
+    ]
 }

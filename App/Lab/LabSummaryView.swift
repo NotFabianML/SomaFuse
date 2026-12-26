@@ -9,12 +9,12 @@ struct LabSummaryView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 12) {
-                ForEach(summary.cards.filter { $0.kind == .bodyScore }) { cardLink($0) }
+                ForEach(summary.cards.filter { $0.kind == .bodyScore && !$0.isResearchOnly }) { cardLink($0) }
                 if let weight = summary.weight {
                     scaleCard(weight: weight)
                 }
-                ForEach(summary.cards.filter { $0.kind != .bodyScore && !$0.kind.isResearchOnly }) { cardLink($0) }
-                let research = summary.cards.filter(\.kind.isResearchOnly)
+                ForEach(summary.cards.filter { $0.kind != .bodyScore && !$0.isResearchOnly }) { cardLink($0) }
+                let research = summary.cards.filter(\.isResearchOnly)
                 if !research.isEmpty {
                     Text("More from research").font(.title3.weight(.semibold)).padding(.top, 8).accessibilityAddTraits(.isHeader)
                     ForEach(research) { cardLink($0) }
@@ -165,31 +165,17 @@ private struct SummaryCardView: View {
         }
     }
 
-    @ViewBuilder
     private func valueText(_ entry: LabEntry, font: Font) -> some View {
-        let value = entry.result ?? 0
-        if entry.metric == .bodyType {
-            Text((StockBodyType(rawValue: Int(value.rounded())) ?? .balanced).label).font(font).monospacedDigit()
-        } else {
-            Text(shown(value, entry.metric), format: .number.precision(.fractionLength(entry.metric.fractionDigits)))
-                .font(font)
-                .monospacedDigit()
-        }
+        entry.metric.valueText(entry.result ?? 0, in: displayUnit)
+            .font(font)
+            .monospacedDigit()
     }
 
     @ViewBuilder
     private func unitText(_ entry: LabEntry) -> some View {
-        if entry.metric != .bodyType {
-            Text(unitLabel(entry.metric)).foregroundStyle(.mutedText)
+        if let unit = entry.metric.unitLabel(in: displayUnit) {
+            Text(verbatim: unit).foregroundStyle(.mutedText)
         }
-    }
-
-    private func shown(_ value: Double, _ metric: Metric) -> Double {
-        metric.isMass ? Measurement(value: value, unit: UnitMass.kilograms).displayed(in: displayUnit).value : value
-    }
-
-    private func unitLabel(_ metric: Metric) -> String {
-        metric.isMass ? displayUnit.mass.symbol : String(localized: metric.unit)
     }
 }
 
@@ -246,15 +232,6 @@ private struct RangeBand: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Stock app range"))
         .accessibilityValue(Text(band.range.categories[active].label))
-    }
-}
-
-private extension Metric {
-    var isMass: Bool {
-        switch self {
-        case .weight, .fatFreeMass, .fatMass, .muscleMass, .skeletalMuscleMass, .referenceWeight, .boneMass, .leanBodyMass: true
-        default: false
-        }
     }
 }
 

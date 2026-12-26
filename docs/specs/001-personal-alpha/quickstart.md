@@ -92,6 +92,8 @@ The Python suite checks every output in `fixtures/mi_fit_stock_cases.json` exact
 
 Check Lab Summary for Zepp order, stock app formula rows beside equal research rows with badges, and “Stock app range” bands where applicable. Check Technical for the full entry list and “Stock app compatible” badges. The full simulator UI suite passed 8/8. Owner device look pending.
 
+For the Lab parity review, check that cards with a stock estimate appear above “More from research” and that the vendor lean body mass coefficient appears only in Technical. Check Summary, entry detail, history rows and the history sheet with pounds or jin selected. Body type should show only the localized category. The stock outcome regression test covers missing height, age and sex separately. This review still needs simulator and device verification.
+
 ## T017 calibration and fusion
 
 In `Research/calibration`, run `python3 -m unittest discover -s tests -t .`, then `python3 -m calibration report fixtures/calibration_improved.json` (expect `improved`), `fixtures/calibration_drift.json` (expect `not_improved`, offset withdrawn) and `fixtures/calibration_sparse.json` (expect offset `inconclusive`). Fixtures are synthetic. No physical test applies.
