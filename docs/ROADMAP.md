@@ -31,6 +31,13 @@ Context: HealthKit on iPhone already receives Watch-sourced samples (T013). A wa
 | [Watch context (spec 003)](specs/003-watch-context/spec.md) | Daily energy in Lab and resting heart rate in Trends | Health values stay in the app | Optional reads through existing iPhone HealthKit capability | Draft spec. Reuse samples already synced to iPhone. |
 | [watchOS companion (spec 004), superseded by #204](specs/004-watch-app/spec.md) | Latest weigh-in in the app. Days since weigh-in on the watch face. | Sharing defaults off. Face weight requires a separate opt-in. | Embedded watchOS target and device pairing. No Watch HealthKit. Verify Personal Team signing. | Draft spec. Verify signing and pairing before build approval. |
 
+## V2 status (0.5.0, 2026-12-26)
+
+- Shipped [scale + watch fusion metrics (spec 005)](specs/005-fusion-metrics/spec.md) ([#205](https://github.com/NotFabianML/SomaFuse/issues/205), [PR #212](https://github.com/NotFabianML/SomaFuse/pull/212), [PR #213](https://github.com/NotFabianML/SomaFuse/pull/213), [PR #214](https://github.com/NotFabianML/SomaFuse/pull/214)): VO2 max per kg of fat-free mass, an energy balance indicator from the weight trend, and weigh-in context from sleep, HRV, resting heart rate and wrist temperature.
+- Shipped reading detail, favorability-colored change lines on Lab cards, and Delete all on All readings ([PR #215](https://github.com/NotFabianML/SomaFuse/pull/215)).
+- Fixed the swipe crash on Today.
+- Physical checks are pending: the new Health read prompt (VO2 max, HRV, wrist temperature, sleep) and reminder delivery.
+
 ## V2 status (0.4.0, 2026-12-26)
 
 - Shipped [Reminders (spec 002)](specs/002-reminders/spec.md) ([#150](https://github.com/NotFabianML/SomaFuse/issues/150), [PR #159](https://github.com/NotFabianML/SomaFuse/pull/159)).
